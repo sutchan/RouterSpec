@@ -1,0 +1,144 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Star, User } from 'lucide-react';
+
+interface Review {
+  id: string;
+  routerId: string;
+  rating: number;
+  comment: string;
+  userName: string;
+  date: string;
+}
+
+export function Reviews({ routerId }: { routerId: string }) {
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState('');
+  const [userName, setUserName] = useState('');
+
+  useEffect(() => {
+    const storedReviews = localStorage.getItem(`reviews_${routerId}`);
+    if (storedReviews) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setReviews(JSON.parse(storedReviews));
+    }
+  }, [routerId]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!comment.trim() || !userName.trim()) return;
+
+    const newReview: Review = {
+      id: Date.now().toString(),
+      routerId,
+      rating,
+      comment,
+      userName,
+      date: new Date().toLocaleDateString(),
+    };
+
+    const updatedReviews = [newReview, ...reviews];
+    setReviews(updatedReviews);
+    localStorage.setItem(`reviews_${routerId}`, JSON.stringify(updatedReviews));
+    setComment('');
+    setUserName('');
+    setRating(5);
+  };
+
+  return (
+    <div className="space-y-8 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+      <h3 className="text-2xl font-bold text-white">用户评价</h3>
+
+      {/* Review Form */}
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-zinc-900 p-4">
+        <h4 className="font-medium text-zinc-200">撰写评价</h4>
+        
+        <div className="flex gap-4">
+          <div className="flex-1 space-y-2">
+            <label className="text-xs text-zinc-500">昵称</label>
+            <input
+              type="text"
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+              placeholder="您的昵称"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <label className="text-xs text-zinc-500">评分</label>
+            <div className="flex gap-1">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setRating(star)}
+                  className="focus:outline-none"
+                >
+                  <Star
+                    className={`h-6 w-6 ${
+                      star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-600'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-xs text-zinc-500">评论内容</label>
+          <textarea
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+            rows={3}
+            placeholder="分享您的使用体验..."
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+        >
+          提交评价
+        </button>
+      </form>
+
+      {/* Reviews List */}
+      <div className="space-y-4">
+        {reviews.length === 0 ? (
+          <p className="text-center text-zinc-500">暂无评价，快来抢沙发吧！</p>
+        ) : (
+          reviews.map((review) => (
+            <div key={review.id} className="border-b border-zinc-800 pb-4 last:border-0">
+              <div className="mb-2 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-zinc-400">
+                    <User className="h-4 w-4" />
+                  </div>
+                  <span className="font-medium text-zinc-200">{review.userName}</span>
+                </div>
+                <span className="text-xs text-zinc-500">{review.date}</span>
+              </div>
+              <div className="mb-2 flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`h-4 w-4 ${
+                      i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-700'
+                    }`}
+                  />
+                ))}
+              </div>
+              <p className="text-sm text-zinc-400">{review.comment}</p>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}

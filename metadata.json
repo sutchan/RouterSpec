@@ -1,0 +1,5 @@
+{
+  "name": "RouterSpec DB",
+  "description": "Router hardware parameter query and comparison tool",
+  "requestFramePermissions": []
+}

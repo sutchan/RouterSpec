@@ -1,0 +1,64 @@
+'use client';
+
+import { useState, useRef } from 'react';
+import { ArrowUpDown } from 'lucide-react';
+import { useClickOutside } from '@/hooks/use-click-outside';
+
+export type SortOption = 'date' | 'price' | 'model';
+export type SortOrder = 'asc' | 'desc';
+
+interface SortDropdownProps {
+  sortBy: SortOption;
+  sortOrder: SortOrder;
+  onSortChange: (option: SortOption) => void;
+}
+
+export function SortDropdown({ sortBy, sortOrder, onSortChange }: SortDropdownProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useClickOutside(ref, () => setIsOpen(false));
+
+  const getLabel = (option: SortOption) => {
+    switch (option) {
+      case 'date': return '发布时间';
+      case 'price': return '价格';
+      case 'model': return '型号';
+    }
+  };
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/50 px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:border-zinc-700 hover:text-white"
+      >
+        <span>{getLabel(sortBy)}</span>
+        <ArrowUpDown className="h-3 w-3" />
+      </button>
+
+      {isOpen && (
+        <div className="absolute right-0 top-full z-20 mt-2 w-40 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-xl animate-in fade-in zoom-in-95 duration-100">
+          <div className="p-1">
+            {(['date', 'price', 'model'] as SortOption[]).map((option) => (
+              <button
+                key={option}
+                onClick={() => {
+                  onSortChange(option);
+                  setIsOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                  sortBy === option ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'
+                }`}
+              >
+                <span>{getLabel(option)}</span>
+                {sortBy === option && (
+                  <span className="text-xs text-zinc-500">{sortOrder === 'asc' ? '升序' : '降序'}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

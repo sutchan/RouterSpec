@@ -1,10 +1,12 @@
+// Filename: components/comparison-bar.tsx
+// Version: v0.5.1
+
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
 import { routers } from '@/lib/data';
 import Link from 'next/link';
-import { X, ArrowRight } from 'lucide-react';
-import Image from 'next/image';
+import { X, ArrowRight, Wifi } from 'lucide-react';
 
 export function ComparisonBar() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
@@ -19,14 +21,8 @@ export function ComparisonBar() {
         <div className="flex items-center gap-4 overflow-x-auto">
           {selectedData.map((router) => (
             <div key={router.id} className="relative flex-shrink-0 group">
-              <div className="h-12 w-12 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800">
-                <Image
-                  src={router.image}
-                  alt={router.model}
-                  width={48}
-                  height={48}
-                  className="h-full w-full object-cover"
-                />
+              <div className="h-12 w-12 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800 flex items-center justify-center">
+                <Wifi className="h-6 w-6 text-zinc-500" />
               </div>
               <button
                 onClick={() => removeRouter(router.id)}

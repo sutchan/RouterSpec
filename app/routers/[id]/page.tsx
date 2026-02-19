@@ -1,10 +1,12 @@
+// Filename: app/routers/[id]/page.tsx
+// Version: v0.5.1
+
 import { routers } from '@/lib/data';
 import { SpecTable } from '@/components/spec-table';
 import { Reviews } from '@/components/reviews';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Share2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Share2, ExternalLink, Wifi } from 'lucide-react';
 
 export default async function RouterDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -24,14 +26,8 @@ export default async function RouterDetailPage({ params }: { params: Promise<{ i
       </Link>
 
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
-          <Image
-            src={router.image}
-            alt={router.model}
-            fill
-            className="object-cover"
-            priority
-          />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 flex items-center justify-center">
+          <Wifi className="h-32 w-32 text-zinc-700" />
         </div>
 
         <div className="flex flex-col justify-center space-y-6">

@@ -1,10 +1,12 @@
+// Filename: app/compare/page.tsx
+// Version: v0.5.1
+
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
 import { routers } from '@/lib/data';
 import Link from 'next/link';
-import { ArrowLeft, Trash2, AlertCircle, X } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
 
 export default function ComparePage() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
@@ -62,14 +64,8 @@ export default function ComparePage() {
                     >
                       <X className="h-3 w-3" />
                     </button>
-                    <div className="aspect-[4/3] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                      <Image
-                        src={router.image}
-                        alt={router.model}
-                        width={300}
-                        height={225}
-                        className="h-full w-full object-cover"
-                      />
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center">
+                      <Wifi className="h-12 w-12 text-zinc-700" />
                     </div>
                     <div className="text-center">
                       <div className="text-xs text-zinc-500">{router.brand}</div>

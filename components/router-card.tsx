@@ -1,10 +1,13 @@
+// Filename: components/router-card.tsx
+// Version: v0.5.1
+
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import type { MouseEvent } from 'react';
 import { RouterSpec } from '@/lib/data';
 import { useComparison } from '@/context/comparison-context';
-import { Plus, Check, ArrowRight, Eye } from 'lucide-react';
+import { Plus, Check, ArrowRight, Eye, Wifi } from 'lucide-react';
 
 interface RouterCardProps {
   router: RouterSpec;
@@ -15,7 +18,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
   const { isInComparison, addRouter, removeRouter } = useComparison();
   const isSelected = isInComparison(router.id);
 
-  const toggleCompare = (e: React.MouseEvent) => {
+  const toggleCompare = (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (isSelected) {
@@ -25,7 +28,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
     }
   };
 
-  const handleQuickView = (e: React.MouseEvent) => {
+  const handleQuickView = (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     onQuickView?.(router);
@@ -34,14 +37,8 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
       <div className="h-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:border-emerald-500/50 hover:bg-zinc-900 hover:shadow-lg hover:shadow-emerald-500/10">
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
-          <Image
-            src={router.image}
-            alt={router.model}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60" />
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 flex items-center justify-center">
+          <Wifi className="h-24 w-24 text-zinc-700" />
           
           <div className="absolute top-3 right-3 flex flex-col gap-2">
             <button

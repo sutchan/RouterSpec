@@ -1,8 +1,10 @@
+// Filename: components/quick-view-modal.tsx
+// Version: v0.5.1
+
 'use client';
 
 import { RouterSpec } from '@/lib/data';
 import { X, Cpu, HardDrive, Wifi, Network } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 interface QuickViewModalProps {
@@ -25,13 +27,8 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
         </button>
 
         <div className="grid md:grid-cols-2">
-          <div className="relative aspect-square md:aspect-auto bg-zinc-950">
-            <Image
-              src={router.image}
-              alt={router.model}
-              fill
-              className="object-cover"
-            />
+          <div className="relative aspect-square md:aspect-auto bg-zinc-950 flex items-center justify-center">
+            <Wifi className="h-32 w-32 text-zinc-700" />
           </div>
 
           <div className="p-6 md:p-8 space-y-6">

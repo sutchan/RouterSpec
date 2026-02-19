@@ -1,20 +1,46 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+<img width="1200" height="475" alt="RouterSpec Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+# RouterSpec - 路由器硬件参数查询与对比网站
 
-This contains everything you need to run your app locally.
+一个路由器硬件参数查询与对比网站，提供详细的路由器硬件规格信息，支持多款路由器进行横向对比，并具备快速预览、筛选、排序和分页功能。
 
-View your app in AI Studio: https://ai.studio/apps/bfef07cc-6856-407b-9a0c-10cc62a2c967
+## 功能特性
 
-## Run Locally
+- 📋 **路由器列表**: 展示各类路由器，支持按品牌、WiFi标准等筛选
+- 🔍 **详细参数**: 展示路由器的CPU、内存、闪存、无线芯片、端口配置等详细信息
+- ⚖️ **对比功能**: 支持用户选择最多4款路由器进行参数对比
+- ⭐ **用户评价**: 支持用户为路由器打分并撰写评论
+- 👁️ **快速预览**: 在列表页提供模态框快速查看路由器核心参数
+- 🔎 **搜索功能**: 筛选下拉框支持搜索功能
+- 📱 **响应式设计**: 适配桌面端和移动端
 
-**Prerequisites:**  Node.js
+## 运行项目
 
+**前置要求:**  Node.js
 
-1. Install dependencies:
+1. 安装依赖:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. 运行开发服务器:
    `npm run dev`
+3. 构建生产版本:
+   `npm run build`
+
+## 技术栈
+
+- **框架**: Next.js 15.4.9 (App Router)
+- **样式**: Tailwind CSS 4.1.11
+- **图标**: Lucide React 0.553.0
+- **数据**: 本地 JSON 数据模拟
+- **存储**: LocalStorage (用于保存用户评论及对比列表)
+- **动画**: Motion 12.23.24
+
+## 项目结构
+
+- `app/`: 页面路由
+- `components/`: UI 组件
+- `lib/`: 工具函数与数据源
+- `context/`: 全局状态管理
+- `hooks/`: 自定义 Hooks
+- `openspec/`: 项目文档

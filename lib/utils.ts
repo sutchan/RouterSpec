@@ -1,3 +1,6 @@
+// Filename: lib/utils.ts
+// Version: v0.5.1
+
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 

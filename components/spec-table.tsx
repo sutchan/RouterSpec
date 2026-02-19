@@ -1,3 +1,7 @@
+// Filename: components/spec-table.tsx
+// Version: v0.5.1
+
+import type { ReactNode } from 'react';
 import { RouterSpec } from '@/lib/data';
 
 interface SpecTableProps {
@@ -53,7 +57,7 @@ export function SpecTable({ router }: SpecTableProps) {
   );
 }
 
-function Row({ label, value, highlight = false }: { label: string; value: React.ReactNode; highlight?: boolean }) {
+function Row({ label, value, highlight = false }: { label: string; value: ReactNode; highlight?: boolean }) {
   return (
     <tr className="group transition-colors hover:bg-zinc-800/50">
       <th className="w-1/3 px-6 py-4 font-medium text-zinc-400 group-hover:text-zinc-200">{label}</th>

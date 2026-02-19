@@ -1,6 +1,11 @@
+// Filename: app/page.tsx
+// Version: v0.5.0
+
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { routers } from '@/lib/data';
 import { RouterCard } from '@/components/router-card';
+import { ShareButton } from '@/components/share-button';
 import { Search, ArrowRight, Cpu, Wifi, Zap } from 'lucide-react';
 
 export default function Home() {
@@ -38,6 +43,9 @@ export default function Home() {
             >
               开始对比
             </Link>
+          </div>
+          <div className="mx-auto flex justify-center">
+            <ShareButton />
           </div>
         </div>
       </section>
@@ -86,7 +94,7 @@ export default function Home() {
   );
 }
 
-function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
+function FeatureCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition-colors hover:border-zinc-700 hover:bg-zinc-900">
       <div className="mb-4 inline-flex rounded-xl bg-zinc-950 p-3 shadow-inner">

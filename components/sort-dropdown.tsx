@@ -1,3 +1,6 @@
+// Filename: components/sort-dropdown.tsx
+// Version: v0.5.1
+
 'use client';
 
 import { useState, useRef } from 'react';

@@ -1,3 +1,6 @@
+// Filename: hooks/use-click-outside.ts
+// Version: v0.5.1
+
 import { useEffect, RefObject } from 'react';
 
 type Handler = (event: MouseEvent | TouchEvent) => void;

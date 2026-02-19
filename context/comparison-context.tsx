@@ -1,7 +1,9 @@
+// Filename: context/comparison-context.tsx
+// Version: v0.5.1
+
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { RouterSpec } from '@/lib/data';
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
 interface ComparisonContextType {
   selectedRouters: string[];
@@ -13,7 +15,7 @@ interface ComparisonContextType {
 
 const ComparisonContext = createContext<ComparisonContextType | undefined>(undefined);
 
-export function ComparisonProvider({ children }: { children: React.ReactNode }) {
+export function ComparisonProvider({ children }: { children: ReactNode }) {
   const [selectedRouters, setSelectedRouters] = useState<string[]>([]);
 
   // Load from local storage on mount
@@ -45,7 +47,7 @@ export function ComparisonProvider({ children }: { children: React.ReactNode }) 
   };
 
   const removeRouter = (id: string) => {
-    setSelectedRouters(selectedRouters.filter((r) => r !== id));
+    setSelectedRouters(selectedRouters.filter((r: string) => r !== id));
   };
 
   const clearComparison = () => {

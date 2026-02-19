@@ -1,3 +1,6 @@
+// Filename: components/header.tsx
+// Version: v0.5.1
+
 'use client';
 
 import Link from 'next/link';
@@ -13,9 +16,9 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-3 font-bold text-xl text-white">
           <div className="relative h-8 w-8 overflow-hidden rounded-lg">
-            <Image src="/logo.svg" alt="RouterSpec DB Logo" fill className="object-cover" />
+            <Image src="/logo.svg" alt="RouterSpec Logo" fill className="object-cover" />
           </div>
-          <span>RouterSpec DB</span>
+          <span>RouterSpec</span>
         </Link>
 
         <nav className="hidden md:flex gap-6">

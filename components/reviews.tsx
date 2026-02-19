@@ -1,6 +1,9 @@
+// Filename: components/reviews.tsx
+// Version: v0.5.1
+
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { Star, User } from 'lucide-react';
 
 interface Review {
@@ -26,7 +29,7 @@ export function Reviews({ routerId }: { routerId: string }) {
     }
   }, [routerId]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!comment.trim() || !userName.trim()) return;
 

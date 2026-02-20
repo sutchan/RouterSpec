@@ -26,7 +26,7 @@ export default function UsagePage() {
               <ul className="text-zinc-400 space-y-2">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                  <span>点击顶部导航栏的"所有路由器"查看完整列表</span>
+                  <span>点击顶部导航栏的&quot;所有路由器&quot;查看完整列表</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
@@ -51,7 +51,7 @@ export default function UsagePage() {
               <ul className="text-zinc-400 space-y-2">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                  <span>在路由器卡片上点击"+对比"按钮添加到对比列表</span>
+                  <span>在路由器卡片上点击&quot;+对比&quot;按钮添加到对比列表</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
@@ -59,7 +59,7 @@ export default function UsagePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                  <span>点击底部对比栏的"-"按钮移除路由器</span>
+                  <span>点击底部对比栏的&quot;-&quot;按钮移除路由器</span>
                 </li>
               </ul>
             </div>
@@ -76,7 +76,7 @@ export default function UsagePage() {
               <ul className="text-zinc-400 space-y-2">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                  <span>点击底部对比栏的"对比"按钮进入对比页面</span>
+                  <span>点击底部对比栏的&quot;对比&quot;按钮进入对比页面</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
@@ -101,7 +101,7 @@ export default function UsagePage() {
               <ul className="text-zinc-400 space-y-2">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                  <span>点击底部对比栏的"清空"按钮一键清空所有对比</span>
+                  <span>点击底部对比栏的&quot;清空&quot;按钮一键清空所有对比</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />

@@ -1,0 +1,113 @@
+{
+  "common": {
+    "search": "Search",
+    "compare": "Compare",
+    "allRouters": "All Routers",
+    "compareList": "Compare List",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "viewAll": "View All",
+    "more": "More",
+    "less": "Less",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "share": "Share",
+    "copy": "Copy",
+    "close": "Close"
+  },
+  "header": {
+    "allRouters": "All Routers",
+    "compare": "Compare"
+  },
+  "home": {
+    "heroTitle": "Explore Ultimate Network Performance",
+    "heroDescription": "Professional router hardware parameter database. Query CPU, memory, wireless chipset solutions, and comprehensive comparisons to help you choose the best router.",
+    "browseDatabase": "Browse Database",
+    "startCompare": "Start Compare",
+    "featuredRouters": "Featured Routers",
+    "featuredDescription": "Currently most popular high-performance routers",
+    "featureCard1": {
+      "title": "Hardcore Specs",
+      "description": "Deep dive into processor architecture, core frequency, memory size, and flash type."
+    },
+    "featureCard2": {
+      "title": "Wireless Specs",
+      "description": "WiFi 6/6E/7 standard comparison, MIMO configuration and wireless speed details."
+    },
+    "featureCard3": {
+      "title": "Performance Comparison",
+      "description": "Multiple models on screen comparison, advantages and disadvantages at a glance, no more decision fatigue."
+    }
+  },
+  "reviews": {
+    "title": "User Reviews",
+    "writeReview": "Write Review",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "Your nickname",
+    "rating": "Rating",
+    "comment": "Comment",
+    "commentPlaceholder": "Share your experience...",
+    "submitReview": "Submit Review",
+    "noReviews": "No reviews yet, be the first!"
+  },
+  "footer": {
+    "copyright": "© 2024 RouterSpec. All rights reserved."
+  },
+  "languageSwitcher": {
+    "selectLanguage": "Select Language"
+  },
+  "router": {
+    "model": "Model",
+    "brand": "Brand",
+    "cpu": "Processor",
+    "memory": "Memory",
+    "flash": "Flash",
+    "wifi": "Wireless Specs",
+    "ports": "Ports",
+    "antennas": "Antennas",
+    "power": "Power",
+    "features": "Features",
+    "quickView": "Quick View",
+    "addToCompare": "Add to Compare",
+    "removeFromCompare": "Remove from Compare"
+  },
+  "comparison": {
+    "title": "Router Comparison",
+    "empty": "Please select routers to compare",
+    "addRouter": "Add Router",
+    "remove": "Remove",
+    "clearAll": "Clear All",
+    "maxReached": "Maximum {count} routers supported for comparison"
+  },
+  "sort": {
+    "title": "Sort",
+    "default": "Default",
+    "priceLowHigh": "Price: Low to High",
+    "priceHighLow": "Price: High to Low",
+    "nameAZ": "Name: A-Z",
+    "nameZA": "Name: Z-A",
+    "releaseDate": "Release Date"
+  },
+  "filter": {
+    "title": "Filter",
+    "all": "All",
+    "wifi6": "WiFi 6",
+    "wifi6e": "WiFi 6E",
+    "wifi7": "WiFi 7",
+    "brands": "Brands",
+    "priceRange": "Price Range"
+  },
+  "disclaimer": {
+    "title": "Disclaimer",
+    "content": "The information provided on this website is for reference only. We strive to ensure the accuracy of the information, but do not guarantee its completeness, timeliness, or accuracy."
+  },
+  "usage": {
+    "title": "Usage Guide",
+    "content": "Select routers to add to the comparison list for multi-dimensional parameter comparison."
+  }
+}

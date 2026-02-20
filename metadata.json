@@ -1,5 +1,5 @@
 {
-  "name": "RouterSpec v0.5.2",
+  "name": "RouterSpec v0.5.3",
   "description": "一个路由器硬件参数查询与对比网站，提供详细的路由器硬件规格信息，支持多款路由器进行横向对比，并具备快速预览、筛选、排序和分页功能。",
   "requestFramePermissions": []
 }

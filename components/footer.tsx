@@ -1,5 +1,5 @@
 // Filename: components/footer.tsx
-// Version: v0.5.2
+// Version: v0.5.3
 
 import Link from 'next/link';
 import { Github, FileText, Shield, ExternalLink } from 'lucide-react';
@@ -69,7 +69,7 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-2 text-zinc-500 text-sm">
             <span className="px-2 py-1 rounded bg-zinc-800 text-zinc-300 font-mono text-xs">
-              v0.5.2
+              v0.5.3
             </span>
             <span>by Sut</span>
           </div>

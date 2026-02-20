@@ -1,5 +1,5 @@
 // Filename: context/settings-context.tsx
-// Version: v0.5.2
+// Version: v0.6.1
 
 'use client';
 
@@ -12,6 +12,12 @@ export interface Settings {
   enableAnimations: boolean;
   compactMode: boolean;
   showQuickView: boolean;
+  language: 'zh-cn' | 'en' | 'zh-tw';
+  showReleaseYear: boolean;
+  showPrice: boolean;
+  showSpecs: boolean;
+  defaultView: 'grid' | 'list';
+  confirmOnReset: boolean;
 }
 
 const defaultSettings: Settings = {
@@ -21,6 +27,12 @@ const defaultSettings: Settings = {
   enableAnimations: true,
   compactMode: false,
   showQuickView: true,
+  language: 'zh-cn',
+  showReleaseYear: true,
+  showPrice: true,
+  showSpecs: true,
+  defaultView: 'grid',
+  confirmOnReset: true,
 };
 
 interface SettingsContextType {

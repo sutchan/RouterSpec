@@ -1,11 +1,11 @@
 // Filename: components/header.tsx
-// Version: v0.6.0
+// Version: v0.6.1
 
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart2, Search } from 'lucide-react';
+import { BarChart2, Search, Settings } from 'lucide-react';
 import Image from 'next/image';
 import { LanguageSwitcher } from './language-switcher';
 import { useI18n } from '@/context/i18n-context';
@@ -48,6 +48,16 @@ export function Header() {
             <Search className="h-5 w-5 text-zinc-400" />
           </Link>
           <LanguageSwitcher />
+          <Link
+            href="/settings"
+            className={`p-2 rounded-lg transition-colors ${
+              pathname === '/settings'
+                ? 'bg-zinc-800 text-white'
+                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+            }`}
+          >
+            <Settings className="h-5 w-5" />
+          </Link>
           <Link
             href="/compare"
             className="flex items-center gap-2 rounded-full bg-zinc-800 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700"

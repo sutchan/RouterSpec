@@ -1,5 +1,7 @@
 // Filename: components/footer.tsx
-// Version: v0.5.3
+// Version: v0.6.1
+
+'use client';
 
 import Link from 'next/link';
 import { Github, FileText, Shield, ExternalLink } from 'lucide-react';

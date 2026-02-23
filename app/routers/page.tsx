@@ -3,15 +3,13 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { routers, brands, wifiStandards, RouterSpec } from '@/lib/data';
 import { RouterCard } from '@/components/router-card';
 import { QuickViewModal } from '@/components/quick-view-modal';
-import { Search, Filter, X, ArrowUpDown, ChevronDown, Check, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useClickOutside } from '@/hooks/use-click-outside';
-
-type SortOption = 'date' | 'price' | 'model';
-type SortOrder = 'asc' | 'desc';
+import { FilterDropdown } from '@/components/filter-dropdown';
+import { SortDropdown, type SortOption, type SortOrder } from '@/components/sort-dropdown';
+import { Search, Filter, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const ITEMS_PER_PAGE = 12;
 

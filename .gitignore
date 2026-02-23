@@ -5,4 +5,3 @@ coverage/
 *.log
 .env*
 !.env.example
-*报告*.md

@@ -1,5 +1,5 @@
 // Filename: components/filter-dropdown.tsx
-// Version: v0.5.1
+// Version: v0.5.2
 
 'use client';
 

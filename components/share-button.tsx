@@ -1,10 +1,10 @@
 // Filename: components/share-button.tsx
-// Version: v0.5.1
+// Version: v0.5.2
 
 'use client';
 
 import { Share2, Check } from 'lucide-react';
-import { useShare } from '@/hooks/useShare';
+import { useShare } from '@/hooks/use-share';
 import { motion, AnimatePresence } from 'motion/react';
 
 /**

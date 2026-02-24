@@ -1,4 +1,4 @@
-// Filename: hooks/useShare.ts
+// Filename: hooks/use-share.ts
 // Version: v0.5.1
 
 import { useState, useCallback } from 'react';

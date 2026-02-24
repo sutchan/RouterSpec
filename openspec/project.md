@@ -1,11 +1,11 @@
 # 项目文档
 
 **项目名称**: RouterSpec
-**版本**: v0.5.1
+**版本**: v0.5.2
 **描述**: 一个路由器硬件参数查询与对比网站，旨在为用户提供详细的路由器硬件规格信息，并支持多款路由器进行横向对比。
 
 ## 核心功能
-1. **首页展示**: Hero 区域介绍产品，功能卡片展示三大核心特性，热门路由器推荐展示。
+1. **首页展示**: Hero 区域介绍产品，功能卡片展示三大核心特性，热门路由器推荐展示，支持一键复制推广文案。
 2. **路由器列表**: 展示各类路由器，支持按品牌、WiFi标准等筛选，支持按发布日期、价格区间或型号名称排序。
 3. **详细参数**: 展示路由器的CPU、内存、闪存、无线芯片、端口配置、天线、协议、尺寸及重量等详细信息。
 4. **对比功能**: 支持用户选择最多4款路由器进行参数对比，对比表直观展示各项参数。
@@ -13,15 +13,20 @@
 6. **快速预览**: 在列表页提供模态框快速查看路由器核心参数（CPU、内存、WiFi标准、无线速率、端口等）。
 7. **搜索功能**: 筛选下拉框支持搜索功能，可快速定位品牌或选项。
 8. **对比列表管理**: 通过 ComparisonContext 管理对比列表，数据持久化到 LocalStorage。
+9. **使用说明与免责声明**: 提供详细的使用指南和法律免责声明。
 
 ## 页面结构
 - `app/page.tsx`: 首页，包含 Hero 区域、功能卡片、热门路由器推荐
 - `app/routers/page.tsx`: 路由器列表页，支持筛选和排序
 - `app/routers/[id]/page.tsx`: 路由器详情页，展示完整规格和用户评价
 - `app/compare/page.tsx`: 路由器对比页，多机型同屏对比
+- `app/usage/page.tsx`: 使用说明页
+- `app/disclaimer/page.tsx`: 免责声明页
+- `app/not-found.tsx`: 404 页面
 
 ## 核心组件
 - `components/header.tsx`: 顶部导航栏，包含品牌Logo、导航菜单和对比按钮
+- `components/footer.tsx`: 底部页脚，包含版权信息、快速链接和社交媒体链接
 - `components/router-card.tsx`: 路由器卡片组件，支持添加对比和快速预览
 - `components/filter-dropdown.tsx`: 筛选下拉框，支持搜索功能
 - `components/sort-dropdown.tsx`: 排序下拉框，支持按发布日期、价格、型号排序
@@ -29,6 +34,7 @@
 - `components/spec-table.tsx`: 规格表格组件，展示路由器详细参数
 - `components/reviews.tsx`: 用户评价组件，支持撰写和查看评价
 - `components/comparison-bar.tsx`: 底部对比栏组件
+- `components/share-button.tsx`: 分享按钮组件，支持复制推广文案
 
 ## 数据结构
 路由器规格接口 (RouterSpec) 包含以下字段：

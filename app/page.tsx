@@ -1,5 +1,5 @@
 // Filename: app/page.tsx
-// Version: v0.5.0
+// Version: v0.5.2
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';

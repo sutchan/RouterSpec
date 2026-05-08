@@ -1,5 +1,5 @@
 // Filename: lib/data.ts
-// Version: v0.5.2
+// Version: v0.6.0
 
 export interface RouterSpec {
   id: string;

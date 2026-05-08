@@ -1,5 +1,5 @@
 // Filename: hooks/use-mobile.ts
-// Version: v0.6.0
+// Version: v0.7.0
 
 import { useState, useEffect } from 'react';
 

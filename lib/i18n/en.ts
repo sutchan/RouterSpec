@@ -1,3 +1,5 @@
+// Version: v0.7.0
+
 export const en = {
   nav: {
     allRouters: 'All Routers',

@@ -1,3 +1,4 @@
+// Version: v0.7.0
 export const zhCN = {
   nav: {
     allRouters: '所有路由器',

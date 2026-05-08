@@ -1,5 +1,5 @@
 // Filename: app/not-found.tsx
-// Version: v0.6.0
+// Version: v0.7.0
 
 'use client';
 

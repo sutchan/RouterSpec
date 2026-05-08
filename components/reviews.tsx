@@ -1,24 +1,17 @@
 // Filename: components/reviews.tsx
-// Version: v0.6.0
+// Version: v0.7.0
 
 'use client';
 
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Star, User } from 'lucide-react';
-
-interface Review {
-  id: string;
-  routerId: string;
-  rating: number;
-  comment: string;
-  userName: string;
-  date: string;
-}
+import type { Review } from '@/lib/types/router';
+import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 
 function loadReviews(routerId: string): Review[] {
   if (typeof window === 'undefined') return [];
-  const stored = localStorage.getItem(`reviews_${routerId}`);
+  const stored = localStorage.getItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`);
   if (stored) {
     try {
       return JSON.parse(stored);
@@ -51,7 +44,7 @@ export function Reviews({ routerId }: { routerId: string }) {
 
     const updatedReviews = [newReview, ...reviews];
     setReviews(updatedReviews);
-    localStorage.setItem(`reviews_${routerId}`, JSON.stringify(updatedReviews));
+    localStorage.setItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`, JSON.stringify(updatedReviews));
     setComment('');
     setUserName('');
     setRating(5);

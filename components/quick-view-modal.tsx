@@ -1,9 +1,9 @@
 // Filename: components/quick-view-modal.tsx
-// Version: v0.6.0
+// Version: v0.7.0
 
 'use client';
 
-import { RouterSpec } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
 import { X, Cpu, HardDrive, Wifi, Network } from 'lucide-react';
 import Link from 'next/link';

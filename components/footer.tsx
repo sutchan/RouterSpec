@@ -1,5 +1,5 @@
 // Filename: components/footer.tsx
-// Version: v0.6.0
+// Version: v0.7.0
 
 'use client';
 
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-2 text-zinc-500 text-sm">
             <span className="px-2 py-1 rounded bg-zinc-800 text-zinc-300 font-mono text-xs">
-              v0.6.0
+              v0.7.0
             </span>
             <span>by Sut</span>
           </div>

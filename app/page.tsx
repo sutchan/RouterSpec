@@ -1,5 +1,5 @@
 // Filename: app/page.tsx
-// Version: v0.6.0
+// Version: v0.7.1
 
 'use client';
 

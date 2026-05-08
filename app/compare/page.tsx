@@ -1,5 +1,5 @@
 // Filename: app/compare/page.tsx
-// Version: v0.6.0
+// Version: v0.7.1
 
 'use client';
 
@@ -8,6 +8,11 @@ import { routers } from '@/lib/data';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
+
+export const metadata = {
+  title: '参数对比 - 路由器硬件参数查询与对比',
+  description: '对比多款路由器的硬件参数，包括 CPU、内存、WiFi 标准、无线速率、端口配置等。',
+};
 
 export default function ComparePage() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();

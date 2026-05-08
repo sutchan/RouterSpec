@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.6.0
+// Version: v0.7.0
 
 export type Locale = 'en' | 'zh-CN';
 

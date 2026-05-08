@@ -6,10 +6,10 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.7.1-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.7.1-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
+    <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
   </a>
   <a href="https://nextjs.org/">
     <img src="https://img.shields.io/badge/Next.js-15.4-black.svg" alt="Next.js">
@@ -21,57 +21,57 @@
 
 <div align="center">
 
-**[English](README.md)** · **[简体中文](README_CN.md)**
+**[English](README_EN.md)** · **[简体中文](README.md)**
 
 </div>
 
 ---
 
-## About
+## 关于
 
-**RouterSpec** is a professional router hardware parameter query and comparison website, providing detailed router hardware specifications for **83+ routers** across **15 brands**, with side-by-side comparison, quick preview, filtering, sorting, and pagination features.
-
----
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| 📋 **Router List** | Browse all routers with brand and WiFi standard filtering |
-| 🔍 **Detailed Specs** | View CPU, RAM, flash, wireless chips, port configuration, antennas, protocols, dimensions and weight |
-| ⚖️ **Comparison** | Compare up to 4 routers side-by-side |
-| ⭐ **User Reviews** | Rate and review routers |
-| 👁️ **Quick View** | Modal preview of router core specs |
-| 🔎 **Search** | Searchable filter dropdowns |
-| 🌐 **Internationalization** | English and Simplified Chinese support |
-| 📱 **Responsive Design** | Adapts to desktop and mobile |
+**RouterSpec** 是一个专业的路由器硬件参数查询与对比网站，提供详细的路由器硬件规格信息，支持 **103 款路由器**（涵盖 **15 个品牌**），具备横向对比、快速预览、筛选、排序和分页等功能。
 
 ---
 
-## Quick Start
+## 功能特性
 
-### Prerequisites
+| 功能 | 说明 |
+|------|------|
+| 📋 **路由器列表** | 展示各类路由器，支持按品牌、WiFi 标准等筛选 |
+| 🔍 **详细参数** | 展示 CPU、内存、闪存、无线芯片、端口配置、天线、协议、尺寸及重量等详细信息 |
+| ⚖️ **对比功能** | 支持用户选择最多 4 款路由器进行参数对比 |
+| ⭐ **用户评价** | 支持用户为路由器打分并撰写评论 |
+| 👁️ **快速预览** | 在列表页提供模态框快速查看路由器核心参数 |
+| 🔎 **搜索功能** | 筛选下拉框支持搜索功能 |
+| 🌐 **国际化** | 支持英文和简体中文 |
+| 📱 **响应式设计** | 适配桌面端和移动端 |
+
+---
+
+## 快速开始
+
+### 前置要求
 
 - Node.js 18+
 - npm / yarn / pnpm
 
-### Installation
+### 安装
 
 ```bash
-# Clone the repository
+# 克隆仓库
 git clone https://github.com/Sut/routerspec.git
 cd routerspec
 
-# Install dependencies
+# 安装依赖
 npm install
 
-# Start development server
+# 启动开发服务器
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+在浏览器中打开 [http://localhost:3000](http://localhost:3000)。
 
-### Build for Production
+### 构建生产版本
 
 ```bash
 npm run build
@@ -80,21 +80,21 @@ npm run start
 
 ---
 
-## Tech Stack
+## 技术栈
 
-| Category | Technology |
-|----------|------------|
-| **Framework** | Next.js 15.4.9 (App Router) |
-| **Styling** | Tailwind CSS 4.1.11 |
-| **Icons** | Lucide React 0.553.0 |
-| **Animation** | Motion 12.23.24 |
-| **Data** | Local JSON (83+ routers, 15 brands) |
-| **Storage** | LocalStorage (reviews & comparison) |
-| **Utils** | clsx, tailwind-merge, class-variance-authority |
+| 类别 | 技术 |
+|------|------|
+| **框架** | Next.js 15.4.9 (App Router) |
+| **样式** | Tailwind CSS 4.1.11 |
+| **图标** | Lucide React 0.553.0 |
+| **动画** | Motion 12.23.24 |
+| **数据** | 本地 JSON（103 款路由器，15 个品牌） |
+| **存储** | LocalStorage（用户评论及对比列表） |
+| **工具类** | clsx, tailwind-merge, class-variance-authority |
 
 ---
 
-## Supported Brands
+## 支持的品牌
 
 <div align="center">
 
@@ -107,82 +107,82 @@ npm run start
 
 ---
 
-## Project Structure
+## 项目结构
 
 ```
 /workspace/
-├── app/                          # Next.js App Router pages
-│   ├── page.tsx                  # Homepage
-│   ├── layout.tsx                # Root layout
-│   ├── not-found.tsx             # 404 page
-│   ├── routers/                  # Router pages
-│   │   ├── page.tsx             # Router list
-│   │   └── [id]/page.tsx        # Router detail
-│   ├── compare/page.tsx          # Compare page
-│   ├── usage/page.tsx            # Usage guide
-│   └── disclaimer/page.tsx       # Disclaimer
-├── components/                   # React components
-│   ├── header.tsx                # Navigation header
-│   ├── footer.tsx                # Footer
-│   ├── router-card.tsx           # Router card
-│   ├── filter-dropdown.tsx       # Filter dropdown
-│   ├── sort-dropdown.tsx         # Sort dropdown
-│   ├── quick-view-modal.tsx      # Quick view modal
-│   ├── spec-table.tsx            # Spec table
-│   ├── reviews.tsx               # User reviews
-│   ├── comparison-bar.tsx        # Comparison bar
-│   ├── share-button.tsx          # Share button
-│   ├── language-switcher.tsx     # Language switcher
-│   └── error-boundary.tsx        # Error boundary
+├── app/                          # Next.js App Router 页面
+│   ├── page.tsx                  # 首页
+│   ├── layout.tsx                # 根布局
+│   ├── not-found.tsx             # 404 页面
+│   ├── routers/                  # 路由器相关页面
+│   │   ├── page.tsx             # 路由器列表页
+│   │   └── [id]/page.tsx        # 路由器详情页
+│   ├── compare/page.tsx          # 对比页面
+│   ├── usage/page.tsx            # 使用说明页
+│   └── disclaimer/page.tsx       # 免责声明页
+├── components/                   # React 组件
+│   ├── header.tsx                # 顶部导航栏
+│   ├── footer.tsx                # 底部页脚
+│   ├── router-card.tsx           # 路由器卡片
+│   ├── filter-dropdown.tsx       # 筛选下拉框
+│   ├── sort-dropdown.tsx        # 排序下拉框
+│   ├── quick-view-modal.tsx      # 快速预览模态框
+│   ├── spec-table.tsx            # 规格展示表格
+│   ├── reviews.tsx               # 用户评价组件
+│   ├── comparison-bar.tsx        # 底部对比栏
+│   ├── share-button.tsx          # 分享按钮
+│   ├── language-switcher.tsx     # 语言切换
+│   └── error-boundary.tsx        # 错误边界
 ├── context/                      # React Context
-│   ├── comparison-context.tsx    # Comparison state
-│   └── translation-context.tsx  # i18n state
-├── hooks/                        # Custom hooks
-│   ├── use-click-outside.ts      # Click outside
-│   ├── use-mobile.ts             # Mobile detection
-│   └── use-share.ts              # Share functionality
-├── lib/                          # Utilities
-│   ├── data.ts                   # Router data (1700+ lines)
-│   ├── utils.ts                  # Utility functions
-│   ├── translations.ts           # Translations
-│   ├── constants.ts              # Constants
-│   ├── types/                    # TypeScript types
-│   │   └── router.ts           # Router types
-│   └── i18n/                     # i18n modules
-│       ├── en.ts                # English
-│       └── zh-CN.ts             # Chinese
-├── openspec/                     # Documentation
-│   ├── project.md                # Project spec
-│   └── AGENTS.md                 # AI agent notes
-└── public/                       # Static assets
+│   ├── comparison-context.tsx     # 对比列表状态管理
+│   └── translation-context.tsx    # 国际化状态管理
+├── hooks/                        # 自定义 Hooks
+│   ├── use-click-outside.ts      # 点击外部检测
+│   ├── use-mobile.ts             # 移动端检测
+│   └── use-share.ts              # 分享功能
+├── lib/                          # 工具函数与数据
+│   ├── data.ts                   # 路由器数据（1700+ 行）
+│   ├── utils.ts                  # 工具函数
+│   ├── translations.ts           # 翻译文件
+│   ├── constants.ts              # 常量
+│   ├── types/                    # TypeScript 类型
+│   │   └── router.ts             # 路由器类型
+│   └── i18n/                     # 国际化模块
+│       ├── en.ts                 # 英文
+│       └── zh-CN.ts              # 中文
+├── openspec/                     # 项目文档
+│   ├── project.md                # 项目规范文档
+│   └── AGENTS.md                 # AI 助手说明
+└── public/                       # 静态资源
 ```
 
 ---
 
-## Scripts
+## 脚本命令
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run clean` | Clean build cache |
-
----
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+| 命令 | 说明 |
+|------|------|
+| `npm run dev` | 启动开发服务器 |
+| `npm run build` | 构建生产版本 |
+| `npm run start` | 启动生产服务器 |
+| `npm run lint` | 运行 ESLint 检查 |
+| `npm run clean` | 清理构建缓存 |
 
 ---
 
-## License
+## 贡献
 
-This project is licensed under the MIT License.
+欢迎贡献！请随时提交 Pull Request。
+
+---
+
+## 许可证
+
+本项目采用 MIT 许可证。
 
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/Sut">Sut</a>
+  由 <a href="https://github.com/Sut">Sut</a> ❤️ 制作
 </p>

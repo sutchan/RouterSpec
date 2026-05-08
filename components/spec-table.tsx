@@ -1,32 +1,37 @@
 // Filename: components/spec-table.tsx
-// Version: v0.5.2
+// Version: v0.6.0
+
+'use client';
 
 import type { ReactNode } from 'react';
 import { RouterSpec } from '@/lib/data';
+import { useTranslation } from '@/context/translation-context';
 
 interface SpecTableProps {
   router: RouterSpec;
 }
 
 export function SpecTable({ router }: SpecTableProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50">
       <table className="w-full text-left text-sm">
         <tbody className="divide-y divide-zinc-800">
-          <Row label="品牌" value={router.brand} />
-          <Row label="型号" value={router.model} />
-          <Row label="价格区间" value={router.price_range} />
-          <Row label="发布年份" value={router.release_date} />
-          <Row label="WiFi 标准" value={router.wifi_standard} highlight />
-          <Row label="无线速率" value={router.wireless_speed} />
-          <Row label="处理器 (CPU)" value={router.cpu} />
-          <Row label="芯片组" value={router.chipset} />
-          <Row label="内存 (RAM)" value={router.ram} />
-          <Row label="闪存 (Flash)" value={router.flash} />
-          <Row label="端口配置" value={router.ports} />
-          <Row label="天线数量" value={router.antennas} />
-          <Row 
-            label="支持协议" 
+          <Row label={t('spec.brand')} value={router.brand} />
+          <Row label={t('spec.model')} value={router.model} />
+          <Row label={t('spec.priceRange')} value={router.price_range} />
+          <Row label={t('spec.releaseYear')} value={router.release_date} />
+          <Row label={t('spec.wifiStandard')} value={router.wifi_standard} highlight />
+          <Row label={t('spec.wirelessSpeed')} value={router.wireless_speed} />
+          <Row label={t('spec.cpu')} value={router.cpu} />
+          <Row label={t('spec.chipset')} value={router.chipset} />
+          <Row label={t('spec.ram')} value={router.ram} />
+          <Row label={t('spec.flash')} value={router.flash} />
+          <Row label={t('spec.ports')} value={router.ports} />
+          <Row label={t('spec.antennas')} value={router.antennas} />
+          <Row
+            label={t('spec.protocols')}
             value={
               <div className="flex flex-wrap gap-2">
                 {router.protocols.map((p) => (
@@ -35,12 +40,12 @@ export function SpecTable({ router }: SpecTableProps) {
                   </span>
                 ))}
               </div>
-            } 
+            }
           />
-          <Row label="尺寸" value={router.dimensions} />
-          <Row label="重量" value={router.weight} />
-          <Row 
-            label="特性" 
+          <Row label={t('spec.dimensions')} value={router.dimensions} />
+          <Row label={t('spec.weight')} value={router.weight} />
+          <Row
+            label={t('spec.features')}
             value={
               <div className="flex flex-wrap gap-2">
                 {router.features.map((f) => (
@@ -49,7 +54,7 @@ export function SpecTable({ router }: SpecTableProps) {
                   </span>
                 ))}
               </div>
-            } 
+            }
           />
         </tbody>
       </table>

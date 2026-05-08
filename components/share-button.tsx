@@ -1,18 +1,16 @@
 // Filename: components/share-button.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 
 import { Share2, Check } from 'lucide-react';
 import { useShare } from '@/hooks/use-share';
+import { useTranslation } from '@/context/translation-context';
 import { motion, AnimatePresence } from 'motion/react';
 
-/**
- * 分享按钮组件
- * 提供点击复制宣传文案的功能，并显示复制成功的反馈
- */
 export function ShareButton() {
   const { copyToClipboard, copied } = useShare();
+  const { t } = useTranslation();
 
   const handleShare = async () => {
     await copyToClipboard();
@@ -33,7 +31,7 @@ export function ShareButton() {
             className="flex items-center gap-2"
           >
             <Check className="h-4 w-4 text-emerald-400" />
-            <span className="text-emerald-400">已复制</span>
+            <span className="text-emerald-400">{t('share.copied')}</span>
           </motion.span>
         ) : (
           <motion.span
@@ -44,7 +42,7 @@ export function ShareButton() {
             className="flex items-center gap-2"
           >
             <Share2 className="h-4 w-4 group-hover:scale-110 transition-transform" />
-            <span>分享</span>
+            <span>{t('share')}</span>
           </motion.span>
         )}
       </AnimatePresence>

@@ -1,11 +1,12 @@
 // Filename: components/sort-dropdown.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 
 import { useState, useRef } from 'react';
 import { ArrowUpDown } from 'lucide-react';
 import { useClickOutside } from '@/hooks/use-click-outside';
+import { useTranslation } from '@/context/translation-context';
 
 export type SortOption = 'date' | 'price' | 'model';
 export type SortOrder = 'asc' | 'desc';
@@ -17,15 +18,16 @@ interface SortDropdownProps {
 }
 
 export function SortDropdown({ sortBy, sortOrder, onSortChange }: SortDropdownProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useClickOutside(ref, () => setIsOpen(false));
 
   const getLabel = (option: SortOption) => {
     switch (option) {
-      case 'date': return '发布时间';
-      case 'price': return '价格';
-      case 'model': return '型号';
+      case 'date': return t('sort.date');
+      case 'price': return t('sort.price');
+      case 'model': return t('sort.model');
     }
   };
 
@@ -55,7 +57,7 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange }: SortDropdownPr
               >
                 <span>{getLabel(option)}</span>
                 {sortBy === option && (
-                  <span className="text-xs text-zinc-500">{sortOrder === 'asc' ? '升序' : '降序'}</span>
+                  <span className="text-xs text-zinc-500">{sortOrder === 'asc' ? t('sort.asc') : t('sort.desc')}</span>
                 )}
               </button>
             ))}

@@ -1,5 +1,5 @@
 // Filename: hooks/use-share.ts
-// Version: v0.5.1
+// Version: v0.5.2
 
 import { useState, useCallback } from 'react';
 import { shareTexts } from '@/lib/data';

@@ -1,15 +1,17 @@
 // Filename: app/compare/page.tsx
-// Version: v0.5.1
+// Version: v0.6.0
 
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
 import { routers } from '@/lib/data';
 import Link from 'next/link';
+import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
 
 export default function ComparePage() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
+  const { t } = useTranslation();
   const comparisonData = routers.filter((r) => selectedRouters.includes(r.id));
 
   if (comparisonData.length === 0) {
@@ -18,13 +20,13 @@ export default function ComparePage() {
         <div className="mb-6 rounded-full bg-zinc-900 p-6">
           <AlertCircle className="h-12 w-12 text-zinc-500" />
         </div>
-        <h2 className="mb-2 text-2xl font-bold text-white">未选择路由器</h2>
-        <p className="mb-8 text-zinc-400">请先从列表中选择路由器加入对比</p>
+        <h2 className="mb-2 text-2xl font-bold text-white">{t('compare.noSelection')}</h2>
+        <p className="mb-8 text-zinc-400">{t('compare.noSelectionHint')}</p>
         <Link
           href="/routers"
           className="rounded-full bg-emerald-600 px-6 py-3 font-medium text-white transition-hover hover:bg-emerald-500"
         >
-          去浏览路由器
+          {t('compare.browse')}
         </Link>
       </div>
     );
@@ -40,13 +42,13 @@ export default function ComparePage() {
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <h1 className="text-3xl font-bold text-white">参数对比</h1>
+          <h1 className="text-3xl font-bold text-white">{t('compare.title')}</h1>
         </div>
         <button
           onClick={clearComparison}
           className="flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2 text-sm text-red-400 transition-colors hover:bg-red-500/20"
         >
-          <Trash2 className="h-4 w-4" /> 清空对比
+          <Trash2 className="h-4 w-4" /> {t('compare.clearAll')}
         </button>
       </div>
 
@@ -80,19 +82,19 @@ export default function ComparePage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-800 border-t border-zinc-800">
-            <CompareRow label="WiFi 标准" data={comparisonData} field="wifi_standard" highlight />
-            <CompareRow label="无线速率" data={comparisonData} field="wireless_speed" />
-            <CompareRow label="处理器" data={comparisonData} field="cpu" />
-            <CompareRow label="内存 (RAM)" data={comparisonData} field="ram" />
-            <CompareRow label="闪存 (Flash)" data={comparisonData} field="flash" />
-            <CompareRow label="芯片组" data={comparisonData} field="chipset" />
-            <CompareRow label="端口" data={comparisonData} field="ports" />
-            <CompareRow label="天线" data={comparisonData} field="antennas" />
-            <CompareRow label="尺寸" data={comparisonData} field="dimensions" />
-            <CompareRow label="重量" data={comparisonData} field="weight" />
-            <CompareRow label="发布时间" data={comparisonData} field="release_date" />
+            <CompareRow label={t('spec.wifiStandard')} data={comparisonData} field="wifi_standard" highlight />
+            <CompareRow label={t('spec.wirelessSpeed')} data={comparisonData} field="wireless_speed" />
+            <CompareRow label={t('spec.cpu')} data={comparisonData} field="cpu" />
+            <CompareRow label={t('spec.ram')} data={comparisonData} field="ram" />
+            <CompareRow label={t('spec.flash')} data={comparisonData} field="flash" />
+            <CompareRow label={t('spec.chipset')} data={comparisonData} field="chipset" />
+            <CompareRow label={t('spec.ports')} data={comparisonData} field="ports" />
+            <CompareRow label={t('spec.antennas')} data={comparisonData} field="antennas" />
+            <CompareRow label={t('spec.dimensions')} data={comparisonData} field="dimensions" />
+            <CompareRow label={t('spec.weight')} data={comparisonData} field="weight" />
+            <CompareRow label={t('spec.releaseYear')} data={comparisonData} field="release_date" />
             <tr>
-              <th className="bg-zinc-900/30 p-4 text-sm font-medium text-zinc-400">支持协议</th>
+              <th className="bg-zinc-900/30 p-4 text-sm font-medium text-zinc-400">{t('spec.protocols')}</th>
               {comparisonData.map((router) => (
                 <td key={router.id} className="p-4 align-top">
                   <div className="flex flex-wrap gap-2">
@@ -106,7 +108,7 @@ export default function ComparePage() {
               ))}
             </tr>
             <tr>
-              <th className="bg-zinc-900/30 p-4 text-sm font-medium text-zinc-400">特性</th>
+              <th className="bg-zinc-900/30 p-4 text-sm font-medium text-zinc-400">{t('spec.features')}</th>
               {comparisonData.map((router) => (
                 <td key={router.id} className="p-4 align-top">
                   <div className="flex flex-wrap gap-2">

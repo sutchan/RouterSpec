@@ -1,15 +1,17 @@
 // Filename: components/comparison-bar.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
+import { useTranslation } from '@/context/translation-context';
 import { routers } from '@/lib/data';
 import Link from 'next/link';
 import { X, ArrowRight, Wifi } from 'lucide-react';
 
 export function ComparisonBar() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
+  const { t } = useTranslation();
 
   if (selectedRouters.length === 0) return null;
 
@@ -33,7 +35,7 @@ export function ComparisonBar() {
             </div>
           ))}
           <div className="text-sm text-zinc-400">
-            已选 <span className="text-white font-bold">{selectedRouters.length}</span>/4
+            {t('comparison.added')} <span className="text-white font-bold">{selectedRouters.length}</span>/4
           </div>
         </div>
 
@@ -42,13 +44,13 @@ export function ComparisonBar() {
             onClick={clearComparison}
             className="text-xs text-zinc-500 hover:text-white transition-colors"
           >
-            清空
+            {t('comparison.clear')}
           </button>
           <Link
             href="/compare"
             className="flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-emerald-500"
           >
-            开始对比 <ArrowRight className="h-4 w-4" />
+            {t('comparison.startCompare')} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

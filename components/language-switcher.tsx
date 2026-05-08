@@ -1,0 +1,41 @@
+// Filename: components/language-switcher.tsx
+// Version: v0.6.0
+
+'use client';
+
+import { useTranslation } from '@/context/translation-context';
+import { Globe } from 'lucide-react';
+
+export function LanguageSwitcher() {
+  const { locale, setLocale } = useTranslation();
+
+  return (
+    <div className="relative group">
+      <button
+        className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
+        aria-label="Switch language"
+      >
+        <Globe className="h-4 w-4" />
+        <span className="text-xs">{locale === 'en' ? 'EN' : '中文'}</span>
+      </button>
+      <div className="absolute right-0 top-full z-50 mt-2 hidden overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-xl group-hover:block">
+        <button
+          onClick={() => setLocale('en')}
+          className={`flex w-full items-center px-4 py-2 text-sm transition-colors hover:bg-zinc-800 ${
+            locale === 'en' ? 'text-emerald-400' : 'text-zinc-400'
+          }`}
+        >
+          English
+        </button>
+        <button
+          onClick={() => setLocale('zh-CN')}
+          className={`flex w-full items-center px-4 py-2 text-sm transition-colors hover:bg-zinc-800 ${
+            locale === 'zh-CN' ? 'text-emerald-400' : 'text-zinc-400'
+          }`}
+        >
+          中文
+        </button>
+      </div>
+    </div>
+  );
+}

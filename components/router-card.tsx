@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 
@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { MouseEvent } from 'react';
 import { RouterSpec } from '@/lib/data';
 import { useComparison } from '@/context/comparison-context';
+import { useTranslation } from '@/context/translation-context';
 import { Plus, Check, ArrowRight, Eye, Wifi } from 'lucide-react';
 
 interface RouterCardProps {
@@ -16,6 +17,7 @@ interface RouterCardProps {
 
 export function RouterCard({ router, onQuickView }: RouterCardProps) {
   const { isInComparison, addRouter, removeRouter } = useComparison();
+  const { t } = useTranslation();
   const isSelected = isInComparison(router.id);
 
   const toggleCompare = (e: MouseEvent) => {
@@ -39,7 +41,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
       <div className="h-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:border-emerald-500/50 hover:bg-zinc-900 hover:shadow-lg hover:shadow-emerald-500/10">
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 flex items-center justify-center">
           <Wifi className="h-24 w-24 text-zinc-700" />
-          
+
           <div className="absolute top-3 right-3 flex flex-col gap-2">
             <button
               onClick={toggleCompare}
@@ -48,16 +50,16 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
                   ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20'
                   : 'bg-zinc-800/80 text-zinc-400 backdrop-blur-sm hover:bg-white hover:text-black'
               }`}
-              title={isSelected ? "Remove from comparison" : "Add to comparison"}
+              title={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
             >
               {isSelected ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             </button>
-            
+
             {onQuickView && (
               <button
                 onClick={handleQuickView}
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800/80 text-zinc-400 backdrop-blur-sm transition-all hover:bg-blue-500 hover:text-white"
-                title="Quick View"
+                title={t('card.quickView')}
               >
                 <Eye className="h-4 w-4" />
               </button>
@@ -89,7 +91,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
           </div>
 
           <div className="flex items-center text-sm font-medium text-emerald-500 opacity-0 transition-opacity group-hover:opacity-100">
-            查看详情 <ArrowRight className="ml-1 h-4 w-4" />
+            {t('card.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" />
           </div>
         </div>
       </div>

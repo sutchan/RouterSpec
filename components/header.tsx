@@ -1,15 +1,18 @@
 // Filename: components/header.tsx
-// Version: v0.5.1
+// Version: v0.6.0
 
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BarChart2, Search } from 'lucide-react';
+import { useTranslation } from '@/context/translation-context';
+import { LanguageSwitcher } from '@/components/language-switcher';
 import Image from 'next/image';
 
 export function Header() {
   const pathname = usePathname();
+  const { t } = useTranslation();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-zinc-950/80 backdrop-blur-md">
@@ -28,7 +31,7 @@ export function Header() {
               pathname === '/routers' ? 'text-white' : 'text-zinc-400'
             }`}
           >
-            所有路由器
+            {t('nav.allRouters')}
           </Link>
           <Link
             href="/compare"
@@ -36,11 +39,12 @@ export function Header() {
               pathname === '/compare' ? 'text-white' : 'text-zinc-400'
             }`}
           >
-            对比
+            {t('nav.compare')}
           </Link>
         </nav>
 
         <div className="flex items-center gap-4">
+          <LanguageSwitcher />
           <Link href="/routers" className="md:hidden">
             <Search className="h-5 w-5 text-zinc-400" />
           </Link>
@@ -49,7 +53,7 @@ export function Header() {
             className="flex items-center gap-2 rounded-full bg-zinc-800 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
           >
             <BarChart2 className="h-4 w-4" />
-            <span className="hidden sm:inline">对比列表</span>
+            <span className="hidden sm:inline">{t('nav.compare')}</span>
           </Link>
         </div>
       </div>

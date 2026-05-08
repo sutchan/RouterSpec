@@ -5,7 +5,7 @@
 
 import Link from 'next/link';
 import type { MouseEvent } from 'react';
-import { RouterSpec } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { Plus, Check, ArrowRight, Eye, Wifi } from 'lucide-react';

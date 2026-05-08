@@ -4,12 +4,18 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-import { type Locale, type TranslationKey, t as translate, interpolate } from '@/lib/translations';
+import { translations } from '@/lib/translations';
+import type { Locale } from '@/lib/types/router';
+import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
+
+export type { Locale };
+export const locales: Locale[] = ['en', 'zh-CN'];
+export const defaultLocale: Locale = 'zh-CN';
 
 interface TranslationContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  t: (key: TranslationKey) => string;
+  t: (key: string) => string;
   interpolate: (str: string, values: Record<string, string | number>) => string;
 }
 
@@ -17,11 +23,24 @@ const TranslationContext = createContext<TranslationContextType | undefined>(und
 
 function getStoredLocale(): Locale {
   if (typeof window === 'undefined') return 'zh-CN';
-  const stored = localStorage.getItem('locale') as Locale;
+  const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.LOCALE) as Locale;
   if (stored === 'en' || stored === 'zh-CN') return stored;
   const browserLang = navigator.language;
   if (browserLang.startsWith('en')) return 'en';
   return 'zh-CN';
+}
+
+function getNestedValue(obj: Record<string, unknown>, path: string): string {
+  const keys = path.split('.');
+  let value: unknown = obj;
+  for (const key of keys) {
+    if (value && typeof value === 'object' && key in value) {
+      value = (value as Record<string, unknown>)[key];
+    } else {
+      return path;
+    }
+  }
+  return typeof value === 'string' ? value : path;
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
@@ -29,7 +48,7 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    localStorage.setItem('locale', newLocale);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
     document.documentElement.lang = newLocale;
   };
 
@@ -37,12 +56,17 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const t = (key: TranslationKey): string => {
-    return translate(key, locale);
+  const t = (key: string): string => {
+    const translationsObj = translations[locale] || translations['zh-CN'];
+    return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations['zh-CN'] as Record<string, unknown>, key) || key;
+  };
+
+  const interpolateFn = (str: string, values: Record<string, string | number>): string => {
+    return str.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
   };
 
   return (
-    <TranslationContext.Provider value={{ locale, setLocale, t, interpolate }}>
+    <TranslationContext.Provider value={{ locale, setLocale, t, interpolate: interpolateFn }}>
       {children}
     </TranslationContext.Provider>
   );

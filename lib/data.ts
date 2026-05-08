@@ -1,26 +1,9 @@
 // Filename: lib/data.ts
 // Version: v0.6.0
 
-export interface RouterSpec {
-  id: string;
-  brand: string;
-  model: string;
-  price_range: string; // e.g., "$100-$150" or "¥500-¥800"
-  release_date: string;
-  release_year: number;
-  wifi_standard: 'WiFi 7' | 'WiFi 7 BE' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 6+' | 'WiFi 5';
-  cpu: string;
-  ram: string;
-  flash: string;
-  wireless_speed: string; // e.g., "AX3000 (574+2402 Mbps)"
-  ports: string; // e.g., "1x 2.5G WAN, 4x 1G LAN"
-  features: string[];
-  chipset: string;
-  antennas: string;
-  protocols: string[];
-  dimensions: string;
-  weight: string;
-}
+import type { RouterSpec } from './types/router';
+
+export type { RouterSpec } from './types/router';
 
 export const routers: RouterSpec[] = [
   // ========== TP-Link WiFi 7 ==========

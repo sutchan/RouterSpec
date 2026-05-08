@@ -4,7 +4,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { RouterSpec } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
 
 interface SpecTableProps {

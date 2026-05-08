@@ -3,19 +3,20 @@
 
 'use client';
 
-import { useState } from 'react';
-import { routers, brands, wifiStandards, RouterSpec } from '@/lib/data';
+import { useState, useEffect, useMemo } from 'react';
+import { routers, brands, wifiStandards } from '@/lib/data';
+import type { RouterSpec, SortOption } from '@/lib/types/router';
 import { RouterCard } from '@/components/router-card';
 import { QuickViewModal } from '@/components/quick-view-modal';
 import { FilterDropdown } from '@/components/filter-dropdown';
-import { SortDropdown, type SortOption, type SortOrder } from '@/components/sort-dropdown';
+import { SortDropdown, type SortOrder } from '@/components/sort-dropdown';
 import { useTranslation } from '@/context/translation-context';
 import { Search, Filter, X, ChevronLeft, ChevronRight } from 'lucide-react';
-
-const ITEMS_PER_PAGE = 12;
+import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 
 export default function RoutersPage() {
   const { t } = useTranslation();
+  const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [selectedStandard, setSelectedStandard] = useState<string | null>(null);
@@ -25,41 +26,55 @@ export default function RoutersPage() {
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
   const [currentPage, setCurrentPage] = useState(1);
 
-  const filteredRouters = routers.filter((router) => {
-    const matchesSearch =
-      router.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      router.brand.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesBrand = selectedBrand ? router.brand === selectedBrand : true;
-    const matchesStandard = selectedStandard ? router.wifi_standard === selectedStandard : true;
-    return matchesSearch && matchesBrand && matchesStandard;
-  });
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearchQuery(searchInput);
+      setCurrentPage(1);
+    }, SEARCH_DEBOUNCE_MS);
 
-  const sortedRouters = [...filteredRouters].sort((a, b) => {
-    let comparison = 0;
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
-    switch (sortBy) {
-      case 'date':
-        comparison = parseInt(a.release_date) - parseInt(b.release_date);
-        break;
-      case 'price':
-        const getPrice = (p: string) => {
-          const match = p.match(/\d+/);
-          return match ? parseInt(match[0]) : 0;
-        };
-        comparison = getPrice(a.price_range) - getPrice(b.price_range);
-        break;
-      case 'model':
-        comparison = a.model.localeCompare(b.model);
-        break;
-    }
+  const filteredRouters = useMemo(() => {
+    return routers.filter((router) => {
+      const matchesSearch =
+        router.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        router.brand.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesBrand = selectedBrand ? router.brand === selectedBrand : true;
+      const matchesStandard = selectedStandard ? router.wifi_standard === selectedStandard : true;
+      return matchesSearch && matchesBrand && matchesStandard;
+    });
+  }, [searchQuery, selectedBrand, selectedStandard]);
 
-    return sortOrder === 'asc' ? comparison : -comparison;
-  });
+  const sortedRouters = useMemo(() => {
+    return [...filteredRouters].sort((a, b) => {
+      let comparison = 0;
 
-  const totalPages = Math.ceil(sortedRouters.length / ITEMS_PER_PAGE);
+      switch (sortBy) {
+        case 'date':
+          comparison = parseInt(a.release_date) - parseInt(b.release_date);
+          break;
+        case 'price':
+          comparison = getPrice(a.price_range) - getPrice(b.price_range);
+          break;
+        case 'model':
+          comparison = a.model.localeCompare(b.model);
+          break;
+      }
+
+      return sortOrder === 'asc' ? comparison : -comparison;
+    });
+  }, [filteredRouters, sortBy, sortOrder]);
+
+  const getPrice = (p: string) => {
+    const match = p.match(/\d+/);
+    return match ? parseInt(match[0]) : 0;
+  };
+
+  const totalPages = Math.ceil(sortedRouters.length / ROUTER_LIST_PAGE_SIZE);
   const paginatedRouters = sortedRouters.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+    (currentPage - 1) * ROUTER_LIST_PAGE_SIZE,
+    currentPage * ROUTER_LIST_PAGE_SIZE
   );
 
   const toggleSort = (option: SortOption) => {
@@ -75,12 +90,8 @@ export default function RoutersPage() {
   const clearFilters = () => {
     setSelectedBrand(null);
     setSelectedStandard(null);
+    setSearchInput('');
     setSearchQuery('');
-    setCurrentPage(1);
-  };
-
-  const handleSearchChange = (val: string) => {
-    setSearchQuery(val);
     setCurrentPage(1);
   };
 
@@ -105,8 +116,8 @@ export default function RoutersPage() {
             <input
               type="text"
               placeholder={t('list.search')}
-              value={searchQuery}
-              onChange={(e) => handleSearchChange(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               className="w-full rounded-full border border-zinc-800 bg-zinc-900/50 py-2 pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             />
           </div>

@@ -4,6 +4,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { MAX_COMPARE_COUNT, LOCAL_STORAGE_KEYS } from '@/lib/constants';
 
 interface ComparisonContextType {
   selectedRouters: string[];
@@ -18,9 +19,8 @@ const ComparisonContext = createContext<ComparisonContextType | undefined>(undef
 export function ComparisonProvider({ children }: { children: ReactNode }) {
   const [selectedRouters, setSelectedRouters] = useState<string[]>([]);
 
-  // Load from local storage on mount
   useEffect(() => {
-    const stored = localStorage.getItem('comparison_routers');
+    const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS);
     if (stored) {
       try {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -31,13 +31,12 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Save to local storage on change
   useEffect(() => {
-    localStorage.setItem('comparison_routers', JSON.stringify(selectedRouters));
+    localStorage.setItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS, JSON.stringify(selectedRouters));
   }, [selectedRouters]);
 
   const addRouter = (id: string) => {
-    if (selectedRouters.length >= 4) {
+    if (selectedRouters.length >= MAX_COMPARE_COUNT) {
       alert('最多只能对比 4 款路由器');
       return;
     }

@@ -7,8 +7,9 @@ import { useState, useRef } from 'react';
 import { ArrowUpDown } from 'lucide-react';
 import { useClickOutside } from '@/hooks/use-click-outside';
 import { useTranslation } from '@/context/translation-context';
+import type { SortOption } from '@/lib/types/router';
 
-export type SortOption = 'date' | 'price' | 'model';
+export type { SortOption };
 export type SortOrder = 'asc' | 'desc';
 
 interface SortDropdownProps {

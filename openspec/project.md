@@ -152,6 +152,22 @@
 - 强调色：Emerald (用于交互元素和高亮)
 - 背景：Zinc-950 (深色主题)
 
+## 已实施优化
+
+### 代码组织
+1. **常量提取**: 创建 [lib/constants.ts](file:///workspace/lib/constants.ts)，统一管理魔法数字
+2. **类型定义**: 创建 [lib/types/router.ts](file:///workspace/lib/types/router.ts)，集中管理 TypeScript 类型
+3. **错误边界**: 创建 [components/error-boundary.tsx](file:///workspace/components/error-boundary.tsx)，全局错误处理
+
+### 性能优化
+1. **搜索防抖**: [app/routers/page.tsx](file:///workspace/app/routers/page.tsx) 实现 300ms 防抖
+2. **计算缓存**: 使用 `useMemo` 缓存过滤和排序结果
+
+### 代码重构
+1. **类型导入优化**: 组件从 `@/lib/types/router` 导入类型
+2. **LocalStorage 键统一**: 通过常量管理所有存储键
+3. **翻译系统简化**: 支持点号路径的嵌套翻译查找
+
 ## 改进优化建议
 
 ### 性能优化

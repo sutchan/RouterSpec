@@ -1,5 +1,5 @@
 // Filename: context/comparison-context.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 

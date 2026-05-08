@@ -1,9 +1,10 @@
 // Filename: components/quick-view-modal.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 
 import { RouterSpec } from '@/lib/data';
+import { useTranslation } from '@/context/translation-context';
 import { X, Cpu, HardDrive, Wifi, Network } from 'lucide-react';
 import Link from 'next/link';
 
@@ -13,9 +14,11 @@ interface QuickViewModalProps {
 }
 
 export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div 
+      <div
         className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
@@ -83,14 +86,13 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
                 href={`/routers/${router.id}`}
                 className="block w-full rounded-lg bg-emerald-600 py-3 text-center font-bold text-white transition-colors hover:bg-emerald-500"
               >
-                查看完整详情
+                {t('modal.viewFullDetails')}
               </Link>
             </div>
           </div>
         </div>
       </div>
-      
-      {/* Click outside to close */}
+
       <div className="absolute inset-0 -z-10" onClick={onClose} />
     </div>
   );

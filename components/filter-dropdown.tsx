@@ -1,5 +1,5 @@
 // Filename: components/filter-dropdown.tsx
-// Version: v0.5.2
+// Version: v0.6.0
 
 'use client';
 
@@ -13,21 +13,23 @@ interface FilterDropdownProps {
   options: string[];
   onChange: (val: string | null) => void;
   searchable?: boolean;
+  allLabel?: string;
 }
 
-export function FilterDropdown({ 
-  label, 
-  value, 
-  options, 
-  onChange, 
-  searchable = false 
+export function FilterDropdown({
+  label,
+  value,
+  options,
+  onChange,
+  searchable = false,
+  allLabel
 }: FilterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const ref = useRef<HTMLDivElement>(null);
   useClickOutside(ref, () => setIsOpen(false));
 
-  const filteredOptions = options.filter(option => 
+  const filteredOptions = options.filter(option =>
     option.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -56,7 +58,7 @@ export function FilterDropdown({
                 <Search className="absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-zinc-500" />
                 <input
                   type="text"
-                  placeholder={`搜索${label}...`}
+                  placeholder={`Search ${label}...`}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full rounded-md border border-zinc-800 bg-zinc-950 py-1.5 pl-7 pr-2 text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
@@ -75,7 +77,7 @@ export function FilterDropdown({
                 !value ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'
               }`}
             >
-              <span>全部{label}</span>
+              <span>{allLabel || `All ${label}`}</span>
               {!value && <Check className="h-3 w-3" />}
             </button>
             {filteredOptions.length > 0 ? (
@@ -96,7 +98,7 @@ export function FilterDropdown({
               ))
             ) : (
               <div className="px-3 py-2 text-center text-xs text-zinc-500">
-                无匹配结果
+                No results
               </div>
             )}
           </div>

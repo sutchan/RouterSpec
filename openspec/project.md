@@ -1,8 +1,8 @@
 # 项目文档
 
 **项目名称**: RouterSpec
-**版本**: v0.5.2
-**描述**: 一个路由器硬件参数查询与对比网站，旨在为用户提供详细的路由器硬件规格信息，并支持多款路由器进行横向对比。
+**版本**: v0.6.0
+**描述**: 一个路由器硬件参数查询与对比网站，旨在为用户提供详细的路由器硬件规格信息，支持 83 款路由器（涵盖 15 个品牌）进行横向对比。支持的路由器品牌包括：ASUS、H3C、Honor、Huawei、Linksys、Mercusys、MikroTik、Netgear、Redmi、Ruijie、TP-Link、Tenda、Ubiquiti、Xiaomi、ZTE。
 
 ## 核心功能
 1. **首页展示**: Hero 区域介绍产品，功能卡片展示三大核心特性，热门路由器推荐展示，支持一键复制推广文案。
@@ -61,7 +61,7 @@
 - **框架**: Next.js 15.4.9 (App Router)
 - **样式**: Tailwind CSS 4.1.11
 - **图标**: Lucide React 0.553.0
-- **数据**: 本地 JSON 数据模拟 (可扩展为数据库)
+- **数据**: 本地 JSON 数据模拟，支持 83 款路由器数据（可扩展为数据库）
 - **存储**: LocalStorage (用于保存用户评论及对比列表)
 - **动画**: Motion 12.23.24
 - **工具类**: clsx 2.1.1, tailwind-merge 3.3.1, class-variance-authority 0.7.1

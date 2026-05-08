@@ -1,11 +1,16 @@
 // Filename: app/disclaimer/page.tsx
-// Version: v0.7.0
+// Version: v0.7.1
 
 'use client';
 
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, AlertTriangle, Info, ShieldCheck, ExternalLink } from 'lucide-react';
+
+export const metadata = {
+  title: '免责声明 - 路由器硬件参数查询与对比',
+  description: 'RouterSpec 网站免责声明，包括信息准确性、第三方产品、网站使用条款和外部链接说明。',
+};
 
 export default function DisclaimerPage() {
   const { t } = useTranslation();

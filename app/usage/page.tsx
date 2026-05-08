@@ -1,11 +1,16 @@
 // Filename: app/usage/page.tsx
-// Version: v0.7.0
+// Version: v0.7.1
 
 'use client';
 
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, CheckCircle, Search, BarChart2, Plus, Minus } from 'lucide-react';
+
+export const metadata = {
+  title: '使用说明 - 路由器硬件参数查询与对比',
+  description: '了解如何使用 RouterSpec 进行路由器查询和对比，包括浏览列表、添加对比、查看对比结果等功能。',
+};
 
 export default function UsagePage() {
   const { t } = useTranslation();

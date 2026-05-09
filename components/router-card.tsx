@@ -38,9 +38,9 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
 
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
-      <div className="h-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:border-emerald-500/50 hover:bg-zinc-900 hover:shadow-lg hover:shadow-emerald-500/10">
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 flex items-center justify-center">
-          <Wifi className="h-24 w-24 text-zinc-700" />
+      <div className="h-full overflow-hidden rounded-xl border border-black/10 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 transition-all duration-300 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 dark:hover:bg-zinc-900 hover:bg-zinc-50 hover:shadow-lg hover:shadow-emerald-500/10 dark:hover:shadow-emerald-500/10">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center">
+          <Wifi className="h-24 w-24 text-zinc-300 dark:text-zinc-700" />
 
           <div className="absolute top-3 right-3 flex flex-col gap-2">
             <button
@@ -48,7 +48,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
               className={`flex h-8 w-8 items-center justify-center rounded-full transition-all ${
                 isSelected
                   ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20'
-                  : 'bg-zinc-800/80 text-zinc-400 backdrop-blur-sm hover:bg-white hover:text-black'
+                  : 'bg-white/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 backdrop-blur-sm hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black'
               }`}
               title={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
             >
@@ -58,7 +58,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
             {onQuickView && (
               <button
                 onClick={handleQuickView}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800/80 text-zinc-400 backdrop-blur-sm transition-all hover:bg-blue-500 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 backdrop-blur-sm transition-all hover:bg-blue-500 hover:text-white"
                 title={t('card.quickView')}
               >
                 <Eye className="h-4 w-4" />
@@ -69,28 +69,28 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
 
         <div className="p-5">
           <div className="mb-2 flex items-center justify-between">
-            <span className="rounded-full border border-zinc-700 bg-zinc-800/50 px-2 py-0.5 text-xs font-medium text-zinc-400">
+            <span className="rounded-full border border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800/50 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
               {router.brand}
             </span>
-            <span className="text-xs font-mono text-emerald-400">{router.wifi_standard}</span>
+            <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">{router.wifi_standard}</span>
           </div>
 
-          <h3 className="mb-2 text-lg font-bold text-white group-hover:text-emerald-400">
+          <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
             {router.model}
           </h3>
 
-          <div className="mb-4 space-y-1 text-sm text-zinc-400">
+          <div className="mb-4 space-y-1 text-sm text-zinc-500 dark:text-zinc-400">
             <div className="flex justify-between">
               <span>CPU</span>
-              <span className="font-mono text-zinc-300">{router.cpu.split('(')[0]}</span>
+              <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.cpu.split('(')[0]}</span>
             </div>
             <div className="flex justify-between">
               <span>RAM</span>
-              <span className="font-mono text-zinc-300">{router.ram}</span>
+              <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.ram}</span>
             </div>
           </div>
 
-          <div className="flex items-center text-sm font-medium text-emerald-500 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex items-center text-sm font-medium text-emerald-600 dark:text-emerald-500 opacity-0 transition-opacity group-hover:opacity-100">
             {t('card.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" />
           </div>
         </div>

@@ -184,4 +184,10 @@ export const zhCN = {
     message: '抱歉，您访问的页面不存在或已被移除。',
     backHome: '返回首页',
   },
+  theme: {
+    dark: '深色模式',
+    light: '浅色模式',
+    switchToDark: '切换到深色模式',
+    switchToLight: '切换到浅色模式',
+  },
 } as const;

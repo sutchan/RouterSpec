@@ -1,5 +1,5 @@
 // Filename: components/spec-table.tsx
-// Version: v0.7.0
+// Version: v0.8.0
 
 'use client';
 
@@ -15,9 +15,9 @@ export function SpecTable({ router }: SpecTableProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50">
+    <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
       <table className="w-full text-left text-sm">
-        <tbody className="divide-y divide-zinc-800">
+        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
           <Row label={t('spec.brand')} value={router.brand} />
           <Row label={t('spec.model')} value={router.model} />
           <Row label={t('spec.priceRange')} value={router.price_range} />
@@ -35,7 +35,7 @@ export function SpecTable({ router }: SpecTableProps) {
             value={
               <div className="flex flex-wrap gap-2">
                 {router.protocols.map((p) => (
-                  <span key={p} className="rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-300">
+                  <span key={p} className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-xs text-zinc-600 dark:text-zinc-300">
                     {p}
                   </span>
                 ))}
@@ -49,7 +49,7 @@ export function SpecTable({ router }: SpecTableProps) {
             value={
               <div className="flex flex-wrap gap-2">
                 {router.features.map((f) => (
-                  <span key={f} className="rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-300">
+                  <span key={f} className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-xs text-zinc-600 dark:text-zinc-300">
                     {f}
                   </span>
                 ))}
@@ -64,9 +64,9 @@ export function SpecTable({ router }: SpecTableProps) {
 
 function Row({ label, value, highlight = false }: { label: string; value: ReactNode; highlight?: boolean }) {
   return (
-    <tr className="group transition-colors hover:bg-zinc-800/50">
-      <th className="w-1/3 px-6 py-4 font-medium text-zinc-400 group-hover:text-zinc-200">{label}</th>
-      <td className={`px-6 py-4 font-mono ${highlight ? 'text-emerald-400 font-bold' : 'text-zinc-200'}`}>
+    <tr className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+      <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200">{label}</th>
+      <td className={`px-6 py-4 font-mono ${highlight ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}>
         {value}
       </td>
     </tr>

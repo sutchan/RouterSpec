@@ -1,9 +1,5 @@
 # RouterSpec
 
-<div align="center">
-  <img width="1200" height="475" alt="RouterSpec Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
     <img src="https://img.shields.io/badge/version-v0.7.1-blue.svg" alt="版本">

@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -9,10 +9,12 @@ import { TranslationProvider } from '@/context/translation-context';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ComparisonBar } from '@/components/comparison-bar';
+import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 5,
   themeColor: '#09090b',
 };
 
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
   },
   description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。',
   keywords: ['路由器', 'Router', 'WiFi 7', 'WiFi 6', '硬件参数', '路由器对比', 'ASUS', 'TP-Link', 'Netgear', 'Xiaomi', 'Huawei'],
-  authors: [{ name: 'Sut' }],
+  authors: [{ name: 'Sut', url: 'https://github.com/sutchan' }],
   creator: 'Sut',
   publisher: 'RouterSpec',
   robots: {
@@ -48,10 +50,11 @@ export const metadata: Metadata = {
     description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
     images: [
       {
-        url: '/og-image.png',
+        url: '/images/og-image.png',
         width: 1200,
         height: 630,
         alt: 'RouterSpec Banner',
+        type: 'image/png',
       },
     ],
   },
@@ -59,7 +62,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
     description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
-    images: ['/og-image.png'],
+    site: '@RouterSpec',
+    creator: '@sutchan',
+    images: ['/images/og-image.png'],
   },
   alternates: {
     canonical: 'https://routerspec.example.com',
@@ -69,12 +74,21 @@ export const metadata: Metadata = {
     },
   },
   category: 'Technology',
+  other: {
+    'geo.region': 'CN-31',
+    'geo.placename': 'Shanghai',
+    'geo.position': '31.2304;121.4737',
+    'ICBM': '31.2304, 121.4737',
+    'application-name': 'RouterSpec',
+    'msapplication-TileColor': '#09090b',
+    'theme-color': '#09090b',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/icon.svg', type: 'image/svg+xml' },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: '/images/apple-touch-icon.png',
     other: [
       { url: '/manifest.json', rel: 'manifest' },
     ],
@@ -86,10 +100,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 flex flex-col">
+        <WebsiteJsonLd />
+        <OrganizationJsonLd />
         <TranslationProvider>
           <ComparisonProvider>
             <Header />
-            <main className="container mx-auto px-4 py-8 flex-1">{children}</main>
+            <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">{children}</main>
             <ComparisonBar />
             <Footer />
           </ComparisonProvider>

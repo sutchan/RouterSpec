@@ -11,6 +11,7 @@ export const LOCAL_STORAGE_KEYS = {
   COMPARISON_ROUTERS: 'comparison_routers',
   LOCALE: 'locale',
   REVIEWS_PREFIX: 'reviews_',
+  THEME: 'theme',
 } as const;
 
 export const SEARCH_DEBOUNCE_MS = 300;

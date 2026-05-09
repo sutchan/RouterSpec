@@ -185,4 +185,10 @@ export const en = {
     message: 'Sorry, the page you are looking for does not exist or has been removed.',
     backHome: 'Back to Home',
   },
+  theme: {
+    dark: 'Dark Mode',
+    light: 'Light Mode',
+    switchToDark: 'Switch to Dark Mode',
+    switchToLight: 'Switch to Light Mode',
+  },
 } as const;

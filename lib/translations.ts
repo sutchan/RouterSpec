@@ -13,6 +13,7 @@ type NestedTranslations = {
 export const translations: Record<Locale, NestedTranslations> = {
   'en': {
     nav: {
+      home: 'Home',
       allRouters: 'All Routers',
       compare: 'Compare',
       usage: 'Usage',
@@ -195,10 +196,19 @@ export const translations: Record<Locale, NestedTranslations> = {
       title: '404 - Page Not Found',
       message: 'Sorry, the page you are looking for does not exist or has been removed.',
       backHome: 'Back to Home',
+      backToList: 'Back to List',
+      routerNotFound: 'Router Not Found',
+    },
+    theme: {
+      dark: 'Dark Mode',
+      light: 'Light Mode',
+      switchToDark: 'Switch to Dark Mode',
+      switchToLight: 'Switch to Light Mode',
     },
   },
   'zh-CN': {
     nav: {
+      home: '首页',
       allRouters: '所有路由器',
       compare: '对比',
       usage: '使用说明',
@@ -381,6 +391,14 @@ export const translations: Record<Locale, NestedTranslations> = {
       title: '404 - 页面未找到',
       message: '抱歉，您访问的页面不存在或已被移除。',
       backHome: '返回首页',
+      backToList: '返回列表',
+      routerNotFound: '未找到该路由器',
+    },
+    theme: {
+      dark: '深色模式',
+      light: '浅色模式',
+      switchToDark: '切换到深色模式',
+      switchToLight: '切换到浅色模式',
     },
   },
 };

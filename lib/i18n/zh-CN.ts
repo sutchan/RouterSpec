@@ -5,6 +5,7 @@ export const zhCN = {
     compare: '对比',
     usage: '使用说明',
     disclaimer: '免责声明',
+    home: '首页',
   },
   hero: {
     title: '探索极致网络性能',
@@ -183,6 +184,8 @@ export const zhCN = {
     title: '404 - 页面未找到',
     message: '抱歉，您访问的页面不存在或已被移除。',
     backHome: '返回首页',
+    backToList: '返回列表',
+    routerNotFound: '未找到该路由器',
   },
   theme: {
     dark: '深色模式',

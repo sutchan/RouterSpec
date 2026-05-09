@@ -6,6 +6,7 @@ export const en = {
     compare: 'Compare',
     usage: 'Usage',
     disclaimer: 'Disclaimer',
+    home: 'Home',
   },
   hero: {
     title: 'Explore Extreme Network Performance',
@@ -184,6 +185,8 @@ export const en = {
     title: '404 - Page Not Found',
     message: 'Sorry, the page you are looking for does not exist or has been removed.',
     backHome: 'Back to Home',
+    backToList: 'Back to List',
+    routerNotFound: 'Router Not Found',
   },
   theme: {
     dark: 'Dark Mode',

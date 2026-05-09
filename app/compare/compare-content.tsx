@@ -5,6 +5,7 @@
 
 import { useComparison } from '@/context/comparison-context';
 import { routers } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
@@ -135,8 +136,8 @@ function CompareRow({
   highlight = false,
 }: {
   label: string;
-  data: any[];
-  field: string;
+  data: RouterSpec[];
+  field: keyof RouterSpec;
   highlight?: boolean;
 }) {
   return (
@@ -147,7 +148,7 @@ function CompareRow({
           key={router.id}
           className={`p-3 sm:p-4 text-xs sm:text-sm font-mono ${highlight ? 'font-bold text-emerald-600 dark:text-emerald-400' : 'text-zinc-700 dark:text-zinc-200'}`}
         >
-          {router[field]}
+          {String(router[field])}
         </td>
       ))}
     </tr>

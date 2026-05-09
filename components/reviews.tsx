@@ -51,26 +51,26 @@ export function Reviews({ routerId }: { routerId: string }) {
   };
 
   return (
-    <div className="space-y-8 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
-      <h3 className="text-2xl font-bold text-white">{t('detail.reviews')}</h3>
+    <div className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6">
+      <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">{t('detail.reviews')}</h3>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-zinc-900 p-4">
-        <h4 className="font-medium text-zinc-200">{t('reviews.writeReview')}</h4>
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-4 border border-zinc-200 dark:border-zinc-800">
+        <h4 className="font-medium text-zinc-700 dark:text-zinc-200">{t('reviews.writeReview')}</h4>
 
         <div className="flex gap-4">
           <div className="flex-1 space-y-2">
-            <label className="text-xs text-zinc-500">{t('reviews.nickname')}</label>
+            <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.nickname')}</label>
             <input
               type="text"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
               placeholder={t('reviews.yourNickname')}
               required
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs text-zinc-500">{t('reviews.rating')}</label>
+            <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.rating')}</label>
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -81,7 +81,7 @@ export function Reviews({ routerId }: { routerId: string }) {
                 >
                   <Star
                     className={`h-6 w-6 ${
-                      star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-600'
+                      star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-300 dark:text-zinc-600'
                     }`}
                   />
                 </button>
@@ -91,11 +91,11 @@ export function Reviews({ routerId }: { routerId: string }) {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs text-zinc-500">{t('reviews.comment')}</label>
+          <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.comment')}</label>
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
             rows={3}
             placeholder={t('reviews.shareExperience')}
             required
@@ -112,30 +112,30 @@ export function Reviews({ routerId }: { routerId: string }) {
 
       <div className="space-y-4">
         {reviews.length === 0 ? (
-          <p className="text-center text-zinc-500">{t('reviews.noReviews')}</p>
+          <p className="text-center text-zinc-500 dark:text-zinc-400">{t('reviews.noReviews')}</p>
         ) : (
           reviews.map((review) => (
-            <div key={review.id} className="border-b border-zinc-800 pb-4 last:border-0">
+            <div key={review.id} className="border-b border-zinc-200 dark:border-zinc-800 pb-4 last:border-0">
               <div className="mb-2 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-zinc-400">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
                     <User className="h-4 w-4" />
                   </div>
-                  <span className="font-medium text-zinc-200">{review.userName}</span>
+                  <span className="font-medium text-zinc-700 dark:text-zinc-200">{review.userName}</span>
                 </div>
-                <span className="text-xs text-zinc-500">{review.date}</span>
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">{review.date}</span>
               </div>
               <div className="mb-2 flex">
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
                     className={`h-4 w-4 ${
-                      i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-700'
+                      i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-200 dark:text-zinc-700'
                     }`}
                   />
                 ))}
               </div>
-              <p className="text-sm text-zinc-400">{review.comment}</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{review.comment}</p>
             </div>
           ))
         )}

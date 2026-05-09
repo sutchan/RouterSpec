@@ -26,9 +26,9 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         <div className="mb-4 sm:mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-4 sm:p-6">
           <Wifi className="h-10 w-10 sm:h-12 sm:w-12 text-zinc-400 dark:text-zinc-500" />
         </div>
-        <h2 className="mb-2 text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">Router Not Found</h2>
+        <h2 className="mb-2 text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">{t('notFound.routerNotFound')}</h2>
         <Link href="/routers" className="mt-4 text-emerald-600 dark:text-emerald-500 hover:underline">
-          Back to List
+          {t('notFound.backToList')}
         </Link>
       </div>
     );
@@ -41,11 +41,11 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         <nav id="breadcrumb-nav" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
           <ol className="flex items-center gap-1.5 sm:gap-2">
             <li>
-              <Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">首页</Link>
+              <Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href="/routers" className="hover:text-zinc-900 dark:hover:text-white transition-colors">所有路由器</Link>
+              <Link href="/routers" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.allRouters')}</Link>
             </li>
             <li aria-hidden="true">/</li>
             <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{router.brand} {router.model}</li>

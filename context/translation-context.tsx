@@ -32,15 +32,15 @@ function getStoredLocale(): Locale {
 
 function getNestedValue(obj: Record<string, unknown>, path: string): string {
   const keys = path.split('.');
-  let value: unknown = obj;
+  let current: unknown = obj;
   for (const key of keys) {
-    if (value && typeof value === 'object' && key in value) {
-      value = (value as Record<string, unknown>)[key];
+    if (current && typeof current === 'object' && key in current) {
+      current = (current as Record<string, unknown>)[key];
     } else {
       return path;
     }
   }
-  return typeof value === 'string' ? value : path;
+  return typeof current === 'string' ? current : path;
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {

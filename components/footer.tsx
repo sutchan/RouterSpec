@@ -1,5 +1,5 @@
 // Filename: components/footer.tsx
-// Version: v0.7.0
+// Version: v0.8.0
 
 'use client';
 
@@ -11,56 +11,56 @@ export function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="border-t border-white/10 bg-zinc-950 py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
-            <h3 className="text-lg font-bold mb-4">RouterSpec</h3>
-            <p className="text-zinc-400 text-sm mb-4">
+    <footer id="site-footer" className="border-t border-white/10 bg-zinc-950 py-8 sm:py-12">
+      <div id="footer-container" className="container mx-auto px-4">
+        <div id="footer-grid" className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div id="footer-brand" className="lg:col-span-2">
+            <h3 id="footer-logo" className="text-base sm:text-lg font-bold mb-3 sm:mb-4">RouterSpec</h3>
+            <p id="footer-description" className="text-zinc-400 text-xs sm:text-sm mb-4 max-w-md">
               {t('footer.description')}
             </p>
-            <div className="flex items-center gap-4">
+            <div id="footer-social" className="flex items-center gap-3 sm:gap-4">
               <Link
                 href="https://github.com/sutchan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm"
+                className="flex items-center gap-1.5 sm:gap-2 text-zinc-400 hover:text-white transition-colors text-xs sm:text-sm"
               >
-                <Github className="h-4 w-4" />
+                <Github className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span>{t('footer.github')}</span>
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
               </Link>
             </div>
           </div>
 
-          <div>
-            <h4 className="font-medium mb-4 text-zinc-200">{t('footer.quickLinks')}</h4>
-            <ul className="space-y-2">
+          <div id="footer-links-1">
+            <h4 id="footer-links-1-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-200">{t('footer.quickLinks')}</h4>
+            <ul id="footer-links-1-list" className="space-y-2">
               <li>
-                <Link href="/routers" className="text-zinc-400 hover:text-white transition-colors text-sm">
+                <Link href="/routers" className="text-zinc-400 hover:text-white transition-colors text-xs sm:text-sm">
                   {t('footer.allRouters')}
                 </Link>
               </li>
               <li>
-                <Link href="/compare" className="text-zinc-400 hover:text-white transition-colors text-sm">
+                <Link href="/compare" className="text-zinc-400 hover:text-white transition-colors text-xs sm:text-sm">
                   {t('footer.compareTool')}
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-medium mb-4 text-zinc-200">{t('footer.about')}</h4>
-            <ul className="space-y-2">
+          <div id="footer-links-2">
+            <h4 id="footer-links-2-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-200">{t('footer.about')}</h4>
+            <ul id="footer-links-2-list" className="space-y-2">
               <li>
-                <Link href="/usage" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm">
-                  <FileText className="h-4 w-4" />
+                <Link href="/usage" className="flex items-center gap-1.5 sm:gap-2 text-zinc-400 hover:text-white transition-colors text-xs sm:text-sm">
+                  <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>{t('nav.usage')}</span>
                 </Link>
               </li>
               <li>
-                <Link href="/disclaimer" className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm">
-                  <Shield className="h-4 w-4" />
+                <Link href="/disclaimer" className="flex items-center gap-1.5 sm:gap-2 text-zinc-400 hover:text-white transition-colors text-xs sm:text-sm">
+                  <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>{t('nav.disclaimer')}</span>
                 </Link>
               </li>
@@ -68,13 +68,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-zinc-500 text-sm">
+        <div id="footer-bottom" className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
+          <div id="footer-copyright" className="flex items-center gap-2 text-zinc-500 text-xs sm:text-sm">
             <span>© {new Date().getFullYear()} RouterSpec. {t('footer.copyright')}</span>
           </div>
-          <div className="flex items-center gap-2 text-zinc-500 text-sm">
-            <span className="px-2 py-1 rounded bg-zinc-800 text-zinc-300 font-mono text-xs">
-              v0.7.0
+          <div id="footer-version" className="flex items-center gap-2 text-zinc-500 text-xs sm:text-sm">
+            <span className="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded bg-zinc-800 text-zinc-300 font-mono text-xs">
+              v0.8.0
             </span>
             <span>by Sut</span>
           </div>

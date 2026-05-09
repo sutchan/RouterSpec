@@ -1,5 +1,5 @@
 // Filename: components/search-filters.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
@@ -43,26 +43,28 @@ export function SearchFilters({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <h1 className="text-3xl font-bold tracking-tight text-white">{t('list.title')}</h1>
+    <div id="search-filters-container" className="flex flex-col gap-4 sm:gap-6">
+      <div id="search-header" className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
+        <h1 id="page-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{t('list.title')}</h1>
 
-        <div className="relative w-full md:w-96">
+        <div id="search-input-wrapper" className="relative w-full md:w-80 lg:w-96">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
             type="text"
+            id="search-input"
             placeholder={t('list.search')}
             value={searchInput}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full rounded-full border border-zinc-800 bg-zinc-900/50 py-2 pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            aria-label="Search routers"
           />
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 lg:flex-row lg:items-center">
-        <div className="flex flex-1 flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 text-sm text-zinc-400">
-            <Filter className="h-4 w-4" />
+      <div id="filter-controls" className="flex flex-col gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-zinc-800 bg-zinc-900/30 p-3 sm:p-4 lg:flex-row lg:items-center">
+        <div id="filter-items" className="flex flex-1 flex-wrap items-center gap-2 sm:gap-3">
+          <div id="filter-label" className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-zinc-400">
+            <Filter className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span className="font-medium">{t('list.filter')}:</span>
           </div>
 
@@ -75,18 +77,20 @@ export function SearchFilters({
             allLabel={t('list.allBrands')}
           />
 
-          <div className="h-6 w-px bg-zinc-800 hidden lg:block" />
+          <div id="wifi-standard-divider" className="hidden h-5 sm:h-6 w-px bg-zinc-800 lg:block" />
 
-          <div className="flex flex-wrap gap-2">
+          <div id="wifi-standards-filter" className="flex flex-wrap gap-1.5 sm:gap-2">
             {wifiStandards.map((std) => (
               <button
                 key={std}
+                id={`wifi-standard-btn-${std}`}
                 onClick={() => onStandardChange(selectedStandard === std ? null : std)}
-                className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                className={`rounded-full border px-2.5 sm:px-3 py-1 text-xs sm:text-sm transition-colors ${
                   selectedStandard === std
                     ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
                     : 'border-zinc-800 bg-zinc-900/50 text-zinc-400 hover:border-zinc-700 hover:text-white'
                 }`}
+                aria-pressed={selectedStandard === std}
               >
                 {std}
               </button>
@@ -95,18 +99,19 @@ export function SearchFilters({
 
           {hasActiveFilters && (
             <button
+              id="clear-filters-btn"
               onClick={onClearFilters}
-              className="ml-auto flex items-center gap-1 rounded-full bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white lg:ml-2"
+              className="ml-auto flex items-center gap-1 rounded-full bg-zinc-800 px-2.5 sm:px-3 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white lg:ml-2"
             >
               <X className="h-3 w-3" /> {t('list.clearFilters')}
             </button>
           )}
         </div>
 
-        <div className="h-px w-full bg-zinc-800 lg:h-8 lg:w-px" />
+        <div id="sort-divider" className="h-px w-full bg-zinc-800 lg:h-7 lg:w-px" />
 
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-zinc-500">{t('list.sort')}:</span>
+        <div id="sort-controls" className="flex items-center gap-2">
+          <span id="sort-label" className="text-xs sm:text-sm text-zinc-500">{t('list.sort')}:</span>
           <SortDropdown
             sortBy={sortBy}
             sortOrder={sortOrder}

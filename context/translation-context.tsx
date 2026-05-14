@@ -7,6 +7,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 import { translations } from '@/lib/translations';
 import type { Locale } from '@/lib/types/router';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
+import { createStorage } from '@/lib/storage';
 
 export type { Locale };
 export const locales: Locale[] = ['en', 'zh-CN'];
@@ -21,13 +22,27 @@ interface TranslationContextType {
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
-function getStoredLocale(): Locale {
+const localeStorage = createStorage<Locale>(LOCAL_STORAGE_KEYS.LOCALE, {
+  defaultValue: 'zh-CN',
+  validator: (value): value is Locale => value === 'en' || value === 'zh-CN'
+});
+
+function getBrowserLocale(): Locale {
   if (typeof window === 'undefined') return 'zh-CN';
-  const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.LOCALE) as Locale;
-  if (stored === 'en' || stored === 'zh-CN') return stored;
   const browserLang = navigator.language;
   if (browserLang.startsWith('en')) return 'en';
   return 'zh-CN';
+}
+
+function getInitialLocale(): Locale {
+  const stored = localeStorage.get();
+  if (stored !== 'zh-CN') return stored;
+  
+  const storedRaw = typeof window !== 'undefined' ? localStorage.getItem('routerspec_' + LOCAL_STORAGE_KEYS.LOCALE) : null;
+  if (storedRaw === null) {
+    return getBrowserLocale();
+  }
+  return stored;
 }
 
 function getNestedValue(obj: Record<string, unknown>, path: string): string {
@@ -44,11 +59,11 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getStoredLocale);
+  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    localStorage.setItem(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
+    localeStorage.set(newLocale);
     document.documentElement.lang = newLocale;
   };
 

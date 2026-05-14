@@ -5,6 +5,7 @@
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
+import { createStorage } from '@/lib/storage';
 
 export type Theme = 'dark' | 'light';
 
@@ -16,19 +17,17 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function getStoredTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
-  const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.THEME) as Theme;
-  if (stored === 'dark' || stored === 'light') return stored;
-  return 'dark';
-}
+const themeStorage = createStorage<Theme>(LOCAL_STORAGE_KEYS.THEME, {
+  defaultValue: 'dark',
+  validator: (value): value is Theme => value === 'dark' || value === 'light'
+});
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getStoredTheme);
+  const [theme, setThemeState] = useState<Theme>(() => themeStorage.get());
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
-    localStorage.setItem(LOCAL_STORAGE_KEYS.THEME, newTheme);
+    themeStorage.set(newTheme);
   };
 
   const toggleTheme = () => {

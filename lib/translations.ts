@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.7.0
+// Version: v0.7.1
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -185,6 +185,12 @@ export const translations: Record<Locale, NestedTranslations> = {
     share: {
       label: 'Share',
       copied: 'Copied!',
+    },
+    theme: {
+      light: 'Light',
+      dark: 'Dark',
+      switchToLight: 'Switch to light mode',
+      switchToDark: 'Switch to dark mode',
     },
     comparison: {
       added: 'Added',
@@ -372,6 +378,12 @@ export const translations: Record<Locale, NestedTranslations> = {
       label: '分享',
       copied: '已复制',
     },
+    theme: {
+      light: '浅色',
+      dark: '深色',
+      switchToLight: '切换到浅色模式',
+      switchToDark: '切换到深色模式',
+    },
     comparison: {
       added: '已选',
       clear: '清空',
@@ -381,6 +393,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       title: '404 - 页面未找到',
       message: '抱歉，您访问的页面不存在或已被移除。',
       backHome: '返回首页',
+      backToList: '返回列表',
+      routerNotFound: '未找到该路由器',
     },
   },
 };

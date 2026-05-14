@@ -132,7 +132,8 @@ npm run start
 │   └── error-boundary.tsx        # 错误边界
 ├── context/                      # React Context
 │   ├── comparison-context.tsx     # 对比列表状态管理
-│   └── translation-context.tsx    # 国际化状态管理
+│   ├── translation-context.tsx    # 国际化状态管理
+│   └── theme-context.tsx          # 主题状态管理
 ├── hooks/                        # 自定义 Hooks
 │   ├── use-click-outside.ts      # 点击外部检测
 │   ├── use-mobile.ts             # 移动端检测

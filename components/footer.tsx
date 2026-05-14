@@ -1,11 +1,12 @@
 // Filename: components/footer.tsx
-// Version: v0.8.0
+// Version: v0.7.1
 
 'use client';
 
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { Github, FileText, Shield, ExternalLink } from 'lucide-react';
+import { APP_VERSION } from '@/lib/constants';
 
 export function Footer() {
   const { t } = useTranslation();

@@ -1,5 +1,5 @@
 // Filename: hooks/use-click-outside.ts
-// Version: v0.7.0
+// Version: v0.7.1
 
 import { useEffect, RefObject } from 'react';
 

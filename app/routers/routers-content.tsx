@@ -75,7 +75,7 @@ export function RoutersContent() {
           {t('list.title')}
         </h1>
         <p className="mt-1 text-zinc-500 dark:text-zinc-400">
-          {filteredRouters.length} {t('list.totalPages')}
+          {filteredRouters.length} {t('list.totalItems')}
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export function RoutersContent() {
 
       <div className="flex items-center justify-between">
         <div className="text-sm text-zinc-500 dark:text-zinc-400">
-          {t('list.page')} {currentPage} {t('list.of')} {totalPages} {t('list.totalPages')}
+          {t('list.page')} {currentPage} {t('list.of')} {totalPages} {t('list.pages')}
         </div>
         <SortDropdown
           sortBy={sortBy}

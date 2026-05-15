@@ -14,7 +14,7 @@ export function useShare() {
   const [currentText, setCurrentText] = useState<string | null>(null);
 
   /**
-   * 打乱数组�?Fisher-Yates 洗牌算法
+   * 打乱数组 - Fisher-Yates 洗牌算法
    */
   const shuffleArray = (array: any[]) => {
     const newArray = [...array];
@@ -26,7 +26,7 @@ export function useShare() {
   };
 
   /**
-   * 随机选择一条未使用的文�?   */
+   * 随机选择一条未使用的文�?   */
   const getRandomText = useCallback(() => {
     let availableIndices: number[] = [];
     

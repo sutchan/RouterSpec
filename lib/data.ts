@@ -126,3 +126,12 @@ export const shareTexts = [
   "选择困难症救星！多款路由器同屏对比，优劣势一目了然，拒绝选择困难！",
   "RouterSpec - 你的路由器选购指南，专业参数对比，助你选出最适合的路由器！"
 ];
+
+// Static data export for server components (sitemap, static generation)
+// This will be used during build time
+export const staticRouters: RouterSpec[] = [
+  { id: 'tp-link-archer-be900', brand: 'TP-Link', model: 'Archer BE900', price_range: '¥4500-¥5500', release_date: '2023', release_year: 2023, wifi_standard: 'WiFi 7 BE', cpu: 'Qualcomm IPQ9570 (4-core 2.2GHz)', ram: '2GB DDR4', flash: '1GB', wireless_speed: 'BE22000 (1376+5760+14400 Mbps)', ports: '2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0', features: ['EasyMesh', 'HomeShield', 'LED Display', '10G Ports'], chipset: 'Qualcomm', antennas: '12x High Gain', protocols: ['IPv6', 'WPA3', 'EasyMesh'], dimensions: '300 x 200 x 100 mm', weight: '2.0 kg' },
+];
+
+// Legacy export for backward compatibility (used by sitemap.ts and static pages)
+export { staticRouters as routers };

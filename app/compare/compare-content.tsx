@@ -1,21 +1,47 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
-import { routers } from '@/lib/data';
+import { getRouters } from '@/lib/data';
 import Link from 'next/link';
 import { Wifi, Trash2, ArrowRight } from 'lucide-react';
+import type { RouterSpec } from '@/lib/types/router';
 
 export function CompareContent() {
   const { comparisonRouterIds, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
+  const [routers, setRouters] = useState<RouterSpec[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadRouters() {
+      try {
+        const data = await getRouters();
+        setRouters(data);
+      } catch (error) {
+        console.error('Failed to load routers:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadRouters();
+  }, []);
 
   const comparisonRouters = comparisonRouterIds
     .map(id => routers.find(r => r.id === id))
-    .filter((r): r is typeof routers[0] => r !== undefined);
+    .filter((r): r is RouterSpec => r !== undefined);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-16">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+      </div>
+    );
+  }
 
   if (comparisonRouters.length === 0) {
     return (
@@ -59,8 +85,8 @@ export function CompareContent() {
     { key: 'features', label: t('spec.features') },
   ];
 
-  const getRouterValue = (router: typeof routers[0], key: string) => {
-    const value = router[key as keyof typeof router];
+  const getRouterValue = (router: RouterSpec, key: string) => {
+    const value = router[key as keyof RouterSpec];
     if (Array.isArray(value)) return value.join(', ');
     return String(value);
   };

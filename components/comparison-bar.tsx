@@ -1,19 +1,37 @@
 // Filename: components/comparison-bar.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
-import { routers } from '@/lib/data';
+import { getRouters } from '@/lib/data';
 import Link from 'next/link';
 import { X, ArrowRight, Wifi } from 'lucide-react';
+import type { RouterSpec } from '@/lib/types/router';
 
 export function ComparisonBar() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
+  const [routers, setRouters] = useState<RouterSpec[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
-  if (selectedRouters.length === 0) return null;
+  useEffect(() => {
+    async function loadRouters() {
+      try {
+        const data = await getRouters();
+        setRouters(data);
+      } catch (error) {
+        console.error('Failed to load routers for comparison bar:', error);
+      } finally {
+        setLoaded(true);
+      }
+    }
+    loadRouters();
+  }, []);
+
+  if (selectedRouters.length === 0 || !loaded) return null;
 
   const selectedData = routers.filter((r) => selectedRouters.includes(r.id));
 

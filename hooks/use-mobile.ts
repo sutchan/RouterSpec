@@ -1,5 +1,5 @@
 // Filename: hooks/use-mobile.ts
-// Version: v0.7.0
+// Version: v0.7.1
 
 import { useState, useEffect } from 'react';
 
@@ -20,3 +20,4 @@ export function useIsMobile() {
 
   return !!isMobile;
 }
+

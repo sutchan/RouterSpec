@@ -1,5 +1,5 @@
 // Filename: components/share-button.tsx
-// Version: v0.7.0
+// Version: v0.7.1
 
 'use client';
 
@@ -49,3 +49,4 @@ export function ShareButton() {
     </button>
   );
 }
+

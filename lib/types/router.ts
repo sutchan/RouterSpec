@@ -1,5 +1,5 @@
 // Filename: lib/types/router.ts
-// Version: v0.7.0
+// Version: v0.7.1
 
 export type WifiStandard = 'WiFi 7' | 'WiFi 7 BE' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 6+' | 'WiFi 5';
 
@@ -36,3 +36,4 @@ export interface Review {
 export type SortOption = 'date' | 'price' | 'model';
 export type SortOrder = 'asc' | 'desc';
 export type Locale = 'en' | 'zh-CN';
+

@@ -1,10 +1,11 @@
 // Filename: context/comparison-context.tsx
-// Version: v0.7.0
+// Version: v0.7.1
 
 'use client';
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT, LOCAL_STORAGE_KEYS } from '@/lib/constants';
+import { loadComparisonData, saveToStorage } from '@/lib/storage';
 
 interface ComparisonContextType {
   selectedRouters: string[];
@@ -20,19 +21,12 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
   const [selectedRouters, setSelectedRouters] = useState<string[]>([]);
 
   useEffect(() => {
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS);
-    if (stored) {
-      try {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setSelectedRouters(JSON.parse(stored));
-      } catch (e) {
-        console.error('Failed to parse comparison routers', e);
-      }
-    }
+    const data = loadComparisonData();
+    setSelectedRouters(data.selectedRouters);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS, JSON.stringify(selectedRouters));
+    saveToStorage(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS, selectedRouters);
   }, [selectedRouters]);
 
   const addRouter = (id: string) => {

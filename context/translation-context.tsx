@@ -1,5 +1,5 @@
 // Filename: context/translation-context.tsx
-// Version: v0.7.0
+// Version: v0.7.1
 
 'use client';
 
@@ -7,6 +7,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 import { translations } from '@/lib/translations';
 import type { Locale } from '@/lib/types/router';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
+import { loadLocaleData, saveToStorage } from '@/lib/storage';
 
 export type { Locale };
 export const locales: Locale[] = ['en', 'zh-CN'];
@@ -48,7 +49,7 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    localStorage.setItem(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
+    saveToStorage(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
     document.documentElement.lang = newLocale;
   };
 

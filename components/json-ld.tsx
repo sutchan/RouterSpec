@@ -1,7 +1,7 @@
 // Filename: components/json-ld.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
-import { routers } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 
 export function WebsiteJsonLd() {
   return (
@@ -43,14 +43,10 @@ export function OrganizationJsonLd() {
 }
 
 interface ProductJsonLdProps {
-  routerId: string;
+  router: RouterSpec;
 }
 
-export function ProductJsonLd({ routerId }: ProductJsonLdProps) {
-  const router = routers.find(r => r.id === routerId);
-  
-  if (!router) return null;
-
+export function ProductJsonLd({ router }: ProductJsonLdProps) {
   return (
     <script
       type="application/ld+json"

@@ -1,19 +1,38 @@
 // Filename: app/page.tsx
-// Version: v0.7.1
+// Version: v0.8.0
+
+'use client';
 
 import Link from 'next/link';
+import { useState, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
-import { routers } from '@/lib/data';
+import { getRouters } from '@/lib/data';
 import { RouterCard } from '@/components/router-card';
 import { ShareButton } from '@/components/share-button';
 import { Cpu, Wifi, BarChart2, ArrowRight, Zap } from 'lucide-react';
+import type { RouterSpec } from '@/lib/types/router';
 
 export default function HomePage() {
   const { t } = useTranslation();
-  
-  const featuredRouters = routers
-    .filter(r => r.release_year >= 2024)
-    .slice(0, 6);
+  const [featuredRouters, setFeaturedRouters] = useState<RouterSpec[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadFeaturedRouters() {
+      try {
+        const routers = await getRouters();
+        const featured = routers
+          .filter(r => r.release_year >= 2024)
+          .slice(0, 6);
+        setFeaturedRouters(featured);
+      } catch (error) {
+        console.error('Failed to load featured routers:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadFeaturedRouters();
+  }, []);
 
   return (
     <div id="home-page" className="space-y-12 sm:space-y-16">
@@ -90,11 +109,19 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div id="featured-grid" className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featuredRouters.map((router) => (
-            <RouterCard key={router.id} router={router} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="h-64 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800"></div>
+            ))}
+          </div>
+        ) : (
+          <div id="featured-grid" className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredRouters.map((router) => (
+              <RouterCard key={router.id} router={router} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section id="cta-section" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-r from-zinc-50 to-emerald-50 dark:from-zinc-900 dark:to-emerald-900/20 p-6 sm:p-8 lg:p-12">

@@ -1,19 +1,22 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
-import { routers } from '@/lib/data';
+import { getRouters, filterRouters, sortRouters } from '@/lib/data';
 import { ROUTER_LIST_PAGE_SIZE } from '@/lib/constants';
 import { SearchFilters } from '@/components/search-filters';
 import { RouterGrid } from '@/components/router-grid';
 import { Pagination } from '@/components/pagination';
 import { SortDropdown } from '@/components/sort-dropdown';
+import type { RouterSpec } from '@/lib/types/router';
 
 export function RoutersContent() {
   const { t } = useTranslation();
+  const [routers, setRouters] = useState<RouterSpec[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [selectedWifiStandard, setSelectedWifiStandard] = useState<string | null>(null);
@@ -21,52 +24,49 @@ export function RoutersContent() {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [currentPage, setCurrentPage] = useState(1);
 
-  const filteredRouters = useMemo(() => {
-    let result = [...routers];
-
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      result = result.filter(
-        (router) =>
-          router.brand.toLowerCase().includes(query) ||
-          router.model.toLowerCase().includes(query)
-      );
-    }
-
-    if (selectedBrand) {
-      result = result.filter((router) => router.brand === selectedBrand);
-    }
-
-    if (selectedWifiStandard) {
-      result = result.filter((router) => router.wifi_standard === selectedWifiStandard);
-    }
-
-    result.sort((a, b) => {
-      let comparison = 0;
-      switch (sortBy) {
-        case 'date':
-          comparison = (a.release_year || 0) - (b.release_year || 0);
-          break;
-        case 'price':
-          const priceA = parseFloat(a.price_range.replace('¥', '').split('-')[0]) || 0;
-          const priceB = parseFloat(b.price_range.replace('¥', '').split('-')[0]) || 0;
-          comparison = priceA - priceB;
-          break;
-        case 'model':
-          comparison = a.model.localeCompare(b.model);
-          break;
+  useEffect(() => {
+    async function loadRouters() {
+      try {
+        const data = await getRouters();
+        setRouters(data);
+      } catch (error) {
+        console.error('Failed to load routers:', error);
+      } finally {
+        setLoading(false);
       }
-      return sortOrder === 'asc' ? comparison : -comparison;
-    });
+    }
+    loadRouters();
+  }, []);
 
-    return result;
-  }, [searchQuery, selectedBrand, selectedWifiStandard, sortBy, sortOrder]);
+  const filteredRouters = useMemo(() => {
+    if (loading || routers.length === 0) return [];
+
+    let result = routers;
+
+    if (searchQuery || selectedBrand || selectedWifiStandard) {
+      result = filterRouters(routers, {
+        searchQuery,
+        brand: selectedBrand,
+        wifiStandard: selectedWifiStandard,
+      });
+    }
+
+    return sortRouters(result, sortBy, sortOrder);
+  }, [routers, searchQuery, selectedBrand, selectedWifiStandard, sortBy, sortOrder, loading]);
 
   const totalPages = Math.ceil(filteredRouters.length / ROUTER_LIST_PAGE_SIZE);
   const paginatedRouters = filteredRouters.slice(
     (currentPage - 1) * ROUTER_LIST_PAGE_SIZE,
     currentPage * ROUTER_LIST_PAGE_SIZE
   );
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-16">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+      </div>
+    );
+  }
 
   return (
     <div id="routers-page" className="space-y-6 sm:space-y-8">

@@ -1,24 +1,50 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
-import { use } from 'react';
-import { routers } from '@/lib/data';
+import { useState, useEffect } from 'react';
+import { getRouters, getRouterById } from '@/lib/data';
 import { SpecTable } from '@/components/spec-table';
 import { Reviews } from '@/components/reviews';
 import { ProductJsonLd } from '@/components/json-ld';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Share2, ExternalLink, Wifi } from 'lucide-react';
+import type { RouterSpec } from '@/lib/types/router';
 
 interface RouterDetailContentProps {
   routerId: string;
 }
 
 export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
-  const router = routers.find((r) => r.id === routerId);
+  const [router, setRouter] = useState<RouterSpec | null>(null);
+  const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    async function loadRouter() {
+      try {
+        const routers = await getRouters();
+        const foundRouter = getRouterById(routers, routerId);
+        setRouter(foundRouter || null);
+      } catch (error) {
+        console.error('Failed to load router:', error);
+        setRouter(null);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadRouter();
+  }, [routerId]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-16">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+      </div>
+    );
+  }
 
   if (!router) {
     return (

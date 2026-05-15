@@ -26,7 +26,8 @@ export function useShare() {
   };
 
   /**
-   * 随机选择一条未使用的文�?   */
+   * 随机选择一条未使用的文案
+   */
   const getRandomText = useCallback(() => {
     let availableIndices: number[] = [];
     

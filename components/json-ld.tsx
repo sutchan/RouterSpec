@@ -1,6 +1,8 @@
 // Filename: components/json-ld.tsx
 // Version: v0.8.0
 
+'use client';
+
 import type { RouterSpec } from '@/lib/types/router';
 
 export function WebsiteJsonLd() {

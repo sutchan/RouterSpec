@@ -1,11 +1,12 @@
 // Filename: context/comparison-context.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT, LOCAL_STORAGE_KEYS } from '@/lib/constants';
 import { loadComparisonData, saveToStorage } from '@/lib/storage';
+import { useToast } from './toast-context';
 
 interface ComparisonContextType {
   selectedRouters: string[];
@@ -19,6 +20,7 @@ const ComparisonContext = createContext<ComparisonContextType | undefined>(undef
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
   const [selectedRouters, setSelectedRouters] = useState<string[]>([]);
+  const { showToast } = useToast();
 
   useEffect(() => {
     const data = loadComparisonData();
@@ -31,7 +33,7 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
 
   const addRouter = (id: string) => {
     if (selectedRouters.length >= MAX_COMPARE_COUNT) {
-      alert('最多只能对比 4 款路由器');
+      showToast('最多只能对比 4 款路由器', 'warning');
       return;
     }
     if (!selectedRouters.includes(id)) {

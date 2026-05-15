@@ -1,8 +1,9 @@
 // Filename: app/routers/page.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 import type { Metadata } from 'next';
 import { RoutersContent } from './routers-content';
+import { ErrorBoundary } from '@/components/error-boundary';
 
 export const metadata: Metadata = {
   title: '所有路由器',
@@ -10,5 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default function RoutersPage() {
-  return <RoutersContent />;
+  return (
+    <ErrorBoundary
+      title="路由器列表加载失败"
+      description="无法加载路由器列表，请刷新页面重试。"
+    >
+      <RoutersContent />
+    </ErrorBoundary>
+  );
 }

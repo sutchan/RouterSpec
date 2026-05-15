@@ -1,5 +1,5 @@
 // Filename: components/reviews.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
@@ -16,11 +16,12 @@ import {
   VALIDATION_RULES
 } from '@/lib/validation';
 import { loadReviewsData, saveToStorage } from '@/lib/storage';
+import { useToast } from '@/context/toast-context';
 
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
+  const { showToast } = useToast();
   const [reviews, setReviews] = useState<Review[]>(() => {
-    // 验证 routerId
     if (!isValidRouterId(routerId)) {
       console.warn('Invalid routerId provided to Reviews component');
       return [];
@@ -37,11 +38,9 @@ export function Reviews({ routerId }: { routerId: string }) {
     e.preventDefault();
     setErrors({});
     
-    // 清理输入
     const sanitizedComment = sanitizeInput(comment);
     const sanitizedUserName = sanitizeUserName(userName);
     
-    // 验证输入
     const validationErrors = validateReviewInput({
       comment: sanitizedComment,
       userName: sanitizedUserName,
@@ -73,25 +72,22 @@ export function Reviews({ routerId }: { routerId: string }) {
       const updatedReviews = [newReview, ...reviews];
       setReviews(updatedReviews);
       
-      // 使用安全的方式保存
       saveToStorage(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`, updatedReviews);
       
-      // 重置表单
       setComment('');
       setUserName('');
       setRating(5);
       
-      // 显示成功提示（可选）
-      alert('评论提交成功！');
+      showToast('评论提交成功！', 'success');
     } catch (error) {
       console.error('Failed to submit review:', error);
+      showToast('提交失败，请重试', 'error');
       setErrors({ submit: '提交失败，请重试' });
     } finally {
       setIsSubmitting(false);
     }
   };
   
-  // 计算剩余可输入字符数
   const remainingChars = VALIDATION_RULES.COMMENT_MAX_LENGTH - comment.length;
 
   return (

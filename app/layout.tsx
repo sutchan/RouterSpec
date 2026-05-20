@@ -7,9 +7,11 @@ import './globals.css';
 import { ComparisonProvider } from '@/context/comparison-context';
 import { TranslationProvider } from '@/context/translation-context';
 import { ThemeProvider } from '@/context/theme-context';
+import { ToastProvider } from '@/context/toast-context';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ComparisonBar } from '@/components/comparison-bar';
+import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 
 export const viewport: Viewport = {
@@ -105,12 +107,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <OrganizationJsonLd />
         <ThemeProvider>
           <TranslationProvider>
-            <ComparisonProvider>
-              <Header />
-              <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">{children}</main>
-              <ComparisonBar />
-              <Footer />
-            </ComparisonProvider>
+            <ToastProvider>
+              <ComparisonProvider>
+                <Header />
+                <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">{children}</main>
+                <ComparisonBar />
+                <Footer />
+                <ToastContainer />
+              </ComparisonProvider>
+            </ToastProvider>
           </TranslationProvider>
         </ThemeProvider>
       </body>

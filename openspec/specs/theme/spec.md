@@ -1,0 +1,42 @@
+# 主题切换功能规范
+
+## Requirements
+
+### Requirement: 主题支持
+系统 SHALL 支持两种主题模式：深色模式（dark）和浅色模式（light）。
+
+#### Scenario: 主题切换
+- **WHEN** 用户点击主题切换按钮
+- **THEN** 页面主题在深色和浅色之间切换
+- **AND** 当前主题设置持久化到 LocalStorage
+
+### Requirement: 主题持久化
+系统 SHALL 将用户主题偏好持久化到 LocalStorage。
+
+#### Scenario: 主题设置持久化
+- **WHEN** 用户切换主题
+- **THEN** 当前主题保存到 LocalStorage，key 为 `theme`
+- **AND** 刷新页面后保持用户选择的主题
+
+### Requirement: 默认主题
+系统 SHALL 默认使用深色模式。
+
+#### Scenario: 首次访问主题选择
+- **WHEN** 用户首次访问网站
+- **THEN** 默认使用深色模式显示
+
+### Requirement: 主题上下文
+系统 SHALL 提供 `ThemeContext` 和 `useTheme()` Hook 供组件使用。
+
+#### Scenario: 使用主题上下文
+- **WHEN** 组件调用 `useTheme()`
+- **THEN** 返回包含 `theme`、`setTheme` 和 `toggleTheme` 的上下文对象
+
+### Requirement: DOM 类名更新
+系统 SHALL 在主题切换时更新 `document.documentElement` 的类名。
+
+#### Scenario: 主题类名更新
+- **WHEN** 主题切换为深色
+- **THEN** `document.documentElement` 添加 `dark` 类，移除 `light` 类
+- **WHEN** 主题切换为浅色
+- **THEN** `document.documentElement` 添加 `light` 类，移除 `dark` 类

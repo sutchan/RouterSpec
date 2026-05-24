@@ -4,12 +4,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { useTranslation } from '@/context/translation-context';
 import type { RouterSpec } from '@/lib/types/router';
 import { useComparison } from '@/context/comparison-context';
 import Link from 'next/link';
-import { X, Plus, Check, Eye, Wifi } from 'lucide-react';
+import { X, Plus, Check, Eye } from 'lucide-react';
 import { useClickOutside } from '@/hooks/use-click-outside';
+import { getRouterImage } from '@/lib/router-images';
 
 interface QuickViewModalProps {
   router: RouterSpec;
@@ -67,8 +69,13 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative aspect-[4/3] bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center">
-          <Wifi className="h-24 w-24 text-zinc-300 dark:text-zinc-700" />
+        <div className="relative aspect-[4/3] bg-zinc-100 dark:bg-zinc-950">
+          <Image
+            src={getRouterImage(router.id, router.brand, router.model)}
+            alt={`${router.brand} ${router.model}`}
+            fill
+            className="object-cover"
+          />
         </div>
 
         <div className="p-6">

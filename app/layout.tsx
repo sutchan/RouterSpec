@@ -53,11 +53,11 @@ export const metadata: Metadata = {
     description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
     images: [
       {
-        url: '/images/og-image.png',
+        url: '/images/og-image.svg',
         width: 1200,
         height: 630,
         alt: 'RouterSpec Banner',
-        type: 'image/png',
+        type: 'image/svg+xml',
       },
     ],
   },
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
     site: '@RouterSpec',
     creator: '@sutchan',
-    images: ['/images/og-image.png'],
+    images: ['/images/og-image.svg'],
   },
   alternates: {
     canonical: 'https://routerspec.example.com',
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/icon.svg', type: 'image/svg+xml' },
     ],
-    apple: '/images/apple-touch-icon.png',
+    apple: '/images/apple-touch-icon.svg',
     other: [
       { url: '/manifest.json', rel: 'manifest' },
     ],

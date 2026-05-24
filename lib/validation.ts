@@ -98,6 +98,7 @@ export function isValidRating(rating: number): boolean {
   return (
     typeof rating === 'number' &&
     rating >= VALIDATION_RULES.RATING_MIN &&
-    rating <= VALIDATION_RULES.RATING_MAX
+    rating <= VALIDATION_RULES.RATING_MAX &&
+    rating === Math.floor(rating)
   );
 }

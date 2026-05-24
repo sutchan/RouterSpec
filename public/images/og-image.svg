@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <text x="600" y="350" font-family="Arial, sans-serif" font-size="200" fill="#10b981" text-anchor="middle">RouterSpec</text>
+  <text x="600" y="450" font-family="Arial, sans-serif" font-size="60" fill="#a1a1aa" text-anchor="middle">路由器硬件参数查询与对比</text>
+</svg>

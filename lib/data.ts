@@ -17,7 +17,7 @@ export async function getRouters(): Promise<RouterSpec[]> {
     if (!response.ok) {
       throw new Error(`Failed to fetch routers data: ${response.status}`);
     }
-    cachedRouters = await response.json();
+    cachedRouters = await response.json() as RouterSpec[];
     return cachedRouters;
   } catch (error) {
     console.error('Failed to load routers data:', error);

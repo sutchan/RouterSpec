@@ -3,11 +3,9 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '@/context/translation-context';
-import { Search, Filter, X, ChevronDown } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
-import { useClickOutside } from '@/hooks/use-click-outside';
 import { FilterDropdown } from './filter-dropdown';
 
 interface SearchFiltersProps {
@@ -28,15 +26,6 @@ export function SearchFilters({
   onWifiStandardChange,
 }: SearchFiltersProps) {
   const { t } = useTranslation();
-  const [showBrandDropdown, setShowBrandDropdown] = useState(false);
-  const [showWifiDropdown, setShowWifiDropdown] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useClickOutside(dropdownRef, () => {
-    setShowBrandDropdown(false);
-    setShowWifiDropdown(false);
-  });
-
   const hasActiveFilters = selectedBrand || selectedWifiStandard;
 
   const clearFilters = () => {
@@ -45,7 +34,7 @@ export function SearchFilters({
   };
 
   return (
-    <div className="space-y-3" ref={dropdownRef}>
+    <div className="space-y-3">
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
         <input
@@ -71,31 +60,19 @@ export function SearchFilters({
       <div className="flex flex-wrap gap-2">
         <FilterDropdown
           label={t('list.brand')}
-          value={selectedBrand || t('list.allBrands')}
-          options={['', ...ROUTER_BRANDS.map(b => ({ value: b, label: b }))]}
-          isOpen={showBrandDropdown}
-          onToggle={() => {
-            setShowBrandDropdown(!showBrandDropdown);
-            setShowWifiDropdown(false);
-          }}
-          onSelect={(value) => {
-            onBrandChange(value || null);
-            setShowBrandDropdown(false);
+          value={selectedBrand}
+          options={['', ...ROUTER_BRANDS]}
+          onChange={(val) => {
+            onBrandChange(val);
           }}
         />
 
         <FilterDropdown
           label={t('list.wifiStandard')}
-          value={selectedWifiStandard || t('list.wifiStandard')}
-          options={['', ...WIFI_STANDARDS.map(s => ({ value: s, label: s }))]}
-          isOpen={showWifiDropdown}
-          onToggle={() => {
-            setShowWifiDropdown(!showWifiDropdown);
-            setShowBrandDropdown(false);
-          }}
-          onSelect={(value) => {
-            onWifiStandardChange(value || null);
-            setShowWifiDropdown(false);
+          value={selectedWifiStandard}
+          options={['', ...WIFI_STANDARDS]}
+          onChange={(val) => {
+            onWifiStandardChange(val);
           }}
         />
 

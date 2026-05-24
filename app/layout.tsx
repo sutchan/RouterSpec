@@ -107,15 +107,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <OrganizationJsonLd />
         <ThemeProvider>
           <TranslationProvider>
-            <ComparisonProvider>
-              <ToastProvider>
+            <ToastProvider>
+              <ComparisonProvider>
                 <Header />
                 <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">{children}</main>
                 <ComparisonBar />
                 <Footer />
                 <ToastContainer />
-              </ToastProvider>
-            </ComparisonProvider>
+              </ComparisonProvider>
+            </ToastProvider>
           </TranslationProvider>
         </ThemeProvider>
       </body>

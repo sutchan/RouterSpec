@@ -2,7 +2,7 @@
 // Version: v0.7.1
 
 import { useTranslation } from '@/context/translation-context';
-import { ChevronLeft, ChevronRight, ChevronDoubleLeft, ChevronDoubleRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 interface PaginationProps {
   currentPage: number;
@@ -43,7 +43,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label={t('list.page') + ' 1'}
       >
-        <ChevronDoubleLeft className="h-4 w-4" />
+        <ChevronsLeft className="h-4 w-4" />
       </button>
       
       <button
@@ -92,7 +92,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label={t('list.page') + ' ' + totalPages}
       >
-        <ChevronDoubleRight className="h-4 w-4" />
+        <ChevronsRight className="h-4 w-4" />
       </button>
     </nav>
   );

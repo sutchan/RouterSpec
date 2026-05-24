@@ -1,6 +1,8 @@
 // Filename: app/not-found.tsx
 // Version: v0.7.1
 
+'use client';
+
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { Wifi, ArrowLeft } from 'lucide-react';

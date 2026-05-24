@@ -12,7 +12,7 @@ import { Wifi, Trash2, ArrowRight } from 'lucide-react';
 import type { RouterSpec } from '@/lib/types/router';
 
 export function CompareContent() {
-  const { comparisonRouterIds, removeRouter, clearComparison } = useComparison();
+  const { selectedRouters, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
   const [routers, setRouters] = useState<RouterSpec[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,7 +31,7 @@ export function CompareContent() {
     loadRouters();
   }, []);
 
-  const comparisonRouters = comparisonRouterIds
+  const comparisonRouters = selectedRouters
     .map(id => routers.find(r => r.id === id))
     .filter((r): r is RouterSpec => r !== undefined);
 

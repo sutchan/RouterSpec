@@ -15,10 +15,12 @@ export type SortOrder = 'asc' | 'desc';
 interface SortDropdownProps {
   sortBy: SortOption;
   sortOrder: SortOrder;
-  onSortChange: (option: SortOption) => void;
+  onSortChange?: (option: SortOption) => void;
+  onSortByChange?: (option: SortOption) => void;
+  onSortOrderChange?: (order: SortOrder) => void;
 }
 
-export function SortDropdown({ sortBy, sortOrder, onSortChange }: SortDropdownProps) {
+export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, onSortOrderChange }: SortDropdownProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +51,9 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange }: SortDropdownPr
               <button
                 key={option}
                 onClick={() => {
-                  onSortChange(option);
+                  onSortChange?.(option);
+                  onSortByChange?.(option);
+                  onSortOrderChange?.(sortOrder === 'asc' ? 'desc' : 'asc');
                   setIsOpen(false);
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${

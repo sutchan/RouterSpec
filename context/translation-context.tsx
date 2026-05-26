@@ -44,7 +44,15 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getStoredLocale);
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    if (typeof window === 'undefined') return defaultLocale;
+    return defaultLocale;
+  });
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
@@ -53,12 +61,16 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    if (mounted) {
+      const storedLocale = getStoredLocale();
+      setLocaleState(storedLocale);
+      document.documentElement.lang = storedLocale;
+    }
+  }, [mounted]);
 
   const t = (key: string): string => {
-    const translationsObj = translations[locale] || translations['zh-CN'];
-    return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations['zh-CN'] as Record<string, unknown>, key) || key;
+    const translationsObj = translations[locale] || translations[defaultLocale];
+    return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations[defaultLocale] as Record<string, unknown>, key) || key;
   };
 
   const interpolateFn = (str: string, values: Record<string, string | number>): string => {

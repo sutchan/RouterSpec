@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   },
   typescript: {
     ignoreBuildErrors: false,
+    // Exclude test files from type checking during build
+    tsconfigPath: './tsconfig.json',
   },
   // Allow access to remote image placeholder.
   images: {

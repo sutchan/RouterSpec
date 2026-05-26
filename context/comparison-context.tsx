@@ -23,7 +23,6 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS);
     if (stored) {
       try {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSelectedRouters(JSON.parse(stored));
       } catch (e) {
         console.error('Failed to parse comparison routers', e);

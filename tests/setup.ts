@@ -1,6 +1,12 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
+declare global {
+  interface GlobalThis {
+    IS_REACT_ACT_ENVIRONMENT?: boolean;
+  }
+}
+
 // 模拟 localStorage
 const localStorageMock = (() => {
   let store: Record<string, string> = {};

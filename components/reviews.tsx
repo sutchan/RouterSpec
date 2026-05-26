@@ -19,7 +19,8 @@ import { loadReviewsData, saveToStorage } from '@/lib/storage';
 import { useToast } from '@/context/toast-context';
 
 export function Reviews({ routerId }: { routerId: string }) {
-  const { t } = useTranslation();
+  const { t, interpolate } = useTranslation();
+  const { locale } = useTranslation();
   const { showToast } = useToast();
   const [reviews, setReviews] = useState<Review[]>(() => {
     if (!isValidRouterId(routerId)) {
@@ -66,7 +67,7 @@ export function Reviews({ routerId }: { routerId: string }) {
         rating,
         comment: sanitizedComment,
         userName: sanitizedUserName,
-        date: new Date().toLocaleDateString('zh-CN'),
+        date: new Date().toLocaleDateString(locale === 'zh-CN' ? 'zh-CN' : 'en-US'),
       };
       
       const updatedReviews = [newReview, ...reviews];
@@ -78,11 +79,11 @@ export function Reviews({ routerId }: { routerId: string }) {
       setUserName('');
       setRating(5);
       
-      showToast('评论提交成功！', 'success');
+      showToast(t('reviews.success'), 'success');
     } catch (error) {
       console.error('Failed to submit review:', error);
-      showToast('提交失败，请重试', 'error');
-      setErrors({ submit: '提交失败，请重试' });
+      showToast(t('reviews.submitFailed'), 'error');
+      setErrors({ submit: t('reviews.submitFailed') });
     } finally {
       setIsSubmitting(false);
     }
@@ -122,7 +123,7 @@ export function Reviews({ routerId }: { routerId: string }) {
               <p className="text-xs text-red-500">{errors.userName}</p>
             )}
             <p className="text-xs text-zinc-400">
-              {userName.length}/{VALIDATION_RULES.USERNAME_MAX_LENGTH} 字符
+              {interpolate(t('reviews.charsCount'), { count: userName.length, max: VALIDATION_RULES.USERNAME_MAX_LENGTH })}
             </p>
           </div>
           <div className="space-y-2">
@@ -185,7 +186,7 @@ export function Reviews({ routerId }: { routerId: string }) {
             <p className={`text-xs ${
               remainingChars < 50 ? 'text-orange-500' : 'text-zinc-400'
             }`}>
-              {remainingChars} 字符剩余
+              {interpolate(t('reviews.charsRemaining'), { count: remainingChars })}
             </p>
           </div>
         </div>
@@ -201,7 +202,7 @@ export function Reviews({ routerId }: { routerId: string }) {
           disabled={isSubmitting}
           className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          {isSubmitting ? '提交中...' : t('reviews.submit')}
+          {isSubmitting ? t('reviews.submitting') : t('reviews.submit')}
         </button>
       </form>
 

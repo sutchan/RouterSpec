@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.7.1-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.8.0-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -132,21 +132,23 @@ npm run start
 │   └── error-boundary.tsx        # 错误边界
 ├── context/                      # React Context
 │   ├── comparison-context.tsx     # 对比列表状态管理
-│   └── translation-context.tsx    # 国际化状态管理
+│   ├── translation-context.tsx    # 国际化状态管理
+│   ├── theme-context.tsx          # 主题状态管理
+│   └── toast-context.tsx          # Toast 消息状态管理
 ├── hooks/                        # 自定义 Hooks
 │   ├── use-click-outside.ts      # 点击外部检测
 │   ├── use-mobile.ts             # 移动端检测
 │   └── use-share.ts              # 分享功能
 ├── lib/                          # 工具函数与数据
-│   ├── data.ts                   # 路由器数据（1700+ 行）
+│   ├── data.ts                   # 路由器数据
 │   ├── utils.ts                  # 工具函数
 │   ├── translations.ts           # 翻译文件
 │   ├── constants.ts              # 常量
-│   ├── types/                    # TypeScript 类型
-│   │   └── router.ts             # 路由器类型
-│   └── i18n/                     # 国际化模块
-│       ├── en.ts                 # 英文
-│       └── zh-CN.ts              # 中文
+│   ├── storage.ts                # LocalStorage 抽象
+│   ├── validation.ts             # 数据验证
+│   ├── router-images.ts          # 路由器图片映射
+│   └── types/                    # TypeScript 类型
+│       └── router.ts             # 路由器类型
 ├── openspec/                     # 项目文档
 │   ├── project.md                # 项目规范文档
 │   └── AGENTS.md                 # AI 助手说明
@@ -164,6 +166,9 @@ npm run start
 | `npm run start` | 启动生产服务器 |
 | `npm run lint` | 运行 ESLint 检查 |
 | `npm run clean` | 清理构建缓存 |
+| `npm test` | 运行 Vitest 测试 |
+| `npm run test:watch` | 运行 Vitest 测试（监听模式） |
+| `npm run test:coverage` | 运行 Vitest 测试（覆盖报告） |
 
 ---
 

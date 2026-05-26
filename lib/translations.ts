@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.7.1
+// Version: v0.8.0
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -58,7 +58,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       wifiStandard: 'WiFi Standard',
       page: 'Page',
       of: 'of',
-      totalPages: 'total',
+      totalPages: 'pages',
       totalItems: 'items',
       pages: 'pages',
     },
@@ -114,6 +114,11 @@ export const translations: Record<Locale, NestedTranslations> = {
       submit: 'Submit Review',
       noReviews: 'No reviews yet, be the first!',
       reviewCount: '{count} reviews',
+      success: 'Review submitted successfully!',
+      submitFailed: 'Failed to submit, please try again.',
+      submitting: 'Submitting...',
+      charsRemaining: '{count} chars remaining',
+      charsCount: '{count}/{max} chars',
     },
     compare: {
       title: 'Parameter Comparison',
@@ -123,6 +128,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       clearAll: 'Clear All',
       selected: 'Selected',
       maxFour: 'Maximum 4 routers',
+      maxReached: 'You can compare up to 4 routers at most.',
     },
     usage: {
       title: 'Usage Guide',
@@ -206,6 +212,18 @@ export const translations: Record<Locale, NestedTranslations> = {
       light: 'Light Mode',
       switchToDark: 'Switch to Dark Mode',
       switchToLight: 'Switch to Light Mode',
+    },
+    errors: {
+      pageLoadFailed: 'Failed to load page',
+      pageLoadFailedDesc: 'An unexpected error occurred. Please try again.',
+      routerListLoadFailed: 'Failed to load router list',
+      routerListLoadFailedDesc: 'Unable to load router list. Please refresh and try again.',
+      routerDetailLoadFailed: 'Failed to load router details',
+      routerDetailLoadFailedDesc: 'Unable to load router details. Please refresh and try again.',
+      compareLoadFailed: 'Failed to load comparison page',
+      compareLoadFailedDesc: 'Unable to load comparison page. Please refresh and try again.',
+      reloadPage: 'Reload Page',
+      backToHome: 'Back to Home',
     },
   },
   'zh-CN': {
@@ -311,6 +329,11 @@ export const translations: Record<Locale, NestedTranslations> = {
       submit: '提交评价',
       noReviews: '暂无评价，快来抢沙发吧！',
       reviewCount: '{count} 条评价',
+      success: '评论提交成功！',
+      submitFailed: '提交失败，请重试。',
+      submitting: '提交中...',
+      charsRemaining: '{count} 字符剩余',
+      charsCount: '{count}/{max} 字符',
     },
     compare: {
       title: '参数对比',
@@ -320,6 +343,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       clearAll: '清空对比',
       selected: '已选',
       maxFour: '最多 4 款',
+      maxReached: '最多只能对比 4 款路由器',
     },
     usage: {
       title: '使用说明',
@@ -371,7 +395,7 @@ export const translations: Record<Locale, NestedTranslations> = {
         title: '外部链接',
         '1': '本网站可能包含指向第三方网站的链接。这些链接仅为方便用户而提供，RouterSpec 不对这些外部网站的内容、隐私政策或做法承担任何责任。',
       },
-      lastUpdated: '最后更新：2026年',
+      lastUpdated: '最后更新：2026年2月',
     },
     footer: {
       description: '路由器硬件参数查询与对比工具，帮助你轻松找到适合的路由器。',
@@ -384,10 +408,10 @@ export const translations: Record<Locale, NestedTranslations> = {
     },
     share: {
       label: '分享',
-      copied: '已复制',
+      copied: '已复制！',
     },
     comparison: {
-      added: '已添加',
+      added: '已选',
       clear: '清空',
       startCompare: '开始对比',
     },
@@ -404,8 +428,19 @@ export const translations: Record<Locale, NestedTranslations> = {
       switchToDark: '切换到深色模式',
       switchToLight: '切换到浅色模式',
     },
+    errors: {
+      pageLoadFailed: '页面加载失败',
+      pageLoadFailedDesc: '发生了一个意外错误，请稍后重试。',
+      routerListLoadFailed: '路由器列表加载失败',
+      routerListLoadFailedDesc: '无法加载路由器列表，请刷新页面重试。',
+      routerDetailLoadFailed: '路由器详情加载失败',
+      routerDetailLoadFailedDesc: '无法加载路由器详情，请刷新页面重试。',
+      compareLoadFailed: '对比页面加载失败',
+      compareLoadFailedDesc: '无法加载对比页面，请刷新页面重试。',
+      reloadPage: '重新加载',
+      backToHome: '返回首页',
+    },
   },
 };
 
 export type TranslationKey = keyof typeof translations['zh-CN'];
-

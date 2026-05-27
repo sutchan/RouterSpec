@@ -1,5 +1,5 @@
 // Filename: context/translation-context.tsx
-// Version: v0.7.1
+// Version: v0.7.0
 
 'use client';
 
@@ -7,7 +7,6 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 import { translations } from '@/lib/translations';
 import type { Locale } from '@/lib/types/router';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
-import { loadLocaleData, saveToStorage } from '@/lib/storage';
 
 export type { Locale };
 export const locales: Locale[] = ['en', 'zh-CN'];
@@ -56,17 +55,21 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    saveToStorage(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
     document.documentElement.lang = newLocale;
   };
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    if (mounted) {
+      const storedLocale = getStoredLocale();
+      setLocaleState(storedLocale);
+      document.documentElement.lang = storedLocale;
+    }
+  }, [mounted]);
 
   const t = (key: string): string => {
-    const translationsObj = translations[locale] || translations['zh-CN'];
-    return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations['zh-CN'] as Record<string, unknown>, key) || key;
+    const translationsObj = translations[locale] || translations[defaultLocale];
+    return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations[defaultLocale] as Record<string, unknown>, key) || key;
   };
 
   const interpolateFn = (str: string, values: Record<string, string | number>): string => {

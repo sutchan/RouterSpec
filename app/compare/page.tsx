@@ -3,20 +3,12 @@
 
 import type { Metadata } from 'next';
 import { CompareContent } from './compare-content';
-import { ErrorBoundary } from '@/components/error-boundary';
 
 export const metadata: Metadata = {
-  title: '参数对比',
-  description: '路由器参数对比工具，支持多款路由器同屏对比，参数差异一目了然',
+  title: '参数对比 - 路由器硬件参数查询与对比',
+  description: '对比多款路由器的硬件参数，包括 CPU、内存、WiFi 标准、无线速率、端口配置等。',
 };
 
 export default function ComparePage() {
-  return (
-    <ErrorBoundary
-      title="对比页面加载失败"
-      description="无法加载对比页面，请刷新页面重试。"
-    >
-      <CompareContent />
-    </ErrorBoundary>
-  );
+  return <CompareContent />;
 }

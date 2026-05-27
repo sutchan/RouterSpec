@@ -1,112 +1,89 @@
 // Filename: app/disclaimer/disclaimer-content.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
+import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
-import { Shield, FileText, ExternalLink, AlertCircle } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, Info, ShieldCheck, ExternalLink } from 'lucide-react';
 
 export function DisclaimerContent() {
   const { t } = useTranslation();
 
   return (
-    <div id="disclaimer-page" className="mx-auto max-w-3xl space-y-8">
-      <div className="text-center">
-        <div className="inline-flex mb-4 h-14 w-14 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/10">
-          <Shield className="h-7 w-7 text-red-600 dark:text-red-400" />
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
-          {t('disclaimer.title')}
-        </h1>
-        <p className="mt-2 text-zinc-500 dark:text-zinc-400">{t('disclaimer.subtitle')}</p>
-      </div>
+    <div id="disclaimer-page" className="max-w-3xl mx-auto px-4">
+      <Link href="/" className="flex items-center gap-2 text-sm sm:text-base text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 sm:mb-8 transition-colors">
+        <ArrowLeft className="h-4 w-4" />
+        {t('nav.disclaimer')}
+      </Link>
 
-      <section id="accuracy-section" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8">
-        <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-500/10">
-            <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-          </div>
-          <div>
-            <h2 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white">{t('disclaimer.accuracy.title')}</h2>
-            <ul className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">1.</span>
-                <span>{t('disclaimer.accuracy.1')}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">2.</span>
-                <span>{t('disclaimer.accuracy.2')}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <h1 id="disclaimer-title" className="text-2xl sm:text-3xl font-bold mb-2 text-zinc-900 dark:text-white">{t('disclaimer.title')}</h1>
+      <p id="disclaimer-subtitle" className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 mb-6 sm:mb-8">{t('disclaimer.subtitle')}</p>
 
-      <section id="third-party-section" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8">
-        <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-500/10">
-            <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+      <div id="disclaimer-sections" className="space-y-6 sm:space-y-8">
+        <section id="disclaimer-accuracy" className="bg-white dark:bg-zinc-900/50 rounded-xl sm:rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-white/10">
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-amber-500/20 rounded-lg flex items-center justify-center">
+              <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 dark:text-amber-400" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">{t('disclaimer.accuracy.title')}</h2>
+              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                <p>{t('disclaimer.accuracy.1')}</p>
+                <p>{t('disclaimer.accuracy.2')}</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <h2 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white">{t('disclaimer.thirdParty.title')}</h2>
-            <ul className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">1.</span>
-                <span>{t('disclaimer.thirdParty.1')}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">2.</span>
-                <span>{t('disclaimer.thirdParty.2')}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="usage-section" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8">
-        <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-500/10">
-            <Shield className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+        <section id="disclaimer-third-party" className="bg-white dark:bg-zinc-900/50 rounded-xl sm:rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-white/10">
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+              <Info className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600 dark:text-blue-400" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">{t('disclaimer.thirdParty.title')}</h2>
+              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                <p>{t('disclaimer.thirdParty.1')}</p>
+                <p>{t('disclaimer.thirdParty.2')}</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <h2 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white">{t('disclaimer.usage.title')}</h2>
-            <ul className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">1.</span>
-                <span>{t('disclaimer.usage.1')}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">2.</span>
-                <span>{t('disclaimer.usage.2')}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">3.</span>
-                <span>{t('disclaimer.usage.3')}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="links-section" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8">
-        <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-100 dark:bg-cyan-500/10">
-            <ExternalLink className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+        <section id="disclaimer-usage" className="bg-white dark:bg-zinc-900/50 rounded-xl sm:rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-white/10">
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+              <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5 text-purple-600 dark:text-purple-400" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">{t('disclaimer.usage.title')}</h2>
+              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                <p>{t('disclaimer.usage.1')}</p>
+                <p>{t('disclaimer.usage.2')}</p>
+                <p>{t('disclaimer.usage.3')}</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <h2 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white">{t('disclaimer.links.title')}</h2>
-            <ul className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              <li className="flex items-start gap-2">
-                <span className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400">1.</span>
-                <span>{t('disclaimer.links.1')}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="text-center text-sm text-zinc-400 dark:text-zinc-500">
-        {t('disclaimer.lastUpdated')}
+        <section id="disclaimer-links" className="bg-white dark:bg-zinc-900/50 rounded-xl sm:rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-white/10">
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+              <ExternalLink className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">{t('disclaimer.links.title')}</h2>
+              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                <p>{t('disclaimer.links.1')}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="disclaimer-footer" className="text-center py-3 sm:py-4">
+          <p className="text-zinc-400 dark:text-zinc-500 text-xs sm:text-sm">{t('disclaimer.lastUpdated')}</p>
+        </div>
       </div>
     </div>
   );

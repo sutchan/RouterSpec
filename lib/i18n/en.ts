@@ -1,4 +1,4 @@
-// Version: v0.8.0
+// Version: v0.7.0
 
 export const en = {
   nav: {
@@ -101,8 +101,6 @@ export const en = {
     submit: 'Submit Review',
     noReviews: 'No reviews yet, be the first!',
     reviewCount: '{count} reviews',
-    success: 'Review submitted successfully!',
-    submitFailed: 'Failed to submit, please try again.',
   },
   compare: {
     title: 'Parameter Comparison',
@@ -112,7 +110,6 @@ export const en = {
     clearAll: 'Clear All',
     selected: 'Selected',
     maxFour: 'Maximum 4 routers',
-    maxReached: 'You can compare up to 4 routers at most.',
   },
   usage: {
     title: 'Usage Guide',
@@ -196,17 +193,5 @@ export const en = {
     light: 'Light Mode',
     switchToDark: 'Switch to Dark Mode',
     switchToLight: 'Switch to Light Mode',
-  },
-  errors: {
-    pageLoadFailed: 'Failed to load page',
-    pageLoadFailedDesc: 'An unexpected error occurred. Please try again.',
-    routerListLoadFailed: 'Failed to load router list',
-    routerListLoadFailedDesc: 'Unable to load router list. Please refresh and try again.',
-    routerDetailLoadFailed: 'Failed to load router details',
-    routerDetailLoadFailedDesc: 'Unable to load router details. Please refresh and try again.',
-    compareLoadFailed: 'Failed to load comparison page',
-    compareLoadFailedDesc: 'Unable to load comparison page. Please refresh and try again.',
-    reloadPage: 'Reload Page',
-    backToHome: 'Back to Home',
   },
 } as const;

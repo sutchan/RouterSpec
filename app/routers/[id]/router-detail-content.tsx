@@ -20,33 +20,8 @@ interface RouterDetailContentProps {
 }
 
 export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
-  const [router, setRouter] = useState<RouterSpec | null>(null);
-  const [loading, setLoading] = useState(true);
+  const router = routers.find((r) => r.id === routerId);
   const { t } = useTranslation();
-
-  useEffect(() => {
-    async function loadRouter() {
-      try {
-        const routers = await getRouters();
-        const foundRouter = getRouterById(routers, routerId);
-        setRouter(foundRouter || null);
-      } catch (error) {
-        console.error('Failed to load router:', error);
-        setRouter(null);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadRouter();
-  }, [routerId]);
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-16">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
-      </div>
-    );
-  }
 
   if (!router) {
     return (
@@ -64,7 +39,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
 
   return (
     <>
-      <ProductJsonLd router={router} />
+      <ProductJsonLd routerId={router.id} />
       <div id="router-detail-page" className="mx-auto max-w-5xl space-y-6 sm:space-y-8 px-4">
         <nav id="breadcrumb-nav" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
           <ol className="flex items-center gap-1.5 sm:gap-2">

@@ -1,5 +1,5 @@
 // Filename: components/filter-dropdown.tsx
-// Version: v0.7.1
+// Version: v0.7.0
 
 'use client';
 
@@ -107,4 +107,3 @@ export function FilterDropdown({
     </div>
   );
 }
-

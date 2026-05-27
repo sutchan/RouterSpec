@@ -1,5 +1,4 @@
-// Version: v0.8.0
-
+// Version: v0.7.0
 export const zhCN = {
   nav: {
     allRouters: '所有路由器',
@@ -45,7 +44,7 @@ export const zhCN = {
     brand: '品牌',
     allBrands: '全部品牌',
     wifiStandard: 'WiFi 标准',
-    page: '页',
+    page: '第',
     of: '页，共',
     totalPages: '页',
   },
@@ -89,7 +88,7 @@ export const zhCN = {
     protocols: '支持协议',
     dimensions: '尺寸',
     weight: '重量',
-    features: '特色功能',
+    features: '特性',
   },
   reviews: {
     writeReview: '撰写评价',
@@ -101,8 +100,6 @@ export const zhCN = {
     submit: '提交评价',
     noReviews: '暂无评价，快来抢沙发吧！',
     reviewCount: '{count} 条评价',
-    success: '评论提交成功！',
-    submitFailed: '提交失败，请重试。',
   },
   compare: {
     title: '参数对比',
@@ -112,7 +109,6 @@ export const zhCN = {
     clearAll: '清空对比',
     selected: '已选',
     maxFour: '最多 4 款',
-    maxReached: '最多只能对比 4 款路由器',
   },
   usage: {
     title: '使用说明',
@@ -147,7 +143,7 @@ export const zhCN = {
     accuracy: {
       title: '信息准确性',
       '1': 'RouterSpec 尽力确保所提供的路由器硬件参数信息的准确性和完整性，但不保证信息的绝对准确性。产品规格可能会随时间变化，我们建议在购买前通过官方渠道核实最新信息。',
-      '2': '本网站展示的所有参数仅供参考，不构成任何购买建议或技术支持，因使用本网站信息而造成的任何损失，RouterSpec 不承担任何责任。',
+      '2': '本网站展示的所有参数仅供参考，不构成任何购买建议或技术支持。因使用本网站信息而造成的任何损失，RouterSpec 不承担任何责任。',
     },
     thirdParty: {
       title: '第三方产品',
@@ -177,7 +173,7 @@ export const zhCN = {
   },
   share: {
     label: '分享',
-    copied: '已复制！',
+    copied: '已复制',
   },
   comparison: {
     added: '已选',
@@ -196,17 +192,5 @@ export const zhCN = {
     light: '浅色模式',
     switchToDark: '切换到深色模式',
     switchToLight: '切换到浅色模式',
-  },
-  errors: {
-    pageLoadFailed: '页面加载失败',
-    pageLoadFailedDesc: '发生了一个意外错误，请稍后重试。',
-    routerListLoadFailed: '路由器列表加载失败',
-    routerListLoadFailedDesc: '无法加载路由器列表，请刷新页面重试。',
-    routerDetailLoadFailed: '路由器详情加载失败',
-    routerDetailLoadFailedDesc: '无法加载路由器详情，请刷新页面重试。',
-    compareLoadFailed: '对比页面加载失败',
-    compareLoadFailedDesc: '无法加载对比页面，请刷新页面重试。',
-    reloadPage: '重新加载',
-    backToHome: '返回首页',
   },
 } as const;

@@ -1,24 +1,28 @@
 // Filename: components/theme-switcher.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
 import { useTheme } from '@/context/theme-context';
+import { useTranslation } from '@/context/translation-context';
 import { Sun, Moon } from 'lucide-react';
 
 export function ThemeSwitcher() {
   const { theme, toggleTheme } = useTheme();
-  const isDark = theme === 'dark';
+  const { t } = useTranslation();
 
   return (
     <button
-      id="theme-switcher-btn"
       onClick={toggleTheme}
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-white"
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white dark:text-zinc-400 dark:hover:bg-zinc-200 dark:hover:text-zinc-900"
+      aria-label={theme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')}
     >
-      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {theme === 'dark' ? (
+        <Sun className="h-4 w-4" />
+      ) : (
+        <Moon className="h-4 w-4" />
+      )}
+      <span className="text-xs">{theme === 'dark' ? t('theme.light') : t('theme.dark')}</span>
     </button>
   );
 }

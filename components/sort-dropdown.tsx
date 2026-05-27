@@ -1,5 +1,5 @@
 // Filename: components/sort-dropdown.tsx
-// Version: v0.7.1
+// Version: v0.7.0
 
 'use client';
 
@@ -72,4 +72,3 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, 
     </div>
   );
 }
-

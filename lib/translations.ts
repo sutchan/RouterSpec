@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.7.1
+// Version: v0.7.0
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -58,9 +58,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       wifiStandard: 'WiFi Standard',
       page: 'Page',
       of: 'of',
-      totalPages: 'total',
-      totalItems: 'items',
-      pages: 'pages',
+      totalPages: 'pages',
     },
     sort: {
       date: 'Release Date',
@@ -255,9 +253,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       wifiStandard: 'WiFi 标准',
       page: '第',
       of: '页，共',
-      totalPages: '总计',
-      totalItems: '款',
-      pages: '页',
+      totalPages: '页',
     },
     sort: {
       date: '发布时间',
@@ -408,4 +404,3 @@ export const translations: Record<Locale, NestedTranslations> = {
 };
 
 export type TranslationKey = keyof typeof translations['zh-CN'];
-

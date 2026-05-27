@@ -1,17 +1,15 @@
 // Filename: components/error-boundary.tsx
-// Version: v0.8.0
+// Version: v0.7.0
 
 'use client';
 
 import { Component, type ReactNode } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, RefreshCw, Home, ArrowLeft } from 'lucide-react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 interface Props {
   children: ReactNode;
   fallback?: ReactNode;
-  title?: string;
-  description?: string;
 }
 
 interface State {
@@ -43,32 +41,28 @@ export class ErrorBoundary extends Component<Props, State> {
         return this.props.fallback;
       }
 
-      const title = this.props.title || '页面加载失败';
-      const description = this.props.description || this.state.error?.message || '发生了一个意外错误，请稍后重试。';
-
       return (
-        <div className="flex min-h-[60vh] flex-col items-center justify-center text-center px-4">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
           <div className="mb-6 rounded-full bg-red-500/10 p-6">
-            <AlertTriangle className="h-12 w-12 text-red-500 dark:text-red-400" />
+            <AlertTriangle className="h-12 w-12 text-red-500" />
           </div>
-          <h2 className="mb-2 text-2xl font-bold text-zinc-900 dark:text-white">{title}</h2>
-          <p className="mb-6 text-zinc-500 dark:text-zinc-400 max-w-md">
-            {description}
+          <h2 className="mb-2 text-2xl font-bold text-white">Something went wrong</h2>
+          <p className="mb-4 text-zinc-400 max-w-md">
+            {this.state.error?.message || 'An unexpected error occurred. Please try again.'}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center gap-4">
             <button
               onClick={this.handleReload}
-              className="flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-500"
+              className="flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 font-medium text-white transition-colors hover:bg-emerald-500"
             >
               <RefreshCw className="h-4 w-4" />
-              重新加载
+              Reload Page
             </button>
             <Link
               href="/"
-              className="flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-700"
+              className="rounded-full border border-zinc-700 bg-zinc-800 px-6 py-3 font-medium text-white transition-colors hover:bg-zinc-700"
             >
-              <Home className="h-4 w-4" />
-              返回首页
+              Back to Home
             </Link>
           </div>
         </div>
@@ -77,22 +71,4 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return this.props.children;
   }
-}
-
-interface SectionErrorBoundaryProps {
-  children: ReactNode;
-  fallback?: ReactNode;
-  sectionName?: string;
-}
-
-export function SectionErrorBoundary({ children, fallback, sectionName }: SectionErrorBoundaryProps) {
-  return (
-    <ErrorBoundary
-      fallback={fallback}
-      title={`${sectionName || '内容'}加载失败`}
-      description={`无法加载${sectionName || '内容'}，请刷新页面重试。`}
-    >
-      {children}
-    </ErrorBoundary>
-  );
 }

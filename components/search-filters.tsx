@@ -1,5 +1,5 @@
 // Filename: components/search-filters.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
@@ -9,29 +9,45 @@ import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
 import { FilterDropdown } from './filter-dropdown';
 
 interface SearchFiltersProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
+  searchInput: string;
+  onSearchChange: (value: string) => void;
   selectedBrand: string | null;
-  onBrandChange: (brand: string | null) => void;
-  selectedWifiStandard: string | null;
-  onWifiStandardChange: (standard: string | null) => void;
+  onBrandChange: (value: string | null) => void;
+  selectedStandard: string | null;
+  onStandardChange: (value: string | null) => void;
+  sortBy: SortOption;
+  sortOrder: SortOrder;
+  onSortChange: (option: SortOption) => void;
+  brands: string[];
+  wifiStandards: string[];
+  onClearFilters: () => void;
+  hasActiveFilters: boolean;
 }
 
 export function SearchFilters({
-  searchQuery,
+  searchInput,
   onSearchChange,
   selectedBrand,
   onBrandChange,
-  selectedWifiStandard,
-  onWifiStandardChange,
+  selectedStandard,
+  onStandardChange,
+  sortBy,
+  sortOrder,
+  onSortChange,
+  brands,
+  wifiStandards,
+  onClearFilters,
+  hasActiveFilters,
 }: SearchFiltersProps) {
   const { t } = useTranslation();
   const hasActiveFilters = selectedBrand || selectedWifiStandard;
 
-  const clearFilters = () => {
-    onBrandChange(null);
-    onWifiStandardChange(null);
-  };
+      <div id="filter-controls" className="flex flex-col gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/30 p-3 sm:p-4 lg:flex-row lg:items-center">
+        <div id="filter-items" className="flex flex-1 flex-wrap items-center gap-2 sm:gap-3">
+          <div id="filter-label" className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+            <Filter className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <span className="font-medium">{t('list.filter')}:</span>
+          </div>
 
   return (
     <div className="space-y-3">
@@ -76,15 +92,27 @@ export function SearchFilters({
           }}
         />
 
-        {hasActiveFilters && (
-          <button
-            onClick={clearFilters}
-            className="flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800"
-          >
-            <X className="h-4 w-4" />
-            {t('list.clearFilters')}
-          </button>
-        )}
+          {hasActiveFilters && (
+            <button
+              id="clear-filters-btn"
+              onClick={onClearFilters}
+              className="ml-auto flex items-center gap-1 rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 sm:px-3 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 dark:hover:text-white lg:ml-2"
+            >
+              <X className="h-3 w-3" /> {t('list.clearFilters')}
+            </button>
+          )}
+        </div>
+
+        <div id="sort-divider" className="h-px w-full bg-zinc-200 dark:bg-zinc-800 lg:h-7 lg:w-px" />
+
+        <div id="sort-controls" className="flex items-center gap-2">
+          <span id="sort-label" className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-500">{t('list.sort')}:</span>
+          <SortDropdown
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSortChange={onSortChange}
+          />
+        </div>
       </div>
     </div>
   );

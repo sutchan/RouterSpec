@@ -1,5 +1,5 @@
 // Filename: components/reviews.tsx
-// Version: v0.8.0
+// Version: v0.7.0
 
 'use client';
 
@@ -8,87 +8,47 @@ import { useTranslation } from '@/context/translation-context';
 import { Star, User } from 'lucide-react';
 import type { Review } from '@/lib/types/router';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
-import {
-  validateReviewInput,
-  sanitizeInput,
-  sanitizeUserName,
-  isValidRouterId,
-  VALIDATION_RULES
-} from '@/lib/validation';
-import { loadReviewsData, saveToStorage } from '@/lib/storage';
-import { useToast } from '@/context/toast-context';
+
+function loadReviews(routerId: string): Review[] {
+  if (typeof window === 'undefined') return [];
+  const stored = localStorage.getItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`);
+  if (stored) {
+    try {
+      return JSON.parse(stored);
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
 
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
-  const { showToast } = useToast();
-  const [reviews, setReviews] = useState<Review[]>(() => {
-    if (!isValidRouterId(routerId)) {
-      console.warn('Invalid routerId provided to Reviews component');
-      return [];
-    }
-    return loadReviewsData(routerId).reviews;
-  });
+  const [reviews, setReviews] = useState<Review[]>(() => loadReviews(routerId));
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [userName, setUserName] = useState('');
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setErrors({});
-    
-    const sanitizedComment = sanitizeInput(comment);
-    const sanitizedUserName = sanitizeUserName(userName);
-    
-    const validationErrors = validateReviewInput({
-      comment: sanitizedComment,
-      userName: sanitizedUserName,
-      rating,
+    if (!comment.trim() || !userName.trim()) return;
+
+    const newReview: Review = {
+      id: Date.now().toString(),
       routerId,
-    });
-    
-    if (validationErrors.length > 0) {
-      const errorMap: Record<string, string> = {};
-      validationErrors.forEach((err) => {
-        errorMap[err.field] = err.message;
-      });
-      setErrors(errorMap);
-      return;
-    }
-    
-    setIsSubmitting(true);
-    
-    try {
-      const newReview: Review = {
-        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-        routerId,
-        rating,
-        comment: sanitizedComment,
-        userName: sanitizedUserName,
-        date: new Date().toLocaleDateString('zh-CN'),
-      };
-      
-      const updatedReviews = [newReview, ...reviews];
-      setReviews(updatedReviews);
-      
-      saveToStorage(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`, updatedReviews);
-      
-      setComment('');
-      setUserName('');
-      setRating(5);
-      
-      showToast('评论提交成功！', 'success');
-    } catch (error) {
-      console.error('Failed to submit review:', error);
-      showToast('提交失败，请重试', 'error');
-      setErrors({ submit: '提交失败，请重试' });
-    } finally {
-      setIsSubmitting(false);
-    }
+      rating,
+      comment,
+      userName,
+      date: new Date().toLocaleDateString(),
+    };
+
+    const updatedReviews = [newReview, ...reviews];
+    setReviews(updatedReviews);
+    localStorage.setItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`, JSON.stringify(updatedReviews));
+    setComment('');
+    setUserName('');
+    setRating(5);
   };
-  
-  const remainingChars = VALIDATION_RULES.COMMENT_MAX_LENGTH - comment.length;
 
   return (
     <div className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6">
@@ -103,27 +63,11 @@ export function Reviews({ routerId }: { routerId: string }) {
             <input
               type="text"
               value={userName}
-              onChange={(e) => {
-                setUserName(e.target.value);
-                if (errors.userName) {
-                  setErrors((prev) => ({ ...prev, userName: '' }));
-                }
-              }}
-              className={`w-full rounded-lg border ${
-                errors.userName
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-zinc-300 dark:border-zinc-700 focus:border-emerald-500'
-              } bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none`}
+              onChange={(e) => setUserName(e.target.value)}
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
               placeholder={t('reviews.yourNickname')}
-              maxLength={VALIDATION_RULES.USERNAME_MAX_LENGTH}
               required
             />
-            {errors.userName && (
-              <p className="text-xs text-red-500">{errors.userName}</p>
-            )}
-            <p className="text-xs text-zinc-400">
-              {userName.length}/{VALIDATION_RULES.USERNAME_MAX_LENGTH} 字符
-            </p>
           </div>
           <div className="space-y-2">
             <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.rating')}</label>
@@ -132,27 +76,17 @@ export function Reviews({ routerId }: { routerId: string }) {
                 <button
                   key={star}
                   type="button"
-                  onClick={() => {
-                    setRating(star);
-                    if (errors.rating) {
-                      setErrors((prev) => ({ ...prev, rating: '' }));
-                    }
-                  }}
-                  className="focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
+                  onClick={() => setRating(star)}
+                  className="focus:outline-none"
                 >
                   <Star
-                    className={`h-6 w-6 transition-colors ${
-                      star <= rating
-                        ? 'fill-yellow-400 text-yellow-400'
-                        : 'text-zinc-300 dark:text-zinc-600 hover:text-yellow-300'
+                    className={`h-6 w-6 ${
+                      star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-300 dark:text-zinc-600'
                     }`}
                   />
                 </button>
               ))}
             </div>
-            {errors.rating && (
-              <p className="text-xs text-red-500">{errors.rating}</p>
-            )}
           </div>
         </div>
 
@@ -160,48 +94,19 @@ export function Reviews({ routerId }: { routerId: string }) {
           <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.comment')}</label>
           <textarea
             value={comment}
-            onChange={(e) => {
-              setComment(e.target.value);
-              if (errors.comment) {
-                setErrors((prev) => ({ ...prev, comment: '' }));
-              }
-            }}
-            className={`w-full rounded-lg border ${
-              errors.comment
-                ? 'border-red-500 focus:border-red-500'
-                : 'border-zinc-300 dark:border-zinc-700 focus:border-emerald-500'
-            } bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none resize-none`}
-            rows={4}
+            onChange={(e) => setComment(e.target.value)}
+            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+            rows={3}
             placeholder={t('reviews.shareExperience')}
-            maxLength={VALIDATION_RULES.COMMENT_MAX_LENGTH}
             required
           />
-          <div className="flex justify-between">
-            {errors.comment ? (
-              <p className="text-xs text-red-500">{errors.comment}</p>
-            ) : (
-              <span></span>
-            )}
-            <p className={`text-xs ${
-              remainingChars < 50 ? 'text-orange-500' : 'text-zinc-400'
-            }`}>
-              {remainingChars} 字符剩余
-            </p>
-          </div>
         </div>
-
-        {errors.submit && (
-          <div className="rounded-lg bg-red-50 dark:bg-red-900/20 p-3 border border-red-200 dark:border-red-800">
-            <p className="text-sm text-red-600 dark:text-red-400">{errors.submit}</p>
-          </div>
-        )}
 
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"
         >
-          {isSubmitting ? '提交中...' : t('reviews.submit')}
+          {t('reviews.submit')}
         </button>
       </form>
 
@@ -230,9 +135,7 @@ export function Reviews({ routerId }: { routerId: string }) {
                   />
                 ))}
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap break-words">
-                {review.comment}
-              </p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{review.comment}</p>
             </div>
           ))
         )}

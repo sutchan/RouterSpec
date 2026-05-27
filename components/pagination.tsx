@@ -1,6 +1,9 @@
 // Filename: components/pagination.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
+'use client';
+
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
@@ -15,26 +18,6 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
 
   if (totalPages <= 1) return null;
 
-  const getPageNumbers = () => {
-    const pages: (number | 'dots')[] = [];
-    
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      if (currentPage <= 2) {
-        pages.push(1, 2, 3, 'dots', totalPages);
-      } else if (currentPage >= totalPages - 1) {
-        pages.push(1, 'dots', totalPages - 2, totalPages - 1, totalPages);
-      } else {
-        pages.push(1, 'dots', currentPage - 1, currentPage, currentPage + 1, 'dots', totalPages);
-      }
-    }
-    
-    return pages;
-  };
-
-  const pageNumbers = getPageNumbers();
-
   return (
     <nav id="pagination" className="flex items-center justify-center gap-1" role="navigation" aria-label="Pagination">
       <button
@@ -47,50 +30,25 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       </button>
       
       <button
-        onClick={() => onPageChange(currentPage - 1)}
+        id="prev-page-btn"
+        onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
-        className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label={t('list.page') + ' ' + (currentPage - 1)}
+        className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:hover:bg-white dark:disabled:hover:bg-zinc-900 disabled:hover:text-zinc-600 dark:disabled:hover:text-zinc-400 transition-colors"
+        aria-label="Previous page"
       >
-        <ChevronLeft className="h-4 w-4" />
+        <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
 
-      {pageNumbers.map((page, index) => (
-        page === 'dots' ? (
-          <span key={index} className="flex h-8 w-8 items-center justify-center text-zinc-400 dark:text-zinc-600">
-            ...
-          </span>
-        ) : (
-          <button
-            key={page}
-            onClick={() => onPageChange(page)}
-            className={`flex h-8 w-8 items-center justify-center rounded-md text-sm font-medium transition-colors ${
-              currentPage === page
-                ? 'bg-emerald-600 text-white'
-                : 'border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-            }`}
-            aria-current={currentPage === page ? 'page' : undefined}
-            aria-label={t('list.page') + ' ' + page}
-          >
-            {page}
-          </button>
-        )
-      ))}
+      <span id="pagination-info" className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 px-2">
+        {t('list.page')} <span id="current-page" className="font-medium text-zinc-900 dark:text-white">{currentPage}</span> {t('list.of')} <span id="total-pages" className="font-medium text-zinc-900 dark:text-white">{totalPages}</span> {t('list.totalPages')}
+      </span>
 
       <button
-        onClick={() => onPageChange(currentPage + 1)}
+        id="next-page-btn"
+        onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
-        className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label={t('list.page') + ' ' + (currentPage + 1)}
-      >
-        <ChevronRight className="h-4 w-4" />
-      </button>
-      
-      <button
-        onClick={() => onPageChange(totalPages)}
-        disabled={currentPage === totalPages}
-        className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label={t('list.page') + ' ' + totalPages}
+        className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:hover:bg-white dark:disabled:hover:bg-zinc-900 disabled:hover:text-zinc-600 dark:disabled:hover:text-zinc-400 transition-colors"
+        aria-label="Next page"
       >
         <ChevronsRight className="h-4 w-4" />
       </button>

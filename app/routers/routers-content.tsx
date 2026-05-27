@@ -3,114 +3,145 @@
 
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
-import { useTranslation } from '@/context/translation-context';
-import { getRouters, filterRouters, sortRouters } from '@/lib/data';
-import { ROUTER_LIST_PAGE_SIZE } from '@/lib/constants';
+import { useState, useEffect, useMemo, useCallback } from 'react';
+import { routers, brands, wifiStandards } from '@/lib/data';
+import type { RouterSpec, SortOption } from '@/lib/types/router';
 import { SearchFilters } from '@/components/search-filters';
 import { RouterGrid } from '@/components/router-grid';
 import { Pagination } from '@/components/pagination';
-import { SortDropdown } from '@/components/sort-dropdown';
-import type { RouterSpec } from '@/lib/types/router';
+import { QuickViewModal } from '@/components/quick-view-modal';
+import { useTranslation } from '@/context/translation-context';
+import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 
 export function RoutersContent() {
   const { t } = useTranslation();
-  const [routers, setRouters] = useState<RouterSpec[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
-  const [selectedWifiStandard, setSelectedWifiStandard] = useState<string | null>(null);
-  const [sortBy, setSortBy] = useState<'date' | 'price' | 'model'>('date');
+  const [selectedStandard, setSelectedStandard] = useState<string | null>(null);
+  const [selectedRouter, setSelectedRouter] = useState<RouterSpec | null>(null);
+
+  const [sortBy, setSortBy] = useState<SortOption>('date');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    async function loadRouters() {
-      try {
-        const data = await getRouters();
-        setRouters(data);
-      } catch (error) {
-        console.error('Failed to load routers:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadRouters();
-  }, []);
+    const timer = setTimeout(() => {
+      setSearchQuery(searchInput);
+      setCurrentPage(1);
+    }, SEARCH_DEBOUNCE_MS);
+
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
   const filteredRouters = useMemo(() => {
-    if (loading || routers.length === 0) return [];
+    return routers.filter((router) => {
+      const matchesSearch =
+        router.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        router.brand.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesBrand = selectedBrand ? router.brand === selectedBrand : true;
+      const matchesStandard = selectedStandard ? router.wifi_standard === selectedStandard : true;
+      return matchesSearch && matchesBrand && matchesStandard;
+    });
+  }, [searchQuery, selectedBrand, selectedStandard]);
 
-    let result = routers;
+  const sortedRouters = useMemo(() => {
+    return [...filteredRouters].sort((a, b) => {
+      let comparison = 0;
 
-    if (searchQuery || selectedBrand || selectedWifiStandard) {
-      result = filterRouters(routers, {
-        searchQuery,
-        brand: selectedBrand,
-        wifiStandard: selectedWifiStandard,
-      });
-    }
+      switch (sortBy) {
+        case 'date':
+          comparison = parseInt(a.release_date) - parseInt(b.release_date);
+          break;
+        case 'price':
+          comparison = getPrice(a.price_range) - getPrice(b.price_range);
+          break;
+        case 'model':
+          comparison = a.model.localeCompare(b.model);
+          break;
+      }
 
-    return sortRouters(result, sortBy, sortOrder);
-  }, [routers, searchQuery, selectedBrand, selectedWifiStandard, sortBy, sortOrder, loading]);
+      return sortOrder === 'asc' ? comparison : -comparison;
+    });
+  }, [filteredRouters, sortBy, sortOrder]);
 
-  const totalPages = Math.ceil(filteredRouters.length / ROUTER_LIST_PAGE_SIZE);
-  const paginatedRouters = filteredRouters.slice(
+  const getPrice = (p: string) => {
+    const match = p.match(/\d+/);
+    return match ? parseInt(match[0]) : 0;
+  };
+
+  const totalPages = Math.ceil(sortedRouters.length / ROUTER_LIST_PAGE_SIZE);
+  const paginatedRouters = sortedRouters.slice(
     (currentPage - 1) * ROUTER_LIST_PAGE_SIZE,
     currentPage * ROUTER_LIST_PAGE_SIZE
   );
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-16">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
-      </div>
-    );
-  }
+  const toggleSort = useCallback((option: SortOption) => {
+    setCurrentPage(1);
+    if (sortBy === option) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(option);
+      setSortOrder('desc');
+    }
+  }, [sortBy, sortOrder]);
+
+  const clearFilters = useCallback(() => {
+    setSelectedBrand(null);
+    setSelectedStandard(null);
+    setSearchInput('');
+    setSearchQuery('');
+    setCurrentPage(1);
+  }, []);
+
+  const handleBrandChange = useCallback((val: string | null) => {
+    setSelectedBrand(val);
+    setCurrentPage(1);
+  }, []);
+
+  const handleStandardChange = useCallback((val: string | null) => {
+    setSelectedStandard(val);
+    setCurrentPage(1);
+  }, []);
+
+  const hasActiveFilters = Boolean(selectedBrand || selectedStandard || searchQuery);
 
   return (
-    <div id="routers-page" className="space-y-6 sm:space-y-8">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
-          {t('list.title')}
-        </h1>
-        <p className="mt-1 text-zinc-500 dark:text-zinc-400">
-          {filteredRouters.length} {t('list.totalItems')}
-        </p>
-      </div>
+    <div id="routers-list-page" className="space-y-6 sm:space-y-8">
+      <SearchFilters
+        searchInput={searchInput}
+        onSearchChange={setSearchInput}
+        selectedBrand={selectedBrand}
+        onBrandChange={handleBrandChange}
+        selectedStandard={selectedStandard}
+        onStandardChange={handleStandardChange}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onSortChange={toggleSort}
+        brands={brands}
+        wifiStandards={wifiStandards}
+        onClearFilters={clearFilters}
+        hasActiveFilters={hasActiveFilters}
+      />
 
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-6">
-        <SearchFilters
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedBrand={selectedBrand}
-          onBrandChange={setSelectedBrand}
-          selectedWifiStandard={selectedWifiStandard}
-          onWifiStandardChange={setSelectedWifiStandard}
+      <RouterGrid
+        routers={paginatedRouters}
+        onQuickView={setSelectedRouter}
+        onClearFilters={clearFilters}
+      />
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+      />
+
+      {selectedRouter && (
+        <QuickViewModal
+          router={selectedRouter}
+          onClose={() => setSelectedRouter(null)}
         />
-      </div>
-
-      <div className="flex items-center justify-between">
-        <div className="text-sm text-zinc-500 dark:text-zinc-400">
-          {t('list.page')} {currentPage} {t('list.of')} {totalPages} {t('list.pages')}
-        </div>
-        <SortDropdown
-          sortBy={sortBy}
-          sortOrder={sortOrder}
-          onSortByChange={setSortBy}
-          onSortOrderChange={setSortOrder}
-        />
-      </div>
-
-      <RouterGrid routers={paginatedRouters} />
-
-      <div className="py-4">
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+      )}
     </div>
   );
 }

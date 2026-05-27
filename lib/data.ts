@@ -1,5 +1,5 @@
 // Filename: lib/data.ts
-// Version: v0.8.0
+// Version: v0.7.1
 
 import type { RouterSpec } from './types/router';
 
@@ -36,83 +36,10 @@ export function filterRouters(
     brand?: string | null;
     wifiStandard?: string | null;
   }
-): RouterSpec[] {
-  return routers.filter((router) => {
-    if (filters.searchQuery) {
-      const query = filters.searchQuery.toLowerCase();
-      const matchesSearch =
-        router.model.toLowerCase().includes(query) ||
-        router.brand.toLowerCase().includes(query) ||
-        router.cpu.toLowerCase().includes(query) ||
-        router.chipset.toLowerCase().includes(query);
-      if (!matchesSearch) return false;
-    }
+];
 
-    if (filters.brand && router.brand !== filters.brand) {
-      return false;
-    }
-
-    if (filters.wifiStandard && router.wifi_standard !== filters.wifiStandard) {
-      return false;
-    }
-
-    return true;
-  });
-}
-
-export function sortRouters(
-  routers: RouterSpec[],
-  sortBy: 'date' | 'price' | 'model',
-  order: 'asc' | 'desc' = 'desc'
-): RouterSpec[] {
-  const sorted = [...routers].sort((a, b) => {
-    let comparison = 0;
-
-    switch (sortBy) {
-      case 'date':
-        comparison = a.release_year - b.release_year;
-        break;
-      case 'price':
-        const priceA = parsePriceRange(a.price_range);
-        const priceB = parsePriceRange(b.price_range);
-        comparison = priceA - priceB;
-        break;
-      case 'model':
-        comparison = a.model.localeCompare(b.model);
-        break;
-    }
-
-    return order === 'asc' ? comparison : -comparison;
-  });
-
-  return sorted;
-}
-
-function parsePriceRange(priceRange: string): number {
-  const match = priceRange.match(/¥(\d+)-¥(\d+)/);
-  if (match) {
-    const min = parseInt(match[1], 10);
-    const max = parseInt(match[2], 10);
-    return (min + max) / 2;
-  }
-  return 0;
-}
-
-export function getBrands(routers: RouterSpec[]): string[] {
-  return Array.from(new Set(routers.map((r) => r.brand))).sort();
-}
-
-export function getWifiStandards(routers: RouterSpec[]): string[] {
-  return Array.from(new Set(routers.map((r) => r.wifi_standard))).sort();
-}
-
-export function getRoutersByBrand(routers: RouterSpec[], brand: string): RouterSpec[] {
-  return routers.filter((r) => r.brand === brand);
-}
-
-export function getRoutersByWifiStandard(routers: RouterSpec[], standard: string): RouterSpec[] {
-  return routers.filter((r) => r.wifi_standard === standard);
-}
+export const brands = Array.from(new Set(routers.map(r => r.brand)));
+export const wifiStandards = Array.from(new Set(routers.map(r => r.wifi_standard)));
 
 export const shareTexts = [
   "发现了一个超棒的路由器硬件参数数据库！专业的路由器对比工具，助你选出最强路由。",

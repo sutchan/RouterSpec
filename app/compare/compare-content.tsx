@@ -45,7 +45,7 @@ export function CompareContent() {
 
   if (comparisonRouters.length === 0) {
     return (
-      <div id="compare-empty-state" className="flex min-h-[60vh] flex-col items-center justify-center text-center px-4">
+      <div id="compare-empty-state" className="flex min-h-[60vh] flex-col items-center justify-center text-center">
         <div className="mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-6 sm:p-8">
           <Wifi className="h-12 w-12 sm:h-16 sm:w-16 text-zinc-400 dark:text-zinc-600" />
         </div>

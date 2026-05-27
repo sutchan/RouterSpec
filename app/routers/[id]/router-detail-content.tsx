@@ -65,7 +65,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
   return (
     <>
       <ProductJsonLd router={router} />
-      <div id="router-detail-page" className="mx-auto max-w-5xl space-y-6 sm:space-y-8 px-4">
+      <div id="router-detail-page" className="mx-auto max-w-5xl space-y-6 sm:space-y-8">
         <nav id="breadcrumb-nav" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
           <ol className="flex items-center gap-1.5 sm:gap-2">
             <li>

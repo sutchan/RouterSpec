@@ -2,8 +2,8 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.7.0
-**描述**: 一个路由器硬件参数查询与对比网站，支持 83 款路由器（15 个品牌）进行横向对比。
+**版本**: v0.7.1
+**描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
 
 ## 核心功能
 - 路由器列表浏览和搜索
@@ -18,7 +18,7 @@
 - **框架**: Next.js 15.4.9 (App Router)
 - **样式**: Tailwind CSS 4.1.11
 - **图标**: Lucide React 0.553.0
-- **数据**: 本地 JSON 数据模拟，支持 83 款路由器数据（可扩展为数据库）
+- **数据**: 本地 JSON 数据模拟，支持 103 款路由器数据（可扩展为数据库）
 - **存储**: LocalStorage (用于保存用户评论及对比列表)
 - **动画**: Motion 12.23.24
 - **工具类**: clsx 2.1.1, tailwind-merge 3.3.1, class-variance-authority 0.7.1
@@ -31,12 +31,18 @@
 │   ├── layout.tsx                # 根布局
 │   ├── not-found.tsx             # 404 页面
 │   ├── globals.css               # 全局样式
+│   ├── sitemap.ts                # Sitemap 生成
+│   ├── robots.ts                 # Robots.txt
 │   ├── routers/                  # 路由器相关页面
 │   │   ├── page.tsx             # 路由器列表页
 │   │   └── [id]/page.tsx        # 路由器详情页
 │   ├── compare/page.tsx          # 对比页面
-│   ├── usage/page.tsx            # 使用说明页
-│   └── disclaimer/page.tsx       # 免责声明页
+│   ├── usage/                    # 使用说明页
+│   │   ├── page.tsx
+│   │   └── usage-content.tsx
+│   └── disclaimer/               # 免责声明页
+│       ├── page.tsx
+│       └── disclaimer-content.tsx
 ├── components/                   # React 组件
 │   ├── header.tsx                # 顶部导航栏
 │   ├── footer.tsx                # 底部页脚
@@ -48,25 +54,55 @@
 │   ├── reviews.tsx               # 用户评价组件
 │   ├── comparison-bar.tsx        # 底部对比栏
 │   ├── share-button.tsx          # 分享按钮
-│   └── language-switcher.tsx     # 语言切换
+│   ├── language-switcher.tsx     # 语言切换
+│   ├── theme-switcher.tsx        # 主题切换
+│   ├── toast.tsx                 # Toast 消息提示
+│   ├── error-boundary.tsx        # 错误边界
+│   └── json-ld.tsx               # Schema.org 结构化数据
 ├── context/                      # React Context
 │   ├── comparison-context.tsx    # 对比列表状态管理
-│   └── translation-context.tsx   # 国际化状态管理
+│   ├── translation-context.tsx   # 国际化状态管理
+│   ├── theme-context.tsx         # 主题状态管理
+│   └── toast-context.tsx         # Toast 消息管理
 ├── hooks/                        # 自定义 Hooks
 │   ├── use-click-outside.ts      # 点击外部检测 Hook
 │   ├── use-mobile.ts             # 移动端检测 Hook
 │   └── use-share.ts             # 分享功能 Hook
 ├── lib/                          # 工具函数与数据
-│   ├── data.ts                   # 路由器数据 (1732 行)
+│   ├── data.ts                   # 路由器数据
 │   ├── utils.ts                  # 工具函数 (cn)
 │   ├── translations.ts           # 翻译文件
-│   └── i18n/                     # 国际化模块
-│       ├── index.ts              # 导出入口
-│       ├── en.ts                 # 英文翻译
-│       └── zh-CN.ts              # 中文翻译
+│   ├── i18n/                     # 国际化模块
+│   │   ├── index.ts              # 导出入口
+│   │   ├── en.ts                 # 英文翻译
+│   │   └── zh-CN.ts              # 中文翻译
+│   ├── types/                    # TypeScript 类型定义
+│   │   └── router.ts
+│   ├── constants.ts              # 应用常量
+│   └── storage.ts                # LocalStorage 抽象
 ├── openspec/                     # 项目文档
 │   ├── project.md                # 项目规范文档
-│   └── AGENTS.md                 # AI 助手说明
+│   ├── AGENTS.md                 # AI 助手说明
+│   ├── coverage-analysis.md      # 规范覆盖分析
+│   └── specs/                    # 功能规范
+│       ├── router-list/
+│       ├── router-detail/
+│       ├── comparison/
+│       ├── home-page/
+│       ├── footer/
+│       ├── i18n/
+│       ├── navigation/
+│       ├── reviews/
+│       ├── search/
+│       ├── theme/
+│       ├── toast/
+│       ├── error-boundary/
+│       ├── usage-page/
+│       ├── disclaimer-page/
+│       ├── not-found/
+│       ├── seo/
+│       ├── storage/
+│       └── constants/
 ├── public/                       # 静态资源
 │   └── logo.svg                  # Logo
 ├── package.json                  # 依赖配置
@@ -93,6 +129,19 @@
 - `t(key)` - 翻译函数
 - `interpolate(str, values)` - 字符串插值
 - 数据持久化到 LocalStorage (key: `locale`)
+
+### ThemeContext
+管理应用主题状态：
+- `theme`: 'dark' | 'light' - 当前主题
+- `setTheme(theme)` - 设置主题
+- `toggleTheme()` - 切换主题
+- 数据持久化到 LocalStorage (key: `theme`)
+
+### ToastContext
+管理 Toast 消息提示：
+- `toasts`: Toast[] - 当前显示的 Toast 列表
+- `showToast(message, type)` - 显示 Toast 消息
+- `removeToast(id)` - 移除 Toast 消息
 
 ## 用户评价系统
 - 评价数据结构：`{ id, routerId, rating, comment, userName, date }`
@@ -201,11 +250,21 @@ openspec/
 | navigation | 导航栏、对比栏 | 已实现 |
 | footer | 页脚展示、统计数据 | 已实现 |
 | search | 下拉框搜索功能 | 已实现 |
+| theme | 深色/浅色主题切换 | 已实现 |
+| toast | Toast 消息提示 | 已实现 |
+| error-boundary | 错误边界处理 | 已实现 |
+| usage-page | 使用说明页面 | 已实现 |
+| disclaimer-page | 免责声明页面 | 已实现 |
+| not-found | 404 页面 | 已实现 |
+| seo | SEO 优化、Sitemap、Schema.org | 已实现 |
+| storage | LocalStorage 抽象层 | 已实现 |
+| constants | 应用常量管理 | 已实现 |
 
 ## 待处理变更
 - `add-favorite-feature`: 添加路由器收藏功能
 
 ## 版本历史
+- **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款
 - **v0.7.0**: 代码组织优化、常量提取、类型定义增强、搜索防抖、计算缓存、全局错误边界、OpenSpec 规范完善
 - **v0.6.0**: 更新文档，明确支持 83 款路由器（15 个品牌）
 - **v0.5.2**: 初始版本，基础功能实现

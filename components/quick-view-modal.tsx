@@ -3,10 +3,16 @@
 
 'use client';
 
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
+import { useTranslation } from '@/context/translation-context';
 import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
 import { X, Cpu, HardDrive, Wifi, Network } from 'lucide-react';
 import Link from 'next/link';
+import { X, Plus, Check, Eye } from 'lucide-react';
+import { useClickOutside } from '@/hooks/use-click-outside';
+import { getRouterImage } from '@/lib/router-images';
 
 interface QuickViewModalProps {
   router: RouterSpec;
@@ -29,9 +35,21 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
           <X className="h-5 w-5" />
         </button>
 
-        <div className="grid md:grid-cols-2">
-          <div className="relative aspect-square md:aspect-auto bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center">
-            <Wifi className="h-32 w-32 text-zinc-300 dark:text-zinc-700" />
+        <div className="relative aspect-[4/3] bg-zinc-100 dark:bg-zinc-950">
+          <Image
+            src={getRouterImage(router.id, router.brand, router.model)}
+            alt={`${router.brand} ${router.model}`}
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        <div className="p-6">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="rounded-full border border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800/50 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              {router.brand}
+            </span>
+            <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">{router.wifi_standard}</span>
           </div>
 
           <div className="p-6 md:p-8 space-y-6">

@@ -1,0 +1,66 @@
+# 本地存储规范
+
+## Requirements
+
+### Requirement: 类型安全的存储抽象
+系统 SHALL 提供类型安全的存储抽象层。
+
+#### Scenario: 创建存储实例
+- **WHEN** 调用 `createStorage(options)`
+- **THEN** 返回类型安全的 Storage 实例
+- **AND** 实例包含 load、save、remove 方法
+
+### Requirement: 存储验证
+系统 SHALL 支持存储数据验证。
+
+#### Scenario: 数据验证
+- **WHEN** 从存储加载数据
+- **THEN** 使用 validator 验证数据格式
+- **AND** 验证失败时使用默认值并输出警告
+
+### Requirement: 预配置存储实例
+系统 SHALL 提供预配置的存储实例。
+
+#### Scenario: 对比列表存储
+- **WHEN** 使用 comparisonStorage
+- **THEN** 存储键为 'comparison_routers'
+- **AND** 默认值为空数组
+- **AND** 验证器确保值为字符串数组
+
+#### Scenario: 语言设置存储
+- **WHEN** 使用 localeStorage
+- **THEN** 存储键为 'locale'
+- **AND** 默认值为 'zh-CN'
+- **AND** 验证器确保值为 'en' 或 'zh-CN'
+
+#### Scenario: 主题设置存储
+- **WHEN** 使用 themeStorage
+- **THEN** 存储键为 'theme'
+- **AND** 默认值为 'dark'
+- **AND** 验证器确保值为 'dark' 或 'light'
+
+### Requirement: 评价存储
+系统 SHALL 支持按路由器 ID 创建评价存储。
+
+#### Scenario: 创建评价存储
+- **WHEN** 调用 `createReviewsStorage(routerId)`
+- **THEN** 返回该路由器的评价存储实例
+- **AND** 存储键为 'reviews_{routerId}'
+
+### Requirement: 服务端安全处理
+系统 SHALL 在服务端（window 未定义）时安全处理。
+
+#### Scenario: 服务端环境
+- **WHEN** 在服务端调用存储方法
+- **THEN** load 返回默认值
+- **AND** save 和 remove 返回 false
+- **AND** 不会抛出错误
+
+### Requirement: 错误处理
+系统 SHALL 优雅处理存储错误。
+
+#### Scenario: 存储错误
+- **WHEN** 存储操作失败
+- **THEN** 错误输出到 console.error
+- **AND** load 返回默认值
+- **AND** save 和 remove 返回 false

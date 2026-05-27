@@ -216,22 +216,22 @@ export const translations: Record<Locale, NestedTranslations> = {
     },
     hero: {
       title: '探索极致网络性能',
-      subtitle: '专业的路由器硬件参数数据库。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。',
-      browse: '浏览数据库',
+      subtitle: '专业的路由器硬件参数数据库。查看CPU、内存、无线芯片方案，全方位对比，助你选出最强路由器',
+      browse: '浏览数据',
       startCompare: '开始对比',
     },
     feature: {
       hardware: {
         title: '硬核参数',
-        desc: '深入了解处理器架构、核心频率、内存大小及闪存类型。',
+        desc: '深入了解处理器架构、核心频率、内存大小及闪存类型',
       },
       wireless: {
         title: '无线规格',
-        desc: 'WiFi 6/6E/7 标准对比，MIMO 配置与无线速率详解。',
+        desc: 'WiFi 6/6E/7 标准对比，MIMO 配置与无线速率详解',
       },
       compare: {
         title: '性能对比',
-        desc: '多款机型同屏对比，优劣势一目了然，拒绝选择困难。',
+        desc: '多款机型同屏对比，优劣势一目了然，拒绝选择困难',
       },
     },
     featured: {
@@ -286,7 +286,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       releaseYear: '发布年份',
       wifiStandard: 'WiFi 标准',
       wirelessSpeed: '无线速率',
-      cpu: '处理器 (CPU)',
+      cpu: '处理器(CPU)',
       chipset: '芯片组',
       ram: '内存 (RAM)',
       flash: '闪存 (Flash)',
@@ -367,7 +367,7 @@ export const translations: Record<Locale, NestedTranslations> = {
         title: '外部链接',
         '1': '本网站可能包含指向第三方网站的链接。这些链接仅为方便用户而提供，RouterSpec 不对这些外部网站的内容、隐私政策或做法承担任何责任。',
       },
-      lastUpdated: '最后更新：2026年2月',
+      lastUpdated: '最后更新：2026年',
     },
     footer: {
       description: '路由器硬件参数查询与对比工具，帮助你轻松找到适合的路由器。',
@@ -383,7 +383,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       copied: '已复制',
     },
     comparison: {
-      added: '已选',
+      added: '已添加',
       clear: '清空',
       startCompare: '开始对比',
     },

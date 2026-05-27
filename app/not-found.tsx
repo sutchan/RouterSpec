@@ -3,6 +3,8 @@
 
 'use client';
 
+'use client';
+
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { AlertCircle, Home } from 'lucide-react';

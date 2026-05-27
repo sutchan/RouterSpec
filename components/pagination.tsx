@@ -5,6 +5,7 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 interface PaginationProps {
   currentPage: number;
@@ -18,7 +19,16 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
   if (totalPages <= 1) return null;
 
   return (
-    <nav id="pagination-container" className="flex items-center justify-center gap-2 pt-6 sm:pt-8" aria-label="Pagination">
+    <nav id="pagination" className="flex items-center justify-center gap-1" role="navigation" aria-label="Pagination">
+      <button
+        onClick={() => onPageChange(1)}
+        disabled={currentPage === 1}
+        className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label={t('list.page') + ' 1'}
+      >
+        <ChevronsLeft className="h-4 w-4" />
+      </button>
+      
       <button
         id="prev-page-btn"
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
@@ -40,7 +50,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:hover:bg-white dark:disabled:hover:bg-zinc-900 disabled:hover:text-zinc-600 dark:disabled:hover:text-zinc-400 transition-colors"
         aria-label="Next page"
       >
-        <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
+        <ChevronsRight className="h-4 w-4" />
       </button>
     </nav>
   );

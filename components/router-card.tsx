@@ -4,11 +4,13 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import type { MouseEvent } from 'react';
 import type { RouterSpec } from '@/lib/types/router';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
-import { Plus, Check, ArrowRight, Eye, Wifi } from 'lucide-react';
+import { Plus, Check, ArrowRight, Eye } from 'lucide-react';
+import { getRouterImage } from '@/lib/router-images';
 
 interface RouterCardProps {
   router: RouterSpec;
@@ -39,8 +41,13 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
       <div className="h-full overflow-hidden rounded-xl border border-black/10 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 transition-all duration-300 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 dark:hover:bg-zinc-900 hover:bg-zinc-50 hover:shadow-lg hover:shadow-emerald-500/10 dark:hover:shadow-emerald-500/10">
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center">
-          <Wifi className="h-24 w-24 text-zinc-300 dark:text-zinc-700" />
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+          <Image
+            src={getRouterImage(router.id, router.brand, router.model)}
+            alt={`${router.brand} ${router.model}`}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+          />
 
           <div className="absolute top-3 right-3 flex flex-col gap-2">
             <button

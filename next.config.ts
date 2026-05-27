@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     // Exclude test files from type checking during build
     tsconfigPath: './tsconfig.json',
   },
-  // Allow access to remote image placeholder.
+  // Allow access to remote images.
   images: {
     remotePatterns: [
       {
@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
         hostname: 'picsum.photos',
         port: '',
         pathname: '/**', // This allows any path under the hostname
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        port: '',
+        pathname: '/**',
       },
     ],
   },

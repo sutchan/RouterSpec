@@ -44,13 +44,12 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    if (typeof window === 'undefined') return defaultLocale;
-    return defaultLocale;
-  });
+  const [locale, setLocaleState] = useState<Locale>('zh-CN');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const storedLocale = getStoredLocale();
+    setLocaleState(storedLocale);
     setMounted(true);
   }, []);
 

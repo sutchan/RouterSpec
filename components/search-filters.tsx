@@ -3,11 +3,10 @@
 
 'use client';
 
-import type { RouterSpec, SortOption, SortOrder } from '@/lib/types/router';
-import { FilterDropdown } from '@/components/filter-dropdown';
-import { SortDropdown } from '@/components/sort-dropdown';
 import { useTranslation } from '@/context/translation-context';
-import { Search, Filter, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
+import { FilterDropdown } from './filter-dropdown';
 
 interface SearchFiltersProps {
   searchInput: string;
@@ -41,25 +40,7 @@ export function SearchFilters({
   hasActiveFilters,
 }: SearchFiltersProps) {
   const { t } = useTranslation();
-
-  return (
-    <div id="search-filters-container" className="flex flex-col gap-4 sm:gap-6">
-      <div id="search-header" className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
-        <h1 id="page-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{t('list.title')}</h1>
-
-        <div id="search-input-wrapper" className="relative w-full md:w-80 lg:w-96">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
-          <input
-            type="text"
-            id="search-input"
-            placeholder={t('list.search')}
-            value={searchInput}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full rounded-full border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 py-2 pl-10 pr-4 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            aria-label="Search routers"
-          />
-        </div>
-      </div>
+  const hasActiveFilters = selectedBrand || selectedWifiStandard;
 
       <div id="filter-controls" className="flex flex-col gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/30 p-3 sm:p-4 lg:flex-row lg:items-center">
         <div id="filter-items" className="flex flex-1 flex-wrap items-center gap-2 sm:gap-3">
@@ -68,34 +49,48 @@ export function SearchFilters({
             <span className="font-medium">{t('list.filter')}:</span>
           </div>
 
-          <FilterDropdown
-            label={t('list.brand')}
-            value={selectedBrand}
-            options={brands}
-            onChange={onBrandChange}
-            searchable={true}
-            allLabel={t('list.allBrands')}
-          />
+  return (
+    <div className="space-y-3">
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          placeholder={t('list.search')}
+          className="w-full appearance-none rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 py-2.5 pl-10 pr-4 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          id="search-input"
+          role="searchbox"
+        />
+        {searchQuery && (
+          <button
+            onClick={() => onSearchChange('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-white"
+            aria-label="Clear search"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
 
-          <div id="wifi-standard-divider" className="hidden h-5 sm:h-6 w-px bg-zinc-200 dark:bg-zinc-800 lg:block" />
+      <div className="flex flex-wrap gap-2">
+        <FilterDropdown
+          label={t('list.brand')}
+          value={selectedBrand}
+          options={['', ...ROUTER_BRANDS]}
+          onChange={(val) => {
+            onBrandChange(val);
+          }}
+        />
 
-          <div id="wifi-standards-filter" className="flex flex-wrap gap-1.5 sm:gap-2">
-            {wifiStandards.map((std) => (
-              <button
-                key={std}
-                id={`wifi-standard-btn-${std}`}
-                onClick={() => onStandardChange(selectedStandard === std ? null : std)}
-                className={`rounded-full border px-2.5 sm:px-3 py-1 text-xs sm:text-sm transition-colors ${
-                  selectedStandard === std
-                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                    : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white'
-                }`}
-                aria-pressed={selectedStandard === std}
-              >
-                {std}
-              </button>
-            ))}
-          </div>
+        <FilterDropdown
+          label={t('list.wifiStandard')}
+          value={selectedWifiStandard}
+          options={['', ...WIFI_STANDARDS]}
+          onChange={(val) => {
+            onWifiStandardChange(val);
+          }}
+        />
 
           {hasActiveFilters && (
             <button

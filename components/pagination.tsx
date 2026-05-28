@@ -1,5 +1,5 @@
 // Filename: components/pagination.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 import { useTranslation } from '@/context/translation-context';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';

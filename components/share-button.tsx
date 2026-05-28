@@ -1,5 +1,5 @@
 // Filename: components/share-button.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 

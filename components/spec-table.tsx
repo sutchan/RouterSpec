@@ -1,5 +1,5 @@
 // Filename: components/spec-table.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 import { useTranslation } from '@/context/translation-context';
 import type { RouterSpec } from '@/lib/types/router';

@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.7.1
+**版本**: v0.8.0
 **描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
 
 ## 核心功能
@@ -13,6 +13,10 @@
 - 快速预览功能
 - 筛选和排序
 - 多语言支持（中文/英文）
+- 响应式设计
+- 深色/浅色主题切换
+- Toast 消息提示
+- 错误边界处理
 
 ## 技术栈
 - **框架**: Next.js 15.4.9 (App Router)
@@ -22,6 +26,7 @@
 - **存储**: LocalStorage (用于保存用户评论及对比列表)
 - **动画**: Motion 12.23.24
 - **工具类**: clsx 2.1.1, tailwind-merge 3.3.1, class-variance-authority 0.7.1
+- **测试**: Vitest 1.4.0
 
 ## 目录结构
 ```
@@ -72,14 +77,12 @@
 │   ├── data.ts                   # 路由器数据
 │   ├── utils.ts                  # 工具函数 (cn)
 │   ├── translations.ts           # 翻译文件
-│   ├── i18n/                     # 国际化模块
-│   │   ├── index.ts              # 导出入口
-│   │   ├── en.ts                 # 英文翻译
-│   │   └── zh-CN.ts              # 中文翻译
-│   ├── types/                    # TypeScript 类型定义
-│   │   └── router.ts
 │   ├── constants.ts              # 应用常量
-│   └── storage.ts                # LocalStorage 抽象
+│   ├── storage.ts                # LocalStorage 抽象
+│   ├── validation.ts             # 数据验证
+│   ├── router-images.ts          # 路由器图片映射
+│   └── types/                    # TypeScript 类型定义
+│       └── router.ts
 ├── openspec/                     # 项目文档
 │   ├── project.md                # 项目规范文档
 │   ├── AGENTS.md                 # AI 助手说明
@@ -178,13 +181,11 @@
 1. **数据分页策略调整**: 当前路由器列表每页显示 12 条，可考虑根据设备类型动态调整
 2. **组件懒加载**: 使用 `next/dynamic` 懒加载对比页面和详情页组件
 3. **图片优化**: 添加占位图和加载状态，避免布局偏移
-4. **搜索防抖**: 搜索框添加 debounce 减少重渲染
 
 ### 可维护性改进
 1. **类型定义增强**: 将 RouterSpec 接口移至独立文件并添加完整 JSDoc
-2. **常量提取**: 将 `ITEMS_PER_PAGE = 12`、`MAX_COMPARE_COUNT = 4` 等魔法数字提取为常量
-3. **组件拆分**: `app/routers/page.tsx` (230行) 可考虑拆分筛选和列表区域
-4. **测试覆盖**: 添加单元测试和集成测试覆盖核心逻辑
+2. **测试覆盖**: 添加更多单元测试和集成测试覆盖核心逻辑
+3. **代码拆分**: 考虑将一些大型组件（如 routers-content.tsx）进行功能拆分
 
 ### 功能增强建议
 1. **数据持久化升级**: 考虑使用 IndexedDB 或后端 API 替代 LocalStorage
@@ -264,6 +265,7 @@ openspec/
 - `add-favorite-feature`: 添加路由器收藏功能
 
 ## 版本历史
+- **v0.8.0**: 完善国际化文本，支持字符串插值；增强表单验证功能；优化错误边界和404页面；添加 Vitest 测试框架配置；更新 SEO 元数据为 SVG 图片；修复路由验证问题；增强评论组件的验证和反馈机制；完善 Toast 消息状态管理
 - **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款
 - **v0.7.0**: 代码组织优化、常量提取、类型定义增强、搜索防抖、计算缓存、全局错误边界、OpenSpec 规范完善
 - **v0.6.0**: 更新文档，明确支持 83 款路由器（15 个品牌）

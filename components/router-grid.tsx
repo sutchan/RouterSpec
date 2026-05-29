@@ -32,7 +32,7 @@ export function RouterGrid({ routers }: RouterGridProps) {
 
   return (
     <>
-      <div id="router-grid" className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div id="router-grid" className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {routers.map((router) => (
           <RouterCard
             key={router.id}

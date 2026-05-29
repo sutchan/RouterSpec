@@ -36,7 +36,7 @@ export function ComparisonBar() {
   const selectedData = routers.filter((r) => selectedRouters.includes(r.id));
 
   return (
-    <div id="comparison-bar" className="fixed bottom-4 left-1/2 z-40 w-full max-w-3xl -translate-x-1/2 px-4 sm:bottom-6">
+    <div id="comparison-bar" className="fixed bottom-4 left-1/2 z-40 w-full max-w-3xl -translate-x-1/2 px-4 pb-4 sm:bottom-6 sm:pb-0">
       <div id="comparison-bar-content" className="flex items-center justify-between rounded-xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 p-3 sm:p-4 shadow-2xl backdrop-blur-md">
         <div id="selected-routers" className="flex items-center gap-3 sm:gap-4 overflow-x-auto">
           {selectedData.map((router) => (

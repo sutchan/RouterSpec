@@ -50,7 +50,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
 
   if (!router) {
     return (
-      <div id="router-not-found" className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center" role="alert">
+      <div id="router-not-found" className="flex min-h-[60vh] flex-col items-center justify-center text-center" role="alert">
         <div className="mb-4 sm:mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-4 sm:p-6">
           <Wifi className="h-10 w-10 sm:h-12 sm:w-12 text-zinc-400 dark:text-zinc-500" />
         </div>

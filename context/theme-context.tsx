@@ -24,12 +24,10 @@ function getStoredTheme(): Theme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
-
-  useEffect(() => {
-    const storedTheme = getStoredTheme();
-    setThemeState(storedTheme);
-  }, []);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    return getStoredTheme();
+  });
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);

@@ -19,13 +19,12 @@ interface ComparisonContextType {
 const ComparisonContext = createContext<ComparisonContextType | undefined>(undefined);
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
-  const [selectedRouters, setSelectedRouters] = useState<string[]>([]);
-  const { showToast } = useToast();
-
-  useEffect(() => {
+  const [selectedRouters, setSelectedRouters] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
     const data = loadComparisonData();
-    setSelectedRouters(data.selectedRouters);
-  }, []);
+    return data.selectedRouters;
+  });
+  const { showToast } = useToast();
 
   useEffect(() => {
     saveToStorage(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS, selectedRouters);

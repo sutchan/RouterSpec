@@ -5,14 +5,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { RouterDetailContent } from './router-detail-content';
 import { ErrorBoundary } from '@/components/error-boundary';
-
-const ROUTER_METADATA: Record<string, { brand: string; model: string; cpu: string; ram: string; wifi_standard: string; wireless_speed: string }> = {
-  'tp-link-archer-be900': { brand: 'TP-Link', model: 'Archer BE900', cpu: 'Qualcomm IPQ9570', ram: '2GB DDR4', wifi_standard: 'WiFi 7 BE', wireless_speed: 'BE22000' },
-  'asus-rt-be96u': { brand: 'ASUS', model: 'RT-BE96U', cpu: 'Broadcom BCM4916', ram: '2GB DDR4', wifi_standard: 'WiFi 7 BE', wireless_speed: 'BE25000' },
-  'netgear-nighthawk-rs700s': { brand: 'Netgear', model: 'Nighthawk RS700S', cpu: 'Broadcom BCM6756', ram: '1GB DDR4', wifi_standard: 'WiFi 7 BE', wireless_speed: 'BE19000' },
-  'xiaomi-be3600': { brand: 'Xiaomi', model: 'Mi Router BE3600', cpu: 'Qualcomm IPQ5018', ram: '256MB DDR4', wifi_standard: 'WiFi 7 BE', wireless_speed: 'BE3600' },
-  'huawei-be3-pro': { brand: 'Huawei', model: 'Router BE3 Pro', cpu: 'HiSilicon Hi5651L', ram: '512MB', wifi_standard: 'WiFi 7 BE', wireless_speed: 'BE3600' },
-};
+import { getRouters } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -20,7 +14,8 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const router = ROUTER_METADATA[id];
+  const routers = await getRouters();
+  const router = routers.find((r) => r.id === id);
 
   if (!router) {
     return {
@@ -50,8 +45,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function RouterDetailPage({ params }: PageProps) {
   const { id } = await params;
+  const routers = await getRouters();
+  const routerExists = routers.some((r: RouterSpec) => r.id === id);
   
-  if (!ROUTER_METADATA[id]) {
+  if (!routerExists) {
     notFound();
   }
   

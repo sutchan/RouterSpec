@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.7.0
+// Version: v0.7.1
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -205,6 +205,12 @@ export const translations: Record<Locale, NestedTranslations> = {
       switchToDark: 'Switch to Dark Mode',
       switchToLight: 'Switch to Light Mode',
     },
+    error: {
+      title: 'Something went wrong',
+      message: 'An unexpected error occurred. Please try again.',
+      reload: 'Reload Page',
+      backHome: 'Back to Home',
+    },
   },
   'zh-CN': {
     nav: {
@@ -399,6 +405,12 @@ export const translations: Record<Locale, NestedTranslations> = {
       light: '浅色模式',
       switchToDark: '切换到深色模式',
       switchToLight: '切换到浅色模式',
+    },
+    error: {
+      title: '出了点问题',
+      message: '发生了意外错误，请重试。',
+      reload: '刷新页面',
+      backHome: '返回首页',
     },
   },
 };

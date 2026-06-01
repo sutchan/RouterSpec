@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouterSpec - 路由器硬件参数查询与对比平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .animate-pulse-slow {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+        .comparison-item {
+            transition: all 0.3s ease;
+        }
+        .comparison-item:hover {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .modal-backdrop {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.show {
+            opacity: 1;
+        }
+        .modal-content {
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal-backdrop.show .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white min-h-screen">
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-custom border-b border-gray-200 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                    <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">RouterSpec</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#" onclick="showPage('home')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">首页</a>
+                    <a href="#" onclick="showPage('routers')" class="text-sm font-medium text-emerald-600 dark:text-emerald-400 transition-colors">全部路由器</a>
+                    <a href="#" onclick="showPage('compare')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">对比</a>
+                    <a href="#" onclick="showPage('usage')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">使用说明</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Language Switcher -->
+                    <div class="relative">
+                        <button id="lang-btn" class="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                            </svg>
+                            <span>中文</span>
+                        </button>
+                    </div>
+
+                    <!-- Theme Switcher -->
+                    <button id="theme-btn" class="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
+                        <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Comparison Bar -->
+    <div id="comparison-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-800 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">已选择 (<span id="compare-count">0</span>/4)</span>
+                    <div id="compare-items" class="flex items-center gap-2">
+                        <!-- Comparison items will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="clearComparison()" class="px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors">清空</button>
+                    <button onclick="showPage('compare')" class="px-6 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors">开始对比</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="page-home" class="page active">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-emerald-950/20 overflow-hidden">
+            <div class="absolute inset-0 bg-grid-pattern opacity-5"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-full text-emerald-700 dark:text-emerald-300 text-sm font-medium mb-6 animate-slide-up">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+                        </svg>
+                        支持 103 款路由器，涵盖 15 个品牌
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 animate-slide-up stagger-1">
+                        专业路由器硬件参数
+                        <span class="gradient-text">查询与对比平台</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-10 animate-slide-up stagger-2">
+                        涵盖 CPU、内存、闪存、无线芯片、端口配置等详细参数，轻松找到最适合您的路由器
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up stagger-3">
+                        <button onclick="showPage('routers')" class="w-full sm:w-auto px-8 py-4 text-base font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-full transition-all hover:shadow-lg hover:shadow-emerald-500/30">
+                            浏览全部路由器
+                            <svg class="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </button>
+                        <button onclick="showPage('compare')" class="w-full sm:w-auto px-8 py-4 text-base font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700 border border-gray-200 dark:border-zinc-700 rounded-full transition-colors">
+                            开始对比
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-white dark:bg-zinc-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center animate-slide-up stagger-1">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">103</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">款路由器</div>
+                    </div>
+                    <div class="text-center animate-slide-up stagger-2">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">15</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">个品牌</div>
+                    </div>
+                    <div class="text-center animate-slide-up stagger-3">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">50+</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">项参数</div>
+                    </div>
+                    <div class="text-center animate-slide-up stagger-4">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">24/7</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">在线查询</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Routers -->
+        <section class="py-16 bg-gray-50 dark:bg-zinc-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">热门推荐</h2>
+                    <button onclick="showPage('routers')" class="text-sm font-medium text-emerald-600 hover:text-emerald-500 transition-colors">
+                        查看全部 →
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Router Card 1 -->
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover cursor-pointer" onclick="showRouterDetail('asus-rt-ax88u')">
+                        <div class="aspect-[4/3] bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                            </svg>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 px-2 py-1 rounded">ASUS</span>
+                                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded">WiFi 6</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">RT-AX88U</h3>
+                            <div class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                                <div class="flex justify-between">
+                                    <span>CPU:</span>
+                                    <span class="font-mono">Broadcom BCM49408</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>RAM:</span>
+                                    <span class="font-mono">1GB DDR3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Router Card 2 -->
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover cursor-pointer" onclick="showRouterDetail('tp-link-archer-ax6000')">
+                        <div class="aspect-[4/3] bg-gradient-to-br from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-orange-300 dark:text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                            </svg>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/30 px-2 py-1 rounded">TP-Link</span>
+                                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded">WiFi 6</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Archer AX6000</h3>
+                            <div class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                                <div class="flex justify-between">
+                                    <span>CPU:</span>
+                                    <span class="font-mono">Broadcom BCM49408</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>RAM:</span>
+                                    <span class="font-mono">1GB DDR3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Router Card 3 -->
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover cursor-pointer" onclick="showRouterDetail('netgear-r7000p')">
+                        <div class="aspect-[4/3] bg-gradient-to-br from-blue-50 to-cyan-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                            </svg>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 px-2 py-1 rounded">Netgear</span>
+                                <span class="text-xs font-medium text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/30 px-2 py-1 rounded">WiFi 5</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Nighthawk R7000P</h3>
+                            <div class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                                <div class="flex justify-between">
+                                    <span>CPU:</span>
+                                    <span class="font-mono">Broadcom BCM4709</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>RAM:</span>
+                                    <span class="font-mono">256MB DDR3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-16 bg-white dark:bg-zinc-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">为什么选择 RouterSpec？</h2>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">我们提供最全面的路由器参数数据，帮助您做出明智的购买决策</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center animate-slide-up stagger-1">
+                        <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">详细参数对比</h3>
+                        <p class="text-gray-600 dark:text-gray-400">支持同时对比最多 4 款路由器，50+ 项参数一目了然</p>
+                    </div>
+                    <div class="text-center animate-slide-up stagger-2">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">极速响应</h3>
+                        <p class="text-gray-600 dark:text-gray-400">优化的数据架构，毫秒级查询响应，无需等待</p>
+                    </div>
+                    <div class="text-center animate-slide-up stagger-3">
+                        <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">数据安全可靠</h3>
+                        <p class="text-gray-600 dark:text-gray-400">所有数据本地存储，保护您的隐私安全</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Routers List Page -->
+    <div id="page-routers" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+                <a href="#" onclick="showPage('home')" class="hover:text-emerald-600">首页</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-900 dark:text-white">全部路由器</span>
+            </nav>
+
+            <!-- Search and Filters -->
+            <div class="mb-6 space-y-4">
+                <!-- Search Input -->
+                <div class="relative">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="search-input" placeholder="搜索路由器品牌或型号..." class="w-full pl-12 pr-4 py-3 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap items-center gap-3 p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                    <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                        </svg>
+                        <span class="font-medium">筛选:</span>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="relative">
+                        <button id="brand-filter-btn" class="flex items-center gap-2 px-3 py-1.5 text-sm bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded-lg transition-colors">
+                            <span>品牌</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="brand-dropdown" class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl shadow-xl py-2 max-h-64 overflow-y-auto">
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">ASUS</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">TP-Link</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">Netgear</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">小米</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- WiFi Standard Filter -->
+                    <div class="relative">
+                        <button id="wifi-filter-btn" class="flex items-center gap-2 px-3 py-1.5 text-sm bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded-lg transition-colors">
+                            <span>WiFi 标准</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="wifi-dropdown" class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl shadow-xl py-2">
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">WiFi 7</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">WiFi 6</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-zinc-700 cursor-pointer">
+                                <input type="checkbox" class="rounded text-emerald-600" checked>
+                                <span class="text-sm">WiFi 5</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="ml-auto relative">
+                        <button id="sort-btn" class="flex items-center gap-2 px-3 py-1.5 text-sm bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded-lg transition-colors">
+                            <span class="text-gray-600 dark:text-gray-400">排序:</span>
+                            <span class="font-medium">品牌 A-Z</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="sort-dropdown" class="dropdown-menu absolute top-full right-0 mt-2 w-48 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl shadow-xl py-2">
+                            <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-zinc-700 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600">品牌 A-Z</button>
+                            <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-zinc-700">品牌 Z-A</button>
+                            <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-zinc-700">型号 A-Z</button>
+                            <button class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-zinc-700">型号 Z-A</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+                显示 <span class="font-medium text-gray-900 dark:text-white">1-12</span> 共 <span class="font-medium text-gray-900 dark:text-white">103</span> 个结果
+            </div>
+
+            <!-- Router Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                <!-- Router Card 1 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover">
+                    <div class="relative aspect-[4/3] bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                        <button onclick="toggleCompare('asus-rt-ax88u')" class="absolute top-3 right-3 w-8 h-8 bg-white/90 dark:bg-zinc-800/90 hover:bg-white dark:hover:bg-zinc-800 rounded-full flex items-center justify-center shadow-md transition-all hover:scale-110">
+                            <svg class="w-4 h-4 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 px-2 py-1 rounded">ASUS</span>
+                            <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded">WiFi 6</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1 cursor-pointer hover:text-emerald-600" onclick="showRouterDetail('asus-rt-ax88u')">RT-AX88U</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">$349.99</p>
+                        <div class="space-y-1 text-xs text-gray-600 dark:text-gray-400 font-mono">
+                            <div class="flex justify-between">
+                                <span>CPU</span>
+                                <span>BCM49408</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>RAM</span>
+                                <span>1GB</span>
+                            </div>
+                        </div>
+                        <button onclick="showQuickView('asus-rt-ax88u')" class="w-full mt-3 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg transition-colors">
+                            快速预览
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Router Card 2 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover">
+                    <div class="relative aspect-[4/3] bg-gradient-to-br from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-orange-300 dark:text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                        <button onclick="toggleCompare('tp-archer-ax6000')" class="absolute top-3 right-3 w-8 h-8 bg-white/90 dark:bg-zinc-800/90 hover:bg-white dark:hover:bg-zinc-800 rounded-full flex items-center justify-center shadow-md transition-all hover:scale-110">
+                            <svg class="w-4 h-4 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/30 px-2 py-1 rounded">TP-Link</span>
+                            <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded">WiFi 6</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1 cursor-pointer hover:text-emerald-600" onclick="showRouterDetail('tp-archer-ax6000')">Archer AX6000</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">$279.99</p>
+                        <div class="space-y-1 text-xs text-gray-600 dark:text-gray-400 font-mono">
+                            <div class="flex justify-between">
+                                <span>CPU</span>
+                                <span>BCM49408</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>RAM</span>
+                                <span>1GB</span>
+                            </div>
+                        </div>
+                        <button onclick="showQuickView('tp-archer-ax6000')" class="w-full mt-3 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg transition-colors">
+                            快速预览
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Router Card 3 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover">
+                    <div class="relative aspect-[4/3] bg-gradient-to-br from-blue-50 to-cyan-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                        <button onclick="toggleCompare('netgear-r7000p')" class="absolute top-3 right-3 w-8 h-8 bg-white/90 dark:bg-zinc-800/90 hover:bg-white dark:hover:bg-zinc-800 rounded-full flex items-center justify-center shadow-md transition-all hover:scale-110">
+                            <svg class="w-4 h-4 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 px-2 py-1 rounded">Netgear</span>
+                            <span class="text-xs font-medium text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/30 px-2 py-1 rounded">WiFi 5</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1 cursor-pointer hover:text-emerald-600" onclick="showRouterDetail('netgear-r7000p')">Nighthawk R7000P</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">$199.99</p>
+                        <div class="space-y-1 text-xs text-gray-600 dark:text-gray-400 font-mono">
+                            <div class="flex justify-between">
+                                <span>CPU</span>
+                                <span>BCM4709</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>RAM</span>
+                                <span>256MB</span>
+                            </div>
+                        </div>
+                        <button onclick="showQuickView('netgear-r7000p')" class="w-full mt-3 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg transition-colors">
+                            快速预览
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Router Card 4 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden card-hover">
+                    <div class="relative aspect-[4/3] bg-gradient-to-br from-orange-50 to-red-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-orange-300 dark:text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                        <button onclick="toggleCompare('xiaomi-ax3600')" class="absolute top-3 right-3 w-8 h-8 bg-white/90 dark:bg-zinc-800/90 hover:bg-white dark:hover:bg-zinc-800 rounded-full flex items-center justify-center shadow-md transition-all hover:scale-110">
+                            <svg class="w-4 h-4 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/30 px-2 py-1 rounded">小米</span>
+                            <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded">WiFi 6</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1 cursor-pointer hover:text-emerald-600" onclick="showRouterDetail('xiaomi-ax3600')">AX3600</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">$199.99</p>
+                        <div class="space-y-1 text-xs text-gray-600 dark:text-gray-400 font-mono">
+                            <div class="flex justify-between">
+                                <span>CPU</span>
+                                <span>IPQ8071A</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>RAM</span>
+                                <span>512MB</span>
+                            </div>
+                        </div>
+                        <button onclick="showQuickView('xiaomi-ax3600')" class="w-full mt-3 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg transition-colors">
+                            快速预览
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-center gap-2">
+                <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button class="w-10 h-10 rounded-lg bg-emerald-600 text-white font-medium">1</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 font-medium">2</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 font-medium">3</button>
+                <span class="px-2 text-gray-400">...</span>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 font-medium">9</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800">
+                    <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Router Detail Page -->
+    <div id="page-router-detail" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+                <a href="#" onclick="showPage('home')" class="hover:text-emerald-600">首页</a>
+                <span class="mx-2">/</span>
+                <a href="#" onclick="showPage('routers')" class="hover:text-emerald-600">全部路由器</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-900 dark:text-white" id="detail-brand">ASUS</span>
+            </nav>
+
+            <!-- Back Button -->
+            <a href="#" onclick="showPage('routers')" class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-emerald-600 mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                返回列表
+            </a>
+
+            <!-- Hero Section -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <!-- Image -->
+                <div class="aspect-[4/3] bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700 rounded-2xl border border-gray-200 dark:border-zinc-800 flex items-center justify-center">
+                    <svg class="w-32 h-32 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                    </svg>
+                </div>
+
+                <!-- Info -->
+                <div class="flex flex-col justify-center">
+                    <span class="inline-block mb-3 text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 px-3 py-1 rounded-full w-fit">ASUS</span>
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4" id="detail-model">RT-AX88U</h1>
+
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-4 py-2 text-sm font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full">WiFi 6</span>
+                        <span class="px-4 py-2 text-sm font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full">6000 Mbps</span>
+                        <span class="px-4 py-2 text-sm font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full">$349.99</span>
+                    </div>
+
+                    <!-- Quick Specs -->
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="w-20 text-sm text-gray-500 dark:text-gray-400">CPU</span>
+                            <span class="font-mono text-gray-900 dark:text-white">Broadcom BCM49408</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-20 text-sm text-gray-500 dark:text-gray-400">RAM</span>
+                            <span class="font-mono text-gray-900 dark:text-white">1GB DDR3</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-20 text-sm text-gray-500 dark:text-gray-400">Flash</span>
+                            <span class="font-mono text-gray-900 dark:text-white">256MB</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="addToComparison()" class="px-6 py-3 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-full transition-colors flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            添加到对比
+                        </button>
+                        <button class="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700 border border-gray-200 dark:border-zinc-700 rounded-full transition-colors flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                            </svg>
+                            分享
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specifications -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 pb-3 border-b border-gray-200 dark:border-zinc-800">详细规格</h2>
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden">
+                    <table class="w-full">
+                        <tbody class="divide-y divide-gray-200 dark:divide-zinc-800">
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">WiFi 标准</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">802.11ax (WiFi 6)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">无线速度</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">6000 Mbps</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">CPU</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">Broadcom BCM49408</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">RAM</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">1GB DDR3</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">Flash</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">256MB NAND</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">无线芯片</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">Broadcom BCM43684</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">端口</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">8x GbE, 1x 2.5GbE, 2x USB 3.0</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">天线</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">8x 外置天线</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">尺寸</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">300 x 185 x 60 mm</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400">重量</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-900 dark:text-white">1.2 kg</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 pb-3 border-b border-gray-200 dark:border-zinc-800">用户评价</h2>
+
+                <!-- Add Review -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 mb-6">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">撰写评价</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">评分</label>
+                            <div class="flex gap-1">
+                                <button class="text-2xl text-yellow-400 hover:scale-110 transition-transform">★</button>
+                                <button class="text-2xl text-yellow-400 hover:scale-110 transition-transform">★</button>
+                                <button class="text-2xl text-yellow-400 hover:scale-110 transition-transform">★</button>
+                                <button class="text-2xl text-yellow-400 hover:scale-110 transition-transform">★</button>
+                                <button class="text-2xl text-gray-300 dark:text-gray-600 hover:scale-110 transition-transform">★</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">昵称</label>
+                            <input type="text" placeholder="请输入昵称" class="w-full px-4 py-2 border border-gray-200 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">评价内容</label>
+                            <textarea rows="4" placeholder="请输入您的评价..." class="w-full px-4 py-2 border border-gray-200 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"></textarea>
+                        </div>
+                        <button class="px-6 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors">
+                            提交评价
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                <div class="space-y-4">
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold">J</div>
+                                <div>
+                                    <div class="font-medium text-gray-900 dark:text-white">John Doe</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">2024-01-15</div>
+                                </div>
+                            </div>
+                            <div class="text-yellow-400 text-sm">★★★★★</div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300">性能非常强大，覆盖范围广，设置了简单的设置界面。对于需要同时连接多个设备的家庭来说，这是个不错的选择。</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                                <div>
+                                    <div class="font-medium text-gray-900 dark:text-white">Sarah Chen</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">2024-01-10</div>
+                                </div>
+                            </div>
+                            <div class="text-yellow-400 text-sm">★★★★☆</div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300">稳定性不错，但价格有点贵。USB 传输速度还有提升空间。总体来说，还是很满意购买的。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Compare Page -->
+    <div id="page-compare" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+                <a href="#" onclick="showPage('home')" class="hover:text-emerald-600">首页</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-900 dark:text-white">产品对比</span>
+            </nav>
+
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+                <div class="flex items-center gap-4">
+                    <a href="#" onclick="showPage('routers')" class="w-10 h-10 rounded-full border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </a>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">产品对比</h1>
+                </div>
+                <button onclick="clearComparison()" class="px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg transition-colors">
+                    清空对比
+                </button>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="overflow-x-auto pb-6">
+                <table class="w-full min-w-[800px]">
+                    <thead>
+                        <tr>
+                            <th class="w-36 sm:w-48 bg-gray-100 dark:bg-zinc-900 p-4 text-left"></th>
+                            <!-- Comparison Headers -->
+                            <th class="min-w-[200px] p-4 align-top">
+                                <div class="relative space-y-3">
+                                    <button onclick="removeFromCompare('asus-rt-ax88u')" class="absolute -top-2 -right-2 w-6 h-6 bg-gray-200 dark:bg-zinc-700 hover:bg-red-500 hover:text-white rounded-full flex items-center justify-center transition-colors">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                    <div class="aspect-[4/3] bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700 rounded-xl flex items-center justify-center border border-gray-200 dark:border-zinc-800">
+                                        <svg class="w-12 h-12 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                                        </svg>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">ASUS</div>
+                                        <div class="font-bold text-gray-900 dark:text-white cursor-pointer hover:text-emerald-600" onclick="showRouterDetail('asus-rt-ax88u')">RT-AX88U</div>
+                                        <div class="text-sm text-emerald-600 dark:text-emerald-400">$349.99</div>
+                                    </div>
+                                </div>
+                            </th>
+                            <th class="min-w-[200px] p-4 align-top">
+                                <div class="relative space-y-3">
+                                    <button onclick="removeFromCompare('tp-archer-ax6000')" class="absolute -top-2 -right-2 w-6 h-6 bg-gray-200 dark:bg-zinc-700 hover:bg-red-500 hover:text-white rounded-full flex items-center justify-center transition-colors">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                    <div class="aspect-[4/3] bg-gradient-to-br from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700 rounded-xl flex items-center justify-center border border-gray-200 dark:border-zinc-800">
+                                        <svg class="w-12 h-12 text-orange-300 dark:text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                                        </svg>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">TP-Link</div>
+                                        <div class="font-bold text-gray-900 dark:text-white cursor-pointer hover:text-emerald-600" onclick="showRouterDetail('tp-archer-ax6000')">Archer AX6000</div>
+                                        <div class="text-sm text-emerald-600 dark:text-emerald-400">$279.99</div>
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-zinc-800 border-t border-gray-200 dark:border-zinc-800">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">WiFi 标准</th>
+                            <td class="p-4 font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">WiFi 6</td>
+                            <td class="p-4 font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">WiFi 6</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">无线速度</th>
+                            <td class="p-4 font-mono text-sm">6000 Mbps</td>
+                            <td class="p-4 font-mono text-sm">6000 Mbps</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">CPU</th>
+                            <td class="p-4 font-mono text-sm">BCM49408</td>
+                            <td class="p-4 font-mono text-sm">BCM49408</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">RAM</th>
+                            <td class="p-4 font-mono text-sm">1GB DDR3</td>
+                            <td class="p-4 font-mono text-sm">1GB DDR3</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">Flash</th>
+                            <td class="p-4 font-mono text-sm">256MB</td>
+                            <td class="p-4 font-mono text-sm">128MB</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">端口</th>
+                            <td class="p-4 font-mono text-sm">8x GbE, 1x 2.5GbE</td>
+                            <td class="p-4 font-mono text-sm">8x GbE</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">天线</th>
+                            <td class="p-4 font-mono text-sm">8x 外置</td>
+                            <td class="p-4 font-mono text-sm">8x 外置</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-zinc-900/50">
+                            <th class="bg-gray-50 dark:bg-zinc-900 p-4 text-sm font-medium text-gray-600 dark:text-gray-400">尺寸</th>
+                            <td class="p-4 font-mono text-sm">300 x 185 x 60 mm</td>
+                            <td class="p-4 font-mono text-sm">260 x 170 x 55 mm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center mt-12">
+                <p class="text-gray-600 dark:text-gray-400 mb-4">想了解更多路由器？</p>
+                <button onclick="showPage('routers')" class="px-8 py-3 text-base font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-full transition-colors">
+                    浏览更多路由器
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usage Page -->
+    <div id="page-usage" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">使用说明</h1>
+
+            <div class="space-y-8">
+                <!-- Section 1 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">搜索和筛选</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">使用搜索框快速找到特定品牌或型号的路由器。通过筛选下拉框按品牌、WiFi 标准等条件筛选结果。</p>
+                            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                <li>在搜索框中输入关键词即时搜索</li>
+                                <li>点击筛选按钮展开筛选选项</li>
+                                <li>使用排序功能调整显示顺序</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">产品对比</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">选择最多 4 款路由器进行详细对比，查看它们的规格参数差异。</p>
+                            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                <li>点击卡片上的添加按钮加入对比列表</li>
+                                <li>底部的对比栏显示已选产品</li>
+                                <li>点击"开始对比"进入对比页面</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">快速预览</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">无需进入详情页，即可快速查看路由器的核心参数。</p>
+                            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                <li>点击卡片上的"快速预览"按钮</li>
+                                <li>弹窗显示核心规格信息</li>
+                                <li>可从此处直接添加至对比列表</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">用户评价</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">在产品详情页查看和提交用户评价，帮助其他用户做出决策。</p>
+                            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                <li>选择 1-5 星评分</li>
+                                <li>输入昵称和评价内容</li>
+                                <li>提交后即可看到评价</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center mt-12">
+                <button onclick="showPage('routers')" class="px-8 py-3 text-base font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-full transition-colors">
+                    开始探索
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 hidden">
+        <div class="modal-content bg-white dark:bg-zinc-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">快速预览</h3>
+                    <button onclick="closeQuickView()" class="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700 rounded-xl flex items-center justify-center">
+                        <svg class="w-20 h-20 text-blue-300 dark:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-sm font-medium text-blue-600 dark:text-blue-400">ASUS</span>
+                            <span class="text-sm font-medium text-emerald-600 dark:text-emerald-400">WiFi 6</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">RT-AX88U</h4>
+                        <p class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">$349.99</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 dark:bg-zinc-800 rounded-lg p-3">
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">CPU</div>
+                            <div class="font-mono text-sm text-gray-900 dark:text-white">BCM49408</div>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-zinc-800 rounded-lg p-3">
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">RAM</div>
+                            <div class="font-mono text-sm text-gray-900 dark:text-white">1GB DDR3</div>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-zinc-800 rounded-lg p-3">
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Flash</div>
+                            <div class="font-mono text-sm text-gray-900 dark:text-white">256MB</div>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-zinc-800 rounded-lg p-3">
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">速度</div>
+                            <div class="font-mono text-sm text-gray-900 dark:text-white">6000 Mbps</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-4">
+                        <button onclick="closeQuickView(); showRouterDetail('asus-rt-ax88u')" class="flex-1 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded-lg transition-colors">
+                            查看详情
+                        </button>
+                        <button onclick="toggleCompare('asus-rt-ax88u'); closeQuickView();" class="flex-1 py-3 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors">
+                            加入对比
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold gradient-text">RouterSpec</span>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">专业的路由器硬件参数查询与对比平台</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-4">导航</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="showPage('home')" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">首页</a></li>
+                        <li><a href="#" onclick="showPage('routers')" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">全部路由器</a></li>
+                        <li><a href="#" onclick="showPage('compare')" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">产品对比</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-4">支持</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="showPage('usage')" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">使用说明</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">常见问题</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">联系我们</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-4">法律</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="showPage('disclaimer')" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">免责声明</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">隐私政策</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-emerald-600">使用条款</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-600 dark:text-gray-400">© 2024 RouterSpec. All rights reserved.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+                    <span>103 款路由器</span>
+                    <span>•</span>
+                    <span>15 个品牌</span>
+                    <span>•</span>
+                    <span>持续更新</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Disclaimer Page -->
+    <div id="page-disclaimer" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">免责声明</h1>
+
+            <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-8 space-y-6">
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">信息准确性</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        RouterSpec 致力于提供准确、最新的路由器硬件参数信息。然而，我们无法保证所有信息的完全准确性。产品规格可能会因地区、批次或软件版本而有所不同。建议用户在做出购买决定前，务必查阅制造商官方网站提供的最新信息。
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">价格信息</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        网站上显示的价格仅供参考，实际价格可能因促销活动、地区差异或销售商而有所不同。我们不对任何价格差异负责，也不保证价格的实时更新。
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">第三方链接</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        本网站可能包含指向第三方网站的链接。我们对这些网站的内容、准确性或隐私实践不承担责任。访问任何第三方网站的风险由用户自行承担。
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">用户评价</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        用户在网站上发布的评价和观点仅代表作者个人意见，不应被视为我们的推荐或背书。我们不对用户评价的真实性或准确性负责。
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">使用限制</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        本网站及其内容仅供一般信息目的。使用本网站即表示您同意我们对因使用本网站而产生的任何直接或间接损失不承担责任。
+                    </p>
+                </section>
+
+                <div class="pt-4 border-t border-gray-200 dark:border-zinc-800">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                        最后更新日期：2024年1月15日
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Comparison State
+        let comparisonList = [];
+
+        function toggleCompare(routerId) {
+            const index = comparisonList.indexOf(routerId);
+            if (index > -1) {
+                comparisonList.splice(index, 1);
+            } else if (comparisonList.length < 4) {
+                comparisonList.push(routerId);
+            } else {
+                alert('最多只能对比 4 款路由器');
+                return;
+            }
+            updateComparisonBar();
+        }
+
+        function removeFromCompare(routerId) {
+            const index = comparisonList.indexOf(routerId);
+            if (index > -1) {
+                comparisonList.splice(index, 1);
+                updateComparisonBar();
+            }
+        }
+
+        function clearComparison() {
+            comparisonList = [];
+            updateComparisonBar();
+        }
+
+        function updateComparisonBar() {
+            const bar = document.getElementById('comparison-bar');
+            const count = document.getElementById('compare-count');
+            const items = document.getElementById('compare-items');
+
+            if (comparisonList.length > 0) {
+                bar.classList.remove('hidden');
+                count.textContent = comparisonList.length;
+
+                const routerNames = {
+                    'asus-rt-ax88u': 'RT-AX88U',
+                    'tp-archer-ax6000': 'Archer AX6000',
+                    'netgear-r7000p': 'Nighthawk R7000P',
+                    'xiaomi-ax3600': 'AX3600'
+                };
+
+                items.innerHTML = comparisonList.map(id => `
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 dark:bg-zinc-800 rounded-lg text-sm">
+                        <span>${routerNames[id] || id}</span>
+                        <button onclick="removeFromCompare('${id}')" class="text-gray-500 hover:text-red-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        // Router Detail
+        function showRouterDetail(routerId) {
+            const routerNames = {
+                'asus-rt-ax88u': { brand: 'ASUS', model: 'RT-AX88U' },
+                'tp-archer-ax6000': { brand: 'TP-Link', model: 'Archer AX6000' },
+                'netgear-r7000p': { brand: 'Netgear', model: 'Nighthawk R7000P' },
+                'xiaomi-ax3600': { brand: '小米', model: 'AX3600' }
+            };
+
+            const router = routerNames[routerId] || { brand: 'Unknown', model: 'Unknown' };
+            document.getElementById('detail-brand').textContent = router.brand;
+            document.getElementById('detail-model').textContent = router.model;
+            showPage('router-detail');
+        }
+
+        function addToComparison() {
+            const currentModel = document.getElementById('detail-model').textContent;
+            const routerIds = {
+                'RT-AX88U': 'asus-rt-ax88u',
+                'Archer AX6000': 'tp-archer-ax6000',
+                'Nighthawk R7000P': 'netgear-r7000p',
+                'AX3600': 'xiaomi-ax3600'
+            };
+            const routerId = routerIds[currentModel];
+            if (routerId) {
+                toggleCompare(routerId);
+            }
+        }
+
+        // Quick View Modal
+        function showQuickView(routerId) {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('quick-view-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeQuickView();
+            }
+        });
+
+        // Dropdown toggles
+        document.getElementById('brand-filter-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('brand-dropdown').classList.toggle('show');
+            document.getElementById('wifi-dropdown').classList.remove('show');
+            document.getElementById('sort-dropdown').classList.remove('show');
+        });
+
+        document.getElementById('wifi-filter-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('wifi-dropdown').classList.toggle('show');
+            document.getElementById('brand-dropdown').classList.remove('show');
+            document.getElementById('sort-dropdown').classList.remove('show');
+        });
+
+        document.getElementById('sort-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('sort-dropdown').classList.toggle('show');
+            document.getElementById('brand-dropdown').classList.remove('show');
+            document.getElementById('wifi-dropdown').classList.remove('show');
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        });
+
+        // Theme toggle
+        document.getElementById('theme-btn').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

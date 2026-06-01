@@ -1,5 +1,5 @@
 // Filename: lib/router-images.ts
-// Version: v1.0.0
+// Version: v0.7.1
 
 export function getRouterImage(routerId: string, brand: string, model: string): string {
   // Map of router IDs to specific images

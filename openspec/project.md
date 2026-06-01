@@ -5,6 +5,152 @@
 **版本**: v0.7.1
 **描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
 
+## 系统架构
+
+### 技术架构
+```
+┌─────────────────────────────────────────────────────────┐
+│                        前端层                            │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │  React 组件层                                      │ │
+│  │  - 页面组件 (Home, RouterList, Detail, Compare)    │ │
+│  │  - UI 组件 (Header, Footer, RouterCard, etc.)      │ │
+│  │  - 模态框与提示组件                                 │ │
+│  └───────────────────────────────────────────────────┘ │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │  上下文管理层                                      │ │
+│  │  - ThemeContext (主题管理)                          │ │
+│  │  - TranslationContext (国际化)                     │ │
+│  │  - ComparisonContext (对比列表)                    │ │
+│  │  - ToastContext (消息提示)                         │ │
+│  └───────────────────────────────────────────────────┘ │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │  工具与数据层                                      │ │
+│  │  - 数据管理 (lib/data.ts)                          │ │
+│  │  - 工具函数 (lib/utils.ts)                         │ │
+│  │  - 存储抽象 (lib/storage.ts)                       │ │
+│  │  - 类型定义 (lib/types/router.ts)                  │ │
+│  └───────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│                   Next.js 框架层                         │
+│  - App Router 路由系统                                   │
+│  - 服务器端渲染 (SSR)                                    │
+│  - 静态资源优化                                          │
+│  - 元数据管理                                            │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│                       数据层                             │
+│  - 本地 JSON 数据 (public/data/routers.json)             │
+│  - LocalStorage 持久化                                   │
+└─────────────────────────────────────────────────────────┘
+```
+
+### 目录架构说明
+```
+/workspace/
+├── app/                          # Next.js App Router 页面
+│   ├── page.tsx                 # 首页入口
+│   ├── layout.tsx               # 全局布局，包含所有 Context Provider
+│   ├── not-found.tsx            # 404 错误页面
+│   ├── globals.css              # 全局样式与 Tailwind 配置
+│   ├── sitemap.ts               # SEO 站点地图
+│   ├── robots.ts                # SEO 爬虫规则
+│   ├── routers/                 # 路由器相关页面
+│   │   ├── page.tsx            # 列表页
+│   │   ├── [id]/page.tsx       # 详情页
+│   ├── compare/page.tsx         # 对比页面
+│   ├── usage/page.tsx           # 使用说明
+│   └── disclaimer/page.tsx      # 免责声明
+├── components/                  # 可复用组件
+│   ├── header.tsx               # 顶部导航栏
+│   ├── footer.tsx               # 底部页脚
+│   ├── router-card.tsx          # 路由器卡片
+│   ├── router-grid.tsx          # 路由器网格布局
+│   ├── search-filters.tsx       # 搜索筛选组件
+│   ├── spec-table.tsx           # 规格表组件
+│   ├── reviews.tsx              # 用户评价组件
+│   ├── comparison-bar.tsx       # 底部对比栏
+│   ├── quick-view-modal.tsx     # 快速预览模态框
+│   ├── toast.tsx                # Toast 消息组件
+│   ├── error-boundary.tsx       # 错误边界组件
+│   └── ... (其他 UI 组件)
+├── context/                     # React Context 状态管理
+│   ├── comparison-context.tsx   # 对比列表状态
+│   ├── translation-context.tsx  # 国际化状态
+│   ├── theme-context.tsx        # 主题切换状态
+│   └── toast-context.tsx        # 消息提示状态
+├── hooks/                       # 自定义 Hooks
+│   ├── use-click-outside.ts     # 点击外部检测
+│   ├── use-mobile.ts            # 移动端检测
+│   └── use-share.ts             # 分享功能
+├── lib/                         # 工具库与业务逻辑
+│   ├── data.ts                  # 路由器数据加载与访问
+│   ├── utils.ts                 # 通用工具函数
+│   ├── constants.ts             # 应用常量
+│   ├── storage.ts               # LocalStorage 抽象
+│   ├── translations.ts          # 翻译文本
+│   └── types/                   # TypeScript 类型定义
+│       └── router.ts            # 路由器数据模型
+├── public/                      # 静态资源
+│   ├── data/routers.json        # 路由器数据源
+│   ├── images/                  # 图片资源
+│   └── logo.svg                 # Logo
+└── openspec/                    # OpenSpec 规范文档
+    ├── project.md               # 项目约定（本文件）
+    ├── specs/                   # 功能规范
+    └── changes/                 # 变更提案
+```
+
+## 开发指南
+
+### 环境要求
+- Node.js >= 18.x
+- npm >= 9.x
+- 现代浏览器支持
+
+### 快速开始
+```bash
+# 安装依赖
+npm install
+
+# 开发模式
+npm run dev
+
+# 构建生产版本
+npm run build
+
+# 预览生产版本
+npm start
+
+# 运行测试
+npm test
+
+# 代码检查
+npm run lint
+```
+
+### 代码规范
+1. **组件命名**: 使用 PascalCase 命名 React 组件
+2. **文件命名**: 使用 kebab-case 命名文件
+3. **类型优先**: 所有组件和函数使用 TypeScript 类型定义
+4. **样式方案**: 使用 Tailwind CSS 进行样式开发
+5. **状态管理**: 全局状态使用 Context，局部状态使用 useState
+
+### 核心概念
+1. **国际化**: 所有用户可见文本使用 t() 函数从 translations 读取
+2. **主题切换**: 支持深色/浅色主题，存储在 localStorage
+3. **对比功能**: 支持最多 4 款路由器对比，状态持久化
+4. **错误处理**: 使用 ErrorBoundary 捕获渲染错误
+
+### 性能优化策略
+1. 使用 React.memo() 优化重渲染
+2. 使用 useMemo 缓存计算结果
+3. 搜索使用防抖处理
+4. 图片使用合适尺寸和格式
+
 ## 核心功能
 - 路由器列表浏览和搜索
 - 详细参数展示

@@ -17,13 +17,17 @@ export default function Home() {
 
   return (
     <div id="home-page" className="space-y-12 sm:space-y-16 pb-12 sm:pb-16">
-      <section id="hero-section" className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-white dark:border-zinc-800 dark:bg-zinc-900 px-4 py-16 text-center shadow-2xl sm:px-8 sm:py-20 lg:py-28 xl:py-36">
+      <section id="hero-section" className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-emerald-950/20 px-4 py-16 text-center shadow-2xl sm:px-8 sm:py-20 lg:py-28 xl:py-36">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 dark:opacity-20"></div>
         <div className="absolute -top-16 -left-16 sm:-top-24 sm:-left-24 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
         <div className="absolute -bottom-16 -right-16 sm:-bottom-24 sm:-right-24 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
 
         <div className="relative z-10 mx-auto max-w-3xl space-y-6 sm:space-y-8">
-          <h1 className="bg-gradient-to-b from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-400 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl md:text-5xl lg:text-7xl">
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-900/30 px-4 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+            <Zap className="h-4 w-4" />
+            支持 103 款路由器，涵盖 15 个品牌
+          </div>
+          <h1 className="bg-gradient-to-br from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl md:text-5xl lg:text-7xl">
             {t('hero.title')}
           </h1>
           <p className="mx-auto max-w-2xl text-sm text-zinc-600 dark:text-zinc-400 sm:text-base md:text-lg">
@@ -37,6 +41,7 @@ export default function Home() {
             >
               <Search className="h-4 w-4 sm:h-5 sm:w-5" />
               {t('hero.browse')}
+              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
             </Link>
             <Link
               href="/compare"
@@ -49,6 +54,13 @@ export default function Home() {
             <ShareButton />
           </div>
         </div>
+      </section>
+
+      <section id="stats-section" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard value="103" label="款路由器" />
+        <StatCard value="15" label="个品牌" />
+        <StatCard value="50+" label="项参数" />
+        <StatCard value="24/7" label="在线查询" />
       </section>
 
       <section id="features-section" className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -89,6 +101,17 @@ export default function Home() {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+function StatCard({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-xl sm:rounded-2xl border border-black/10 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-4 sm:p-6 text-center transition-all hover:border-emerald-500/50 dark:hover:border-emerald-500/50 hover:shadow-lg">
+      <div className="bg-gradient-to-br from-emerald-600 to-emerald-500 bg-clip-text text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent mb-2">
+        {value}
+      </div>
+      <div className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">{label}</div>
     </div>
   );
 }

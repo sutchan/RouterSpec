@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
 @layer base {
   * {
     -webkit-tap-highlight-color: transparent;
@@ -16,96 +21,191 @@
   }
 }
 
-@layer utilities {
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  
-  .safe-area-inset-bottom {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  
-  .safe-area-inset-top {
-    padding-top: env(safe-area-inset-top);
-  }
-  
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .mobile-shadow {
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  }
-  
-  .mobile-shadow-lg {
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  }
-  
-  .snap-x {
-    scroll-snap-type: x var(--tw-scroll-snap-strictness);
-  }
-  
-  .snap-center {
-    scroll-snap-align: center;
-  }
-  
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+@utility touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@utility safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility safe-area-inset-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility mobile-shadow {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+@utility mobile-shadow-lg {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+@utility snap-x {
+  scroll-snap-type: x var(--tw-scroll-snap-strictness);
+}
+
+@utility snap-center {
+  scroll-snap-align: center;
+}
+
+@utility mobile-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+@utility mobile-modal-content {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  background-color: white;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dark .mobile-modal-content {
+  background-color: rgb(24 24 27);
+}
+
+@utility mobile-fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: white;
+  overflow-y: auto;
+}
+
+.dark .mobile-fullscreen-modal {
+  background-color: rgb(24 24 27);
+}
+
+@utility mobile-card {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background-color: white;
+  padding: 1rem;
+}
+
+.dark .mobile-card {
+  border-color: rgb(255 255 255 / 0.1);
+  background-color: rgb(24 24 27);
+}
+
+@media (min-width: 640px) {
+  .mobile-card {
+    border-radius: 1rem;
+    padding: 1.5rem;
   }
 }
 
-@layer components {
-  .mobile-modal {
-    @apply fixed inset-0 z-50 bg-black/50 backdrop-blur-sm;
-  }
-  
-  .mobile-modal-content {
-    @apply fixed bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-2xl bg-white dark:bg-zinc-900 safe-area-inset-bottom;
-  }
-  
-  .mobile-fullscreen-modal {
-    @apply fixed inset-0 z-50 bg-white dark:bg-zinc-900 overflow-y-auto;
-  }
-  
-  .mobile-card {
-    @apply rounded-xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900 sm:rounded-2xl sm:p-6;
-  }
-  
-  .mobile-button {
-    @apply min-h-[44px] min-w-[44px] touch-target flex items-center justify-center rounded-lg transition-colors;
-  }
-  
-  .mobile-input {
-    @apply h-12 rounded-lg border border-zinc-200 bg-white px-4 text-base dark:border-zinc-700 dark:bg-zinc-900 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20;
-  }
-  
-  .mobile-list-item {
-    @apply flex min-h-[48px] items-center justify-between px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50;
-  }
-  
-  .mobile-dropdown {
-    @apply absolute top-full left-0 right-0 mt-2 rounded-xl border border-zinc-200 bg-white py-2 shadow-xl dark:border-zinc-700 dark:bg-zinc-900 max-h-[60vh] overflow-y-auto;
-  }
+@utility mobile-button {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+@utility mobile-input {
+  height: 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(212 212 216);
+  background-color: white;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.dark .mobile-input {
+  border-color: rgb(63 63 70);
+  background-color: rgb(24 24 27);
+  color: white;
+}
+
+.mobile-input:focus {
+  outline: none;
+  border-color: rgb(16 185 129);
+  box-shadow: 0 0 0 2px rgb(16 185 129 / 0.2);
+}
+
+@utility mobile-list-item {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.mobile-list-item:hover {
+  background-color: rgb(250 250 250);
+}
+
+.dark .mobile-list-item:hover {
+  background-color: rgb(39 39 42 / 0.5);
+}
+
+@utility mobile-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(212 212 216);
+  background-color: white;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.dark .mobile-dropdown {
+  border-color: rgb(63 63 70);
+  background-color: rgb(24 24 27);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (max-width: 640px) {

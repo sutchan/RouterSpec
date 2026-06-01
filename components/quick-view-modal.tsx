@@ -1,5 +1,5 @@
 // Filename: components/quick-view-modal.tsx
-// Version: v0.8.0
+// Version: v0.7.1
 
 'use client';
 
@@ -7,10 +7,8 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useTranslation } from '@/context/translation-context';
 import type { RouterSpec } from '@/lib/types/router';
-import { useTranslation } from '@/context/translation-context';
 import { X, Cpu, HardDrive, Wifi, Network } from 'lucide-react';
 import Link from 'next/link';
-import { X, Plus, Check, Eye } from 'lucide-react';
 import { useClickOutside } from '@/hooks/use-click-outside';
 import { getRouterImage } from '@/lib/router-images';
 
@@ -21,10 +19,21 @@ interface QuickViewModalProps {
 
 export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
   const { t } = useTranslation();
+  const modalRef = useRef<HTMLDivElement>(null);
+  useClickOutside(modalRef, onClose);
+
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleEsc);
+    return () => document.removeEventListener('keydown', handleEsc);
+  }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div
+        ref={modalRef}
         className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >

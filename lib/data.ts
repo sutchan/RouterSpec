@@ -3,43 +3,37 @@
 
 import type { RouterSpec } from './types/router';
 
+// For Next.js, we can import JSON directly without fs
+import routersData from '../public/data/routers.json';
+
+export const routers: RouterSpec[] = routersData as unknown as RouterSpec[];
+
 export type { RouterSpec } from './types/router';
 
-let cachedRouters: RouterSpec[] | null = null;
+export const brands: string[] = Array.from(new Set(routers.map(r => r.brand)));
+export const wifiStandards: string[] = Array.from(new Set(routers.map(r => r.wifi_standard)));
 
-export async function getRouters(): Promise<RouterSpec[]> {
-  if (cachedRouters) {
-    return cachedRouters;
-  }
-
-  try {
-    const response = await fetch('/data/routers.json');
-    if (!response.ok) {
-      throw new Error(`Failed to fetch routers data: ${response.status}`);
-    }
-    cachedRouters = await response.json() as RouterSpec[];
-    return cachedRouters;
-  } catch (error) {
-    console.error('Failed to load routers data:', error);
-    return [];
-  }
-}
-
-export function getRouterById(routers: RouterSpec[], id: string): RouterSpec | undefined {
-  return routers.find((router) => router.id === id);
+export function getRouterById(id: string): RouterSpec | undefined {
+  return routers.find(r => r.id === id);
 }
 
 export function filterRouters(
-  routers: RouterSpec[],
+  routersToFilter: RouterSpec[],
   filters: {
     searchQuery?: string;
     brand?: string | null;
     wifiStandard?: string | null;
   }
-];
-
-export const brands = Array.from(new Set(routers.map(r => r.brand)));
-export const wifiStandards = Array.from(new Set(routers.map(r => r.wifi_standard)));
+): RouterSpec[] {
+  return routersToFilter.filter(r => {
+    const matchesSearch = !filters.searchQuery || 
+      r.model.toLowerCase().includes(filters.searchQuery.toLowerCase()) ||
+      r.brand.toLowerCase().includes(filters.searchQuery.toLowerCase());
+    const matchesBrand = !filters.brand || r.brand === filters.brand;
+    const matchesStandard = !filters.wifiStandard || r.wifi_standard === filters.wifiStandard;
+    return matchesSearch && matchesBrand && matchesStandard;
+  });
+}
 
 export const shareTexts = [
   "发现了一个超棒的路由器硬件参数数据库！专业的路由器对比工具，助你选出最强路由。",

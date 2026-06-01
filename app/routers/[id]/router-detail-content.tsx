@@ -1,11 +1,10 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.8.0
+// Version: v0.7.1
 
 'use client';
 
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { getRouters, getRouterById } from '@/lib/data';
+import { routers } from '@/lib/data';
 import { SpecTable } from '@/components/spec-table';
 import { Reviews } from '@/components/reviews';
 import { ProductJsonLd } from '@/components/json-ld';

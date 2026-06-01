@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.8.0
+// Version: v0.7.1
 
 'use client';
 
@@ -13,27 +13,10 @@ import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
 export function CompareContent() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
+  
   const comparisonData = routers.filter((r) => selectedRouters.includes(r.id));
 
-  useEffect(() => {
-    async function loadRouters() {
-      try {
-        const data = await getRouters();
-        setRouters(data);
-      } catch (error) {
-        console.error('Failed to load routers:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadRouters();
-  }, []);
-
-  const comparisonRouters = selectedRouters
-    .map(id => routers.find(r => r.id === id))
-    .filter((r): r is RouterSpec => r !== undefined);
-
-  if (loading) {
+  if (comparisonData.length === 0) {
     return (
       <div id="compare-empty-state" className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center px-4">
         <div className="mb-4 sm:mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-4 sm:p-6">

@@ -1,11 +1,10 @@
 // Filename: components/pagination.tsx
-// Version: v0.8.0
+// Version: v0.7.1
 
 'use client';
 
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 interface PaginationProps {
   currentPage: number;

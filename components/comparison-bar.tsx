@@ -20,7 +20,7 @@ export function ComparisonBar() {
   const selectedData = routers.filter((r) => selectedRouters.includes(r.id));
 
   return (
-    <div id="comparison-bar" className="fixed bottom-0 left-0 right-0 z-40 w-full px-2 pb-2 sm:static sm:px-0 sm:pb-0">
+    <div id="comparison-bar" className="fixed bottom-0 left-0 right-0 z-50 w-full px-2 pb-2 sm:static sm:z-auto sm:px-0 sm:pb-0">
       {/* Mobile Collapsed View */}
       <div className="sm:hidden">
         <button

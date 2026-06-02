@@ -134,11 +134,50 @@
         .modal-backdrop.show .modal-content {
             transform: scale(1);
         }
+        .mobile-nav-item {
+            color: #6b7280;
+        }
+        .mobile-nav-item.active {
+            color: #059669;
+        }
+        .dark .mobile-nav-item {
+            color: #9ca3af;
+        }
+        .dark .mobile-nav-item.active {
+            color: #34d399;
+        }
+        .nav-link.active {
+            color: #059669;
+        }
+        .dark .nav-link.active {
+            color: #34d399;
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *:focus-visible {
+            outline: 2px solid #059669;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 4rem;
+            }
+            .page {
+                padding-bottom: 1rem;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white min-h-screen">
     <!-- Header Navigation -->
-    <header class="sticky top-0 z-50 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-custom border-b border-gray-200 dark:border-zinc-800">
+    <header id="site-header" class="sticky top-0 z-50 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-custom border-b border-gray-200 dark:border-zinc-800 transition-shadow duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
@@ -152,11 +191,11 @@
                 </div>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#" onclick="showPage('home')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">首页</a>
-                    <a href="#" onclick="showPage('routers')" class="text-sm font-medium text-emerald-600 dark:text-emerald-400 transition-colors">全部路由器</a>
-                    <a href="#" onclick="showPage('compare')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">对比</a>
-                    <a href="#" onclick="showPage('usage')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">使用说明</a>
+                <nav id="desktop-nav" class="hidden md:flex items-center gap-8">
+                    <a href="#" onclick="showPage('home')" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" data-page="home">首页</a>
+                    <a href="#" onclick="showPage('routers')" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" data-page="routers">全部路由器</a>
+                    <a href="#" onclick="showPage('compare')" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" data-page="compare">对比</a>
+                    <a href="#" onclick="showPage('usage')" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" data-page="usage">使用说明</a>
                 </nav>
 
                 <!-- Right Actions -->
@@ -196,7 +235,7 @@
     <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-3"></div>
 
     <!-- Comparison Bar -->
-    <div id="comparison-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-800 shadow-2xl">
+    <div id="comparison-bar" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-800 shadow-2xl md:bottom-0">
         <div class="max-w-7xl mx-auto px-4 py-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
@@ -213,11 +252,48 @@
         </div>
     </div>
 
-    <!-- Home Page -->
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 dark:bg-zinc-900/95 backdrop-blur-custom border-t border-gray-200 dark:border-zinc-800 safe-area-bottom">
+        <div class="flex items-center justify-around h-16 px-2">
+            <button onclick="showPage('home')" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors" data-page="home">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span class="text-xs font-medium">首页</span>
+            </button>
+            <button onclick="showPage('routers')" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors" data-page="routers">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span class="text-xs font-medium">路由器</span>
+            </button>
+            <button onclick="showPage('compare')" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors" data-page="compare">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span class="text-xs font-medium">对比</span>
+            </button>
+            <button onclick="showPage('usage')" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors" data-page="usage">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-xs font-medium">帮助</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-20 right-4 z-30 md:bottom-8 w-10 h-10 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-full shadow-lg flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-gray-50 dark:hover:bg-zinc-700" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
     <div id="page-home" class="page active">
         <!-- Hero Section -->
         <section class="relative bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-emerald-950/20 overflow-hidden">
             <div class="absolute inset-0 bg-grid-pattern opacity-5"></div>
+            <div class="absolute -top-16 -left-16 sm:-top-24 sm:-left-24 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
+            <div class="absolute -bottom-16 -right-16 sm:-bottom-24 sm:-right-24 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
                 <div class="text-center max-w-4xl mx-auto">
                     <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-full text-emerald-700 dark:text-emerald-300 text-sm font-medium mb-6 animate-slide-up">
@@ -249,24 +325,24 @@
         </section>
 
         <!-- Stats Section -->
-        <section class="py-16 bg-white dark:bg-zinc-900/50">
+        <section id="stats-section" class="py-12 sm:py-16 bg-white dark:bg-zinc-900/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    <div class="text-center animate-slide-up stagger-1">
-                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">103</div>
-                        <div class="text-sm text-gray-600 dark:text-gray-400">款路由器</div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="rounded-xl sm:rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-4 sm:p-6 text-center transition-all hover:border-emerald-500/50 dark:hover:border-emerald-500/50 hover:shadow-lg animate-slide-up stagger-1">
+                        <div class="text-3xl sm:text-4xl lg:text-5xl font-extrabold gradient-text mb-2">103</div>
+                        <div class="text-xs sm:text-sm text-gray-500 dark:text-zinc-400">款路由器</div>
                     </div>
-                    <div class="text-center animate-slide-up stagger-2">
-                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">15</div>
-                        <div class="text-sm text-gray-600 dark:text-gray-400">个品牌</div>
+                    <div class="rounded-xl sm:rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-4 sm:p-6 text-center transition-all hover:border-emerald-500/50 dark:hover:border-emerald-500/50 hover:shadow-lg animate-slide-up stagger-2">
+                        <div class="text-3xl sm:text-4xl lg:text-5xl font-extrabold gradient-text mb-2">15</div>
+                        <div class="text-xs sm:text-sm text-gray-500 dark:text-zinc-400">个品牌</div>
                     </div>
-                    <div class="text-center animate-slide-up stagger-3">
-                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">50+</div>
-                        <div class="text-sm text-gray-600 dark:text-gray-400">项参数</div>
+                    <div class="rounded-xl sm:rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-4 sm:p-6 text-center transition-all hover:border-emerald-500/50 dark:hover:border-emerald-500/50 hover:shadow-lg animate-slide-up stagger-3">
+                        <div class="text-3xl sm:text-4xl lg:text-5xl font-extrabold gradient-text mb-2">50+</div>
+                        <div class="text-xs sm:text-sm text-gray-500 dark:text-zinc-400">项参数</div>
                     </div>
-                    <div class="text-center animate-slide-up stagger-4">
-                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">24/7</div>
-                        <div class="text-sm text-gray-600 dark:text-gray-400">在线查询</div>
+                    <div class="rounded-xl sm:rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-4 sm:p-6 text-center transition-all hover:border-emerald-500/50 dark:hover:border-emerald-500/50 hover:shadow-lg animate-slide-up stagger-4">
+                        <div class="text-3xl sm:text-4xl lg:text-5xl font-extrabold gradient-text mb-2">24/7</div>
+                        <div class="text-xs sm:text-sm text-gray-500 dark:text-zinc-400">在线查询</div>
                     </div>
                 </div>
             </div>
@@ -1358,6 +1434,24 @@
                 targetPage.classList.add('active');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            
+            // Update desktop nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-page') === pageName) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Update mobile nav active state
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                if (item.getAttribute('data-page') === pageName) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
         }
 
         // Toast Notification System
@@ -1580,6 +1674,24 @@
         document.getElementById('theme-btn').addEventListener('click', function() {
             document.documentElement.classList.toggle('dark');
         });
+
+        // Header scroll shadow
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('site-header');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 0) {
+                header.style.boxShadow = '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)';
+            } else {
+                header.style.boxShadow = '';
+            }
+            
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        }, { passive: true });
 
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {

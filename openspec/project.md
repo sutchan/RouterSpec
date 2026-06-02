@@ -218,10 +218,6 @@ npm run lint
 │   ├── data.ts                   # 路由器数据
 │   ├── utils.ts                  # 工具函数 (cn)
 │   ├── translations.ts           # 翻译文件
-│   ├── i18n/                     # 国际化模块
-│   │   ├── index.ts              # 导出入口
-│   │   ├── en.ts                 # 英文翻译
-│   │   └── zh-CN.ts              # 中文翻译
 │   ├── types/                    # TypeScript 类型定义
 │   │   └── router.ts
 │   ├── constants.ts              # 应用常量
@@ -407,7 +403,7 @@ openspec/
 | constants | 应用常量管理 | 已实现 |
 
 ## 待处理变更
-- `add-favorite-feature`: 添加路由器收藏功能
+- （无待处理变更）
 
 ## 版本历史
 - **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款

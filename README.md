@@ -107,6 +107,7 @@ npm run start
 
 ```
 /workspace/
+├── prototype.html                # 高保真原型（桌面端+移动端）
 ├── app/                          # Next.js App Router 页面
 │   ├── page.tsx                  # 首页
 │   ├── layout.tsx                # 根布局

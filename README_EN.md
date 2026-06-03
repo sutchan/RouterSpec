@@ -107,6 +107,7 @@ npm run start
 
 ```
 /workspace/
+├── prototype.html                # High-fidelity prototype (desktop + mobile)
 ├── app/                          # Next.js App Router pages
 │   ├── page.tsx                  # Homepage
 │   ├── layout.tsx                # Root layout

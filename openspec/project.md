@@ -51,6 +51,7 @@
 ### 目录架构说明
 ```
 /workspace/
+├── prototype.html                # 高保真原型（8页面：首页/列表/详情/对比/说明/免责/404/错误）
 ├── app/                          # Next.js App Router 页面
 │   ├── page.tsx                 # 首页入口
 │   ├── layout.tsx               # 全局布局，包含所有 Context Provider
@@ -172,6 +173,7 @@ npm run lint
 ## 目录结构
 ```
 /workspace/
+├── prototype.html                # 高保真原型（8页面完整交互）
 ├── app/                          # Next.js App Router 页面
 │   ├── page.tsx                  # 首页
 │   ├── layout.tsx                # 根布局

@@ -250,7 +250,7 @@ npm run lint
 ├── package.json                  # 依赖配置
 ├── tsconfig.json                 # TypeScript 配置
 ├── next.config.ts                # Next.js 配置
-├── tailwind.config.ts            # Tailwind CSS 配置
+├── postcss.config.mjs            # PostCSS 配置
 └── eslint.config.mjs             # ESLint 配置
 ```
 

@@ -107,7 +107,6 @@ npm run start
 
 ```
 /workspace/
-├── prototype.html                # High-fidelity prototype (desktop + mobile)
 ├── app/                          # Next.js App Router pages
 │   ├── page.tsx                  # Homepage
 │   ├── layout.tsx                # Root layout
@@ -134,6 +133,11 @@ npm run start
 ├── context/                      # React Context
 │   ├── comparison-context.tsx     # Comparison state
 │   └── translation-context.tsx   # i18n state
+├── docs/                         # Project documentation
+│   ├── CODE_ORGANIZATION.md      # Code organization guide
+│   ├── RELEASE_PROCESS.md        # Release process
+│   ├── TESTING_GUIDE.md          # Testing guide
+│   └── changelog.md              # Changelog
 ├── hooks/                        # Custom hooks
 │   ├── use-click-outside.ts       # Click outside
 │   ├── use-mobile.ts              # Mobile detection
@@ -147,10 +151,14 @@ npm run start
 │   ├── storage.ts                 # LocalStorage abstraction
 │   └── types/                     # TypeScript types
 │       └── router.ts              # Router types
-├── openspec/                      # Documentation
-│   ├── project.md                 # Project spec
-│   └── AGENTS.md                  # AI agent notes
+├── openspec/                      # OpenSpec documentation
+│   ├── project.md                 # Project conventions
+│   ├── AGENTS.md                  # AI agent notes
+│   └── specs/                    # Feature specs
 └── public/                       # Static assets
+    ├── prototype.html            # High-fidelity prototype (desktop + mobile)
+    ├── data/routers.json         # Router data
+    └── images/                   # Image assets
 ```
 
 ---

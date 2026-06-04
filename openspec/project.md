@@ -51,7 +51,6 @@
 ### 目录架构说明
 ```
 /workspace/
-├── prototype.html                # 高保真原型（8页面：首页/列表/详情/对比/说明/免责/404/错误）
 ├── app/                          # Next.js App Router 页面
 │   ├── page.tsx                 # 首页入口
 │   ├── layout.tsx               # 全局布局，包含所有 Context Provider
@@ -83,6 +82,11 @@
 │   ├── translation-context.tsx  # 国际化状态
 │   ├── theme-context.tsx        # 主题切换状态
 │   └── toast-context.tsx        # 消息提示状态
+├── docs/                        # 项目文档
+│   ├── CODE_ORGANIZATION.md     # 代码组织说明
+│   ├── RELEASE_PROCESS.md       # 发布流程
+│   ├── TESTING_GUIDE.md         # 测试指南
+│   └── changelog.md             # 变更日志
 ├── hooks/                       # 自定义 Hooks
 │   ├── use-click-outside.ts     # 点击外部检测
 │   ├── use-mobile.ts            # 移动端检测
@@ -95,14 +99,15 @@
 │   ├── translations.ts          # 翻译文本
 │   └── types/                   # TypeScript 类型定义
 │       └── router.ts            # 路由器数据模型
-├── public/                      # 静态资源
-│   ├── data/routers.json        # 路由器数据源
-│   ├── images/                  # 图片资源
-│   └── logo.svg                 # Logo
-└── openspec/                    # OpenSpec 规范文档
-    ├── project.md               # 项目约定（本文件）
-    ├── specs/                   # 功能规范
-    └── changes/                 # 变更提案
+├── openspec/                    # OpenSpec 规范文档
+│   ├── project.md               # 项目约定（本文件）
+│   ├── specs/                   # 功能规范
+│   └── changes/                 # 变更提案
+└── public/                      # 静态资源
+    ├── prototype.html           # 高保真原型（8页面：首页/列表/详情/对比/说明/免责/404/错误）
+    ├── data/routers.json        # 路由器数据源
+    ├── images/                  # 图片资源
+    └── logo.svg                 # Logo
 ```
 
 ## 开发指南
@@ -173,7 +178,6 @@ npm run lint
 ## 目录结构
 ```
 /workspace/
-├── prototype.html                # 高保真原型（8页面完整交互）
 ├── app/                          # Next.js App Router 页面
 │   ├── page.tsx                  # 首页
 │   ├── layout.tsx                # 根布局
@@ -212,6 +216,11 @@ npm run lint
 │   ├── translation-context.tsx   # 国际化状态管理
 │   ├── theme-context.tsx         # 主题状态管理
 │   └── toast-context.tsx         # Toast 消息管理
+├── docs/                         # 项目文档
+│   ├── CODE_ORGANIZATION.md      # 代码组织说明
+│   ├── RELEASE_PROCESS.md        # 发布流程
+│   ├── TESTING_GUIDE.md          # 测试指南
+│   └── changelog.md              # 变更日志
 ├── hooks/                        # 自定义 Hooks
 │   ├── use-click-outside.ts      # 点击外部检测 Hook
 │   ├── use-mobile.ts             # 移动端检测 Hook
@@ -224,8 +233,8 @@ npm run lint
 │   │   └── router.ts
 │   ├── constants.ts              # 应用常量
 │   └── storage.ts                # LocalStorage 抽象
-├── openspec/                     # 项目文档
-│   ├── project.md                # 项目规范文档
+├── openspec/                     # 项目规范文档
+│   ├── project.md                # 项目约定
 │   ├── AGENTS.md                 # AI 助手说明
 │   ├── coverage-analysis.md      # 规范覆盖分析
 │   └── specs/                    # 功能规范
@@ -248,6 +257,9 @@ npm run lint
 │       ├── storage/
 │       └── constants/
 ├── public/                       # 静态资源
+│   ├── prototype.html            # 高保真原型（8页面完整交互）
+│   ├── data/routers.json         # 路由器数据
+│   ├── images/                   # 图片资源
 │   └── logo.svg                  # Logo
 ├── package.json                  # 依赖配置
 ├── tsconfig.json                 # TypeScript 配置

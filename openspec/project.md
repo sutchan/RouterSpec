@@ -420,7 +420,7 @@ openspec/
 - （无待处理变更）
 
 ## 版本历史
-- **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款
+- **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款，整理项目目录结构
 - **v0.7.0**: 代码组织优化、常量提取、类型定义增强、搜索防抖、计算缓存、全局错误边界、OpenSpec 规范完善
-- **v0.6.0**: 更新文档，明确支持 83 款路由器（15 个品牌）
+- **v0.6.0**: 更新文档，支持 103 款路由器（15 个品牌）
 - **v0.5.2**: 初始版本，基础功能实现

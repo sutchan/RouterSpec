@@ -121,6 +121,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       clearAll: 'Clear All',
       selected: 'Selected',
       maxFour: 'Maximum 4 routers',
+      wantMore: 'Want to compare more routers?',
+      browseMore: 'Browse More Routers',
     },
     usage: {
       title: 'Usage Guide',
@@ -322,6 +324,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       clearAll: '清空对比',
       selected: '已选',
       maxFour: '最多 4 款',
+      wantMore: '想了解更多路由器？',
+      browseMore: '浏览更多路由器',
     },
     usage: {
       title: '使用说明',

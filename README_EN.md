@@ -133,6 +133,11 @@ npm run start
 ├── context/                      # React Context
 │   ├── comparison-context.tsx     # Comparison state
 │   └── translation-context.tsx   # i18n state
+├── docs/                         # Project documentation
+│   ├── CODE_ORGANIZATION.md      # Code organization guide
+│   ├── RELEASE_PROCESS.md        # Release process
+│   ├── TESTING_GUIDE.md          # Testing guide
+│   └── changelog.md              # Changelog
 ├── hooks/                        # Custom hooks
 │   ├── use-click-outside.ts       # Click outside
 │   ├── use-mobile.ts              # Mobile detection
@@ -142,15 +147,18 @@ npm run start
 │   ├── utils.ts                   # Utility functions
 │   ├── translations.ts            # Translations
 │   ├── constants.ts               # Constants
-│   ├── types/                     # TypeScript types
-│   │   └── router.ts              # Router types
-│   └── i18n/                      # i18n modules
-│       ├── en.ts                  # English
-│       └── zh-CN.ts                # Chinese
-├── openspec/                      # Documentation
-│   ├── project.md                 # Project spec
-│   └── AGENTS.md                  # AI agent notes
+│   ├── translations.ts            # Translations
+│   ├── storage.ts                 # LocalStorage abstraction
+│   └── types/                     # TypeScript types
+│       └── router.ts              # Router types
+├── openspec/                      # OpenSpec documentation
+│   ├── project.md                 # Project conventions
+│   ├── AGENTS.md                  # AI agent notes
+│   └── specs/                    # Feature specs
 └── public/                       # Static assets
+    ├── prototype.html            # High-fidelity prototype (desktop + mobile)
+    ├── data/routers.json         # Router data
+    └── images/                   # Image assets
 ```
 
 ---

@@ -12,6 +12,7 @@ import { Pagination } from '@/components/pagination';
 import { QuickViewModal } from '@/components/quick-view-modal';
 import { useTranslation } from '@/context/translation-context';
 import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
+import Link from 'next/link';
 
 export function RoutersContent() {
   const { t } = useTranslation();
@@ -108,6 +109,14 @@ export function RoutersContent() {
 
   return (
     <div id="routers-list-page" className="space-y-6 sm:space-y-8">
+      <nav id="routers-breadcrumb" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+        <ol className="flex items-center gap-1.5 sm:gap-2">
+          <li><Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link></li>
+          <li aria-hidden="true">/</li>
+          <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('list.title')}</li>
+        </ol>
+      </nav>
+
       <SearchFilters
         searchInput={searchInput}
         onSearchChange={setSearchInput}

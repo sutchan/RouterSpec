@@ -133,6 +133,11 @@ npm run start
 ├── context/                      # React Context
 │   ├── comparison-context.tsx     # 对比列表状态管理
 │   └── translation-context.tsx    # 国际化状态管理
+├── docs/                         # 项目文档
+│   ├── CODE_ORGANIZATION.md      # 代码组织说明
+│   ├── RELEASE_PROCESS.md        # 发布流程
+│   ├── TESTING_GUIDE.md          # 测试指南
+│   └── changelog.md              # 变更日志
 ├── hooks/                        # 自定义 Hooks
 │   ├── use-click-outside.ts      # 点击外部检测
 │   ├── use-mobile.ts             # 移动端检测
@@ -142,15 +147,18 @@ npm run start
 │   ├── utils.ts                  # 工具函数
 │   ├── translations.ts           # 翻译文件
 │   ├── constants.ts              # 常量
-│   ├── types/                    # TypeScript 类型
-│   │   └── router.ts             # 路由器类型
-│   └── i18n/                     # 国际化模块
-│       ├── en.ts                 # 英文
-│       └── zh-CN.ts              # 中文
-├── openspec/                     # 项目文档
-│   ├── project.md                # 项目规范文档
-│   └── AGENTS.md                 # AI 助手说明
+│   ├── translations.ts           # 翻译文件
+│   ├── storage.ts                # LocalStorage 抽象
+│   └── types/                    # TypeScript 类型
+│       └── router.ts             # 路由器类型
+├── openspec/                     # 项目规范文档
+│   ├── project.md                # 项目约定
+│   ├── AGENTS.md                 # AI 助手说明
+│   └── specs/                    # 功能规范
 └── public/                       # 静态资源
+    ├── prototype.html            # 高保真原型（桌面端+移动端）
+    ├── data/routers.json         # 路由器数据
+    └── images/                   # 图片资源
 ```
 
 ---

@@ -5,7 +5,7 @@
 
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
-import { Github, FileText, Shield, ExternalLink } from 'lucide-react';
+import { Github, FileText, Shield, ExternalLink, Home, Search, BarChart2 } from 'lucide-react';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -13,8 +13,8 @@ export function Footer() {
   return (
     <footer id="site-footer" className="border-t border-black/10 bg-white dark:border-white/10 dark:bg-zinc-950 py-8 sm:py-12">
       <div id="footer-container" className="container mx-auto px-4">
-        <div id="footer-grid" className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div id="footer-brand" className="lg:col-span-2">
+        <div id="footer-grid" className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div id="footer-brand" className="col-span-2 md:col-span-1">
             <h3 id="footer-logo" className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-zinc-900 dark:text-white">RouterSpec</h3>
             <p id="footer-description" className="text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm mb-4 max-w-md">
               {t('footer.description')}
@@ -33,25 +33,33 @@ export function Footer() {
             </div>
           </div>
 
-          <div id="footer-links-1">
-            <h4 id="footer-links-1-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-200">{t('footer.quickLinks')}</h4>
-            <ul id="footer-links-1-list" className="space-y-2">
+          <div id="footer-links-nav">
+            <h4 id="footer-links-nav-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-200">{t('footer.quickLinks')}</h4>
+            <ul id="footer-links-nav-list" className="space-y-2">
               <li>
-                <Link href="/routers" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors text-xs sm:text-sm">
+                <Link href="/" className="flex items-center gap-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors text-xs sm:text-sm">
+                  <Home className="h-3 w-3" />
+                  {t('nav.home')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/routers" className="flex items-center gap-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors text-xs sm:text-sm">
+                  <Search className="h-3 w-3" />
                   {t('footer.allRouters')}
                 </Link>
               </li>
               <li>
-                <Link href="/compare" className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors text-xs sm:text-sm">
+                <Link href="/compare" className="flex items-center gap-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors text-xs sm:text-sm">
+                  <BarChart2 className="h-3 w-3" />
                   {t('footer.compareTool')}
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div id="footer-links-2">
-            <h4 id="footer-links-2-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-200">{t('footer.about')}</h4>
-            <ul id="footer-links-2-list" className="space-y-2">
+          <div id="footer-links-support">
+            <h4 id="footer-links-support-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-200">{t('footer.about')}</h4>
+            <ul id="footer-links-support-list" className="space-y-2">
               <li>
                 <Link href="/usage" className="flex items-center gap-1.5 sm:gap-2 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors text-xs sm:text-sm">
                   <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -64,6 +72,15 @@ export function Footer() {
                   <span>{t('nav.disclaimer')}</span>
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div id="footer-links-stats">
+            <h4 id="footer-links-stats-heading" className="font-medium mb-3 sm:mb-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-200">RouterSpec</h4>
+            <ul id="footer-links-stats-list" className="space-y-2 text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm">
+              <li>103 款路由器</li>
+              <li>15 个品牌</li>
+              <li>持续更新</li>
             </ul>
           </div>
         </div>

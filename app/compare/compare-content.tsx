@@ -19,6 +19,13 @@ export function CompareContent() {
   if (comparisonData.length === 0) {
     return (
       <div id="compare-empty-state" className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center px-4">
+        <nav id="compare-breadcrumb" aria-label="Breadcrumb" className="mb-8 self-start">
+          <ol className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+            <li><Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link></li>
+            <li aria-hidden="true">/</li>
+            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('compare.title')}</li>
+          </ol>
+        </nav>
         <div className="mb-4 sm:mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-4 sm:p-6">
           <AlertCircle className="h-10 w-10 sm:h-12 sm:w-12 text-zinc-400 dark:text-zinc-500" />
         </div>
@@ -36,6 +43,14 @@ export function CompareContent() {
 
   return (
     <div id="compare-page" className="space-y-6 sm:space-y-8">
+      <nav id="compare-breadcrumb" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+        <ol className="flex items-center gap-1.5 sm:gap-2">
+          <li><Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link></li>
+          <li aria-hidden="true">/</li>
+          <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('compare.title')}</li>
+        </ol>
+      </nav>
+
       <div id="compare-header" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3 sm:gap-4">
           <Link
@@ -125,6 +140,16 @@ export function CompareContent() {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div id="compare-cta" className="text-center pt-4 sm:pt-6">
+        <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">{t('compare.wantMore')}</p>
+        <Link
+          href="/routers"
+          className="inline-flex rounded-full bg-emerald-600 px-6 py-2.5 sm:px-8 sm:py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-emerald-500"
+        >
+          {t('compare.browseMore')}
+        </Link>
       </div>
     </div>
   );

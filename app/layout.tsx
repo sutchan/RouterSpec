@@ -11,6 +11,7 @@ import { ToastProvider } from '@/context/toast-context';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ComparisonBar } from '@/components/comparison-bar';
+import { MobileNav } from '@/components/mobile-nav';
 import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 
@@ -102,7 +103,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-emerald-500/30 selection:text-emerald-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-emerald-200 flex flex-col">
+      <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-emerald-500/30 selection:text-emerald-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-emerald-200 flex flex-col pb-16 md:pb-0">
         <WebsiteJsonLd />
         <OrganizationJsonLd />
         <ThemeProvider>
@@ -112,6 +113,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <Header />
                 <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">{children}</main>
                 <ComparisonBar />
+                <MobileNav />
                 <Footer />
                 <ToastContainer />
               </ComparisonProvider>

@@ -5,7 +5,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart2, Search, Menu, X } from 'lucide-react';
+import { BarChart2, Search, Menu, X, Home, HelpCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -73,6 +73,14 @@ export function Header() {
             aria-label="Main navigation"
           >
             <Link
+              href="/"
+              className={`text-sm font-medium transition-colors hover:text-emerald-600 ${
+                pathname === '/' ? 'text-emerald-600' : 'text-zinc-600 dark:text-zinc-400'
+              }`}
+            >
+              {t('nav.home')}
+            </Link>
+            <Link
               href="/routers"
               className={`text-sm font-medium transition-colors hover:text-emerald-600 ${
                 pathname === '/routers' ? 'text-emerald-600' : 'text-zinc-600 dark:text-zinc-400'
@@ -87,6 +95,14 @@ export function Header() {
               }`}
             >
               {t('nav.compare')}
+            </Link>
+            <Link
+              href="/usage"
+              className={`text-sm font-medium transition-colors hover:text-emerald-600 ${
+                pathname === '/usage' ? 'text-emerald-600' : 'text-zinc-600 dark:text-zinc-400'
+              }`}
+            >
+              {t('nav.usage')}
             </Link>
           </nav>
 
@@ -157,6 +173,19 @@ export function Header() {
         <div className="container mx-auto px-4 py-6 space-y-2">
           {/* Mobile Navigation Links */}
           <Link
+            href="/"
+            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
+              pathname === '/'
+                ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400'
+                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
+            }`}
+            onClick={closeMobileMenu}
+          >
+            <Home className="h-5 w-5" />
+            {t('nav.home')}
+          </Link>
+
+          <Link
             href="/routers"
             className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
               pathname === '/routers'
@@ -180,6 +209,19 @@ export function Header() {
           >
             <BarChart2 className="h-5 w-5" />
             {t('nav.compare')}
+          </Link>
+
+          <Link
+            href="/usage"
+            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
+              pathname === '/usage'
+                ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400'
+                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
+            }`}
+            onClick={closeMobileMenu}
+          >
+            <HelpCircle className="h-5 w-5" />
+            {t('nav.usage')}
           </Link>
 
           {/* Divider */}

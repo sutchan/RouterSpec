@@ -42,6 +42,26 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         {t('list.page')} <span id="current-page" className="font-medium text-zinc-900 dark:text-white">{currentPage}</span> {t('list.of')} <span id="total-pages" className="font-medium text-zinc-900 dark:text-white">{totalPages}</span> {t('list.totalPages')}
       </span>
 
+      <div className="flex items-center gap-1 mx-1">
+        {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+          const page = i + 1;
+          const isActive = page === currentPage;
+          return (
+            <button
+              key={page}
+              onClick={() => onPageChange(page)}
+              className={`h-1.5 rounded-full transition-all ${
+                isActive
+                  ? 'w-4 bg-emerald-500'
+                  : 'w-1.5 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400'
+              }`}
+              aria-label={`Go to page ${page}`}
+              aria-current={isActive ? 'page' : undefined}
+            />
+          );
+        })}
+      </div>
+
       <button
         id="next-page-btn"
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}

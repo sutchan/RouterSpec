@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
@@ -108,14 +108,25 @@ export function RoutersContent() {
   const hasActiveFilters = Boolean(selectedBrand || selectedStandard || searchQuery);
 
   return (
-    <div id="routers-list-page" className="space-y-6 sm:space-y-8">
-      <nav id="routers-breadcrumb" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-        <ol className="flex items-center gap-1.5 sm:gap-2">
-          <li><Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link></li>
-          <li aria-hidden="true">/</li>
-          <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('list.title')}</li>
+    <div id="routers-list-page" className="page-slide-up-fade">
+      {/* Breadcrumb */}
+      <nav id="routers-breadcrumb" aria-label="Breadcrumb" className="mb-6 flex items-center text-sm text-zinc-500 sm:mb-8">
+        <ol className="flex items-center gap-2">
+          <li><Link href="/" className="transition-colors hover:text-zinc-900 dark:hover:text-white">{t('nav.home')}</Link></li>
+          <li aria-hidden="true" className="text-zinc-400">/</li>
+          <li className="font-medium text-zinc-700 dark:text-zinc-300" aria-current="page">{t('list.title')}</li>
         </ol>
       </nav>
+
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
+          {t('list.title')}
+        </h1>
+        <p className="text-sm text-zinc-500">
+          共 {sortedRouters.length} 款路由器，按品牌或 WiFi 标准筛选
+        </p>
+      </div>
 
       <SearchFilters
         searchInput={searchInput}
@@ -132,6 +143,10 @@ export function RoutersContent() {
         onClearFilters={clearFilters}
         hasActiveFilters={hasActiveFilters}
       />
+
+      <div className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 sm:mt-8">
+        <p>显示 {(currentPage - 1) * ROUTER_LIST_PAGE_SIZE + 1} - {Math.min(currentPage * ROUTER_LIST_PAGE_SIZE, sortedRouters.length)} 共 {sortedRouters.length} 个结果</p>
+      </div>
 
       <RouterGrid
         routers={paginatedRouters}

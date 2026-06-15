@@ -2,8 +2,45 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.7.1
+**版本**: v0.8.0
 **描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
+
+## 设计风格（Apple 风格）
+
+### 核心原则
+- **极简主义**：减少视觉噪音，大图展示、充足留白、清晰视觉层次
+- **磨砂玻璃效果**：导航栏、对比栏、弹窗等使用 `backdrop-blur-xl` 实现 Apple 风格磨砂玻璃质感
+- **品牌色系**：使用 `brand-50` ~ `brand-900`（基于 #059669）作为主色调，配合 `gradient-text` 渐变文字
+- **大字号排版**：Hero 区域使用 `text-4xl` ~ `text-7xl` 大字号标题，配合 `tracking-tight` 紧凑字间距
+- **充足留白**：Hero 区域上下内边距 `py-20` ~ `py-36`，Section 间距 `py-16` ~ `py-20`
+- **渐进式动画**：使用 `slideUp`、`fadeIn`、`scaleIn` 三种基础动画，配合 `stagger-1` ~ `stagger-6` 延迟类实现渐进式入场
+- **圆角卡片**：统一使用 `rounded-2xl`（小屏幕）/ `rounded-xl`（数据卡片），营造柔和视觉感受
+- **渐变圆形装饰**：404 页面、空状态页面使用 `blur-2xl` 渐变圆形作为背景装饰
+- **点阵水印**：页面背景使用 CSS `radial-gradient` 实现点阵图案，提升质感
+- **圆角按钮**：CTA 按钮统一使用 `rounded-full` 全圆角设计
+
+### 动画规范
+```css
+/* 三种基础动画 */
+--animate-slide-up: slideUp 0.5s ease-out forwards;
+--animate-fade-in: fadeIn 0.3s ease-out forwards;
+--animate-scale-in: scaleIn 0.2s ease-out forwards;
+
+/* Stagger 延迟 */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+```
+
+### 组件设计模式
+- **Header**：磨砂玻璃（`backdrop-blur-xl bg-white/80`），渐变 Logo 图标（`rounded-lg bg-gradient-to-br from-brand-500 to-brand-600`），Nav 激活状态使用 `nav-link::after` 底部线条动画
+- **Card**：悬停效果 `card-hover`（`translateY(-2px) + shadow`），`rounded-2xl` 圆角，品牌色渐变图片背景
+- **Button**：主 CTA 使用 `rounded-full bg-brand-600`，次要按钮使用 `rounded-full border` 边框样式
+- **Nav Link**：`nav-link` 类实现底部激活线条从 0% 到 100% 宽度动画
+- **Footer**：品牌渐变 Logo、更粗标题、四列布局、底部分割线
 
 ## 系统架构
 
@@ -52,10 +89,10 @@
 ```
 /workspace/
 ├── app/                          # Next.js App Router 页面
-│   ├── page.tsx                 # 首页入口
+│   ├── page.tsx                 # 首页入口 (Apple 风格 Hero)
 │   ├── layout.tsx               # 全局布局，包含所有 Context Provider
-│   ├── not-found.tsx            # 404 错误页面
-│   ├── globals.css              # 全局样式与 Tailwind 配置
+│   ├── not-found.tsx            # 404 错误页面 (渐变圆形设计)
+│   ├── globals.css              # 全局样式与 Tailwind 配置 (Apple 风格)
 │   ├── sitemap.ts               # SEO 站点地图
 │   ├── robots.ts                # SEO 爬虫规则
 │   ├── routers/                 # 路由器相关页面
@@ -65,14 +102,14 @@
 │   ├── usage/page.tsx           # 使用说明
 │   └── disclaimer/page.tsx      # 免责声明
 ├── components/                  # 可复用组件
-│   ├── header.tsx               # 顶部导航栏
-│   ├── footer.tsx               # 底部页脚
-│   ├── router-card.tsx          # 路由器卡片
+│   ├── header.tsx               # 顶部导航栏 (磨砂玻璃)
+│   ├── footer.tsx               # 底部页脚 (品牌 Logo)
+│   ├── router-card.tsx          # 路由器卡片 (品牌色)
 │   ├── router-grid.tsx          # 路由器网格布局
 │   ├── search-filters.tsx       # 搜索筛选组件
 │   ├── spec-table.tsx           # 规格表组件
 │   ├── reviews.tsx              # 用户评价组件
-│   ├── comparison-bar.tsx       # 底部对比栏
+│   ├── comparison-bar.tsx       # 底部对比栏 (磨砂玻璃)
 │   ├── quick-view-modal.tsx     # 快速预览模态框
 │   ├── toast.tsx                # Toast 消息组件
 │   ├── error-boundary.tsx       # 错误边界组件
@@ -104,7 +141,6 @@
 │   ├── specs/                   # 功能规范
 │   └── changes/                 # 变更提案
 └── public/                      # 静态资源
-    ├── prototype.html           # 高保真原型（8页面：首页/列表/详情/对比/说明/免责/404/错误）
     ├── data/routers.json        # 路由器数据源
     ├── images/                  # 图片资源
     └── logo.svg                 # Logo
@@ -142,7 +178,7 @@ npm run lint
 1. **组件命名**: 使用 PascalCase 命名 React 组件
 2. **文件命名**: 使用 kebab-case 命名文件
 3. **类型优先**: 所有组件和函数使用 TypeScript 类型定义
-4. **样式方案**: 使用 Tailwind CSS 进行样式开发
+4. **样式方案**: 使用 Tailwind CSS 进行样式开发，遵循 Apple 风格设计原则
 5. **状态管理**: 全局状态使用 Context，局部状态使用 useState
 
 ### 核心概念
@@ -179,10 +215,10 @@ npm run lint
 ```
 /workspace/
 ├── app/                          # Next.js App Router 页面
-│   ├── page.tsx                  # 首页
+│   ├── page.tsx                  # 首页 (Apple 风格 Hero)
 │   ├── layout.tsx                # 根布局
-│   ├── not-found.tsx             # 404 页面
-│   ├── globals.css               # 全局样式
+│   ├── not-found.tsx             # 404 页面 (渐变圆形)
+│   ├── globals.css               # 全局样式 (Apple 风格动画)
 │   ├── sitemap.ts                # Sitemap 生成
 │   ├── robots.ts                 # Robots.txt
 │   ├── routers/                  # 路由器相关页面
@@ -196,15 +232,15 @@ npm run lint
 │       ├── page.tsx
 │       └── disclaimer-content.tsx
 ├── components/                   # React 组件
-│   ├── header.tsx                # 顶部导航栏
-│   ├── footer.tsx                # 底部页脚
-│   ├── router-card.tsx           # 路由器卡片
+│   ├── header.tsx                # 顶部导航栏 (磨砂玻璃)
+│   ├── footer.tsx                # 底部页脚 (品牌 Logo)
+│   ├── router-card.tsx           # 路由器卡片 (品牌色)
 │   ├── filter-dropdown.tsx        # 筛选下拉框
 │   ├── sort-dropdown.tsx         # 排序下拉框
 │   ├── quick-view-modal.tsx       # 快速预览模态框
 │   ├── spec-table.tsx            # 规格展示表格
 │   ├── reviews.tsx               # 用户评价组件
-│   ├── comparison-bar.tsx        # 底部对比栏
+│   ├── comparison-bar.tsx        # 底部对比栏 (磨砂玻璃)
 │   ├── share-button.tsx          # 分享按钮
 │   ├── language-switcher.tsx     # 语言切换
 │   ├── theme-switcher.tsx        # 主题切换
@@ -257,7 +293,6 @@ npm run lint
 │       ├── storage/
 │       └── constants/
 ├── public/                       # 静态资源
-│   ├── prototype.html            # 高保真原型（8页面完整交互）
 │   ├── data/routers.json         # 路由器数据
 │   ├── images/                   # 图片资源
 │   └── logo.svg                  # Logo
@@ -305,12 +340,32 @@ npm run lint
 - 数据存储：LocalStorage (key: `reviews_{routerId}`)
 - 支持加载历史评价和提交新评价
 
-## 设计风格
-- 采用 "Technical Dashboard / Data Grid" 风格，强调数据的清晰展示与对比
-- 使用 Slate/Zinc 色系，配合 Monospace 字体展示技术参数
-- 支持响应式设计，适配桌面端和移动端
-- 强调色：Emerald (用于交互元素和高亮)
-- 背景：Zinc-950 (深色主题)
+## 设计风格（Apple 风格设计系统）
+
+### 色彩系统
+- **品牌主色**: `brand-500` (#10b981) 用于 CTA、激活状态
+- **品牌渐变**: `from-brand-500 to-brand-600` 用于 Logo、标题装饰
+- **渐变文字**: `gradient-text` 工具类（135deg 渐变）
+- **背景层次**: `bg-zinc-50` (浅层)、`bg-white` (卡片)、`bg-brand-50` (品牌区域)
+- **深色模式**: `bg-zinc-950` (背景)、`bg-zinc-900` (卡片)、`bg-brand-900/30` (品牌区域)
+
+### 动画系统
+- **slideUp**: 从下往上滑入 + 淡入（Hero、主要内容）
+- **fadeIn**: 仅淡入（次要内容）
+- **scaleIn**: 缩放 + 淡入（弹窗、模态框）
+- **stagger 延迟**: 0.05s 递增延迟，最多 6 级
+
+### 磨砂玻璃效果
+- **轻量**: `bg-white/80 backdrop-blur-xl` (导航栏初始)
+- **标准**: `bg-white/95 backdrop-blur-xl` (导航栏滚动、弹窗)
+- **强力**: `bg-white/95 backdrop-blur-xl shadow-2xl` (底部对比栏)
+
+### 组件规范
+- **Header**: 磨砂玻璃、渐变 Logo 图标、Nav 激活底部线条动画、移动端汉堡菜单
+- **Hero**: 全宽背景、点阵水印、渐变装饰环、大标题、充足留白
+- **Card**: 品牌色图片背景、`rounded-2xl`、悬停效果、CTA 按钮
+- **Button**: `rounded-full`、主 CTA `bg-brand-600`、次要 `border` 边框
+- **Footer**: 品牌渐变 Logo、四列布局、底部版本标识
 
 ## 已实施优化
 
@@ -327,6 +382,16 @@ npm run lint
 1. **类型导入优化**: 组件从 `@/lib/types/router` 导入类型
 2. **LocalStorage 键统一**: 通过常量管理所有存储键
 3. **翻译系统简化**: 支持点号路径的嵌套翻译查找
+
+### Apple 风格设计系统（v0.8.0 新增）
+1. **全局动画**: 定义 slideUp、fadeIn、scaleIn 三种基础动画，配合 6 级 stagger 延迟
+2. **品牌色系统**: 新增 brand-50 ~ brand-900 CSS 变量
+3. **磨砂玻璃组件**: Header、底部对比栏使用 backdrop-blur-xl 效果
+4. **卡片悬停系统**: card-hover、stat-card 工具类统一悬停效果
+5. **Nav 激活动画**: nav-link::after 底部线条从 0% 到 100% 宽度动画
+6. **Toast/Modal 动画**: toast-enter、toast-exit、modal-content 缩放动画
+7. **Stagger 动画**: stagger-1 ~ stagger-6 延迟类
+8. **品牌色 Logo**: Header 和 Footer 使用 SVG 图标 + gradient-to-br 渐变背景
 
 ## 改进优化建议
 
@@ -400,18 +465,18 @@ openspec/
 | router-list | 路由器列表展示、筛选、排序 | 已实现 |
 | router-detail | 路由器详情展示、用户评价 | 已实现 |
 | comparison | 路由器对比功能 | 已实现 |
-| home-page | 首页展示、热门推荐 | 已实现 |
+| home-page | 首页展示、热门推荐 (Apple 风格) | 已实现 |
 | reviews | 用户评价系统 | 已实现 |
 | i18n | 多语言支持 | 已实现 |
-| navigation | 导航栏、对比栏 | 已实现 |
-| footer | 页脚展示、统计数据 | 已实现 |
+| navigation | 导航栏、对比栏 (Apple 磨砂玻璃) | 已实现 |
+| footer | 页脚展示、统计数据 (Apple 风格) | 已实现 |
 | search | 下拉框搜索功能 | 已实现 |
 | theme | 深色/浅色主题切换 | 已实现 |
 | toast | Toast 消息提示 | 已实现 |
 | error-boundary | 错误边界处理 | 已实现 |
 | usage-page | 使用说明页面 | 已实现 |
 | disclaimer-page | 免责声明页面 | 已实现 |
-| not-found | 404 页面 | 已实现 |
+| not-found | 404 页面 (渐变圆形设计) | 已实现 |
 | seo | SEO 优化、Sitemap、Schema.org | 已实现 |
 | storage | LocalStorage 抽象层 | 已实现 |
 | constants | 应用常量管理 | 已实现 |
@@ -420,6 +485,7 @@ openspec/
 - （无待处理变更）
 
 ## 版本历史
+- **v0.8.0**: Apple 风格设计系统全面升级 — 新增全局动画（slideUp/fadeIn/scaleIn + stagger）、品牌色系统（brand-50~900）、磨砂玻璃效果（Header/对比栏）、卡片悬停系统、Nav 激活动画、渐变 Logo 图标、Hero 全宽背景 + 点阵水印 + 渐变装饰环、404 页面渐变圆形设计、Footer 品牌 Logo、RouterCard 品牌色背景
 - **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款，整理项目目录结构
 - **v0.7.0**: 代码组织优化、常量提取、类型定义增强、搜索防抖、计算缓存、全局错误边界、OpenSpec 规范完善
 - **v0.6.0**: 更新文档，支持 103 款路由器（15 个品牌）

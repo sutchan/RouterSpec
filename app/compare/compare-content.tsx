@@ -11,7 +11,7 @@ import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
 
 export function CompareContent() {
-  const { selectedRouters, removeRouter, clearComparison } = useComparison();
+  const { selectedRouters, addRouter, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
   
   const comparisonData = routers.filter((r) => selectedRouters.includes(r.id));
@@ -26,10 +26,10 @@ export function CompareContent() {
             <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('compare.title')}</li>
           </ol>
         </nav>
-        <div className="mb-4 sm:mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-4 sm:p-6">
-          <AlertCircle className="h-10 w-10 sm:h-12 sm:w-12 text-zinc-400 dark:text-zinc-500" />
+        <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-xl">
+          <AlertCircle className="h-14 w-14 sm:h-16 sm:w-16 text-white" />
         </div>
-        <h2 className="mb-2 text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">{t('compare.noSelection')}</h2>
+        <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">{t('compare.noSelection')}</h3>
         <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">{t('compare.noSelectionHint')}</p>
         <Link
           href="/routers"
@@ -37,6 +37,26 @@ export function CompareContent() {
         >
           {t('compare.browse')}
         </Link>
+        <div className="mt-8 w-full max-w-2xl">
+          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-3">{t('compare.popularRouters')}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {routers.slice(0, 6).map((router) => (
+              <button
+                key={router.id}
+                onClick={() => addRouter(router.id)}
+                className="group flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 p-3 text-left transition-all hover:border-emerald-500/50 hover:shadow-md"
+              >
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+                  <Wifi className="h-5 w-5 text-zinc-400" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">{router.model}</p>
+                  <p className="truncate text-xs text-zinc-500">{router.brand}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
@@ -99,17 +119,17 @@ export function CompareContent() {
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800">
-            <CompareRow label={t('spec.wifiStandard')} data={comparisonData} field="wifi_standard" highlight />
-            <CompareRow label={t('spec.wirelessSpeed')} data={comparisonData} field="wireless_speed" />
-            <CompareRow label={t('spec.cpu')} data={comparisonData} field="cpu" />
-            <CompareRow label={t('spec.ram')} data={comparisonData} field="ram" />
-            <CompareRow label={t('spec.flash')} data={comparisonData} field="flash" />
-            <CompareRow label={t('spec.chipset')} data={comparisonData} field="chipset" />
-            <CompareRow label={t('spec.ports')} data={comparisonData} field="ports" />
-            <CompareRow label={t('spec.antennas')} data={comparisonData} field="antennas" />
-            <CompareRow label={t('spec.dimensions')} data={comparisonData} field="dimensions" />
-            <CompareRow label={t('spec.weight')} data={comparisonData} field="weight" />
-            <CompareRow label={t('spec.releaseYear')} data={comparisonData} field="release_date" />
+            <CompareRow label={t('spec.wifiStandard')} data={comparisonData} field="wifi_standard" highlight index={0} />
+            <CompareRow label={t('spec.wirelessSpeed')} data={comparisonData} field="wireless_speed" index={1} />
+            <CompareRow label={t('spec.cpu')} data={comparisonData} field="cpu" index={2} />
+            <CompareRow label={t('spec.ram')} data={comparisonData} field="ram" index={3} />
+            <CompareRow label={t('spec.flash')} data={comparisonData} field="flash" index={4} />
+            <CompareRow label={t('spec.chipset')} data={comparisonData} field="chipset" index={5} />
+            <CompareRow label={t('spec.ports')} data={comparisonData} field="ports" index={6} />
+            <CompareRow label={t('spec.antennas')} data={comparisonData} field="antennas" index={7} />
+            <CompareRow label={t('spec.dimensions')} data={comparisonData} field="dimensions" index={8} />
+            <CompareRow label={t('spec.weight')} data={comparisonData} field="weight" index={9} />
+            <CompareRow label={t('spec.releaseYear')} data={comparisonData} field="release_date" index={10} />
             <tr>
               <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">{t('spec.protocols')}</th>
               {comparisonData.map((router) => (
@@ -160,14 +180,17 @@ function CompareRow({
   data,
   field,
   highlight = false,
+  index = 0,
 }: {
   label: string;
   data: RouterSpec[];
   field: keyof RouterSpec;
   highlight?: boolean;
+  index?: number;
 }) {
+  const isEven = index % 2 === 0;
   return (
-    <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/30">
+    <tr className={`hover:bg-zinc-50 dark:hover:bg-zinc-900/30 ${isEven ? 'bg-zinc-50/50 dark:bg-zinc-900/20' : ''}`}>
       <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">{label}</th>
       {data.map((router) => (
         <td

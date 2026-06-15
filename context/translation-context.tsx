@@ -6,7 +6,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { translations } from '@/lib/translations';
 import type { Locale } from '@/lib/types/router';
-import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
+import { localeStorage } from '@/lib/storage';
 
 export type { Locale };
 export const locales: Locale[] = ['en', 'zh-CN'];
@@ -21,13 +21,10 @@ interface TranslationContextType {
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
-function getStoredLocale(): Locale {
+function getBrowserFallbackLocale(): Locale {
   if (typeof window === 'undefined') return 'zh-CN';
-  const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.LOCALE) as Locale;
-  if (stored === 'en' || stored === 'zh-CN') return stored;
   const browserLang = navigator.language;
-  if (browserLang.startsWith('en')) return 'en';
-  return 'zh-CN';
+  return browserLang.startsWith('en') ? 'en' : 'zh-CN';
 }
 
 function getNestedValue(obj: Record<string, unknown>, path: string): string {
@@ -44,28 +41,19 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
 }
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('zh-CN');
-  const [mounted, setMounted] = useState(false);
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    const stored = localeStorage.load();
+    return stored || getBrowserFallbackLocale();
+  });
 
   useEffect(() => {
-    const storedLocale = getStoredLocale();
-    setLocaleState(storedLocale);
-    setMounted(true);
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    localStorage.setItem(LOCAL_STORAGE_KEYS.LOCALE, newLocale);
-    document.documentElement.lang = newLocale;
+    localeStorage.save(newLocale);
   };
-
-  useEffect(() => {
-    if (mounted) {
-      const storedLocale = getStoredLocale();
-      setLocaleState(storedLocale);
-      document.documentElement.lang = storedLocale;
-    }
-  }, [mounted]);
 
   const t = (key: string): string => {
     const translationsObj = translations[locale] || translations[defaultLocale];

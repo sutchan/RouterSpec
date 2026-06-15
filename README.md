@@ -7,57 +7,58 @@
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
   </a>
-  <a href="https://nextjs.org/">
-    <img src="https://img.shields.io/badge/Next.js-15.4-black.svg" alt="Next.js">
-  </a>
-  <a href="https://tailwindcss.com/">
-    <img src="https://img.shields.io/badge/Tailwind-4.1-38B2AC.svg" alt="Tailwind CSS">
-  </a>
 </p>
 
-<div align="center">
+---
 
-**[English](README_EN.md)** · **[简体中文](README.md)**
+## 简介
 
-</div>
+**RouterSpec** 是一个专业的路由器硬件参数查询与对比平台，帮助您快速了解各类路由器的配置差异，做出明智的购买决策。
+
+平台收录了 **103 款路由器**，涵盖 **15 个主流品牌**，提供 50+ 项详细参数对比。
 
 ---
 
-## 关于
+## 核心功能
 
-**RouterSpec** 是一个专业的路由器硬件参数查询与对比网站，提供详细的路由器硬件规格信息，支持 **103 款路由器**（涵盖 **15 个品牌**），具备横向对比、快速预览、筛选、排序和分页等功能。
+### 🔍 查询路由器
+- 按品牌、WiFi 标准等条件筛选
+- 搜索框快速定位目标型号
+- 支持多种排序方式
+
+### ⚖️ 参数对比
+- 最多选择 4 款路由器同屏对比
+- 50+ 项参数一目了然
+- 底部对比栏随时查看已选产品
+
+### 👁️ 快速预览
+- 列表页直接查看核心参数
+- 无需进入详情页即可了解关键信息
+
+### ⭐ 用户评价
+- 查看其他用户的使用反馈
+- 支持 1-5 星评分
+
+### 🌐 多语言支持
+- 简体中文 / English
+
+### 📱 响应式设计
+- 桌面端、平板、移动端完美适配
 
 ---
 
-## 功能特性
+## 支持的品牌
 
-| 功能 | 说明 |
-|------|------|
-| 📋 **路由器列表** | 展示各类路由器，支持按品牌、WiFi 标准等筛选 |
-| 🔍 **详细参数** | 展示 CPU、内存、闪存、无线芯片、端口配置、天线、协议、尺寸及重量等详细信息 |
-| ⚖️ **对比功能** | 支持用户选择最多 4 款路由器进行参数对比 |
-| ⭐ **用户评价** | 支持用户为路由器打分并撰写评论 |
-| 👁️ **快速预览** | 在列表页提供模态框快速查看路由器核心参数 |
-| 🔎 **搜索功能** | 筛选下拉框支持搜索功能 |
-| 🌐 **国际化** | 支持英文和简体中文 |
-| 📱 **响应式设计** | 适配桌面端和移动端 |
+| ASUS | H3C | Honor | Huawei | Linksys |
+|:----:|:---:|:-----:|:------:|:-------:|
+| Mercusys | MikroTik | Netgear | Redmi | Ruijie |
+| TP-Link | Tenda | Ubiquiti | Xiaomi | ZTE |
 
 ---
 
 ## 快速开始
 
-### 前置要求
-
-- Node.js 18+
-- npm / yarn / pnpm
-
-### 安装
-
 ```bash
-# 克隆仓库
-git clone https://github.com/Sut/routerspec.git
-cd routerspec
-
 # 安装依赖
 npm install
 
@@ -65,125 +66,44 @@ npm install
 npm run dev
 ```
 
-在浏览器中打开 [http://localhost:3000](http://localhost:3000)。
+访问 [http://localhost:3000](http://localhost:3000)
 
-### 构建生产版本
-
-```bash
-npm run build
-npm run start
-```
-
----
-
-## 技术栈
-
-| 类别 | 技术 |
-|------|------|
-| **框架** | Next.js 15.4.9 (App Router) |
-| **样式** | Tailwind CSS 4.1.11 |
-| **图标** | Lucide React 0.553.0 |
-| **动画** | Motion 12.23.24 |
-| **数据** | 本地 JSON（103 款路由器，15 个品牌） |
-| **存储** | LocalStorage（用户评论及对比列表） |
-| **工具类** | clsx, tailwind-merge, class-variance-authority |
-
----
-
-## 支持的品牌
-
-<div align="center">
-
-| ASUS | H3C | Honor | Huawei | Linksys |
-|:----:|:---:|:-----:|:------:|:-------:|
-| Mercusys | MikroTik | Netgear | Redmi | Ruijie |
-| TP-Link | Tenda | Ubiquiti | Xiaomi | ZTE |
-
-</div>
-
----
-
-## 项目结构
-
-```
-/workspace/
-├── app/                          # Next.js App Router 页面
-│   ├── page.tsx                  # 首页
-│   ├── layout.tsx                # 根布局
-│   ├── not-found.tsx             # 404 页面
-│   ├── routers/                  # 路由器相关页面
-│   │   ├── page.tsx             # 路由器列表页
-│   │   └── [id]/page.tsx        # 路由器详情页
-│   ├── compare/page.tsx          # 对比页面
-│   ├── usage/page.tsx            # 使用说明页
-│   └── disclaimer/page.tsx       # 免责声明页
-├── components/                   # React 组件
-│   ├── header.tsx                # 顶部导航栏
-│   ├── footer.tsx                # 底部页脚
-│   ├── router-card.tsx           # 路由器卡片
-│   ├── filter-dropdown.tsx       # 筛选下拉框
-│   ├── sort-dropdown.tsx        # 排序下拉框
-│   ├── quick-view-modal.tsx      # 快速预览模态框
-│   ├── spec-table.tsx            # 规格展示表格
-│   ├── reviews.tsx               # 用户评价组件
-│   ├── comparison-bar.tsx        # 底部对比栏
-│   ├── share-button.tsx          # 分享按钮
-│   ├── language-switcher.tsx     # 语言切换
-│   └── error-boundary.tsx        # 错误边界
-├── context/                      # React Context
-│   ├── comparison-context.tsx     # 对比列表状态管理
-│   └── translation-context.tsx    # 国际化状态管理
-├── docs/                         # 项目文档
-│   ├── CODE_ORGANIZATION.md      # 代码组织说明
-│   ├── RELEASE_PROCESS.md        # 发布流程
-│   ├── TESTING_GUIDE.md          # 测试指南
-│   └── changelog.md              # 变更日志
-├── hooks/                        # 自定义 Hooks
-│   ├── use-click-outside.ts      # 点击外部检测
-│   ├── use-mobile.ts             # 移动端检测
-│   └── use-share.ts              # 分享功能
-├── lib/                          # 工具函数与数据
-│   ├── data.ts                   # 路由器数据（1700+ 行）
-│   ├── utils.ts                  # 工具函数
-│   ├── translations.ts           # 翻译文件
-│   ├── constants.ts              # 常量
-│   ├── translations.ts           # 翻译文件
-│   ├── storage.ts                # LocalStorage 抽象
-│   └── types/                    # TypeScript 类型
-│       └── router.ts             # 路由器类型
-├── openspec/                     # 项目规范文档
-│   ├── project.md                # 项目约定
-│   ├── AGENTS.md                 # AI 助手说明
-│   └── specs/                    # 功能规范
-└── public/                       # 静态资源
-    ├── prototype.html            # 高保真原型（桌面端+移动端）
-    ├── data/routers.json         # 路由器数据
-    └── images/                   # 图片资源
-```
-
----
-
-## 脚本命令
+### 常用命令
 
 | 命令 | 说明 |
 |------|------|
 | `npm run dev` | 启动开发服务器 |
 | `npm run build` | 构建生产版本 |
 | `npm run start` | 启动生产服务器 |
-| `npm run lint` | 运行 ESLint 检查 |
-| `npm run clean` | 清理构建缓存 |
+| `npm run lint` | 代码检查 |
+
+### 查看原型图
+
+项目原型设计文件位于 `prototype/prototype.html`，可直接在浏览器中打开预览：
+
+```bash
+open prototype/prototype.html
+```
+
+原型图包含了完整的页面设计预览，包括桌面端和移动端的所有页面。
+
+---
+
+## 技术栈
+
+本项目基于 [Next.js](https://nextjs.org/) 构建，使用 [Tailwind CSS](https://tailwindcss.com/) 进行样式设计，数据存储采用本地 JSON 文件。
 
 ---
 
 ## 贡献
 
-欢迎贡献！请随时提交 Pull Request。
+欢迎提交 Issue 和 Pull Request！
 
 ---
 
 ## 许可证
 
-本项目采用 MIT 许可证。
+MIT License
 
 ---
 

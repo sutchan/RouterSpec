@@ -59,7 +59,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         </Link>
 
         <div id="router-hero-section" className="grid gap-6 sm:gap-8 lg:grid-cols-2">
-          <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+          <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
               src={getRouterImage(router.id, router.brand, router.model)}
               alt={`${router.brand} ${router.model}`}

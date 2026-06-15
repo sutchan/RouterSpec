@@ -4,11 +4,12 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-import { MAX_COMPARE_COUNT, LOCAL_STORAGE_KEYS } from '@/lib/constants';
+import { MAX_COMPARE_COUNT } from '@/lib/constants';
+import { comparisonStorage } from '@/lib/storage';
 
 interface ComparisonContextType {
   selectedRouters: string[];
-  addRouter: (id: string) => void;
+  addRouter: (id: string) => boolean;
   removeRouter: (id: string) => void;
   clearComparison: () => void;
   isInComparison: (id: string) => boolean;
@@ -17,31 +18,22 @@ interface ComparisonContextType {
 const ComparisonContext = createContext<ComparisonContextType | undefined>(undefined);
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
-  const [selectedRouters, setSelectedRouters] = useState<string[]>([]);
+  const [selectedRouters, setSelectedRouters] = useState<string[]>(() => 
+    comparisonStorage.load()
+  );
 
   useEffect(() => {
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS);
-    if (stored) {
-      try {
-        setSelectedRouters(JSON.parse(stored));
-      } catch (e) {
-        console.error('Failed to parse comparison routers', e);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem(LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS, JSON.stringify(selectedRouters));
+    comparisonStorage.save(selectedRouters);
   }, [selectedRouters]);
 
   const addRouter = (id: string) => {
     if (selectedRouters.length >= MAX_COMPARE_COUNT) {
-      alert('最多只能对比 4 款路由器');
-      return;
+      return false;
     }
     if (!selectedRouters.includes(id)) {
       setSelectedRouters([...selectedRouters, id]);
     }
+    return true;
   };
 
   const removeRouter = (id: string) => {

@@ -30,9 +30,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
     setToasts((prev) => [...prev, newToast]);
 
+    const durationMap: Record<ToastType, number> = {
+      success: 2500,
+      info: 4000,
+      warning: 5000,
+      error: 5000,
+    };
+
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
+    }, durationMap[type]);
   }, []);
 
   const removeToast = useCallback((id: string) => {

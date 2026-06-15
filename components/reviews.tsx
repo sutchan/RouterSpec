@@ -7,24 +7,12 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Star, User } from 'lucide-react';
 import type { Review } from '@/lib/types/router';
-import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
-
-function loadReviews(routerId: string): Review[] {
-  if (typeof window === 'undefined') return [];
-  const stored = localStorage.getItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`);
-  if (stored) {
-    try {
-      return JSON.parse(stored);
-    } catch {
-      return [];
-    }
-  }
-  return [];
-}
+import { createReviewsStorage } from '@/lib/storage';
 
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
-  const [reviews, setReviews] = useState<Review[]>(() => loadReviews(routerId));
+  const reviewsStorage = createReviewsStorage(routerId);
+  const [reviews, setReviews] = useState<Review[]>(() => reviewsStorage.load());
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [userName, setUserName] = useState('');
@@ -44,7 +32,7 @@ export function Reviews({ routerId }: { routerId: string }) {
 
     const updatedReviews = [newReview, ...reviews];
     setReviews(updatedReviews);
-    localStorage.setItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`, JSON.stringify(updatedReviews));
+    reviewsStorage.save(updatedReviews);
     setComment('');
     setUserName('');
     setRating(5);

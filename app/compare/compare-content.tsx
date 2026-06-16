@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.7.1
+// Version: v0.9.0
 
 'use client';
 
@@ -26,14 +26,14 @@ export function CompareContent() {
             <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('compare.title')}</li>
           </ol>
         </nav>
-        <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-xl">
+        <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-xl">
           <AlertCircle className="h-14 w-14 sm:h-16 sm:w-16 text-white" />
         </div>
         <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">{t('compare.noSelection')}</h3>
         <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">{t('compare.noSelectionHint')}</p>
         <Link
           href="/routers"
-          className="rounded-full bg-emerald-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-hover hover:bg-emerald-500"
+          className="rounded-full bg-brand-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-hover hover:bg-brand-500"
         >
           {t('compare.browse')}
         </Link>
@@ -44,13 +44,13 @@ export function CompareContent() {
               <button
                 key={router.id}
                 onClick={() => addRouter(router.id)}
-                className="group flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 p-3 text-left transition-all hover:border-emerald-500/50 hover:shadow-md"
+                className="group flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 p-3 text-left transition-all hover:border-brand-500/50 hover:shadow-md"
               >
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
                   <Wifi className="h-5 w-5 text-zinc-400" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">{router.model}</p>
+                  <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">{router.model}</p>
                   <p className="truncate text-xs text-zinc-500">{router.brand}</p>
                 </div>
               </button>
@@ -108,10 +108,10 @@ export function CompareContent() {
                     </div>
                     <div className="text-center">
                       <div className="text-xs text-zinc-500 dark:text-zinc-500">{router.brand}</div>
-                      <Link href={`/routers/${router.id}`} className="font-bold text-zinc-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 text-sm sm:text-base">
+                      <Link href={`/routers/${router.id}`} className="font-bold text-zinc-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-sm sm:text-base">
                         {router.model}
                       </Link>
-                      <div className="mt-1 text-xs sm:text-sm text-emerald-600 dark:text-emerald-500">{router.price_range}</div>
+                      <div className="mt-1 text-xs sm:text-sm text-brand-600 dark:text-brand-500">{router.price_range}</div>
                     </div>
                   </div>
                 </th>
@@ -166,7 +166,7 @@ export function CompareContent() {
         <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">{t('compare.wantMore')}</p>
         <Link
           href="/routers"
-          className="inline-flex rounded-full bg-emerald-600 px-6 py-2.5 sm:px-8 sm:py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-emerald-500"
+          className="inline-flex rounded-full bg-brand-600 px-6 py-2.5 sm:px-8 sm:py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-brand-500"
         >
           {t('compare.browseMore')}
         </Link>
@@ -195,7 +195,7 @@ function CompareRow({
       {data.map((router) => (
         <td
           key={router.id}
-          className={`p-3 sm:p-4 text-xs sm:text-sm font-mono ${highlight ? 'font-bold text-emerald-600 dark:text-emerald-400' : 'text-zinc-700 dark:text-zinc-200'}`}
+          className={`p-3 sm:p-4 text-xs sm:text-sm font-mono ${highlight ? 'font-bold text-brand-600 dark:text-brand-400' : 'text-zinc-700 dark:text-zinc-200'}`}
         >
           {String(router[field])}
         </td>

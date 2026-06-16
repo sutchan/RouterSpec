@@ -19,8 +19,8 @@ const styleMap: Record<ToastType, { container: string; icon: string }> = {
     icon: 'text-blue-600 dark:text-blue-400',
   },
   success: {
-    container: 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30',
-    icon: 'text-emerald-600 dark:text-emerald-400',
+    container: 'bg-brand-50 dark:bg-brand-500/10 border-brand-200 dark:border-brand-500/30',
+    icon: 'text-brand-600 dark:text-brand-400',
   },
   warning: {
     container: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30',

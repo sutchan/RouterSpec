@@ -52,7 +52,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
               onClick={() => onPageChange(page)}
               className={`h-1.5 rounded-full transition-all ${
                 isActive
-                  ? 'w-4 bg-emerald-500'
+                  ? 'w-4 bg-brand-500'
                   : 'w-1.5 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400'
               }`}
               aria-label={`Go to page ${page}`}

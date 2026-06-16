@@ -26,7 +26,7 @@ export function RouterGrid({ routers, onQuickView, onClearFilters }: RouterGridP
         <button
           id="clear-all-btn"
           onClick={onClearFilters}
-          className="mt-3 sm:mt-4 text-xs sm:text-sm text-emerald-500 hover:underline"
+          className="mt-3 sm:mt-4 text-xs sm:text-sm text-brand-500 hover:underline"
         >
           {t('list.clearAll')}
         </button>

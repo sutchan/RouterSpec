@@ -22,7 +22,7 @@ export function LanguageSwitcher() {
         <button
           onClick={() => setLocale('en')}
           className={`flex w-full items-center px-4 py-2 text-sm transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-            locale === 'en' ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-600 dark:text-zinc-400'
+            locale === 'en' ? 'text-brand-600 dark:text-brand-400' : 'text-zinc-600 dark:text-zinc-400'
           }`}
         >
           English
@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
         <button
           onClick={() => setLocale('zh-CN')}
           className={`flex w-full items-center px-4 py-2 text-sm transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-            locale === 'zh-CN' ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-600 dark:text-zinc-400'
+            locale === 'zh-CN' ? 'text-brand-600 dark:text-brand-400' : 'text-zinc-600 dark:text-zinc-400'
           }`}
         >
           中文

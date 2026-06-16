@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.7.1-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.9.0-blue.svg" alt="Version">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
@@ -129,34 +129,36 @@ npm run start
 │   ├── comparison-bar.tsx         # Comparison bar
 │   ├── share-button.tsx           # Share button
 │   ├── language-switcher.tsx      # Language switcher
+│   ├── theme-switcher.tsx         # Theme switcher
+│   ├── pagination.tsx             # Pagination
 │   └── error-boundary.tsx        # Error boundary
 ├── context/                      # React Context
 │   ├── comparison-context.tsx     # Comparison state
-│   └── translation-context.tsx   # i18n state
-├── docs/                         # Project documentation
-│   ├── CODE_ORGANIZATION.md      # Code organization guide
-│   ├── RELEASE_PROCESS.md        # Release process
-│   ├── TESTING_GUIDE.md          # Testing guide
-│   └── changelog.md              # Changelog
+│   ├── translation-context.tsx   # i18n state
+│   ├── theme-context.tsx          # Theme state
+│   └── toast-context.tsx          # Toast state
 ├── hooks/                        # Custom hooks
-│   ├── use-click-outside.ts       # Click outside
-│   ├── use-mobile.ts              # Mobile detection
+│   ├── use-click-outside.ts       # Click outside detection
 │   └── use-share.ts               # Share functionality
 ├── lib/                          # Utilities
-│   ├── data.ts                    # Router data (1700+ lines)
-│   ├── utils.ts                   # Utility functions
+│   ├── data.ts                    # Router data loader
 │   ├── translations.ts            # Translations
-│   ├── constants.ts               # Constants
-│   ├── translations.ts            # Translations
+│   ├── constants.ts               # App constants
 │   ├── storage.ts                 # LocalStorage abstraction
+│   ├── router-images.ts           # Image path mapping
 │   └── types/                     # TypeScript types
 │       └── router.ts              # Router types
 ├── openspec/                      # OpenSpec documentation
 │   ├── project.md                 # Project conventions
 │   ├── AGENTS.md                  # AI agent notes
 │   └── specs/                    # Feature specs
+├── prototype/                    # Design assets
+│   ├── prototype.html            # High-fidelity prototype
+│   ├── README.md                 # Prototype guide
+│   ├── design-system.md           # Design system spec
+│   ├── component-library.md       # Component library spec
+│   └── interaction-standards.md   # Interaction standards
 └── public/                       # Static assets
-    ├── prototype.html            # High-fidelity prototype (desktop + mobile)
     ├── data/routers.json         # Router data
     └── images/                   # Image assets
 ```

@@ -145,7 +145,7 @@ function Row({ label, value, highlight = false }: { label: string; value: ReactN
   return (
     <tr className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
       <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200">{label}</th>
-      <td className={`px-6 py-4 font-mono ${highlight ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}>
+      <td className={`px-6 py-4 font-mono ${highlight ? 'text-brand-600 dark:text-brand-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}>
         {value}
       </td>
     </tr>
@@ -158,7 +158,7 @@ function CardRow({ label, value, highlight = false }: { label: string; value: Re
       <div className="mb-1.5 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
         {label}
       </div>
-      <div className={`text-sm font-mono ${highlight ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}>
+      <div className={`text-sm font-mono ${highlight ? 'text-brand-600 dark:text-brand-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}>
         {value}
       </div>
     </div>

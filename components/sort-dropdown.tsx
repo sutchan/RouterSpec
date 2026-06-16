@@ -57,7 +57,7 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, 
                   setIsOpen(false);
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                  sortBy === option ? 'bg-emerald-500/10 text-emerald-600 dark:bg-zinc-800 dark:text-white' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
+                  sortBy === option ? 'bg-brand-500/10 text-brand-600 dark:bg-zinc-800 dark:text-white' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
                 }`}
               >
                 <span>{getLabel(option)}</span>

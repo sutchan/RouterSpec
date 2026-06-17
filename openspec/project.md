@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.8.0
+**版本**: v0.10.0
 **描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
 
 ## 设计风格（Apple 风格）
@@ -383,7 +383,7 @@ npm run lint
 2. **LocalStorage 键统一**: 通过常量管理所有存储键
 3. **翻译系统简化**: 支持点号路径的嵌套翻译查找
 
-### Apple 风格设计系统（v0.8.0 新增）
+### Apple 风格设计系统（v0.8.0 新增，v0.10.0 完善）
 1. **全局动画**: 定义 slideUp、fadeIn、scaleIn 三种基础动画，配合 6 级 stagger 延迟
 2. **品牌色系统**: 新增 brand-50 ~ brand-900 CSS 变量
 3. **磨砂玻璃组件**: Header、底部对比栏使用 backdrop-blur-xl 效果
@@ -484,7 +484,22 @@ openspec/
 ## 待处理变更
 - （无待处理变更）
 
+## 设计规范文档
+
+以下设计文档与 OpenSpec 规范共同构成项目设计标准，代码实现必须与两者保持一致：
+
+| 文档 | 路径 | 版本 |
+|------|------|------|
+| 设计系统规范 | `prototype/design-system.md` | v0.10.0 |
+| 组件库规范 | `prototype/component-library.md` | v0.10.0 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.10.0 |
+| 高保真原型 | `prototype/prototype.html` | v0.10.0 |
+
+> **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
+
 ## 版本历史
+- **v0.10.0**: 设计规范审查与修复 — 修复原型与规范不一致（QuickView 弹窗圆角、按钮圆角、磨砂玻璃效果、移动端菜单遮罩层、卡片 group 类）、Toast spec 与实际代码对齐、统一版本号、补充缺失规范
+- **v0.9.0**: 完善设计规范体系 — 新增设计系统规范（design-system.md）、组件库规范（component-library.md）、交互标准（interaction-standards.md），全局品牌色统一（emerald → brand），原型与文档对齐
 - **v0.8.0**: Apple 风格设计系统全面升级 — 新增全局动画（slideUp/fadeIn/scaleIn + stagger）、品牌色系统（brand-50~900）、磨砂玻璃效果（Header/对比栏）、卡片悬停系统、Nav 激活动画、渐变 Logo 图标、Hero 全宽背景 + 点阵水印 + 渐变装饰环、404 页面渐变圆形设计、Footer 品牌 Logo、RouterCard 品牌色背景
 - **v0.7.1**: 完善 OpenSpec 规范覆盖，补充所有缺失功能规范（theme、toast、error-boundary、usage-page、disclaimer-page、not-found、seo、storage、constants），更新路由器数量至 103 款，整理项目目录结构
 - **v0.7.0**: 代码组织优化、常量提取、类型定义增强、搜索防抖、计算缓存、全局错误边界、OpenSpec 规范完善

@@ -460,6 +460,75 @@
 | 评分 | `text-yellow-400 text-sm` |
 | 内容 | `text-sm text-zinc-600 dark:text-zinc-500 leading-relaxed` |
 
+### 4.7 面包屑（Breadcrumb）
+
+```
+首页  ›  全部路由器  ›  ASUS RT-AX88U
+```
+
+| 属性 | 值 |
+|------|-----|
+| 容器 | `flex items-center gap-2 text-sm` |
+| 分隔符 | `text-zinc-400`（ChevronRight 图标或 `›`） |
+| 链接 | `text-zinc-500 dark:text-zinc-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors` |
+| 当前页 | `text-zinc-900 dark:text-white font-medium` |
+
+### 4.8 回到顶部按钮（Back to Top）
+
+| 属性 | 值 |
+|------|-----|
+| 容器 | `fixed bottom-20 right-4 z-30 md:bottom-6 w-10 h-10 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-full shadow-lg` |
+| 图标 | `w-5 h-5 text-zinc-600 dark:text-zinc-500` |
+| 显示条件 | 滚动距离 > 600px |
+| 动画 | `opacity-0 translate-y-2` → `opacity-100 translate-y-0`（`transition-all`） |
+| 点击行为 | `window.scrollTo({ top: 0, behavior: 'smooth' })` |
+
+### 4.9 下拉菜单（Dropdown）
+
+```
++------------------------+
+|  选项 1                |
+|  选项 2  ✓            |
+|  选项 3                |
++------------------------+
+```
+
+| 属性 | 值 |
+|------|-----|
+| 容器 | `dropdown-menu absolute z-50 mt-2 w-48 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-lg` |
+| 打开动画 | `opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96)` → `opacity: 1; visibility: visible; transform: translateY(0) scale(1)` |
+| 时长 | `0.2s cubic-bezier(0.16, 1, 0.3, 1)` |
+| 选项 | `px-4 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors` |
+| 选中项 | `text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20` |
+| 关闭行为 | 点击外部关闭 |
+
+### 4.10 骨架屏（Skeleton）
+
+| 属性 | 值 |
+|------|-----|
+| 基础样式 | `animate-skeleton bg-zinc-200 dark:bg-zinc-800 rounded` |
+| 卡片骨架 | `aspect-[4/3] rounded-2xl` |
+| 文字骨架 | `h-4 w-3/4 rounded` |
+| 标题骨架 | `h-6 w-1/2 rounded` |
+| 动画 | `shimmer 1.5s ease-in-out infinite`（背景渐变从左到右） |
+
+### 4.11 语言切换器（Language Switcher）
+
+| 属性 | 值 |
+|------|-----|
+| 桌面端 | Dropdown 菜单（语言图标 + 当前语言 + ChevronDown） |
+| 移动端 | 按钮组（`rounded-lg` 按钮，激活项 `bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400`） |
+| 存储 | `localStorage('locale')` |
+
+### 4.12 Tooltip
+
+| 属性 | 值 |
+|------|-----|
+| 容器 | `absolute z-50 px-3 py-1.5 text-xs font-medium text-white bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 rounded-lg whitespace-nowrap` |
+| 显示 | `opacity-0 invisible` → `opacity-100 visible` on hover/focus |
+| 位置 | 默认 `bottom-full left-1/2 -translate-x-1/2 mb-2` |
+| 箭头 | 使用 CSS 三角形或伪元素 |
+
 ---
 
 ## 5. 组件使用规则

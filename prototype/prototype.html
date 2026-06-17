@@ -63,9 +63,9 @@
         /* Gradient text */
         .gradient-text { background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
-        /* Glass effect */
-        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .glass-strong { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        /* Glass effect - unified backdrop-blur-xl per design system */
+        .glass { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        .glass-strong { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 
         /* Dropdown */
         .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -229,6 +229,8 @@
         </div>
     </header>
 
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-30 bg-black/30 md:hidden hidden transition-opacity duration-300" onclick="closeMobileMenu()"></div>
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="fixed inset-x-0 top-14 z-40 bg-white/95 dark:bg-zinc-950/95 glass-strong border-b border-zinc-200 dark:border-zinc-800 shadow-xl md:hidden hidden transition-all duration-300">
         <div class="px-4 py-4 space-y-1">
@@ -426,7 +428,7 @@
                         </div>
                     </div>
                     <!-- Router Card 2 -->
-                    <div class="card-hover bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden cursor-pointer" onclick="showRouterDetail('xiaomi-be7000')">
+                    <div class="card-hover bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden group cursor-pointer" onclick="showRouterDetail('xiaomi-be7000')">
                         <div class="relative aspect-[4/3] bg-gradient-to-br from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
                             <svg class="w-16 h-16 sm:w-20 sm:h-20 text-orange-300/60 dark:text-orange-600/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
                             <span class="absolute bottom-2 left-2 px-2 py-1 text-xs font-bold bg-brand-600/90 text-white backdrop-blur-sm rounded-full shadow-sm shadow-brand-500/30">WiFi 7</span>
@@ -461,7 +463,7 @@
                         </div>
                     </div>
                     <!-- Router Card 4 -->
-                    <div class="card-hover bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden cursor-pointer" onclick="showRouterDetail('huawei-be7-pro')">
+                    <div class="card-hover bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden group cursor-pointer" onclick="showRouterDetail('huawei-be7-pro')">
                         <div class="relative aspect-[4/3] bg-gradient-to-br from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700 flex items-center justify-center">
                             <svg class="w-16 h-16 sm:w-20 sm:h-20 text-red-300/60 dark:text-red-600/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
                             <span class="absolute bottom-2 left-2 px-2 py-1 text-xs font-bold bg-brand-600/90 text-white backdrop-blur-sm rounded-full shadow-sm shadow-brand-500/30">WiFi 7</span>
@@ -985,7 +987,7 @@
     <!-- QUICK VIEW MODAL -->
     <!-- ================================================================ -->
     <div id="quick-view-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 hidden">
-        <div class="modal-content bg-white dark:bg-zinc-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="modal-content bg-white dark:bg-zinc-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white">快速预览</h3>
@@ -1012,8 +1014,8 @@
                         <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">速度</div><div class="font-mono text-sm text-zinc-900 dark:text-white">6000 Mbps</div></div>
                     </div>
                     <div class="flex gap-3 pt-4">
-                        <button onclick="closeQuickView();showRouterDetail('asus-rt-ax88u')" class="flex-1 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg transition-colors">查看详情</button>
-                        <button onclick="toggleCompare('asus-rt-ax88u');closeQuickView()" class="flex-1 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-lg transition-colors">加入对比</button>
+                        <button onclick="closeQuickView();showRouterDetail('asus-rt-ax88u')" class="flex-1 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-full transition-colors">查看详情</button>
+                        <button onclick="toggleCompare('asus-rt-ax88u');closeQuickView()" class="flex-1 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-full transition-colors">加入对比</button>
                     </div>
                 </div>
             </div>
@@ -1101,17 +1103,26 @@
         // ============ MOBILE MENU ============
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
             const openIcon = document.getElementById('menu-icon-open');
             const closeIcon = document.getElementById('menu-icon-close');
-            menu.classList.toggle('hidden');
-            openIcon.classList.toggle('hidden');
-            closeIcon.classList.toggle('hidden');
+            const isOpen = !menu.classList.contains('hidden');
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                menu.classList.remove('hidden');
+                overlay.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            }
         }
         function closeMobileMenu() {
             const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
             const openIcon = document.getElementById('menu-icon-open');
             const closeIcon = document.getElementById('menu-icon-close');
             menu.classList.add('hidden');
+            overlay.classList.add('hidden');
             openIcon.classList.remove('hidden');
             closeIcon.classList.add('hidden');
         }

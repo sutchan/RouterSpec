@@ -11,11 +11,15 @@
 - **AND** 不同类型有不同的视觉样式
 
 ### Requirement: Toast 自动消失
-系统 SHALL 在显示后自动消失。
+系统 SHALL 在显示后根据类型使用不同时长自动消失。
 
 #### Scenario: 自动消失
 - **WHEN** Toast 消息显示
-- **THEN** 4 秒后自动移除该消息
+- **THEN** 根据类型使用不同消失时长：
+  - `success`: 2.5 秒（快速确认操作成功）
+  - `info`: 4 秒（标准信息展示）
+  - `warning`: 5 秒（警告需要更多阅读时间）
+  - `error`: 5 秒（错误需要足够理解）
 
 ### Requirement: Toast 手动移除
 系统 SHALL 支持手动关闭 Toast 消息。

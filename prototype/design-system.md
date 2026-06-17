@@ -376,3 +376,61 @@ radial-gradient(circle_at_30%_20%, rgba(5,150,105,0.08)_0%, transparent_50%)
 ```
 
 用于 Hero 区域氛围光。
+
+---
+
+## 9. z-index 层级体系
+
+| 层级 | 值 | 使用场景 |
+|------|-----|----------|
+| 基础 | 0 | 正常文档流 |
+| 阴影/边框 | 10 | 卡片悬停阴影、分割线叠加 |
+| 固定定位 | 20 | Header（`z-50` → `z-50` 保持）、回到顶部按钮（`z-30`） |
+| 浮层 | 30 | 回到顶部按钮（`z-30`）、移动端菜单遮罩（`z-30`） |
+| 移动端导航 | 40 | 移动端底部导航（`z-40`）、移动端菜单面板（`z-40`） |
+| 固定浮层 | 50 | Header（`z-50`）、底部对比栏（`z-50`）、Toast 容器（`z-[100]`）、下拉菜单（`z-50`） |
+| 弹窗 | 60 | QuickView 弹窗（`z-[60]`） |
+| 最高级 | 100 | Toast 容器（`z-[100]`） |
+
+> **核心规则**: 所有浮层组件使用 `z-50` 或更高值确保不被内容覆盖；Toast 使用最高层级 `z-[100]`。
+
+---
+
+## 10. 响应式断点
+
+| 断点 | Tailwind | 视口宽度 | 用途 |
+|------|----------|----------|------|
+| sm | `sm:` | 640px | 手机横屏/小平板 |
+| md | `md:` | 768px | 平板/导航切换点 |
+| lg | `lg:` | 1024px | 桌面 |
+| xl | `xl:` | 1280px | 大桌面 |
+
+---
+
+## 11. 安全区域（Safe Area）
+
+用于适配 iPhone 刘海屏和底部指示条：
+
+```css
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+```
+
+使用场景：
+- 移动端底部导航栏：`safe-bottom`
+- 底部对比栏：`safe-bottom`
+- 移动端菜单：`top-14`（避开 Header）
+
+---
+
+## 12. 滚动条处理
+
+```css
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+```
+
+使用场景：对比栏路由器列表、筛选标签横向滚动等需要隐藏滚动条的区域。

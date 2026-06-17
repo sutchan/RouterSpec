@@ -28,7 +28,7 @@ export default function Home() {
         <div className="absolute right-20 top-20 hidden h-48 w-48 rounded-full border-[4px] border-brand-500/15 dark:border-brand-500/8 sm:block sm:h-60 sm:w-60" />
         <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full border-[8px] border-brand-300/10 dark:border-brand-300/5" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
           <div className="mx-auto max-w-4xl text-center">
             {/* Badge */}
             <div className="animate-slide-up stagger-1 mb-8 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">

@@ -107,15 +107,15 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Glass morphism effect */
+/* Glass morphism effect - unified to backdrop-blur-xl (24px) per design system */
 @utility glass {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
 @utility glass-strong {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
 /* Nav link active state */

@@ -52,7 +52,7 @@
         .page { display: none; }
         .page.active { display: block; animation: pageSlideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes pageSlideUpFade {
-            from { opacity: 0; transform: translateY(16px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -117,7 +117,7 @@
         .touch-target { min-height: 44px; min-width: 44px; }
 
         /* Animations */
-        @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
         .animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
@@ -171,6 +171,16 @@
         @keyframes slideInRight { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
         .toast-exit { animation: slideOutRight 0.3s ease-in forwards; }
         @keyframes slideOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100%); } }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-screen dark-transition">
@@ -1008,10 +1018,10 @@
                         <p class="text-xl font-bold text-brand-600 dark:text-brand-400">$349.99</p>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">CPU</div><div class="font-mono text-sm text-zinc-900 dark:text-white">BCM49408</div></div>
-                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">RAM</div><div class="font-mono text-sm text-zinc-900 dark:text-white">1GB DDR3</div></div>
-                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">Flash</div><div class="font-mono text-sm text-zinc-900 dark:text-white">256MB</div></div>
-                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">速度</div><div class="font-mono text-sm text-zinc-900 dark:text-white">6000 Mbps</div></div>
+                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">CPU</div><div class="font-mono text-sm text-zinc-900 dark:text-white">BCM49408</div></div>
+                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">RAM</div><div class="font-mono text-sm text-zinc-900 dark:text-white">1GB DDR3</div></div>
+                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">Flash</div><div class="font-mono text-sm text-zinc-900 dark:text-white">256MB</div></div>
+                        <div class="bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3"><div class="text-xs text-zinc-500 dark:text-zinc-500 mb-1">速度</div><div class="font-mono text-sm text-zinc-900 dark:text-white">6000 Mbps</div></div>
                     </div>
                     <div class="flex gap-3 pt-4">
                         <button onclick="closeQuickView();showRouterDetail('asus-rt-ax88u')" class="flex-1 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-full transition-colors">查看详情</button>

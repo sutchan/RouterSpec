@@ -14,6 +14,7 @@ import { ComparisonBar } from '@/components/comparison-bar';
 import { MobileNav } from '@/components/mobile-nav';
 import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
+import { ErrorBoundary } from '@/components/error-boundary';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -103,7 +104,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-emerald-500/30 selection:text-emerald-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-emerald-200 flex flex-col pb-16 md:pb-0">
+      <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-brand-200 flex flex-col pb-16 md:pb-0">
+        {/* Skip to content link - WCAG A11y */}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-lg focus:font-semibold">
+          跳到内容
+        </a>
         <WebsiteJsonLd />
         <OrganizationJsonLd />
         <ThemeProvider>
@@ -111,7 +116,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <ToastProvider>
               <ComparisonProvider>
                 <Header />
-                <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">{children}</main>
+                <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">
+                  <ErrorBoundary>
+                    <div className="page-slide-up-fade">{children}</div>
+                  </ErrorBoundary>
+                </main>
                 <ComparisonBar />
                 <MobileNav />
                 <Footer />

@@ -19,7 +19,7 @@ export function ShareButton() {
   return (
     <button
       onClick={handleShare}
-      className="group relative inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800/50 px-5 py-2.5 font-medium text-white backdrop-blur-sm transition-all hover:bg-zinc-800 hover:text-emerald-400 hover:border-emerald-500/50"
+      className="group relative inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800/50 px-5 py-2.5 font-medium text-white backdrop-blur-sm transition-all hover:bg-zinc-800 hover:text-brand-400 hover:border-brand-500/50"
     >
       <AnimatePresence mode="wait">
         {copied ? (
@@ -30,8 +30,8 @@ export function ShareButton() {
             exit={{ scale: 0, opacity: 0 }}
             className="flex items-center gap-2"
           >
-            <Check className="h-4 w-4 text-emerald-400" />
-            <span className="text-emerald-400">{t('share.copied')}</span>
+            <Check className="h-4 w-4 text-brand-400" />
+            <span className="text-brand-400">{t('share.copied')}</span>
           </motion.span>
         ) : (
           <motion.span

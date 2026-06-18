@@ -60,4 +60,5 @@
 #### Scenario: 局部错误处理
 - **WHEN** SectionErrorBoundary 包裹的内容发生错误
 - **THEN** 只影响该部分内容，其他部分正常显示
-- **AND** 显示包含 sectionName 的错误信息
+- **AND** 显示错误信息，使用多语言翻译显示标题和描述
+- **AND** 支持通过 sectionName 属性标识出错区域

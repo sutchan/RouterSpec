@@ -7,24 +7,12 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Star, User } from 'lucide-react';
 import type { Review } from '@/lib/types/router';
-import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
-
-function loadReviews(routerId: string): Review[] {
-  if (typeof window === 'undefined') return [];
-  const stored = localStorage.getItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`);
-  if (stored) {
-    try {
-      return JSON.parse(stored);
-    } catch {
-      return [];
-    }
-  }
-  return [];
-}
+import { createReviewsStorage } from '@/lib/storage';
 
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
-  const [reviews, setReviews] = useState<Review[]>(() => loadReviews(routerId));
+  const reviewsStorage = createReviewsStorage(routerId);
+  const [reviews, setReviews] = useState<Review[]>(() => reviewsStorage.load());
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [userName, setUserName] = useState('');
@@ -44,7 +32,7 @@ export function Reviews({ routerId }: { routerId: string }) {
 
     const updatedReviews = [newReview, ...reviews];
     setReviews(updatedReviews);
-    localStorage.setItem(`${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`, JSON.stringify(updatedReviews));
+    reviewsStorage.save(updatedReviews);
     setComment('');
     setUserName('');
     setRating(5);
@@ -64,7 +52,7 @@ export function Reviews({ routerId }: { routerId: string }) {
               type="text"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-brand-500 focus:outline-none"
               placeholder={t('reviews.yourNickname')}
               required
             />
@@ -95,7 +83,7 @@ export function Reviews({ routerId }: { routerId: string }) {
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-brand-500 focus:outline-none"
             rows={3}
             placeholder={t('reviews.shareExperience')}
             required
@@ -104,7 +92,7 @@ export function Reviews({ routerId }: { routerId: string }) {
 
         <button
           type="submit"
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-500"
         >
           {t('reviews.submit')}
         </button>

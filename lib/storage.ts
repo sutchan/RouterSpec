@@ -4,22 +4,7 @@
 import type { Review } from '@/lib/types/router';
 import type { Locale } from '@/lib/types/router';
 import type { Theme } from '@/context/theme-context';
-
-export interface ComparisonData {
-  selectedRouters: string[];
-}
-
-export interface ReviewsData {
-  reviews: Review[];
-}
-
-export interface LocaleData {
-  locale: Locale;
-}
-
-export interface ThemeData {
-  theme: Theme;
-}
+import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 
 export interface StorageOptions<T> {
   key: string;
@@ -133,74 +118,27 @@ export function isValidTheme(value: unknown): value is Theme {
 
 // Pre-configured storage instances
 export const comparisonStorage = createStorage<string[]>({
-  key: 'comparison_routers',
+  key: LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS,
   defaultValue: [],
   validator: isValidStringArray
 });
 
 export const localeStorage = createStorage<Locale>({
-  key: 'locale',
+  key: LOCAL_STORAGE_KEYS.LOCALE,
   defaultValue: 'zh-CN',
   validator: isValidLocale
 });
 
 export const themeStorage = createStorage<Theme>({
-  key: 'theme',
+  key: LOCAL_STORAGE_KEYS.THEME,
   defaultValue: 'dark',
   validator: isValidTheme
 });
 
 export function createReviewsStorage(routerId: string): Storage<Review[]> {
   return createStorage<Review[]>({
-    key: `reviews_${routerId}`,
+    key: `${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${routerId}`,
     defaultValue: [],
     validator: isValidReviewsArray
   });
-}
-
-// Legacy functions for backward compatibility
-export function loadComparisonData(): ComparisonData {
-  return { selectedRouters: comparisonStorage.load() };
-}
-
-export function loadReviewsData(routerId: string): ReviewsData {
-  const storage = createReviewsStorage(routerId);
-  return { reviews: storage.load() };
-}
-
-export function loadLocaleData(): LocaleData {
-  return { locale: localeStorage.load() };
-}
-
-export function loadThemeData(): ThemeData {
-  return { theme: themeStorage.load() };
-}
-
-export function saveToStorage<T>(key: string, data: T): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-
-  try {
-    const serialized = JSON.stringify(data);
-    localStorage.setItem(key, serialized);
-    return true;
-  } catch (error) {
-    console.error(`Failed to save ${key} to storage:`, error);
-    return false;
-  }
-}
-
-export function removeFromStorage(key: string): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-
-  try {
-    localStorage.removeItem(key);
-    return true;
-  } catch (error) {
-    console.error(`Failed to remove ${key} from storage:`, error);
-    return false;
-  }
 }

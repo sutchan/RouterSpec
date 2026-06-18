@@ -82,7 +82,7 @@ export function SearchFilters({
             {t('list.filter')}
           </span>
           {hasActiveFilters && (
-            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+            <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
               {(selectedBrand ? 1 : 0) + (selectedStandard ? 1 : 0)}
             </span>
           )}
@@ -141,11 +141,11 @@ export function SearchFilters({
           {/* Active Filters Summary */}
           <div className="flex flex-wrap gap-2">
             {selectedBrand && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1.5 text-sm font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-sm font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
                 {selectedBrand}
                 <button
                   onClick={() => onBrandChange(null)}
-                  className="ml-1 hover:text-emerald-900 dark:hover:text-emerald-300"
+                  className="ml-1 hover:text-brand-900 dark:hover:text-brand-300"
                 >
                   <X className="h-3 w-3" />
                 </button>

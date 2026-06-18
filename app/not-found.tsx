@@ -1,37 +1,66 @@
 // Filename: app/not-found.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
 import Link from 'next/link';
+import { Home, ArrowLeft, WifiOff } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import { AlertCircle, Home, List } from 'lucide-react';
 
 export default function NotFound() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
-      <div className="mb-6 rounded-full bg-zinc-100 dark:bg-zinc-900 p-6">
-        <AlertCircle className="h-12 w-12 text-zinc-400 dark:text-zinc-500" />
-      </div>
-      <h2 className="mb-2 text-3xl font-bold text-zinc-900 dark:text-white">{t('notFound.title')}</h2>
-      <p className="mb-8 text-zinc-500 dark:text-zinc-400">{t('notFound.message')}</p>
-      <div className="flex items-center gap-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 font-medium text-white transition-hover hover:bg-emerald-500"
-        >
-          <Home className="h-4 w-4" />
-          {t('notFound.backHome')}
-        </Link>
-        <Link
-          href="/routers"
-          className="flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-6 py-3 font-medium text-zinc-700 dark:text-zinc-300 transition-hover hover:bg-zinc-100 dark:hover:bg-zinc-800"
-        >
-          <List className="h-4 w-4" />
-          {t('notFound.backToList')}
-        </Link>
+    <div className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4">
+      {/* Background layers */}
+      <div className="absolute inset-0 bg-gradient-to-br from-zinc-50 via-white to-zinc-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900" />
+
+      {/* Gradient circles - Apple style */}
+      <div className="absolute right-20 top-20 hidden h-64 w-64 animate-pulse rounded-full bg-brand-200/20 dark:bg-brand-700/10 blur-2xl sm:block sm:h-80 sm:w-80" />
+      <div className="absolute -bottom-16 -left-16 h-72 w-72 animate-pulse rounded-full bg-blue-200/20 dark:bg-blue-700/10 blur-2xl sm:h-96 sm:w-96" />
+
+      {/* Dot pattern watermark */}
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+
+      {/* Content */}
+      <div className="relative z-10 mx-auto max-w-xl text-center">
+        {/* Icon */}
+        <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/20 sm:h-28 sm:w-28">
+          <WifiOff className="h-12 w-12 text-brand-600 dark:text-brand-400 sm:h-14 sm:w-14" />
+        </div>
+
+        {/* Error code */}
+        <div className="mb-4 text-8xl font-black tracking-tighter text-zinc-900/10 dark:text-white/10">
+          404
+        </div>
+
+        {/* Title */}
+        <h1 className="mb-4 text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl">
+          {t('notFound.title')}
+        </h1>
+
+        {/* Description */}
+        <p className="mb-8 text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
+          {t('notFound.description')}
+        </p>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/"
+            className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 sm:w-auto"
+          >
+            <Home className="h-4 w-4" />
+            {t('notFound.goHome')}
+          </Link>
+          <button
+            onClick={() => window.history.back()}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {t('notFound.goBack')}
+          </button>
+        </div>
       </div>
     </div>
   );

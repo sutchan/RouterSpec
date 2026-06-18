@@ -29,7 +29,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
           <Wifi className="h-10 w-10 sm:h-12 sm:w-12 text-zinc-400 dark:text-zinc-500" />
         </div>
         <h2 className="mb-2 text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">{t('notFound.routerNotFound')}</h2>
-        <Link href="/routers" className="mt-4 text-emerald-600 dark:text-emerald-500 hover:underline">
+        <Link href="/routers" className="mt-4 text-brand-600 dark:text-brand-500 hover:underline">
           {t('notFound.backToList')}
         </Link>
       </div>
@@ -59,7 +59,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         </Link>
 
         <div id="router-hero-section" className="grid gap-6 sm:gap-8 lg:grid-cols-2">
-          <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+          <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
               src={getRouterImage(router.id, router.brand, router.model)}
               alt={`${router.brand} ${router.model}`}
@@ -78,7 +78,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
             </div>
 
             <div id="router-tags-section" className="flex flex-wrap gap-2 sm:gap-3">
-              <span className="rounded-full bg-emerald-500/10 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="rounded-full bg-brand-500/10 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-brand-600 dark:text-brand-400">
                 {router.wifi_standard}
               </span>
               <span className="rounded-full bg-blue-500/10 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400">
@@ -114,7 +114,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
               </button>
               <Link
                 href="/compare"
-                className="flex items-center gap-1.5 sm:gap-2 rounded-full bg-emerald-600 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-emerald-500"
+                className="flex items-center gap-1.5 sm:gap-2 rounded-full bg-brand-600 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-brand-500"
               >
                 {t('card.addToCompare')}
                 <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

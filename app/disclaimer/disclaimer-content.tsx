@@ -69,8 +69,8 @@ export function DisclaimerContent() {
 
         <section id="disclaimer-links" className="bg-white dark:bg-zinc-900/50 rounded-xl sm:rounded-xl p-4 sm:p-6 border border-zinc-200 dark:border-white/10">
           <div className="flex items-start gap-3 sm:gap-4">
-            <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
-              <ExternalLink className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-brand-500/20 rounded-lg flex items-center justify-center">
+              <ExternalLink className="h-4 w-4 sm:h-5 sm:w-5 text-brand-600 dark:text-brand-400" />
             </div>
             <div>
               <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">{t('disclaimer.links.title')}</h2>

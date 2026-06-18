@@ -1,5 +1,5 @@
 // Filename: components/quick-view-modal.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
@@ -43,10 +43,10 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
   }, [onClose]);
 
   return (
-    <div className="mobile-modal animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div
         ref={modalRef}
-        className="relative mx-auto my-4 max-h-[calc(100vh-2rem)] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl md:my-8"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-zinc-900 shadow-2xl"
       >
         {/* Close Button - Mobile Optimized */}
         <button
@@ -67,10 +67,10 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               className="object-cover"
               priority
             />
-            
+
             {/* WiFi Badge */}
             <div className="absolute bottom-3 left-3">
-              <span className="rounded-full bg-black/70 px-3 py-1.5 text-sm font-mono font-bold text-white backdrop-blur-sm">
+              <span className="rounded-full bg-brand-600/90 px-3 py-1.5 text-sm font-bold text-white backdrop-blur-sm shadow-sm shadow-brand-500/30">
                 {router.wifi_standard}
               </span>
             </div>
@@ -80,10 +80,10 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
           <div className="flex flex-1 flex-col p-5 md:p-8">
             {/* Header */}
             <div className="mb-4">
-              <span className="mb-2 inline-block rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-400">
+              <span className="mb-2 inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
                 {router.brand}
               </span>
-              <h2 id="modal-title" className="text-2xl font-bold text-zinc-900 dark:text-white md:text-3xl">
+              <h2 id="modal-title" className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white md:text-3xl">
                 {router.model}
               </h2>
               <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{router.price_range}</p>
@@ -91,44 +91,44 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
 
             {/* Quick Specs */}
             <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/30">
-                  <Wifi className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 dark:bg-brand-900/30">
+                  <Wifi className="h-5 w-5 text-brand-600 dark:text-brand-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Wireless</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{t('spec.wirelessSpeed')}</p>
                   <p className="font-mono text-sm font-medium text-zinc-900 dark:text-white">{router.wireless_speed}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
+              <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 dark:bg-blue-900/30">
                   <Cpu className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">CPU</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{t('spec.cpu')}</p>
                   <p className="truncate font-mono text-sm font-medium text-zinc-900 dark:text-white">{router.cpu.split('(')[0]}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30">
+              <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30">
                   <MemoryStick className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">RAM</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{t('spec.ram')}</p>
                   <p className="font-mono text-sm font-medium text-zinc-900 dark:text-white">{router.ram}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-900/30">
+              <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/30">
                   <svg className="h-5 w-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Ports</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{t('spec.ports')}</p>
                   <p className="truncate font-mono text-sm font-medium text-zinc-900 dark:text-white">{router.ports}</p>
                 </div>
               </div>
@@ -136,16 +136,16 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
 
             {/* Features */}
             <div className="mb-6">
-              <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">Key Features</h3>
+              <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">{t('spec.features')}</h3>
               <div className="flex flex-wrap gap-2">
                 {router.features.slice(0, 6).map((feature) => (
-                  <span key={feature} className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                  <span key={feature} className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                     {feature}
                   </span>
                 ))}
                 {router.features.length > 6 && (
-                  <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
-                    +{router.features.length - 6} more
+                  <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+                    +{router.features.length - 6}
                   </span>
                 )}
               </div>
@@ -155,14 +155,14 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
             <div className="mt-auto flex flex-col gap-3 sm:flex-row">
               <Link
                 href={`/routers/${router.id}`}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 font-bold text-white transition-colors hover:bg-emerald-500 touch-target"
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-bold text-white transition-colors hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 touch-target"
               >
                 {t('card.viewDetails')}
                 <ExternalLink className="h-4 w-4" />
               </Link>
               <Link
                 href="/compare"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 font-bold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 touch-target"
+                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 font-bold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 touch-target"
               >
                 {t('nav.compare')}
               </Link>

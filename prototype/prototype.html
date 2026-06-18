@@ -1150,7 +1150,32 @@
             };
             const toast = document.createElement('div');
             toast.className = `toast-enter ${colors[type]} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 pointer-events-auto`;
-            toast.innerHTML = `<svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[type]}</svg><span class="flex-1 text-sm">${message}</span><button onclick="this.parentElement.classList.add('toast-exit');setTimeout(()=>this.parentElement.remove(),300)" class="p-1 hover:bg-white/20 rounded-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>`;
+            // Safe DOM construction to prevent XSS - textContent used for user-facing strings
+            const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svgIcon.setAttribute('class', 'w-5 h-5 flex-shrink-0');
+            svgIcon.setAttribute('fill', 'none');
+            svgIcon.setAttribute('stroke', 'currentColor');
+            svgIcon.setAttribute('viewBox', '0 0 24 24');
+            svgIcon.innerHTML = icons[type];
+            const span = document.createElement('span');
+            span.className = 'flex-1 text-sm';
+            span.textContent = message; // Safe: textContent auto-escapes HTML
+            const closeBtn = document.createElement('button');
+            closeBtn.setAttribute('class', 'p-1 hover:bg-white/20 rounded-lg');
+            closeBtn.onclick = function() {
+                toast.classList.add('toast-exit');
+                setTimeout(function() { toast.remove(); }, 300);
+            };
+            const closeSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            closeSvg.setAttribute('class', 'w-4 h-4');
+            closeSvg.setAttribute('fill', 'none');
+            closeSvg.setAttribute('stroke', 'currentColor');
+            closeSvg.setAttribute('viewBox', '0 0 24 24');
+            closeSvg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+            closeBtn.appendChild(closeSvg);
+            toast.appendChild(svgIcon);
+            toast.appendChild(span);
+            toast.appendChild(closeBtn);
             container.appendChild(toast);
             const duration = durations[type] || 4000;
             setTimeout(() => { toast.classList.add('toast-exit'); setTimeout(() => toast.remove(), 300); }, duration);
@@ -1197,10 +1222,28 @@
                 bar.classList.remove('hidden');
                 document.body.classList.add('has-comparison');
                 count.textContent = comparisonList.length;
-                items.innerHTML = comparisonList.map(id => {
-                    const names = { 'asus-rt-ax88u':'RT-AX88U','xiaomi-be7000':'BE7000','tp-link-be19000':'BE19000','huawei-be7-pro':'BE7 Pro' };
-                    return `<div class="compare-chip flex items-center gap-2 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap"><span>${names[id]||id}</span><button onclick="removeFromCompare('${id}')" class="text-zinc-400 hover:text-red-500 transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button></div>`;
-                }).join('');
+                // Safe DOM construction to prevent XSS - textContent used for user-facing strings
+                items.textContent = ''; // Clear existing content
+                const names = { 'asus-rt-ax88u':'RT-AX88U','xiaomi-be7000':'BE7000','tp-link-be19000':'BE19000','huawei-be7-pro':'BE7 Pro' };
+                comparisonList.forEach(function(id) {
+                    const chip = document.createElement('div');
+                    chip.className = 'compare-chip flex items-center gap-2 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap';
+                    const span = document.createElement('span');
+                    span.textContent = names[id] || id; // Safe: textContent auto-escapes
+                    const closeBtn = document.createElement('button');
+                    closeBtn.className = 'text-zinc-400 hover:text-red-500 transition-colors';
+                    closeBtn.onclick = (function(rid) { return function() { removeFromCompare(rid); }; })(id);
+                    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    svg.setAttribute('class', 'w-3.5 h-3.5');
+                    svg.setAttribute('fill', 'none');
+                    svg.setAttribute('stroke', 'currentColor');
+                    svg.setAttribute('viewBox', '0 0 24 24');
+                    svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+                    closeBtn.appendChild(svg);
+                    chip.appendChild(span);
+                    chip.appendChild(closeBtn);
+                    items.appendChild(chip);
+                });
                 if (emptyState) emptyState.classList.add('hidden');
                 if (compareTable) compareTable.classList.remove('hidden');
                 if (clearBtn) clearBtn.classList.remove('hidden');

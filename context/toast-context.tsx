@@ -3,7 +3,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useRef, useMemo, ReactNode } from 'react';
 
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
 
@@ -21,12 +21,32 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 
+// Security: Max toast message length to prevent UI overflow
+const MAX_TOAST_MESSAGE = 200;
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  // Store timeout IDs in ref for proper cleanup
+  const timeoutIdsRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
+
+  const removeToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+    // Clear the timeout if toast is manually removed
+    const timeoutId = timeoutIdsRef.current.get(id);
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      timeoutIdsRef.current.delete(id);
+    }
+  }, []);
 
   const showToast = useCallback((message: string, type: ToastType = 'info') => {
+    // Security: Truncate message if too long
+    const truncatedMessage = message.length > MAX_TOAST_MESSAGE
+      ? message.slice(0, MAX_TOAST_MESSAGE) + '...'
+      : message;
+
     const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    const newToast: Toast = { id, message, type };
+    const newToast: Toast = { id, message: truncatedMessage, type };
 
     setToasts((prev) => [...prev, newToast]);
 
@@ -37,17 +57,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       error: 5000,
     };
 
-    setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
+      timeoutIdsRef.current.delete(id);
     }, durationMap[type]);
+
+    timeoutIdsRef.current.set(id, timeoutId);
   }, []);
 
-  const removeToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  }, []);
+  // Memoize context value to prevent unnecessary re-renders of consuming components
+  const value = useMemo(() => ({
+    toasts,
+    showToast,
+    removeToast,
+  }), [toasts, showToast, removeToast]);
 
   return (
-    <ToastContext.Provider value={{ toasts, showToast, removeToast }}>
+    <ToastContext.Provider value={value}>
       {children}
     </ToastContext.Provider>
   );

@@ -31,14 +31,18 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
       }
     };
 
+    // Store original overflow value for proper restoration
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     document.addEventListener('keydown', handleEscape);
     document.addEventListener('mousedown', handleClickOutside);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', handleEscape);
       document.removeEventListener('mousedown', handleClickOutside);
-      document.body.style.overflow = '';
+      // Restore original overflow to prevent residual state
+      document.body.style.overflow = originalOverflow;
     };
   }, [onClose]);
 

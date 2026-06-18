@@ -3,7 +3,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
 import { translations } from '@/lib/translations';
 import type { Locale } from '@/lib/types/router';
 import { localeStorage } from '@/lib/storage';
@@ -64,8 +64,16 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     return str.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
   };
 
+  // Memoize context value to prevent unnecessary re-renders of consuming components
+  const value = useMemo(() => ({
+    locale,
+    setLocale,
+    t,
+    interpolate: interpolateFn,
+  }), [locale]);
+
   return (
-    <TranslationContext.Provider value={{ locale, setLocale, t, interpolate: interpolateFn }}>
+    <TranslationContext.Provider value={value}>
       {children}
     </TranslationContext.Provider>
   );

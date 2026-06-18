@@ -3,6 +3,14 @@
 
 import { routers } from '@/lib/data';
 
+/**
+ * Sanitize JSON-LD string to prevent script injection.
+ * Escapes closing script tags which could prematurely end the script block.
+ */
+function sanitizeForJsonLd(json: string): string {
+  return json.replace(/<\/script>/gi, '<\\/script>');
+}
+
 export function WebsiteJsonLd() {
   const schema = {
     '@context': 'https://schema.org',
@@ -60,7 +68,7 @@ export function WebsiteJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: sanitizeForJsonLd(JSON.stringify(schema)) }}
     />
   );
 }
@@ -99,7 +107,7 @@ export function OrganizationJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: sanitizeForJsonLd(JSON.stringify(schema)) }}
     />
   );
 }
@@ -184,7 +192,7 @@ export function ProductJsonLd({ routerId }: { routerId: string }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: sanitizeForJsonLd(JSON.stringify(schema)) }}
     />
   );
 }

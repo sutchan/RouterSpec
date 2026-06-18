@@ -1,7 +1,7 @@
 // Filename: hooks/use-share.ts
-// Version: v0.7.0
+// Version: v0.7.1
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { shareTexts } from '@/lib/data';
 
 /**
@@ -12,11 +12,13 @@ export function useShare() {
   const [usedIndices, setUsedIndices] = useState<Set<number>>(new Set());
   const [copied, setCopied] = useState(false);
   const [currentText, setCurrentText] = useState<string | null>(null);
+  // Store usedIndices in ref to avoid dependency issues
+  const usedIndicesRef = useRef<Set<number>>(new Set());
 
   /**
    * 打乱数组的 Fisher-Yates 洗牌算法
    */
-  const shuffleArray = (array: any[]) => {
+  const shuffleArray = (array: number[]): number[] => {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -29,10 +31,10 @@ export function useShare() {
    * 随机选择一条未使用的文案
    */
   const getRandomText = useCallback(() => {
-    let availableIndices: number[] = [];
-    
+    const availableIndices: number[] = [];
+
     for (let i = 0; i < shareTexts.length; i++) {
-      if (!usedIndices.has(i)) {
+      if (!usedIndicesRef.current.has(i)) {
         availableIndices.push(i);
       }
     }
@@ -40,17 +42,28 @@ export function useShare() {
     let selectedIndex: number;
 
     if (availableIndices.length === 0) {
-      setUsedIndices(new Set());
+      usedIndicesRef.current = new Set();
       selectedIndex = Math.floor(Math.random() * shareTexts.length);
     } else {
       const shuffled = shuffleArray(availableIndices);
       selectedIndex = shuffled[0];
     }
 
-    setUsedIndices(prev => new Set(prev).add(selectedIndex));
+    usedIndicesRef.current = new Set(usedIndicesRef.current).add(selectedIndex);
+    setUsedIndices(new Set(usedIndicesRef.current));
     setCurrentText(shareTexts[selectedIndex]);
     return shareTexts[selectedIndex];
-  }, [usedIndices]);
+  }, []);
+
+  // Cleanup timeout on unmount
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   /**
    * 复制文案到剪贴板
@@ -60,11 +73,14 @@ export function useShare() {
       const text = getRandomText();
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      
-      setTimeout(() => {
+
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
         setCopied(false);
       }, 2000);
-      
+
       return true;
     } catch (error) {
       console.error('复制失败:', error);

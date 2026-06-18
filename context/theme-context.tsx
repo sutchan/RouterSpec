@@ -3,7 +3,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
 import { themeStorage } from '@/lib/storage';
 
 export type Theme = 'dark' | 'light';
@@ -34,8 +34,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.add(theme);
   }, [theme]);
 
+  // Memoize context value to prevent unnecessary re-renders of consuming components
+  const value = useMemo(() => ({
+    theme,
+    setTheme,
+    toggleTheme,
+  }), [theme]);
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

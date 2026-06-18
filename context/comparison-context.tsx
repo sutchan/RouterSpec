@@ -3,7 +3,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import { comparisonStorage } from '@/lib/storage';
 
@@ -18,7 +18,7 @@ interface ComparisonContextType {
 const ComparisonContext = createContext<ComparisonContextType | undefined>(undefined);
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
-  const [selectedRouters, setSelectedRouters] = useState<string[]>(() => 
+  const [selectedRouters, setSelectedRouters] = useState<string[]>(() =>
     comparisonStorage.load()
   );
 
@@ -48,10 +48,17 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     return selectedRouters.includes(id);
   };
 
+  // Memoize context value to prevent unnecessary re-renders of consuming components
+  const value = useMemo(() => ({
+    selectedRouters,
+    addRouter,
+    removeRouter,
+    clearComparison,
+    isInComparison,
+  }), [selectedRouters]);
+
   return (
-    <ComparisonContext.Provider
-      value={{ selectedRouters, addRouter, removeRouter, clearComparison, isInComparison }}
-    >
+    <ComparisonContext.Provider value={value}>
       {children}
     </ComparisonContext.Provider>
   );

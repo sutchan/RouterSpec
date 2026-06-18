@@ -3,7 +3,9 @@ import type {NextConfig} from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   eslint: {
-    ignoreDuringBuilds: true,
+    // ESLint runs during build for production safety
+    // Set to 'warning' to not block build but still report issues
+    ignoreDuringBuilds: false,
   },
   typescript: {
     ignoreBuildErrors: false,

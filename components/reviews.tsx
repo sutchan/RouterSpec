@@ -9,6 +9,10 @@ import { Star, User } from 'lucide-react';
 import type { Review } from '@/lib/types/router';
 import { createReviewsStorage } from '@/lib/storage';
 
+// Security: Input length limits to prevent storage pollution and UI overflow
+const MAX_USERNAME = 50;
+const MAX_COMMENT = 1000;
+
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
   const reviewsStorage = createReviewsStorage(routerId);
@@ -19,14 +23,18 @@ export function Reviews({ routerId }: { routerId: string }) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!comment.trim() || !userName.trim()) return;
+    // Security: Trim and validate input length before processing
+    const trimmedComment = comment.trim();
+    const trimmedUserName = userName.trim();
+    if (!trimmedComment || !trimmedUserName) return;
+    if (trimmedComment.length > MAX_COMMENT || trimmedUserName.length > MAX_USERNAME) return;
 
     const newReview: Review = {
       id: Date.now().toString(),
       routerId,
       rating,
-      comment,
-      userName,
+      comment: trimmedComment,
+      userName: trimmedUserName,
       date: new Date().toLocaleDateString(),
     };
 
@@ -52,6 +60,7 @@ export function Reviews({ routerId }: { routerId: string }) {
               type="text"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
+              maxLength={MAX_USERNAME}
               className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-brand-500 focus:outline-none"
               placeholder={t('reviews.yourNickname')}
               required
@@ -83,6 +92,7 @@ export function Reviews({ routerId }: { routerId: string }) {
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
+            maxLength={MAX_COMMENT}
             className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-brand-500 focus:outline-none"
             rows={3}
             placeholder={t('reviews.shareExperience')}

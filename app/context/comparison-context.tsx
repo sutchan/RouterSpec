@@ -1,9 +1,9 @@
 // Filename: context/comparison-context.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import { comparisonStorage } from '@/lib/storage';
 
@@ -26,36 +26,38 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     comparisonStorage.save(selectedRouters);
   }, [selectedRouters]);
 
-  const addRouter = (id: string) => {
-    if (selectedRouters.length >= MAX_COMPARE_COUNT) {
-      return false;
-    }
-    if (!selectedRouters.includes(id)) {
-      setSelectedRouters([...selectedRouters, id]);
-    }
-    return true;
-  };
+  const selectedRoutersSet = useMemo(() => new Set(selectedRouters), [selectedRouters]);
 
-  const removeRouter = (id: string) => {
-    setSelectedRouters(selectedRouters.filter((r: string) => r !== id));
-  };
+  const addRouter = useCallback((id: string) => {
+    let added = false;
+    setSelectedRouters((prev) => {
+      if (prev.length >= MAX_COMPARE_COUNT) return prev;
+      if (prev.includes(id)) return prev;
+      added = true;
+      return [...prev, id];
+    });
+    return added;
+  }, []);
 
-  const clearComparison = () => {
+  const removeRouter = useCallback((id: string) => {
+    setSelectedRouters((prev) => prev.filter((r) => r !== id));
+  }, []);
+
+  const clearComparison = useCallback(() => {
     setSelectedRouters([]);
-  };
+  }, []);
 
-  const isInComparison = (id: string) => {
-    return selectedRouters.includes(id);
-  };
+  const isInComparison = useCallback((id: string) => {
+    return selectedRoutersSet.has(id);
+  }, [selectedRoutersSet]);
 
-  // Memoize context value to prevent unnecessary re-renders of consuming components
   const value = useMemo(() => ({
     selectedRouters,
     addRouter,
     removeRouter,
     clearComparison,
     isInComparison,
-  }), [selectedRouters]);
+  }), [selectedRouters, addRouter, removeRouter, clearComparison, isInComparison]);
 
   return (
     <ComparisonContext.Provider value={value}>

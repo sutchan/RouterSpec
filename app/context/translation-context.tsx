@@ -1,9 +1,9 @@
 // Filename: context/translation-context.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { translations } from '@/lib/translations';
 import type { Locale } from '@/lib/types/router';
 import { localeStorage } from '@/lib/storage';
@@ -50,27 +50,26 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = (newLocale: Locale) => {
+  const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);
     localeStorage.save(newLocale);
-  };
+  }, []);
 
-  const t = (key: string): string => {
+  const t = useCallback((key: string): string => {
     const translationsObj = translations[locale] || translations[defaultLocale];
     return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations[defaultLocale] as Record<string, unknown>, key) || key;
-  };
+  }, [locale]);
 
-  const interpolateFn = (str: string, values: Record<string, string | number>): string => {
+  const interpolateFn = useCallback((str: string, values: Record<string, string | number>): string => {
     return str.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
-  };
+  }, []);
 
-  // Memoize context value to prevent unnecessary re-renders of consuming components
   const value = useMemo(() => ({
     locale,
     setLocale,
     t,
     interpolate: interpolateFn,
-  }), [locale]);
+  }), [locale, setLocale, t, interpolateFn]);
 
   return (
     <TranslationContext.Provider value={value}>

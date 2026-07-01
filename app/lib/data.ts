@@ -1,21 +1,31 @@
 // Filename: lib/data.ts
-// Version: v0.7.1
+// Version: v0.8.0
 
+import { cache } from 'react';
 import type { RouterSpec } from './types/router';
 
-// For Next.js, we can import JSON directly without fs
-import routersData from '../public/data/routers.json';
+import routersData from '@/public/data/routers.json';
 
 export const routers: RouterSpec[] = routersData as unknown as RouterSpec[];
 
 export type { RouterSpec } from './types/router';
 
-export const brands: string[] = Array.from(new Set(routers.map(r => r.brand)));
-export const wifiStandards: string[] = Array.from(new Set(routers.map(r => r.wifi_standard)));
+const routerIdMap = new Map<string, RouterSpec>();
+const brandSet = new Set<string>();
+const wifiStandardSet = new Set<string>();
 
-export function getRouterById(id: string): RouterSpec | undefined {
-  return routers.find(r => r.id === id);
+for (const router of routers) {
+  routerIdMap.set(router.id, router);
+  brandSet.add(router.brand);
+  wifiStandardSet.add(router.wifi_standard);
 }
+
+export const brands: string[] = Array.from(brandSet);
+export const wifiStandards: string[] = Array.from(wifiStandardSet);
+
+export const getRouterById = cache((id: string): RouterSpec | undefined => {
+  return routerIdMap.get(id);
+});
 
 export function filterRouters(
   routersToFilter: RouterSpec[],
@@ -25,13 +35,26 @@ export function filterRouters(
     wifiStandard?: string | null;
   }
 ): RouterSpec[] {
+  const hasSearch = Boolean(filters.searchQuery);
+  const hasBrand = Boolean(filters.brand);
+  const hasStandard = Boolean(filters.wifiStandard);
+
+  if (!hasSearch && !hasBrand && !hasStandard) {
+    return routersToFilter;
+  }
+
+  const searchLower = filters.searchQuery?.toLowerCase() ?? '';
+
   return routersToFilter.filter(r => {
-    const matchesSearch = !filters.searchQuery || 
-      r.model.toLowerCase().includes(filters.searchQuery.toLowerCase()) ||
-      r.brand.toLowerCase().includes(filters.searchQuery.toLowerCase());
-    const matchesBrand = !filters.brand || r.brand === filters.brand;
-    const matchesStandard = !filters.wifiStandard || r.wifi_standard === filters.wifiStandard;
-    return matchesSearch && matchesBrand && matchesStandard;
+    if (hasBrand && r.brand !== filters.brand) return false;
+    if (hasStandard && r.wifi_standard !== filters.wifiStandard) return false;
+    if (hasSearch) {
+      return (
+        r.model.toLowerCase().includes(searchLower) ||
+        r.brand.toLowerCase().includes(searchLower)
+      );
+    }
+    return true;
   });
 }
 

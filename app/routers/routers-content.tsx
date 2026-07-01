@@ -3,7 +3,7 @@
 
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useDeferredValue, useTransition } from 'react';
 import { routers, brands, wifiStandards } from '@/lib/data';
 import type { RouterSpec, SortOption } from '@/lib/types/router';
 import { SearchFilters } from '@/components/search-filters';
@@ -26,28 +26,43 @@ export function RoutersContent() {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [currentPage, setCurrentPage] = useState(1);
 
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const [isPending, startTransition] = useTransition();
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      setSearchQuery(searchInput);
+      startTransition(() => {
+        setSearchQuery(searchInput);
+      });
       setCurrentPage(1);
     }, SEARCH_DEBOUNCE_MS);
 
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  const filteredRouters = useMemo(() => {
-    return routers.filter((router) => {
-      const matchesSearch =
-        router.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        router.brand.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesBrand = selectedBrand ? router.brand === selectedBrand : true;
-      const matchesStandard = selectedStandard ? router.wifi_standard === selectedStandard : true;
-      return matchesSearch && matchesBrand && matchesStandard;
-    });
-  }, [searchQuery, selectedBrand, selectedStandard]);
-
   const sortedRouters = useMemo(() => {
-    return [...filteredRouters].sort((a, b) => {
+    const searchLower = deferredSearchQuery.toLowerCase();
+    const hasSearch = deferredSearchQuery.length > 0;
+    const hasBrand = Boolean(selectedBrand);
+    const hasStandard = Boolean(selectedStandard);
+
+    let result = routers;
+
+    if (hasSearch || hasBrand || hasStandard) {
+      result = routers.filter((router) => {
+        if (hasBrand && router.brand !== selectedBrand) return false;
+        if (hasStandard && router.wifi_standard !== selectedStandard) return false;
+        if (hasSearch) {
+          return (
+            router.model.toLowerCase().includes(searchLower) ||
+            router.brand.toLowerCase().includes(searchLower)
+          );
+        }
+        return true;
+      });
+    }
+
+    return [...result].sort((a, b) => {
       let comparison = 0;
 
       switch (sortBy) {
@@ -64,7 +79,7 @@ export function RoutersContent() {
 
       return sortOrder === 'asc' ? comparison : -comparison;
     });
-  }, [filteredRouters, sortBy, sortOrder]);
+  }, [deferredSearchQuery, selectedBrand, selectedStandard, sortBy, sortOrder]);
 
   const getPrice = (p: string) => {
     const match = p.match(/\d+/);
@@ -91,7 +106,9 @@ export function RoutersContent() {
     setSelectedBrand(null);
     setSelectedStandard(null);
     setSearchInput('');
-    setSearchQuery('');
+    startTransition(() => {
+      setSearchQuery('');
+    });
     setCurrentPage(1);
   }, []);
 

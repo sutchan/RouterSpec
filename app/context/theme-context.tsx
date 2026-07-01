@@ -1,9 +1,9 @@
 // Filename: context/theme-context.tsx
-// Version: v0.7.1
+// Version: v0.8.0
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { themeStorage } from '@/lib/storage';
 
 export type Theme = 'dark' | 'light';
@@ -19,27 +19,29 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => themeStorage.load());
 
-  const setTheme = (newTheme: Theme) => {
+  const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
     themeStorage.save(newTheme);
-  };
+  }, []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-  };
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const newTheme = prev === 'dark' ? 'light' : 'dark';
+      themeStorage.save(newTheme);
+      return newTheme;
+    });
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.remove('dark', 'light');
     document.documentElement.classList.add(theme);
   }, [theme]);
 
-  // Memoize context value to prevent unnecessary re-renders of consuming components
   const value = useMemo(() => ({
     theme,
     setTheme,
     toggleTheme,
-  }), [theme]);
+  }), [theme, setTheme, toggleTheme]);
 
   return (
     <ThemeContext.Provider value={value}>

@@ -5,7 +5,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import type { MouseEvent } from 'react';
+import { useCallback, type MouseEvent } from 'react';
 import type { RouterSpec } from '@/lib/types/router';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
@@ -18,13 +18,47 @@ interface RouterCardProps {
   onQuickView?: (router: RouterSpec) => void;
 }
 
+const BRAND_GRADIENTS: Record<string, string> = {
+  'ASUS': 'from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700',
+  'TP-Link': 'from-brand-50 to-emerald-100 dark:from-zinc-800 dark:to-zinc-700',
+  '小米': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
+  '华为': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
+  'Netgear': 'from-slate-50 to-gray-100 dark:from-zinc-800 dark:to-zinc-700',
+  'Linksys': 'from-cyan-50 to-teal-100 dark:from-zinc-800 dark:to-zinc-700',
+  'Xiaomi': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
+  'Huawei': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
+};
+
+const DEFAULT_GRADIENT = 'from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-700';
+
+const BRAND_COLORS: Record<string, { text: string; bg: string; darkBg: string }> = {
+  'ASUS': { text: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100', darkBg: 'dark:bg-blue-900/30' },
+  'TP-Link': { text: 'text-brand-600 dark:text-brand-400', bg: 'bg-brand-100', darkBg: 'dark:bg-brand-900/30' },
+  '小米': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
+  '华为': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
+  'Netgear': { text: 'text-slate-600 dark:text-slate-400', bg: 'bg-slate-100', darkBg: 'dark:bg-slate-900/30' },
+  'Linksys': { text: 'text-cyan-600 dark:text-cyan-400', bg: 'bg-cyan-100', darkBg: 'dark:bg-cyan-900/30' },
+  'Xiaomi': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
+  'Huawei': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
+};
+
+const DEFAULT_BRAND_COLOR = { text: 'text-zinc-600 dark:text-zinc-400', bg: 'bg-zinc-100', darkBg: 'dark:bg-zinc-900/30' };
+
+function getBrandGradient(brand: string): string {
+  return BRAND_GRADIENTS[brand] || DEFAULT_GRADIENT;
+}
+
+function getBrandColor(brand: string): { text: string; bg: string; darkBg: string } {
+  return BRAND_COLORS[brand] || DEFAULT_BRAND_COLOR;
+}
+
 export function RouterCard({ router, onQuickView }: RouterCardProps) {
   const { isInComparison, addRouter, removeRouter } = useComparison();
   const { t } = useTranslation();
   const { showToast } = useToast();
   const isSelected = isInComparison(router.id);
 
-  const toggleCompare = (e: MouseEvent) => {
+  const toggleCompare = useCallback((e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (isSelected) {
@@ -38,42 +72,13 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
         showToast('已添加对比', 'success');
       }
     }
-  };
+  }, [isSelected, router.id, addRouter, removeRouter, showToast]);
 
-  const handleQuickView = (e: MouseEvent) => {
+  const handleQuickView = useCallback((e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     onQuickView?.(router);
-  };
-
-  // Get brand-specific gradient colors
-  const getBrandGradient = (brand: string) => {
-    const gradients: Record<string, string> = {
-      'ASUS': 'from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700',
-      'TP-Link': 'from-brand-50 to-emerald-100 dark:from-zinc-800 dark:to-zinc-700',
-      '小米': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
-      '华为': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Netgear': 'from-slate-50 to-gray-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Linksys': 'from-cyan-50 to-teal-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Xiaomi': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Huawei': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
-    };
-    return gradients[brand] || 'from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-700';
-  };
-
-  const getBrandColor = (brand: string) => {
-    const colors: Record<string, { text: string; bg: string; darkBg: string }> = {
-      'ASUS': { text: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100', darkBg: 'dark:bg-blue-900/30' },
-      'TP-Link': { text: 'text-brand-600 dark:text-brand-400', bg: 'bg-brand-100', darkBg: 'dark:bg-brand-900/30' },
-      '小米': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
-      '华为': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
-      'Netgear': { text: 'text-slate-600 dark:text-slate-400', bg: 'bg-slate-100', darkBg: 'dark:bg-slate-900/30' },
-      'Linksys': { text: 'text-cyan-600 dark:text-cyan-400', bg: 'bg-cyan-100', darkBg: 'dark:bg-cyan-900/30' },
-      'Xiaomi': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
-      'Huawei': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
-    };
-    return colors[brand] || { text: 'text-zinc-600 dark:text-zinc-400', bg: 'bg-zinc-100', darkBg: 'dark:bg-zinc-900/30' };
-  };
+  }, [onQuickView, router]);
 
   const brandColors = getBrandColor(router.brand);
 

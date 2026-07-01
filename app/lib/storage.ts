@@ -1,5 +1,5 @@
 // Filename: lib/storage.ts
-// Version: v0.7.1
+// Version: v0.8.0
 
 import type { Review } from '@/lib/types/router';
 import type { Locale } from '@/lib/types/router';
@@ -20,6 +20,8 @@ export interface Storage<T> {
 
 export function createStorage<T>(options: StorageOptions<T>): Storage<T> {
   const { key, defaultValue, validator } = options;
+  let cachedValue: T | undefined = undefined;
+  let isCacheValid = false;
 
   return {
     load(): T {
@@ -27,9 +29,15 @@ export function createStorage<T>(options: StorageOptions<T>): Storage<T> {
         return defaultValue;
       }
 
+      if (isCacheValid && cachedValue !== undefined) {
+        return cachedValue;
+      }
+
       try {
         const stored = localStorage.getItem(key);
         if (!stored) {
+          cachedValue = defaultValue;
+          isCacheValid = true;
           return defaultValue;
         }
 
@@ -37,12 +45,18 @@ export function createStorage<T>(options: StorageOptions<T>): Storage<T> {
         
         if (validator && !validator(parsed)) {
           console.warn(`Storage validation failed for key: ${key}, using default value`);
+          cachedValue = defaultValue;
+          isCacheValid = true;
           return defaultValue;
         }
 
+        cachedValue = parsed;
+        isCacheValid = true;
         return parsed;
       } catch (error) {
         console.error(`Failed to load storage for key: ${key}:`, error);
+        cachedValue = defaultValue;
+        isCacheValid = true;
         return defaultValue;
       }
     },
@@ -55,6 +69,8 @@ export function createStorage<T>(options: StorageOptions<T>): Storage<T> {
       try {
         const serialized = JSON.stringify(data);
         localStorage.setItem(key, serialized);
+        cachedValue = data;
+        isCacheValid = true;
         return true;
       } catch (error) {
         console.error(`Failed to save ${key} to storage:`, error);
@@ -69,6 +85,8 @@ export function createStorage<T>(options: StorageOptions<T>): Storage<T> {
 
       try {
         localStorage.removeItem(key);
+        cachedValue = defaultValue;
+        isCacheValid = true;
         return true;
       } catch (error) {
         console.error(`Failed to remove ${key} from storage:`, error);

@@ -1,5 +1,5 @@
 // Filename: components/share-button.tsx
-// Version: v0.8.0
+// Version: v0.10.0
 
 'use client';
 
@@ -42,7 +42,7 @@ export function ShareButton() {
             className="flex items-center gap-2"
           >
             <Share2 className="h-4 w-4 group-hover:scale-110 transition-transform" />
-            <span>{t('share')}</span>
+            <span>{t('share.label')}</span>
           </motion.span>
         )}
       </AnimatePresence>

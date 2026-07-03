@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.8.0
+// Version: v0.10.0
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -189,6 +189,37 @@ export const translations: Record<Locale, NestedTranslations> = {
     share: {
       label: 'Share',
       copied: 'Copied!',
+    },
+    home: {
+      badge: '103 routers, 15 brands supported',
+      heroTitlePrefix: 'Professional Router Hardware',
+      heroTitleHighlight: 'Query & Comparison Platform',
+      heroSubtitle: 'Covering 50+ detailed parameters including CPU, RAM, flash, wireless chip, and port configuration, easily find the best router for you',
+      browseAll: 'Browse All Routers',
+      startCompare: 'Start Comparing',
+      stats: {
+        routers: 'Routers',
+        brands: 'Brands',
+        params: 'Parameters',
+        online: 'Online 24/7',
+      },
+      featuresTitle: 'Why Choose RouterSpec?',
+      featuresSubtitle: 'We provide the most comprehensive router parameter data to help you make informed purchasing decisions',
+      feature1: {
+        title: 'Detailed Parameter Comparison',
+        desc: 'Compare up to 4 routers simultaneously, with 50+ parameters at a glance',
+      },
+      feature2: {
+        title: 'Lightning Fast Response',
+        desc: 'Optimized data architecture, millisecond query response, no waiting required',
+      },
+      feature3: {
+        title: 'Secure & Reliable Data',
+        desc: 'All data stored locally, protecting your privacy and security',
+      },
+      featuredTitle: 'Featured Routers',
+      featuredSubtitle: 'Most popular router models',
+      viewAll: 'View All',
     },
     comparison: {
       added: 'Added',
@@ -393,6 +424,37 @@ export const translations: Record<Locale, NestedTranslations> = {
     share: {
       label: '分享',
       copied: '已复制',
+    },
+    home: {
+      badge: '支持 103 款路由器，涵盖 15 个品牌',
+      heroTitlePrefix: '专业路由器硬件参数',
+      heroTitleHighlight: '查询与对比平台',
+      heroSubtitle: '涵盖 CPU、内存、闪存、无线芯片、端口配置等 50+ 项详细参数，轻松找到最适合您的路由器',
+      browseAll: '浏览全部路由器',
+      startCompare: '开始对比',
+      stats: {
+        routers: '款路由器',
+        brands: '个品牌',
+        params: '项参数',
+        online: '在线查询',
+      },
+      featuresTitle: '为什么选择 RouterSpec？',
+      featuresSubtitle: '我们提供最全面的路由器参数数据，帮助您做出明智的购买决策',
+      feature1: {
+        title: '详细参数对比',
+        desc: '支持同时对比最多 4 款路由器，50+ 项参数一目了然',
+      },
+      feature2: {
+        title: '极速响应',
+        desc: '优化的数据架构，毫秒级查询响应，无需等待',
+      },
+      feature3: {
+        title: '数据安全可靠',
+        desc: '所有数据本地存储，保护您的隐私安全',
+      },
+      featuredTitle: '热门推荐',
+      featuredSubtitle: '最受欢迎的路由器型号',
+      viewAll: '查看全部',
     },
     comparison: {
       added: '已添加',

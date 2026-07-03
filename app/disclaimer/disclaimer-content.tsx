@@ -1,5 +1,5 @@
 // Filename: app/disclaimer/disclaimer-content.tsx
-// Version: v0.8.0
+// Version: v0.10.0
 
 'use client';
 

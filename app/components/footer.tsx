@@ -1,11 +1,12 @@
 // Filename: components/footer.tsx
-// Version: v0.8.0
+// Version: v0.10.0
 
 'use client';
 
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { Github, FileText, Shield, ExternalLink, Home, Search, BarChart2 } from 'lucide-react';
+import { APP_VERSION } from '@/lib/constants';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -100,7 +101,7 @@ export function Footer() {
           </div>
           <div id="footer-version" className="flex items-center gap-2 text-sm text-zinc-500">
             <span className="rounded bg-zinc-100 px-2 py-1 font-mono text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-              v0.10.0
+              v{APP_VERSION}
             </span>
             <span>by Sut</span>
           </div>

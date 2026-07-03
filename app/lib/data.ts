@@ -1,5 +1,5 @@
 // Filename: lib/data.ts
-// Version: v0.8.0
+// Version: v0.10.0
 
 import { cache } from 'react';
 import type { RouterSpec } from './types/router';

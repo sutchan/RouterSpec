@@ -1,5 +1,5 @@
 // Filename: app/page.tsx
-// Version: v0.10.0
+// Version: v0.11.0
 
 'use client';
 
@@ -77,8 +77,8 @@ export default function Home() {
       <section id="stats-section" className="bg-white py-12 dark:bg-zinc-950 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 md:grid-cols-4">
-            <StatCard value="103" label={t('home.stats.routers')} />
-            <StatCard value="15" label={t('home.stats.brands')} />
+            <StatCard value="191" label={t('home.stats.routers')} />
+            <StatCard value="24" label={t('home.stats.brands')} />
             <StatCard value="50+" label={t('home.stats.params')} />
             <StatCard value="24/7" label={t('home.stats.online')} />
           </div>

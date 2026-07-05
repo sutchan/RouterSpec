@@ -1,5 +1,5 @@
 // Filename: lib/storage.ts
-// Version: v0.10.0
+// Version: v0.11.0
 
 import type { Review } from '@/lib/types/router';
 import type { Locale } from '@/lib/types/router';

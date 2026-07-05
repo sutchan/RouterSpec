@@ -1,5 +1,5 @@
 // Filename: app/disclaimer/page.tsx
-// Version: v0.10.0
+// Version: v0.11.0
 
 import type { Metadata } from 'next';
 import { DisclaimerContent } from './disclaimer-content';

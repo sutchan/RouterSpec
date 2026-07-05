@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.10.0
+// Version: v0.11.0
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -59,6 +59,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       page: 'Page',
       of: 'of',
       totalPages: 'pages',
+      subtitle: 'Total {count} routers, filter by brand or WiFi standard',
+      showingResults: 'Showing {start} - {end} of {total} results',
     },
     sort: {
       date: 'Release Date',
@@ -294,6 +296,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       page: '第',
       of: '页，共',
       totalPages: '页',
+      subtitle: '共 {count} 款路由器，按品牌或 WiFi 标准筛选',
+      showingResults: '显示 {start} - {end} 共 {total} 个结果',
     },
     sort: {
       date: '发布时间',

@@ -1,5 +1,5 @@
 // Filename: lib/constants.ts
-// Version: v0.10.0
+// Version: v0.11.0
 
 export const APP_NAME = 'RouterSpec';
 export const APP_VERSION = '0.10.0';

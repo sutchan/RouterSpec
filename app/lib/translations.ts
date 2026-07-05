@@ -191,7 +191,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       copied: 'Copied!',
     },
     home: {
-      badge: '103 routers, 15 brands supported',
+      badge: '149 routers, 19 brands supported',
       heroTitlePrefix: 'Professional Router Hardware',
       heroTitleHighlight: 'Query & Comparison Platform',
       heroSubtitle: 'Covering 50+ detailed parameters including CPU, RAM, flash, wireless chip, and port configuration, easily find the best router for you',
@@ -426,7 +426,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       copied: '已复制',
     },
     home: {
-      badge: '支持 103 款路由器，涵盖 15 个品牌',
+      badge: '支持 149 款路由器，涵盖 19 个品牌',
       heroTitlePrefix: '专业路由器硬件参数',
       heroTitleHighlight: '查询与对比平台',
       heroSubtitle: '涵盖 CPU、内存、闪存、无线芯片、端口配置等 50+ 项详细参数，轻松找到最适合您的路由器',

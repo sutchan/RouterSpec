@@ -88,8 +88,8 @@ export function Footer() {
           <div id="footer-links-stats">
             <h4 id="footer-links-stats-heading" className="mb-4 text-sm font-bold text-zinc-900 dark:text-white">RouterSpec</h4>
             <ul id="footer-links-stats-list" className="space-y-2 text-sm text-zinc-500">
-              <li>103 款路由器</li>
-              <li>15 个品牌</li>
+              <li>149 款路由器</li>
+              <li>19 个品牌</li>
               <li>持续更新</li>
             </ul>
           </div>

@@ -12,10 +12,19 @@
     "flash": "1GB",
     "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["EasyMesh", "HomeShield", "LED Display", "10G Ports"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "LED Display",
+      "10G Ports"
+    ],
     "chipset": "Qualcomm",
     "antennas": "12x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "300 x 200 x 100 mm",
     "weight": "2.0 kg"
   },
@@ -32,10 +41,18 @@
     "flash": "512MB",
     "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["EasyMesh", "HomeShield", "LED Display"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "LED Display"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "96 × 302 × 262.5 mm",
     "weight": "1.8 kg"
   },
@@ -52,10 +69,18 @@
     "flash": "512MB",
     "wireless_speed": "BE23000 (1376+5760+15840 Mbps)",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
-    "features": ["EasyMesh", "HomeShield", "LED Display"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "LED Display"
+    ],
     "chipset": "Qualcomm",
     "antennas": "10x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "280 x 180 x 80 mm",
     "weight": "1.7 kg"
   },
@@ -72,10 +97,18 @@
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "500 g"
   },
@@ -92,10 +125,18 @@
     "flash": "128MB",
     "wireless_speed": "BE3600 (574+2402+684 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "230 x 150 x 45 mm",
     "weight": "400 g"
   },
@@ -112,10 +153,19 @@
     "flash": "256MB",
     "wireless_speed": "AX6600 (574+4804+1201 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["EasyMesh", "HomeShield", "OFDMA", "Gaming Acceleration"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA",
+      "Gaming Acceleration"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x External High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "250 x 250 x 58 mm",
     "weight": "1.2 kg"
   },
@@ -132,10 +182,19 @@
     "flash": "256MB",
     "wireless_speed": "AX7800 (574+4804+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 3x 1G LAN, 1x USB 3.0",
-    "features": ["EasyMesh", "HomeShield", "OFDMA", "160MHz Channel"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x External High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "260 x 260 x 60 mm",
     "weight": "1.1 kg"
   },
@@ -152,10 +211,18 @@
     "flash": "128MB",
     "wireless_speed": "AX7200 (574+5764 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "6x External High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "260 x 260 x 60 mm",
     "weight": "700 g"
   },
@@ -172,10 +239,18 @@
     "flash": "128MB",
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x External High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "260 x 260 x 58 mm",
     "weight": "850 g"
   },
@@ -192,10 +267,18 @@
     "flash": "128MB",
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "160MHz Channel"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "160MHz Channel"
+    ],
     "chipset": "Broadcom",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "241 x 152 x 58 mm",
     "weight": "550 g"
   },
@@ -212,10 +295,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3200 (800+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "450 g"
   },
@@ -232,10 +323,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["EasyMesh", "HomeShield", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "240 x 150 x 50 mm",
     "weight": "400 g"
   },
@@ -252,10 +351,17 @@
     "flash": "128MB",
     "wireless_speed": "AX1800 (574+1201 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["EasyMesh", "OFDMA"],
+    "features": [
+      "EasyMesh",
+      "OFDMA"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g"
   },
@@ -272,10 +378,17 @@
     "flash": "16MB",
     "wireless_speed": "AC1900 (600+1300 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming", "Parental Controls"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming",
+      "Parental Controls"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "300 g"
   },
@@ -292,10 +405,17 @@
     "flash": "8MB",
     "wireless_speed": "AC1750 (450+1300 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Dual-Band", "Beamforming", "USB 2.0"],
+    "features": [
+      "Dual-Band",
+      "Beamforming",
+      "USB 2.0"
+    ],
     "chipset": "Qualcomm",
     "antennas": "3x External",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "243 x 160.6 x 32.5 mm",
     "weight": "450 g"
   },
@@ -312,10 +432,17 @@
     "flash": "16MB",
     "wireless_speed": "AC1200 (300+867 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming", "IPTV"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming",
+      "IPTV"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "230 x 145 x 35 mm",
     "weight": "320 g"
   },
@@ -332,10 +459,19 @@
     "flash": "1GB",
     "wireless_speed": "BE25000 (1376+5760+17824 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
-    "features": ["AiMesh", "Gaming Ports", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Ports",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "300 x 200 x 80 mm",
     "weight": "1.8 kg"
   },
@@ -352,10 +488,19 @@
     "flash": "512MB",
     "wireless_speed": "BE19000 (1150+5760+11520 Mbps)",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
-    "features": ["AiMesh", "Gaming Ports", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Ports",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "280 x 180 x 70 mm",
     "weight": "1.5 kg"
   },
@@ -372,10 +517,19 @@
     "flash": "256MB",
     "wireless_speed": "BE8800 (574+2402+5764 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
-    "features": ["AiMesh", "Gaming Ports", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Ports",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "800 g"
   },
@@ -392,10 +546,18 @@
     "flash": "256MB",
     "wireless_speed": "BE6600 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["AiMesh", "Gaming Port", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "600 g"
   },
@@ -412,10 +574,18 @@
     "flash": "256MB",
     "wireless_speed": "AX5700 (861+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
-    "features": ["AiMesh", "Gaming Port", "Mobile Game Mode"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "Mobile Game Mode"
+    ],
     "chipset": "Broadcom",
     "antennas": "3x External, 1x Internal",
-    "protocols": ["IPv6", "WPA3", "IPTV"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "IPTV"
+    ],
     "dimensions": "242 x 100 x 325 mm",
     "weight": "814.5 g"
   },
@@ -432,10 +602,18 @@
     "flash": "256MB",
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 10G WAN/LAN, 1x 1G WAN, 8x 1G LAN, 2x USB 3.1",
-    "features": ["AiMesh", "Gaming Center", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Center",
+      "AiProtection Pro"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x External High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "343 x 343 x 80 mm",
     "weight": "1.3 kg"
   },
@@ -452,10 +630,19 @@
     "flash": "256MB",
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 2x USB 3.2",
-    "features": ["AiMesh", "Gaming Port", "VPN Fusion", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "VPN Fusion",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x External High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "180 x 180 x 60 mm",
     "weight": "1.0 kg"
   },
@@ -472,10 +659,19 @@
     "flash": "256MB",
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.1",
-    "features": ["AiMesh", "Gaming Port", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x External High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "275 x 165 x 65 mm",
     "weight": "740 g"
   },
@@ -492,10 +688,18 @@
     "flash": "256MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.1",
-    "features": ["AiMesh", "AiProtection Pro", "OFDMA"],
+    "features": [
+      "AiMesh",
+      "AiProtection Pro",
+      "OFDMA"
+    ],
     "chipset": "Intel",
     "antennas": "4x External High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "225 x 135 x 45 mm",
     "weight": "545 g"
   },
@@ -512,10 +716,18 @@
     "flash": "256MB",
     "wireless_speed": "AX4200 (574+3603 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
-    "features": ["AiMesh", "Gaming Port", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x External High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "265 x 177 x 65 mm",
     "weight": "600 g"
   },
@@ -532,10 +744,18 @@
     "flash": "256MB",
     "wireless_speed": "AC2900 (750+2166 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["AiMesh", "Gaming Port", "WTFast", "AiProtection"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "WTFast",
+      "AiProtection"
+    ],
     "chipset": "Broadcom",
     "antennas": "3x External High Gain",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "220 x 160 x 83 mm",
     "weight": "872 g"
   },
@@ -552,10 +772,18 @@
     "flash": "128MB",
     "wireless_speed": "AC3100 (1000+2166 Mbps)",
     "ports": "1x 1G WAN, 8x 1G LAN, 4x USB",
-    "features": ["AiMesh", "Gaming Port", "WTFast", "AiProtection"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "WTFast",
+      "AiProtection"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x External High Gain",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "300 x 188 x 60.5 mm",
     "weight": "950 g"
   },
@@ -572,10 +800,17 @@
     "flash": "128MB",
     "wireless_speed": "AC1750 (450+1300 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["AiMesh", "Mu-MIMO", "AiProtection"],
+    "features": [
+      "AiMesh",
+      "Mu-MIMO",
+      "AiProtection"
+    ],
     "chipset": "Broadcom",
     "antennas": "3x External",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "206 x 147 x 52 mm",
     "weight": "395 g"
   },
@@ -592,10 +827,19 @@
     "flash": "512MB",
     "wireless_speed": "BE19000 (1150+5760+11520 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.2",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls", "Multi-Gig Ports"],
+    "features": [
+      "Netgear Armor",
+      "Orbi Mesh",
+      "Smart Parental Controls",
+      "Multi-Gig Ports"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "300 x 200 x 80 mm",
     "weight": "1.5 kg"
   },
@@ -612,10 +856,18 @@
     "flash": "512MB",
     "wireless_speed": "BE19000 (1150+5760+11520 Mbps)",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Orbi Mesh",
+      "Smart Parental Controls"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "280 x 180 x 70 mm",
     "weight": "1.2 kg"
   },
@@ -632,10 +884,18 @@
     "flash": "256MB",
     "wireless_speed": "BE6600 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Orbi Mesh",
+      "Smart Parental Controls"
+    ],
     "chipset": "Broadcom",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "260 x 160 x 55 mm",
     "weight": "800 g"
   },
@@ -652,10 +912,17 @@
     "flash": "256MB",
     "wireless_speed": "AXE7800 (574+4804+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "OFDMA"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x Internal High Gain",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "300 x 200 x 70 mm",
     "weight": "1.0 kg"
   },
@@ -672,10 +939,17 @@
     "flash": "512MB",
     "wireless_speed": "AXE11000 (1200+4800+2400 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "VPN"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "VPN"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x External High Gain",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "345 x 257 x 85 mm",
     "weight": "1.3 kg"
   },
@@ -692,10 +966,16 @@
     "flash": "512MB",
     "wireless_speed": "AX6000 (1200+4800 Mbps)",
     "ports": "1x 5G/2.5G/1G Multi-Gig, 1x 1G WAN, 4x 1G LAN",
-    "features": ["Netgear Armor", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal (Wing Design)",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "310 x 70 x 28.50 mm",
     "weight": "1364 g"
   },
@@ -712,10 +992,17 @@
     "flash": "256MB",
     "wireless_speed": "AX6000 (1200+4800 Mbps)",
     "ports": "1x 2.5G/1G Multi-Gig, 1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "OFDMA"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "305 x 202 x 61 mm",
     "weight": "1201 g"
   },
@@ -732,10 +1019,17 @@
     "flash": "256MB",
     "wireless_speed": "AX6600 (600+1200+4800 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "OFDMA"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "OFDMA"
+    ],
     "chipset": "Broadcom",
     "antennas": "6x Internal High Gain",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "295 x 200 x 65 mm",
     "weight": "1.2 kg"
   },
@@ -752,10 +1046,16 @@
     "flash": "256MB",
     "wireless_speed": "AX5400 (600+4800 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls"
+    ],
     "chipset": "Broadcom",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "295 x 200 x 55 mm",
     "weight": "710 g"
   },
@@ -772,10 +1072,18 @@
     "flash": "512MB",
     "wireless_speed": "AX4200 (600+1200+2400 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Orbi Mesh", "Netgear Armor", "Smart Parental Controls"],
+    "features": [
+      "Orbi Mesh",
+      "Netgear Armor",
+      "Smart Parental Controls"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x Internal High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "231 x 183 x 71 mm",
     "weight": "680 g"
   },
@@ -792,10 +1100,17 @@
     "flash": "128MB",
     "wireless_speed": "AC2300 (600+1625 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Smart Connect", "Beamforming+", "OpenVPN"],
+    "features": [
+      "Smart Connect",
+      "Beamforming+",
+      "OpenVPN"
+    ],
     "chipset": "Broadcom",
     "antennas": "3x External High Gain",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "285 x 185 x 50 mm",
     "weight": "750 g"
   },
@@ -812,10 +1127,17 @@
     "flash": "128MB",
     "wireless_speed": "AC1750 (450+1300 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Smart Connect", "Beamforming+", "VPN"],
+    "features": [
+      "Smart Connect",
+      "Beamforming+",
+      "VPN"
+    ],
     "chipset": "Broadcom",
     "antennas": "3x External High Gain",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "285 x 185 x 50 mm",
     "weight": "700 g"
   },
@@ -832,10 +1154,20 @@
     "flash": "512MB",
     "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["Velop Mesh", "Linksys Shield", "HomeKit", "Thread"],
+    "features": [
+      "Velop Mesh",
+      "Linksys Shield",
+      "HomeKit",
+      "Thread"
+    ],
     "chipset": "Qualcomm",
     "antennas": "12x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh", "Thread"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh",
+      "Thread"
+    ],
     "dimensions": "180 x 180 x 200 mm",
     "weight": "1.8 kg"
   },
@@ -852,10 +1184,19 @@
     "flash": "512MB",
     "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
-    "features": ["Linksys Shield", "HomeKit", "Thread"],
+    "features": [
+      "Linksys Shield",
+      "HomeKit",
+      "Thread"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh", "Thread"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh",
+      "Thread"
+    ],
     "dimensions": "250 x 250 x 100 mm",
     "weight": "1.3 kg"
   },
@@ -872,10 +1213,18 @@
     "flash": "512MB",
     "wireless_speed": "AXE6600 (574+1200+4800 Mbps)",
     "ports": "1x 5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Linksys Shield", "Velop Mesh", "OFDMA"],
+    "features": [
+      "Linksys Shield",
+      "Velop Mesh",
+      "OFDMA"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x Internal High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "280 x 170 x 60 mm",
     "weight": "950 g"
   },
@@ -892,10 +1241,18 @@
     "flash": "512MB",
     "wireless_speed": "AX6000 (1200+4800 Mbps)",
     "ports": "1x 5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
-    "features": ["Velop Mesh", "Linksys Shield", "OFDMA"],
+    "features": [
+      "Velop Mesh",
+      "Linksys Shield",
+      "OFDMA"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "280 x 170 x 65 mm",
     "weight": "1.2 kg"
   },
@@ -912,10 +1269,17 @@
     "flash": "256MB",
     "wireless_speed": "AC2200 (400+867+867 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Velop Mesh", "Tri-Band", "MU-MIMO"],
+    "features": [
+      "Velop Mesh",
+      "Tri-Band",
+      "MU-MIMO"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "200 x 180 x 65 mm",
     "weight": "600 g"
   },
@@ -932,10 +1296,18 @@
     "flash": "128MB",
     "wireless_speed": "BE3600 (574+2402+684 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "500 g"
   },
@@ -952,10 +1324,19 @@
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel", "2.5G Port"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel",
+      "2.5G Port"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "260 x 260 x 80 mm",
     "weight": "900 g"
   },
@@ -972,10 +1353,19 @@
     "flash": "256MB",
     "wireless_speed": "BE7000 (574+2402+4096 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel", "2.5G Port"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel",
+      "2.5G Port"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "260 x 260 x 80 mm",
     "weight": "950 g"
   },
@@ -992,10 +1382,18 @@
     "flash": "256MB",
     "wireless_speed": "AX9000 (1148+2402+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Gaming Band", "Active Cooling"],
+    "features": [
+      "Mesh",
+      "Gaming Band",
+      "Active Cooling"
+    ],
     "chipset": "Qualcomm",
     "antennas": "12x External High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "270 × 270 × 174 mm",
     "weight": "2.05 kg"
   },
@@ -1012,10 +1410,18 @@
     "flash": "128MB",
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x External High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "247 x 247 x 182 mm",
     "weight": "1.3 kg"
   },
@@ -1032,10 +1438,18 @@
     "flash": "128MB",
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "260 x 260 x 165 mm",
     "weight": "1.1 kg"
   },
@@ -1052,10 +1466,18 @@
     "flash": "256MB",
     "wireless_speed": "AX3600 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "AIoT Antenna"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "AIoT Antenna"
+    ],
     "chipset": "Qualcomm",
     "antennas": "7x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "260 x 260 x 165 mm",
     "weight": "1.2 kg"
   },
@@ -1072,10 +1494,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "247 x 247 x 182 mm",
     "weight": "900 g"
   },
@@ -1092,10 +1522,18 @@
     "flash": "128MB",
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "247 x 247 x 182 mm",
     "weight": "1.0 kg"
   },
@@ -1112,10 +1550,18 @@
     "flash": "128MB",
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "260 x 260 x 165 mm",
     "weight": "1.1 kg"
   },
@@ -1132,10 +1578,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "247 x 247 x 182 mm",
     "weight": "800 g"
   },
@@ -1152,10 +1606,19 @@
     "flash": "128MB",
     "wireless_speed": "BE3600 (574+2402+684 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap", "320MHz Channel"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap",
+      "320MHz Channel"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh+"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh+"
+    ],
     "dimensions": "230 x 230 x 130 mm",
     "weight": "800 g"
   },
@@ -1172,10 +1635,19 @@
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap", "320MHz Channel"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap",
+      "320MHz Channel"
+    ],
     "chipset": "HiSilicon",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh+"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh+"
+    ],
     "dimensions": "260 x 260 x 150 mm",
     "weight": "1.0 kg"
   },
@@ -1192,10 +1664,19 @@
     "flash": "128MB",
     "wireless_speed": "AX7200 (1376+5764 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap", "Wi-Fi 6+"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap",
+      "Wi-Fi 6+"
+    ],
     "chipset": "HiSilicon",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh+"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh+"
+    ],
     "dimensions": "280 x 280 x 180 mm",
     "weight": "1.4 kg"
   },
@@ -1212,10 +1693,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh+"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh+"
+    ],
     "dimensions": "230 x 230 x 130 mm",
     "weight": "800 g"
   },
@@ -1232,10 +1721,17 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh+"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh+"
+    ],
     "dimensions": "230 x 230 x 130 mm",
     "weight": "750 g"
   },
@@ -1252,10 +1748,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 2x 1G LAN, 1x Powerline",
-    "features": ["PLC Turbo 2.0", "Mesh+", "HarmonyOS Connect"],
+    "features": [
+      "PLC Turbo 2.0",
+      "Mesh+",
+      "HarmonyOS Connect"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh+"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh+"
+    ],
     "dimensions": "230 x 230 x 130 mm",
     "weight": "850 g"
   },
@@ -1272,10 +1776,19 @@
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Magic Mesh", "H3C Cloud", "Game Acceleration", "OFDMA"],
+    "features": [
+      "Magic Mesh",
+      "H3C Cloud",
+      "Game Acceleration",
+      "OFDMA"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "600 g"
   },
@@ -1292,10 +1805,19 @@
     "flash": "256MB",
     "wireless_speed": "BE8800 (574+4804+3402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Magic Mesh", "H3C Cloud", "Game Acceleration", "160MHz Channel"],
+    "features": [
+      "Magic Mesh",
+      "H3C Cloud",
+      "Game Acceleration",
+      "160MHz Channel"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "260 x 260 x 80 mm",
     "weight": "900 g"
   },
@@ -1312,10 +1834,18 @@
     "flash": "256MB",
     "wireless_speed": "BE5400 (574+2402+2400 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Game Acceleration", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Game Acceleration",
+      "OFDMA"
+    ],
     "chipset": "ZTE",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "650 g"
   },
@@ -1332,10 +1862,18 @@
     "flash": "128MB",
     "wireless_speed": "BE3000 (574+2402+84 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel"
+    ],
     "chipset": "ZTE",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "230 x 150 x 45 mm",
     "weight": "450 g"
   },
@@ -1352,10 +1890,18 @@
     "flash": "128MB",
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "chipset": "MediaTek",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "550 g"
   },
@@ -1372,10 +1918,17 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA"],
+    "features": [
+      "Mesh",
+      "OFDMA"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "400 g"
   },
@@ -1392,10 +1945,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "HiLink", "OFDMA"],
+    "features": [
+      "Mesh",
+      "HiLink",
+      "OFDMA"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "380 g"
   },
@@ -1412,10 +1973,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "HiLink", "OFDMA"],
+    "features": [
+      "Mesh",
+      "HiLink",
+      "OFDMA"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "240 x 150 x 50 mm",
     "weight": "420 g"
   },
@@ -1432,10 +2001,16 @@
     "flash": "16MB",
     "wireless_speed": "AX1800 (574+1201 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["OFDMA", "Beamforming"],
+    "features": [
+      "OFDMA",
+      "Beamforming"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g"
   },
@@ -1452,10 +2027,16 @@
     "flash": "16MB",
     "wireless_speed": "AX1900 (600+1300 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming"
+    ],
     "chipset": "MediaTek",
     "antennas": "6x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "240 x 160 x 50 mm",
     "weight": "450 g"
   },
@@ -1472,10 +2053,17 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["OFDMA", "Beamforming", "BSS Coloring"],
+    "features": [
+      "OFDMA",
+      "Beamforming",
+      "BSS Coloring"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g"
   },
@@ -1492,10 +2080,16 @@
     "flash": "16MB",
     "wireless_speed": "AX1800 (574+1201 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["OFDMA", "Beamforming"],
+    "features": [
+      "OFDMA",
+      "Beamforming"
+    ],
     "chipset": "Realtek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "220 x 140 x 40 mm",
     "weight": "320 g"
   },
@@ -1512,10 +2106,16 @@
     "flash": "8MB",
     "wireless_speed": "AC2100 (300+1733 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming"
+    ],
     "chipset": "Realtek",
     "antennas": "7x External",
-    "protocols": ["IPv6", "WPA2"],
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g"
   },
@@ -1532,10 +2132,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "Ruijie Cloud"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "Ruijie Cloud"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3", "Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Mesh"
+    ],
     "dimensions": "240 x 150 x 50 mm",
     "weight": "400 g"
   },
@@ -1552,10 +2160,18 @@
     "flash": "16GB eMMC",
     "wireless_speed": "N/A (Gateway only)",
     "ports": "1x 10G SFP+ WAN, 1x 1G WAN, 8x 1G LAN, 1x 10G SFP+ LAN",
-    "features": ["UniFi OS", "IPS/IDS", "NVR"],
+    "features": [
+      "UniFi OS",
+      "IPS/IDS",
+      "NVR"
+    ],
     "chipset": "Annapurna Labs",
     "antennas": "N/A",
-    "protocols": ["IPv6", "VLAN", "VPN"],
+    "protocols": [
+      "IPv6",
+      "VLAN",
+      "VPN"
+    ],
     "dimensions": "442.4 x 43.7 x 285.6 mm",
     "weight": "3.90 kg"
   },
@@ -1572,10 +2188,18 @@
     "flash": "16GB eMMC",
     "wireless_speed": "AC2033 (1733+800 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["UniFi OS", "WiFi 5 Wave 2", "MU-MIMO"],
+    "features": [
+      "UniFi OS",
+      "WiFi 5 Wave 2",
+      "MU-MIMO"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
-    "protocols": ["IPv6", "VLAN", "VPN"],
+    "protocols": [
+      "IPv6",
+      "VLAN",
+      "VPN"
+    ],
     "dimensions": "180 x 180 x 50 mm",
     "weight": "650 g"
   },
@@ -1592,10 +2216,19 @@
     "flash": "1GB NAND",
     "wireless_speed": "N/A (Wired)",
     "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+",
-    "features": ["RouterOS", "Container Support", "USB 3.0"],
+    "features": [
+      "RouterOS",
+      "Container Support",
+      "USB 3.0"
+    ],
     "chipset": "Marvell",
     "antennas": "N/A",
-    "protocols": ["IPv6", "MPLS", "BGP", "OSPF"],
+    "protocols": [
+      "IPv6",
+      "MPLS",
+      "BGP",
+      "OSPF"
+    ],
     "dimensions": "220 x 125 x 22 mm",
     "weight": "0.9 kg"
   },
@@ -1612,10 +2245,18 @@
     "flash": "16MB",
     "wireless_speed": "AC1300 (400+867 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["RouterOS", "PoE Out", "USB 2.0"],
+    "features": [
+      "RouterOS",
+      "PoE Out",
+      "USB 2.0"
+    ],
     "chipset": "Qualcomm",
     "antennas": "2x External",
-    "protocols": ["IPv6", "VPN", "QoS"],
+    "protocols": [
+      "IPv6",
+      "VPN",
+      "QoS"
+    ],
     "dimensions": "113 x 89 x 28 mm",
     "weight": "250 g"
   },
@@ -1632,10 +2273,18 @@
     "flash": "256MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "2x 2.5G WAN/LAN",
-    "features": ["Deco Mesh", "AI-Driven Mesh", "HomeShield"],
+    "features": [
+      "Deco Mesh",
+      "AI-Driven Mesh",
+      "HomeShield"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
-    "protocols": ["IPv6", "WPA3", "Deco Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Deco Mesh"
+    ],
     "dimensions": "110 x 110 x 114 mm",
     "weight": "600 g"
   },
@@ -1652,10 +2301,18 @@
     "flash": "256MB",
     "wireless_speed": "AC2200 (400+867+867 Mbps)",
     "ports": "1x 1G WAN/LAN, 1x 1G LAN",
-    "features": ["Deco Mesh", "Tri-Band", "ZigBee Hub"],
+    "features": [
+      "Deco Mesh",
+      "Tri-Band",
+      "ZigBee Hub"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal High Gain",
-    "protocols": ["IPv6", "WPA2", "Deco Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA2",
+      "Deco Mesh"
+    ],
     "dimensions": "144 x 144 x 46 mm",
     "weight": "510 g"
   },
@@ -1672,10 +2329,18 @@
     "flash": "256MB",
     "wireless_speed": "BE7000 (574+2402+4032 Mbps)",
     "ports": "1x 2.5G WAN, 4x 2.5G LAN",
-    "features": ["MiMo Mesh", "NAS Support", "Gaming Acceleration"],
+    "features": [
+      "MiMo Mesh",
+      "NAS Support",
+      "Gaming Acceleration"
+    ],
     "chipset": "Qualcomm",
     "antennas": "7x High Gain",
-    "protocols": ["IPv6", "WPA3", "MiMo"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "MiMo"
+    ],
     "dimensions": "280 x 200 x 60 mm",
     "weight": "1.2 kg"
   },
@@ -1692,10 +2357,18 @@
     "flash": "128MB",
     "wireless_speed": "BE5000 (574+2402+2160 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["MiMo Mesh", "WPA3", "OFDMA"],
+    "features": [
+      "MiMo Mesh",
+      "WPA3",
+      "OFDMA"
+    ],
     "chipset": "MediaTek",
     "antennas": "5x High Gain",
-    "protocols": ["IPv6", "WPA3", "MiMo"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "MiMo"
+    ],
     "dimensions": "240 x 180 x 50 mm",
     "weight": "650 g"
   },
@@ -1712,10 +2385,18 @@
     "flash": "512MB",
     "wireless_speed": "AX9000 (1148+2402+4804 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["MiMo Mesh", "Gaming Acceleration", "12 Antenna Array"],
+    "features": [
+      "MiMo Mesh",
+      "Gaming Acceleration",
+      "12 Antenna Array"
+    ],
     "chipset": "Qualcomm",
     "antennas": "12x High Gain",
-    "protocols": ["IPv6", "WPA3", "MiMo"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "MiMo"
+    ],
     "dimensions": "410 x 180 x 60 mm",
     "weight": "1.5 kg"
   },
@@ -1732,10 +2413,18 @@
     "flash": "256MB",
     "wireless_speed": "AX6000 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["MiMo Mesh", "Smart Antenna", "WPA3"],
+    "features": [
+      "MiMo Mesh",
+      "Smart Antenna",
+      "WPA3"
+    ],
     "chipset": "MediaTek",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "MiMo"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "MiMo"
+    ],
     "dimensions": "280 x 170 x 50 mm",
     "weight": "900 g"
   },
@@ -1752,10 +2441,18 @@
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["HarmonyOS Mesh", "Game Accelerator", "WPA3"],
+    "features": [
+      "HarmonyOS Mesh",
+      "Game Accelerator",
+      "WPA3"
+    ],
     "chipset": "HiSilicon",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "HarmonyOS"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "HarmonyOS"
+    ],
     "dimensions": "250 x 180 x 55 mm",
     "weight": "800 g"
   },
@@ -1772,10 +2469,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["HarmonyOS Mesh", "NFC一碰连", "WPA3"],
+    "features": [
+      "HarmonyOS Mesh",
+      "NFC一碰连",
+      "WPA3"
+    ],
     "chipset": "HiSilicon",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "HarmonyOS"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "HarmonyOS"
+    ],
     "dimensions": "225 x 160 x 45 mm",
     "weight": "600 g"
   },
@@ -1792,10 +2497,18 @@
     "flash": "1GB NAND",
     "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Orbi Mesh", "Armor Security", "4.2Gbps Backhaul"],
+    "features": [
+      "Orbi Mesh",
+      "Armor Security",
+      "4.2Gbps Backhaul"
+    ],
     "chipset": "Qualcomm",
     "antennas": "12x Internal",
-    "protocols": ["IPv6", "WPA3", "Orbi"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Orbi"
+    ],
     "dimensions": "280 x 200 x 90 mm",
     "weight": "2.0 kg"
   },
@@ -1812,10 +2525,18 @@
     "flash": "512MB NAND",
     "wireless_speed": "BE12000 (1200+4800+5760 Mbps)",
     "ports": "1x 10G WAN/LAN, 2x 2.5G LAN",
-    "features": ["Orbi Mesh", "Armor Security", "2.4Gbps Backhaul"],
+    "features": [
+      "Orbi Mesh",
+      "Armor Security",
+      "2.4Gbps Backhaul"
+    ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
-    "protocols": ["IPv6", "WPA3", "Orbi"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Orbi"
+    ],
     "dimensions": "220 x 160 x 70 mm",
     "weight": "1.2 kg"
   },
@@ -1832,10 +2553,20 @@
     "flash": "1GB",
     "wireless_speed": "AXE16000 (1148+4804+4804+4804 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
-    "features": ["AiMesh", "Gaming Port", "Triple-Level Game Acceleration", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "Triple-Level Game Acceleration",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "AiMesh", "VPN Fusion"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh",
+      "VPN Fusion"
+    ],
     "dimensions": "355 x 355 x 65 mm",
     "weight": "2.5 kg"
   },
@@ -1852,10 +2583,19 @@
     "flash": "512MB",
     "wireless_speed": "AX5700 (861+4804 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN, 2x USB 3.2",
-    "features": ["AiMesh", "Gaming Port", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "AiMesh",
+      "Gaming Port",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "chipset": "Broadcom",
     "antennas": "3x External",
-    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
     "dimensions": "242 x 100 x 65 mm",
     "weight": "880 g"
   },
@@ -1872,10 +2612,20 @@
     "flash": "1GB",
     "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["EasyMesh", "HomeShield Pro", "LED Display", "MLO"],
+    "features": [
+      "EasyMesh",
+      "HomeShield Pro",
+      "LED Display",
+      "MLO"
+    ],
     "chipset": "Qualcomm",
     "antennas": "12x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh", "MLO"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh",
+      "MLO"
+    ],
     "dimensions": "300 x 200 x 90 mm",
     "weight": "2.2 kg"
   },
@@ -1892,10 +2642,18 @@
     "flash": "256MB",
     "wireless_speed": "BE11000 (574+2402+4323 Mbps)",
     "ports": "3x 2.5G WAN/LAN",
-    "features": ["Deco Mesh", "AI-Driven Mesh", "HomeShield"],
+    "features": [
+      "Deco Mesh",
+      "AI-Driven Mesh",
+      "HomeShield"
+    ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
-    "protocols": ["IPv6", "WPA3", "Deco Mesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Deco Mesh"
+    ],
     "dimensions": "120 x 120 x 210 mm",
     "weight": "800 g"
   },
@@ -1912,10 +2670,17 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Bypassing", "WPA3", "OFDMA"],
+    "features": [
+      "Bypassing",
+      "WPA3",
+      "OFDMA"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "230 x 150 x 40 mm",
     "weight": "450 g"
   },
@@ -1932,10 +2697,16 @@
     "flash": "16MB",
     "wireless_speed": "AX1800 (574+1201 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh Support", "WPA3"],
+    "features": [
+      "Mesh Support",
+      "WPA3"
+    ],
     "chipset": "Realtek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "220 x 140 x 35 mm",
     "weight": "350 g"
   },
@@ -1952,10 +2723,18 @@
     "flash": "256MB",
     "wireless_speed": "AX6000 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["MiMo Mesh", "Smart Antenna", "WPA3"],
+    "features": [
+      "MiMo Mesh",
+      "Smart Antenna",
+      "WPA3"
+    ],
     "chipset": "MediaTek",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "MiMo"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "MiMo"
+    ],
     "dimensions": "250 x 180 x 50 mm",
     "weight": "750 g"
   },
@@ -1972,10 +2751,16 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 2x 1G LAN",
-    "features": ["MiMo Mesh", "WPA3"],
+    "features": [
+      "MiMo Mesh",
+      "WPA3"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x External",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "220 x 140 x 35 mm",
     "weight": "400 g"
   },
@@ -1992,10 +2777,18 @@
     "flash": "128MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh Support", "WPA3", "EasyMesh"],
+    "features": [
+      "Mesh Support",
+      "WPA3",
+      "EasyMesh"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "230 x 150 x 40 mm",
     "weight": "500 g"
   },
@@ -2012,10 +2805,18 @@
     "flash": "256MB",
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh Support", "WPA3", "Game Accelerator"],
+    "features": [
+      "Mesh Support",
+      "WPA3",
+      "Game Accelerator"
+    ],
     "chipset": "Qualcomm",
     "antennas": "6x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
     "dimensions": "250 x 160 x 50 mm",
     "weight": "700 g"
   },
@@ -2032,10 +2833,18 @@
     "flash": "256MB",
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Ruijie Cloud", "WPA3", "OFDMA"],
+    "features": [
+      "Ruijie Cloud",
+      "WPA3",
+      "OFDMA"
+    ],
     "chipset": "MediaTek",
     "antennas": "5x High Gain",
-    "protocols": ["IPv6", "WPA3", "Ruijie"],
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Ruijie"
+    ],
     "dimensions": "240 x 160 x 45 mm",
     "weight": "600 g"
   },
@@ -2052,11 +2861,1364 @@
     "flash": "128MB",
     "wireless_speed": "AX1800 (574+1201 Mbps)",
     "ports": "1x 1G WAN, 2x 1G LAN",
-    "features": ["Ruijie Cloud", "WPA3", "Mesh"],
+    "features": [
+      "Ruijie Cloud",
+      "WPA3",
+      "Mesh"
+    ],
     "chipset": "MediaTek",
     "antennas": "4x High Gain",
-    "protocols": ["IPv6", "WPA3"],
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
     "dimensions": "220 x 140 x 40 mm",
     "weight": "400 g"
+  },
+  {
+    "id": "h3c-ax71",
+    "brand": "H3C",
+    "model": "Magic AX71",
+    "price_range": "¥299-¥399",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
+    "ram": "512MB DDR4",
+    "flash": "128MB",
+    "wireless_speed": "AX5400 (574+4804 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "EasyMesh",
+      "Game Acceleration",
+      "IoT Antenna",
+      "OFDMA"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "6x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "240 x 180 x 45 mm",
+    "weight": "0.5 kg"
+  },
+  {
+    "id": "h3c-nx54",
+    "brand": "H3C",
+    "model": "Magic NX54",
+    "price_range": "¥399-¥499",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
+    "ram": "512MB DDR4",
+    "flash": "128MB",
+    "wireless_speed": "AX5400 (574+4804 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0",
+    "features": [
+      "EasyMesh",
+      "160MHz",
+      "NFC One-Tap",
+      "Game Mode"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "6x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "260 x 200 x 50 mm",
+    "weight": "0.65 kg"
+  },
+  {
+    "id": "h3c-be18000",
+    "brand": "H3C",
+    "model": "Magic BE18000",
+    "price_range": "¥2299-¥2799",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
+    "ram": "2GB DDR4",
+    "flash": "512MB",
+    "wireless_speed": "BE18000 (688+5760+11520 Mbps)",
+    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
+    "features": [
+      "EasyMesh",
+      "MLO",
+      "4K QAM",
+      "Game Acceleration",
+      "10G Ports"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "12x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "300 x 240 x 65 mm",
+    "weight": "1.5 kg"
+  },
+  {
+    "id": "honor-4-pro",
+    "brand": "Honor",
+    "model": "Router 4 Pro",
+    "price_range": "¥349-¥429",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6+",
+    "cpu": "Hi5663 (2-core 1.2GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (574+2402 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
+    "features": [
+      "HiLink Smart Home",
+      "Game Acceleration",
+      "IoT Optimization",
+      "NFC Pairing"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "6x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "HiLink"
+    ],
+    "dimensions": "250 x 180 x 40 mm",
+    "weight": "0.45 kg"
+  },
+  {
+    "id": "honor-5-pro",
+    "brand": "Honor",
+    "model": "Router 5 Pro",
+    "price_range": "¥499-¥599",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6+",
+    "cpu": "Hi5671 (4-core 1.4GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AX5400 (574+4804 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 2.0",
+    "features": [
+      "HiLink Mesh",
+      "160MHz Bandwidth",
+      "AI Network Optimization",
+      "Game Mode"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "8x Internal High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "HiLink Mesh"
+    ],
+    "dimensions": "280 x 200 x 55 mm",
+    "weight": "0.7 kg"
+  },
+  {
+    "id": "honor-be5000",
+    "brand": "Honor",
+    "model": "Router BE5000",
+    "price_range": "¥899-¥1099",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ5322 (4-core 1.8GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE5000 (1376+3602 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "HiLink Mesh",
+      "Game Acceleration",
+      "320MHz Bandwidth"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "8x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "HiLink Mesh"
+    ],
+    "dimensions": "260 x 220 x 50 mm",
+    "weight": "0.8 kg"
+  },
+  {
+    "id": "mercusys-mr80x",
+    "brand": "Mercusys",
+    "model": "MR80X",
+    "price_range": "¥299-¥399",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (574+2402 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN",
+    "features": [
+      "160MHz Bandwidth",
+      "OFDMA",
+      "MU-MIMO",
+      "EasyMesh Compatible"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "240 x 160 x 40 mm",
+    "weight": "0.45 kg"
+  },
+  {
+    "id": "mercusys-mb11000",
+    "brand": "Mercusys",
+    "model": "MB11000",
+    "price_range": "¥899-¥1099",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "MediaTek MT7988A (4-core 1.3GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE11000 (1376+5760+5760 Mbps)",
+    "ports": "1x 10G WAN/LAN, 4x 2.5G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "320MHz Bandwidth",
+      "10G Port"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "8x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Easy Mesh"
+    ],
+    "dimensions": "280 x 200 x 55 mm",
+    "weight": "0.9 kg"
+  },
+  {
+    "id": "ruijie-xe-75-pro",
+    "brand": "Ruijie",
+    "model": "Xingyao XE-75 Pro",
+    "price_range": "¥599-¥699",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek MT7986A (4-core 2.0GHz)",
+    "ram": "512MB DDR4",
+    "flash": "128MB",
+    "wireless_speed": "BE5400 (1376+3602 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Game Mode",
+      "Easy Mesh"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "8x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "260 x 180 x 50 mm",
+    "weight": "0.7 kg"
+  },
+  {
+    "id": "ruijie-be72-pro",
+    "brand": "Ruijie",
+    "model": "Xingyao BE72 Pro",
+    "price_range": "¥799-¥999",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "MediaTek MT7988A (4-core 1.3GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE7200 (1376+5760 Mbps)",
+    "ports": "2x 2.5G WAN/LAN, 4x 1G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "320MHz Bandwidth",
+      "Game Acceleration",
+      "Dual 2.5G"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "10x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "300 x 220 x 60 mm",
+    "weight": "1.0 kg"
+  },
+  {
+    "id": "ruijie-be78-pro-max",
+    "brand": "Ruijie",
+    "model": "Xingyao BE78 Pro Max",
+    "price_range": "¥1599-¥1899",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ9550 (4-core 2.2GHz)",
+    "ram": "2GB DDR4",
+    "flash": "512MB",
+    "wireless_speed": "BE11000 (1376+5760+5760 Mbps)",
+    "ports": "1x 10G WAN/LAN, 2x 2.5G LAN, 4x 1G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "10G Port",
+      "Tri-Band",
+      "Game Acceleration"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "12x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "320 x 260 x 70 mm",
+    "weight": "1.4 kg"
+  },
+  {
+    "id": "ubiquiti-udr",
+    "brand": "Ubiquiti",
+    "model": "UniFi Dream Router",
+    "price_range": "¥1399-¥1699",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "MediaTek MT7622BV (2-core 1.35GHz)",
+    "ram": "512MB DDR4",
+    "flash": "16GB eMMC",
+    "wireless_speed": "AX3000 (600+2400 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN (2x PoE)",
+    "features": [
+      "UniFi Controller Built-in",
+      "PoE Out",
+      "VPN",
+      "Protect NVR"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "UniFi"
+    ],
+    "dimensions": "200 x 200 x 35 mm",
+    "weight": "0.8 kg"
+  },
+  {
+    "id": "ubiquiti-u7-pro",
+    "brand": "Ubiquiti",
+    "model": "UniFi U7 Pro",
+    "price_range": "¥1799-¥2199",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ9531 (4-core 1.5GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE10000 (1376+4324+5760 Mbps)",
+    "ports": "1x 2.5G LAN, 1x 1G LAN (PoE)",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Tri-Radio",
+      "UniFi Mesh",
+      "PoE"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "UniFi"
+    ],
+    "dimensions": "Ø 220 x 40 mm (ceiling mount)",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "mikrotik-hap-ax3",
+    "brand": "MikroTik",
+    "model": "hAP ax³",
+    "price_range": "¥799-¥999",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6",
+    "cpu": "IPQ-6010 (4-core 1.8GHz)",
+    "ram": "512MB DDR4",
+    "flash": "128MB NAND",
+    "wireless_speed": "AX1800 (600+1200 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0",
+    "features": [
+      "RouterOS L5",
+      "OFDMA",
+      "MU-MIMO",
+      "Mesh",
+      "Firewall"
+    ],
+    "chipset": "Qualcomm IPQ6010",
+    "antennas": "High Gain Dual Band",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "RouterOS"
+    ],
+    "dimensions": "220 x 220 x 40 mm",
+    "weight": "0.8 kg"
+  },
+  {
+    "id": "mikrotik-hap-ax2",
+    "brand": "MikroTik",
+    "model": "hAP ax²",
+    "price_range": "¥499-¥599",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "IPQ-6010 (4-core 1.8GHz)",
+    "ram": "256MB DDR4",
+    "flash": "16MB NOR + 128MB NAND",
+    "wireless_speed": "AX1800 (574+1201 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
+    "features": [
+      "RouterOS L4",
+      "OFDMA",
+      "MU-MIMO",
+      "Wave 2",
+      "Capsman"
+    ],
+    "chipset": "Qualcomm IPQ6010",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "RouterOS"
+    ],
+    "dimensions": "200 x 200 x 35 mm",
+    "weight": "0.5 kg"
+  },
+  {
+    "id": "tp-link-archer-be230",
+    "brand": "TP-Link",
+    "model": "Archer BE230",
+    "price_range": "¥699-¥899",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Broadcom BCM6756 (3-core 1.7GHz)",
+    "ram": "512MB DDR4",
+    "flash": "128MB",
+    "wireless_speed": "BE6500 (1376+5760 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "EasyMesh",
+      "OneMesh",
+      "Smart Connect"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "6x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "260 x 180 x 45 mm",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "tp-link-deco-be63",
+    "brand": "TP-Link",
+    "model": "Deco BE63",
+    "price_range": "¥1499-¥1899 (3-pack)",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ5322 (4-core 1.8GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE5000 (1376+3602 Mbps)",
+    "ports": "2x 2.5G WAN/LAN per unit",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Mesh WiFi System",
+      "Backhaul",
+      "HomeShield"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "Ø 120 x 130 mm per unit",
+    "weight": "0.4 kg per unit"
+  },
+  {
+    "id": "tp-link-archer-be600",
+    "brand": "TP-Link",
+    "model": "Archer BE600",
+    "price_range": "¥1599-¥1899",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ5332 (4-core 2.0GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE9300 (1376+5760+5760 Mbps)",
+    "ports": "2x 2.5G WAN/LAN, 4x 1G LAN, 2x USB 3.0",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Tri-Band",
+      "EasyMesh",
+      "160MHz/320MHz"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "8x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "300 x 200 x 55 mm",
+    "weight": "1.0 kg"
+  },
+  {
+    "id": "asus-rt-be92u",
+    "brand": "ASUS",
+    "model": "RT-BE92U",
+    "price_range": "¥2199-¥2599",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Broadcom BCM4912 (4-core 2.6GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE9700 (1376+5760+5760 Mbps)",
+    "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "AiMesh",
+      "10G Port",
+      "Gaming Acceleration"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "8x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "300 x 220 x 60 mm",
+    "weight": "1.2 kg"
+  },
+  {
+    "id": "asus-tuf-be3600",
+    "brand": "ASUS",
+    "model": "TUF Gaming BE3600",
+    "price_range": "¥799-¥999",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "512MB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "AiMesh",
+      "Gaming Mode",
+      "RGB Lighting"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "280 x 180 x 50 mm",
+    "weight": "0.7 kg"
+  },
+  {
+    "id": "asus-zenwifi-bq16",
+    "brand": "ASUS",
+    "model": "ZenWiFi BQ16",
+    "price_range": "¥2999-¥3599 (2-pack)",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Broadcom BCM4912 (4-core 2.6GHz)",
+    "ram": "2GB DDR4",
+    "flash": "512MB",
+    "wireless_speed": "BE25000 (1376+5760+11520 Mbps)",
+    "ports": "2x 10G WAN/LAN per unit, 3x 2.5G LAN per unit",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Quad-Band",
+      "AiMesh",
+      "10G Ports"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "180 x 180 x 100 mm per unit",
+    "weight": "0.9 kg per unit"
+  },
+  {
+    "id": "xiaomi-router-be3600",
+    "brand": "Xiaomi",
+    "model": "Router BE3600",
+    "price_range": "¥399-¥499",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek MT7986A (4-core 2.0GHz)",
+    "ram": "512MB DDR4",
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Mesh",
+      "IoT Optimization",
+      "NFC"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "6x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Xiaomi Mesh"
+    ],
+    "dimensions": "250 x 180 x 45 mm",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "xiaomi-ax3000t",
+    "brand": "Xiaomi",
+    "model": "Router AX3000T",
+    "price_range": "¥229-¥299",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6",
+    "cpu": "MediaTek MT7981B (2-core 1.3GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (574+2402 Mbps)",
+    "ports": "1x 1G WAN, 3x 1G LAN",
+    "features": [
+      "160MHz Bandwidth",
+      "Mesh",
+      "OFDMA",
+      "IoT"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Xiaomi Mesh"
+    ],
+    "dimensions": "230 x 150 x 40 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "netgear-rs700s",
+    "brand": "Netgear",
+    "model": "Nighthawk RS700S",
+    "price_range": "¥3299-¥3999",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Broadcom BCM4912 (4-core 2.6GHz)",
+    "ram": "1GB DDR4",
+    "flash": "512MB",
+    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
+    "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Tri-Band",
+      "Nighthawk App",
+      "Armor Security"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "10x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "NETGEAR Armor"
+    ],
+    "dimensions": "320 x 230 x 70 mm",
+    "weight": "1.5 kg"
+  },
+  {
+    "id": "netgear-orbi-970",
+    "brand": "Netgear",
+    "model": "Orbi 970 Series",
+    "price_range": "¥5999-¥7499 (2-pack)",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Broadcom BCM4912 (4-core 2.6GHz)",
+    "ram": "2GB DDR4",
+    "flash": "1GB",
+    "wireless_speed": "BE27000 (1376+5760+11520+5760 Mbps)",
+    "ports": "2x 10G WAN/LAN per unit, 4x 2.5G LAN per unit",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Quad-Band",
+      "Dedicated Backhaul",
+      "Armor Security"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "Internal High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "NETGEAR Armor"
+    ],
+    "dimensions": "Ø 200 x 230 mm per unit",
+    "weight": "1.2 kg per unit"
+  },
+  {
+    "id": "zte-be7200-pro",
+    "brand": "ZTE",
+    "model": "ZTE AX6000",
+    "price_range": "¥499-¥599",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6",
+    "cpu": "ZTE Self-developed (2-core 1.1GHz)",
+    "ram": "512MB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "AX6000 (1148+4804 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.0",
+    "features": [
+      "160MHz Bandwidth",
+      "Mesh",
+      "Smart Roaming",
+      "Game Mode"
+    ],
+    "chipset": "ZTE Self-developed",
+    "antennas": "8x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "260 x 180 x 50 mm",
+    "weight": "0.7 kg"
+  },
+  {
+    "id": "zte-g5-pro",
+    "brand": "ZTE",
+    "model": "ZTE G5 Pro",
+    "price_range": "¥1299-¥1599",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ5332 (4-core 2.0GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "BE9000 (1376+5760+5760 Mbps)",
+    "ports": "2x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Tri-Band",
+      "Mesh",
+      "Game Acceleration"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "10x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "300 x 220 x 60 mm",
+    "weight": "1.1 kg"
+  },
+  {
+    "id": "tenda-ax12",
+    "brand": "Tenda",
+    "model": "AX12",
+    "price_range": "¥179-¥229",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1500 (300+1201 Mbps)",
+    "ports": "1x 1G WAN, 3x 1G LAN",
+    "features": [
+      "OFDMA",
+      "MU-MIMO",
+      "Beamforming"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "220 x 140 x 35 mm",
+    "weight": "0.35 kg"
+  },
+  {
+    "id": "redmi-ax5",
+    "brand": "Redmi",
+    "model": "Router AX5",
+    "price_range": "¥199-¥249",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ6000 (4-core 1.2GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (574+1201 Mbps)",
+    "ports": "1x 1G WAN, 3x 1G LAN",
+    "features": [
+      "OFDMA",
+      "MU-MIMO",
+      "Mesh",
+      "IoT Optimization"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "4x High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Xiaomi Mesh"
+    ],
+    "dimensions": "240 x 160 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "phicomm-k2p",
+    "brand": "Phicomm",
+    "model": "K2P",
+    "price_range": "¥150-¥200",
+    "release_date": "2017",
+    "release_year": 2017,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7621AT (2-core 880MHz)",
+    "ram": "512MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (300+867 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN",
+    "features": [
+      "MU-MIMO",
+      "Beamforming",
+      "OpenWrt Compatible"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "200 x 150 x 30 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "totolink-x2000r",
+    "brand": "TOTOLINK",
+    "model": "X2000R",
+    "price_range": "¥199-¥249",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "MediaTek MT7621A (2-core 880MHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1500 (300+1200 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN",
+    "features": [
+      "OFDMA",
+      "MU-MIMO",
+      "Beamforming",
+      "Mesh"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "220 x 150 x 35 mm",
+    "weight": "0.38 kg"
+  },
+  {
+    "id": "d-link-dir-x1860",
+    "brand": "D-Link",
+    "model": "DIR-X1860",
+    "price_range": "¥299-¥399",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (574+1201 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN",
+    "features": [
+      "OFDMA",
+      "MU-MIMO",
+      "Mesh",
+      "Voice Control"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "230 x 160 x 40 mm",
+    "weight": "0.45 kg"
+  },
+  {
+    "id": "linksys-e5600",
+    "brand": "Linksys",
+    "model": "E5600",
+    "price_range": "¥299-¥399",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (600+1200 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN",
+    "features": [
+      "OFDMA",
+      "MU-MIMO",
+      "Velop Mesh Compatible",
+      "Parental Controls"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Velop"
+    ],
+    "dimensions": "220 x 160 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "aruba-instanton-ap11",
+    "brand": "Aruba",
+    "model": "Instant On AP11",
+    "price_range": "¥299-¥399",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AX1500 (300+1200 Mbps)",
+    "ports": "1x 1G LAN (PoE)",
+    "features": [
+      "Cloud Management",
+      "Mesh",
+      "OFDMA",
+      "Captive Portal"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "Aruba Instant On"
+    ],
+    "dimensions": "Ø 160 x 40 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "tp-link-archer-ax20",
+    "brand": "TP-Link",
+    "model": "Archer AX20",
+    "price_range": "¥249-¥299",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (574+1201 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 2.0",
+    "features": [
+      "OFDMA",
+      "MU-MIMO",
+      "OneMesh",
+      "HomeCare"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "OneMesh"
+    ],
+    "dimensions": "240 x 160 x 35 mm",
+    "weight": "0.45 kg"
+  },
+  {
+    "id": "asus-rt-ax55",
+    "brand": "ASUS",
+    "model": "RT-AX55",
+    "price_range": "¥299-¥399",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (3-core 1.5GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (574+1201 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN",
+    "features": [
+      "AiMesh",
+      "AiProtection",
+      "OFDMA",
+      "MU-MIMO"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "230 x 160 x 40 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "netgear-rax10",
+    "brand": "Netgear",
+    "model": "Nighthawk RAX10",
+    "price_range": "¥299-¥399",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6756 (3-core 1.8GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AX1800 (600+1200 Mbps)",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 2.0",
+    "features": [
+      "Nighthawk App",
+      "Armor",
+      "OFDMA",
+      "MU-MIMO"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "NETGEAR Armor"
+    ],
+    "dimensions": "240 x 170 x 40 mm",
+    "weight": "0.5 kg"
+  },
+  {
+    "id": "asus-rog-rapture-gt-be98-pro",
+    "brand": "ASUS",
+    "model": "ROG Rapture GT-BE98 PRO",
+    "price_range": "¥6999-¥8499",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Broadcom BCM4916 (4-core 3.0GHz)",
+    "ram": "4GB DDR4",
+    "flash": "2GB NAND",
+    "wireless_speed": "BE25000 (1376+5760+11520+5760 Mbps)",
+    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Quad-Band",
+      "10G Ports",
+      "RGB Lighting",
+      "Gaming Mode"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "12x External High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "380 x 250 x 90 mm",
+    "weight": "2.0 kg"
+  },
+  {
+    "id": "asus-rog-gt-ax11000",
+    "brand": "ASUS",
+    "model": "ROG Rapture GT-AX11000",
+    "price_range": "¥3499-¥4299",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM4908 (4-core 1.8GHz)",
+    "ram": "1GB DDR3",
+    "flash": "256MB",
+    "wireless_speed": "AX11000 (1148+4804+4804 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 8x 1G LAN, 2x USB 3.0",
+    "features": [
+      "Tri-Band",
+      "Gaming Mode",
+      "AiMesh",
+      "RGB Lighting",
+      "AiProtection"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "8x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "300 x 250 x 70 mm",
+    "weight": "1.8 kg"
+  },
+  {
+    "id": "tp-link-archer-be900-v2",
+    "brand": "TP-Link",
+    "model": "Archer BE900 Pro",
+    "price_range": "¥4599-¥5499",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
+    "ram": "2GB DDR4",
+    "flash": "1GB",
+    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
+    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Tri-Band",
+      "10G Ports",
+      "EasyMesh"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "12x High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "320 x 240 x 70 mm",
+    "weight": "1.8 kg"
+  },
+  {
+    "id": "tp-link-deco-be95",
+    "brand": "TP-Link",
+    "model": "Deco BE95",
+    "price_range": "¥6999-¥8499 (2-pack)",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
+    "ram": "4GB DDR4",
+    "flash": "1GB",
+    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
+    "ports": "2x 10G WAN/LAN per unit, 4x 2.5G LAN per unit",
+    "features": [
+      "MLO",
+      "4K QAM",
+      "Tri-Band",
+      "10G Ports",
+      "Mesh WiFi System"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "Ø 160 x 180 mm per unit",
+    "weight": "0.9 kg per unit"
+  },
+  {
+    "id": "netgear-rax200",
+    "brand": "Netgear",
+    "model": "Nighthawk RAX200",
+    "price_range": "¥3299-¥3999",
+    "release_date": "2019",
+    "release_year": 2019,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM4908 (4-core 1.8GHz)",
+    "ram": "1GB DDR4",
+    "flash": "512MB",
+    "wireless_speed": "AX11000 (1200+4800+4800 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0",
+    "features": [
+      "Tri-Band",
+      "OFDMA",
+      "1024-QAM",
+      "Armor Security",
+      "Nighthawk App"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "8x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "NETGEAR Armor"
+    ],
+    "dimensions": "300 x 220 x 60 mm",
+    "weight": "1.5 kg"
+  },
+  {
+    "id": "ubiquiti-udm-se",
+    "brand": "Ubiquiti",
+    "model": "UniFi Dream Machine Special Edition",
+    "price_range": "¥3299-¥3999",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6E",
+    "cpu": "AL52400 (4-core 1.7GHz)",
+    "ram": "4GB DDR4",
+    "flash": "16GB eMMC",
+    "wireless_speed": "AX6000 (1148+2400+2400 Mbps)",
+    "ports": "1x 10G SFP+ WAN, 8x 1G LAN (4x PoE), 1x 10G SFP+ LAN",
+    "features": [
+      "UniFi Controller",
+      "Network Video Recorder",
+      "PoE Switch",
+      "Tri-Band"
+    ],
+    "chipset": "Annapurna Labs",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "UniFi"
+    ],
+    "dimensions": "482 x 250 x 44 mm (1U)",
+    "weight": "3.0 kg"
+  },
+  {
+    "id": "mikrotik-ccr2004",
+    "brand": "MikroTik",
+    "model": "CCR2004-1G-12S+2XS",
+    "price_range": "¥3499-¥4299",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 5",
+    "cpu": "AL32400 (4-core 1.7GHz)",
+    "ram": "4GB DDR4",
+    "flash": "128MB NAND",
+    "wireless_speed": "N/A (Wired Router)",
+    "ports": "1x 1G LAN, 12x SFP+, 2x SFP28 (25G)",
+    "features": [
+      "RouterOS L6",
+      "25G SFP28",
+      "BGP/OSPF",
+      "Firewall",
+      "VPN"
+    ],
+    "chipset": "Annapurna Labs",
+    "antennas": "N/A",
+    "protocols": [
+      "IPv6",
+      "RouterOS"
+    ],
+    "dimensions": "443 x 220 x 44 mm (1U)",
+    "weight": "3.5 kg"
+  },
+  {
+    "id": "asus-zenwifi-xt12",
+    "brand": "ASUS",
+    "model": "ZenWiFi Pro XT12",
+    "price_range": "¥3999-¥4999 (3-pack)",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM4908 (4-core 1.8GHz)",
+    "ram": "1GB DDR4",
+    "flash": "256MB",
+    "wireless_speed": "AX6600 (574+1201+4804 Mbps)",
+    "ports": "1x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.2 per unit",
+    "features": [
+      "Tri-Band",
+      "AiMesh",
+      "AiProtection",
+      "Dedicated Backhaul"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "160 x 160 x 170 mm per unit",
+    "weight": "0.9 kg per unit"
+  },
+  {
+    "id": "netgear-orbi-960-series",
+    "brand": "Netgear",
+    "model": "Orbi RBK963",
+    "price_range": "¥5499-¥6999 (3-pack)",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 6E",
+    "cpu": "Broadcom BCM4912 (4-core 2.6GHz)",
+    "ram": "2GB DDR4",
+    "flash": "1GB",
+    "wireless_speed": "AXE11000 (1200+4800+4800 Mbps)",
+    "ports": "1x 10G WAN/LAN per unit, 4x 2.5G LAN per unit",
+    "features": [
+      "Tri-Band",
+      "6GHz Band",
+      "Dedicated Backhaul",
+      "Armor Security",
+      "10G Port"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "NETGEAR Armor"
+    ],
+    "dimensions": "Ø 200 x 220 mm per unit",
+    "weight": "1.1 kg per unit"
   }
 ]

@@ -13,7 +13,6 @@ import { useTranslation } from '@/context/translation-context';
 import { useComparison } from '@/context/comparison-context';
 import { useToast } from '@/context/toast-context';
 import { ArrowLeft, Share2, Plus, Check, Wifi } from 'lucide-react';
-import type { RouterSpec } from '@/lib/types/router';
 import { getRouterImage } from '@/lib/router-images';
 
 interface RouterDetailContentProps {
@@ -169,7 +168,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
                 onClick={handleToggleCompare}
                 className={`flex items-center gap-1.5 sm:gap-2 rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium transition-colors ${
                   isInComparison(router.id)
-                    ? 'bg-brand-600 text-white hover:bg-brand-500'
+                    ? 'border-2 border-brand-600 bg-brand-50 text-brand-600 hover:bg-brand-100 dark:bg-brand-900/20 dark:text-brand-400 dark:hover:bg-brand-900/30'
                     : 'bg-brand-600 text-white hover:bg-brand-500'
                 }`}
               >

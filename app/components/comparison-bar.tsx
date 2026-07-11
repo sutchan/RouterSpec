@@ -6,6 +6,7 @@
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { routers } from '@/lib/data';
+import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 
@@ -22,7 +23,7 @@ export function ComparisonBar() {
       <div className="max-w-7xl mx-auto px-4 py-2.5 sm:py-3">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap">{t('comparison.added')} <span id="compare-count" className="text-brand-600 dark:text-brand-400">{selectedRouters.length}</span>/4</span>
+            <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap">{t('comparison.added')} <span id="compare-count" className="text-brand-600 dark:text-brand-400">{selectedRouters.length}</span>/{MAX_COMPARE_COUNT}</span>
             <div id="compare-items" className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
               {selectedData.map((router) => (
                 <div key={router.id} className="compare-chip flex items-center gap-2 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap">

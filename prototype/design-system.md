@@ -58,10 +58,10 @@
 | 品牌 | 渐变色 | 徽章色 | 文字色 |
 |------|--------|--------|--------|
 | ASUS | `from-blue-50 to-indigo-100` | `bg-blue-100` | `text-blue-600` |
-| TP-Link | `from-rose-50 to-orange-100` | `bg-brand-100` | `text-brand-600` |
+| TP-Link | `from-rose-50 to-orange-100` | `bg-rose-100` | `text-rose-600` |
 | 小米 | `from-amber-50 to-yellow-100` | `bg-orange-100` | `text-orange-600` |
 | 华为 | `from-red-50 to-rose-100` | `bg-red-100` | `text-red-600` |
-| Netgear | `from-violet-50 to-fuchsia-100` | `bg-slate-100` | `text-slate-600` |
+| Netgear | `from-violet-50 to-fuchsia-100` | `bg-violet-100` | `text-violet-600` |
 | Linksys | `from-cyan-50 to-teal-100` | `bg-cyan-100` | `text-cyan-600` |
 
 ### 1.5 渐变文字
@@ -386,10 +386,9 @@ radial-gradient(circle_at_30%_20%, rgba(5,150,105,0.08)_0%, transparent_50%)
 |------|-----|----------|
 | 基础 | 0 | 正常文档流 |
 | 阴影/边框 | 10 | 卡片悬停阴影、分割线叠加 |
-| 固定定位 | 20 | Header（`z-50` → `z-50` 保持）、回到顶部按钮（`z-30`） |
-| 浮层 | 30 | 移动端菜单遮罩（`z-30`） |
+| 浮层 | 30 | 移动端菜单遮罩（`z-30`）、回到顶部按钮（`z-30`） |
 | 移动端导航 | 40 | 移动端底部导航（`z-40`）、移动端菜单面板（`z-40`） |
-| 固定浮层 | 50 | Header（`z-50`）、底部对比栏（`z-50`）、Toast 容器（`z-[100]`）、下拉菜单（`z-50`） |
+| 固定浮层 | 50 | Header（`z-50`）、底部对比栏（`z-50`）、下拉菜单（`z-50`） |
 | 弹窗 | 60 | QuickView 弹窗（`z-[60]`） |
 | 最高级 | 100 | Toast 容器（`z-[100]`） |
 

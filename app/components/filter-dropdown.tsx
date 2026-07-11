@@ -51,7 +51,7 @@ export function FilterDropdown({
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 top-full z-20 mt-2 w-56 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-xl animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute left-0 top-full z-20 mt-2 w-56 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-xl">
           {searchable && (
             <div className="border-b border-zinc-200 dark:border-zinc-800 p-2">
               <div className="relative">

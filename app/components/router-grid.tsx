@@ -19,10 +19,10 @@ export function RouterGrid({ routers, onQuickView, onClearFilters }: RouterGridP
 
   if (routers.length === 0) {
     return (
-      <div id="no-results-container" className="flex h-48 sm:h-64 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/20 text-center px-4" role="status" aria-live="polite">
-        <Search className="mb-3 sm:mb-4 h-6 w-6 sm:h-8 sm:w-8 text-zinc-600" />
-        <h3 id="no-results-heading" className="text-sm sm:text-base md:text-lg font-medium text-zinc-400">{t('list.noResults')}</h3>
-        <p id="no-results-hint" className="text-xs sm:text-sm text-zinc-600">{t('list.noResultsHint')}</p>
+      <div id="no-results-container" className="flex h-48 sm:h-64 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-300 bg-zinc-100/50 text-center px-4 dark:border-zinc-800 dark:bg-zinc-900/20" role="status" aria-live="polite">
+        <Search className="mb-3 sm:mb-4 h-6 w-6 sm:h-8 sm:w-8 text-zinc-400 dark:text-zinc-600" />
+        <h3 id="no-results-heading" className="text-sm sm:text-base md:text-lg font-medium text-zinc-500 dark:text-zinc-400">{t('list.noResults')}</h3>
+        <p id="no-results-hint" className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-600">{t('list.noResultsHint')}</p>
         <button
           id="clear-all-btn"
           onClick={onClearFilters}

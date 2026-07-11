@@ -32,7 +32,7 @@
 
 #### Scenario: 数据持久化
 - **WHEN** 用户提交评价
-- **THEN** 数据存储到 LocalStorage，key 格式为 `reviews_{routerId}`
+- **THEN** 数据存储到 LocalStorage，key 格式为 `routerspec_reviews_{routerId}`
 - **AND** 刷新页面后评价仍然存在
 
 ### Requirement: 评分校验

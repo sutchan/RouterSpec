@@ -8,7 +8,7 @@
 #### Scenario: 页脚展示
 - **WHEN** 用户滚动到页面底部
 - **THEN** 显示页脚区域
-- **AND** 使用品牌渐变 Logo（SVG 图标 + `rounded-lg bg-gradient-to-br from-brand-500 to-brand-600`）
+- **AND** 使用品牌渐变 Logo（SVG 图标 + `rounded-lg bg-gradient-to-br from-brand-500 to-brand-700`）
 - **AND** 品牌名称使用渐变文字：`Router<span class="gradient-text">Spec</span>`
 - **AND** 显示项目描述文字（`text-sm text-zinc-500`）
 - **AND** 显示 GitHub 链接带 ExternalLink 图标
@@ -29,7 +29,7 @@
 ## 设计细节（Apple 风格）
 
 ### 品牌 Logo
-- 图标：`h-8 w-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 shadow-sm shadow-brand-500/25`
+- 图标：`h-8 w-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 shadow-sm shadow-brand-500/25`
 - 文字：`text-lg font-extrabold tracking-tight`，Spec 部分使用 `gradient-text`
 
 ### 布局

@@ -29,7 +29,7 @@
 
 #### Scenario: 语言设置持久化
 - **WHEN** 用户切换语言
-- **THEN** 当前语言保存到 LocalStorage，key 为 `locale`
+- **THEN** 当前语言保存到 LocalStorage，key 为 `routerspec_locale`
 - **AND** 刷新页面后保持用户选择的语言
 
 ### Requirement: 默认语言

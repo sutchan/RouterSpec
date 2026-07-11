@@ -3,7 +3,7 @@
 
 'use client';
 
-import { ChevronLeft, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronsLeft } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 
 interface PaginationProps {
@@ -69,7 +69,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:hover:bg-white dark:disabled:hover:bg-zinc-900 disabled:hover:text-zinc-600 dark:disabled:hover:text-zinc-400 transition-colors"
         aria-label="Next page"
       >
-        <ChevronsRight className="h-4 w-4" />
+        <ChevronRight className="h-4 w-4" />
       </button>
     </nav>
   );

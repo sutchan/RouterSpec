@@ -122,7 +122,7 @@ export function ProductJsonLd({ routerId }: { routerId: string }) {
     '@type': 'Product',
     name: `${router.brand} ${router.model}`,
     description: `${router.brand} ${router.model} 路由器，${router.wifi_standard} WiFi，无线速率 ${router.wireless_speed}，CPU: ${router.cpu}，内存: ${router.ram}。`,
-    image: 'https://routerspec.example.com/images/router-placeholder.png',
+    image: 'https://routerspec.example.com/images/placeholder-router.svg',
     brand: {
       '@type': 'Brand',
       name: router.brand,

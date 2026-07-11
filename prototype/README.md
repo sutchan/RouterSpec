@@ -1,70 +1,64 @@
-# RouterSpec 原型设计
+# RouterSpec 设计原型
+
+> 版本 v0.11.0 · 更新于 2026-07-12
 
 ## 文件说明
 
 | 文件 | 说明 |
 |------|------|
-| [prototype.html](prototype.html) | 完整的高保真原型图，包含桌面端和移动端所有页面 |
+| `prototype.html` | 高保真可交互原型（单文件 HTML） |
+| `design-system.md` | 设计规范 — Token 定义（色彩、字体、间距、动效等） |
+| `component-library.md` | 组件库 — 组件实现规范与使用规则 |
+| `interaction-standards.md` | 交互标准 — 交互模式、反馈、错误处理规范 |
 
-## 如何查看
+## 查看方式
 
-直接在浏览器中打开 `prototype.html` 即可预览所有页面设计。
+```bash
+# 在项目根目录启动本地服务器
+python3 -m http.server 8765
+# 然后在浏览器访问 http://localhost:8765/prototype/prototype.html
+```
 
-## 页面清单
+## 原型页面清单
 
-- 首页（Hero、统计数据、功能特性、热门推荐）
-- 路由器列表页（搜索、筛选、排序、分页）
-- 路由器详情页（规格参数、用户评价）
-- 产品对比页（参数对比表格）
-- 使用说明页
-- 免责声明页
-- 404 页面
-- 错误边界页面
-- 快速预览弹窗
+原型包含以下 8 个设计区块：
 
-## UI/UX 优化建议
+1. **Hero** — 首页主视觉区（标题、CTA、信任标签）
+2. **Stats** — 数据统计卡片（191 款路由器、24 个品牌、50+ 参数、24/7）
+3. **Features** — 功能特性卡片（6 项核心功能）
+4. **Router Cards** — 路由器列表卡片（搜索、筛选、分页）
+5. **Detail + Compare** — 详情预览与参数对比表
+6. **Empty States + 404 + Toast** — 空状态、404 页面、Toast 通知
+7. **Design System** — 设计系统展示（色板、排版、圆角、阴影、按钮）
+8. **Mobile** — 移动端预览（首页、详情页、对比页）
 
-### 🔴 高优先级
+## 技术栈
 
-1. **Hero 区域沉浸感** — 代码中 Hero 有 `rounded-2xl` 和 `border`，使其看起来像卡片而非全宽横幅。应使用全宽背景设计。
+- Tailwind CSS（CDN 模式）
+- 原生 JavaScript（无框架依赖）
+- CSS 自定义属性（主题变量）
+- Google Fonts（Bricolage Grotesque、Manrope、JetBrains Mono）
 
-2. **缺失入场动画** — 原型使用 `animate-slide-up stagger-N` 实现渐进式加载动画，代码中完全缺失。
+## 交互功能
 
-3. **Section 背景交替** — 原型通过 `bg-white` / `bg-zinc-50` 交替区分不同 section，代码中背景统一导致视觉层次不足。
+原型实现了以下交互功能，用于验证用户体验：
 
-4. **QuickViewModal 缺少遮罩** — 弹窗没有半透明背景遮罩，点击外部无法关闭且缺少视觉反馈。
+- 深色/浅色主题切换（localStorage 持久化）
+- 中英文切换
+- 搜索筛选（debounce + 品牌下拉）
+- 快速预览模态框
+- 对比管理（最多 4 款，浮动对比栏 + 动态对比表）
+- Toast 通知系统
+- 滚动入场动画（IntersectionObserver）
+- 统计数字递增动画
+- 导航圆点高亮
 
-5. **对比栏与底部导航冲突** — 桌面端对比栏 `bottom-0` 可能与底部导航重叠，需要调整 z-index 和位置逻辑。
+## 设计规范层级
 
-6. **空状态图标视觉冲击力不足** — 原型使用大尺寸渐变圆形背景（`w-32 h-32`），代码中缩小为小图标+灰色背景。
+文档遵循以下职责划分：
 
-### 🟡 中优先级
+- `design-system.md` — **What**：定义设计 Token（颜色值、字号、间距等基础变量）
+- `component-library.md` — **How**：描述组件如何使用 Token 组合成界面元素
+- `interaction-standards.md` — **When**：定义交互时机、反馈方式、错误处理流程
 
-7. **Feature 卡片图标背景** — 原型使用品牌色/蓝色/紫色背景区分功能类别，代码中统一为 `bg-zinc-100`。
-
-8. **Hero 标题渐变色** — 原型使用品牌色绿渐变，代码中使用灰色渐变，品牌感减弱。
-
-9. **Nav 激活状态下划线** — 原型有动态宽度下划线动画，代码中仅有颜色变化。
-
-10. **RouterCard 缺少价格展示** — 代码中未展示价格信息。
-
-11. **结果计数缺失** — 列表页缺少 "显示 X-Y 共 Z 个结果" 反馈。
-
-12. **QuickViewModal 中英混用** — 弹窗标签使用硬编码英文，应使用 `t()` 国际化。
-
-### 🟢 低优先级
-
-13. 移动端底部导航文字偏大（`text-xs` vs `text-[10px]`）
-14. 缺少 Skip to content 链接
-15. 缺少 focus-visible 全局样式
-16. Footer Logo 缺少图标
-17. Feature 网格断点差异（代码 `md:grid-cols-2` vs 原型 `md:grid-cols-3`）
-18. 排序选项不一致（代码 date/price/model vs 原型 品牌/型号 A-Z）
-
-## 代码超越原型的改进
-
-- 语义化面包屑（`<ol>` + ARIA）
-- 移动端菜单遮罩层
-- 更完善的对比栏交互（可折叠）
-- 版本信息展示
-- GitHub 社交链接
+如遇数值冲突，以 `design-system.md` 为单一真相源。

@@ -15,7 +15,7 @@
 
 #### Scenario: 主题设置持久化
 - **WHEN** 用户切换主题
-- **THEN** 当前主题保存到 LocalStorage，key 为 `theme`
+- **THEN** 当前主题保存到 LocalStorage，key 为 `routerspec_theme`
 - **AND** 刷新页面后保持用户选择的主题
 
 ### Requirement: 默认主题

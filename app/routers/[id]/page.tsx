@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: [router.brand, router.model, router.cpu, router.wifi_standard, '路由器', '参数对比'],
     openGraph: {
       title: `${router.brand} ${router.model} - RouterSpec`,
-      description: `查看 ${router.brand} ${router.model} 的详细硬件参数，并与 100+ 款路由器进行对比。`,
+      description: `查看 ${router.brand} ${router.model} 的详细硬件参数，并与 190+ 款路由器进行对比。`,
       images: [
         {
           url: '/images/og-image.png',

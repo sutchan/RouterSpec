@@ -77,22 +77,12 @@
   scrollbar-width: none;
 }
 
-@utility hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
 @utility card-hover {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card-hover:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
   box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.06);
 }
 
@@ -107,13 +97,8 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Glass morphism effect - unified to backdrop-blur-xl (24px) per design system */
+/* Glass morphism effect - backdrop-blur-xl (24px) per design system */
 @utility glass {
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-
-@utility glass-strong {
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -289,13 +274,24 @@
   }
 }
 
-/* Stagger animation delays */
-.stagger-1 { animation-delay: 0.05s; }
-.stagger-2 { animation-delay: 0.1s; }
-.stagger-3 { animation-delay: 0.15s; }
-.stagger-4 { animation-delay: 0.2s; }
-.stagger-5 { animation-delay: 0.25s; }
-.stagger-6 { animation-delay: 0.3s; }
+/* Mobile input - prevent iOS auto-zoom on focus (16px minimum font size) */
+.mobile-input {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  .mobile-input {
+    font-size: 14px;
+  }
+}
+
+/* Stagger animation delays - 80ms intervals per design system */
+.stagger-1 { animation-delay: 0.08s; }
+.stagger-2 { animation-delay: 0.16s; }
+.stagger-3 { animation-delay: 0.24s; }
+.stagger-4 { animation-delay: 0.32s; }
+.stagger-5 { animation-delay: 0.40s; }
+.stagger-6 { animation-delay: 0.48s; }
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {

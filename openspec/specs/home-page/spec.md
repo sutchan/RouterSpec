@@ -12,7 +12,7 @@
 - **AND** 标题使用 `text-4xl` ~ `text-7xl` 大字号、`gradient-text` 渐变文字
 - **AND** 显示品牌 Badge 标签（支持 191 款路由器，涵盖 24 个品牌）
 - **AND** 显示"浏览全部路由器"主 CTA 按钮（`rounded-full bg-brand-600`）和"开始对比"次要按钮
-- **AND** Hero 区域上下内边距 `py-20` ~ `py-36`，提供充足留白
+- **AND** Hero 区域上下内边距 `py-16 sm:py-24 lg:py-32`，提供充足留白
 
 ### Requirement: 数据统计卡片
 系统 SHALL 在 Hero 区域下方展示数据统计卡片网格。

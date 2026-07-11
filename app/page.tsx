@@ -22,7 +22,7 @@ export default function Home() {
         {/* Background layers */}
         <div className="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-brand-50/30 dark:from-zinc-900 dark:via-zinc-950 dark:to-brand-950/10" />
         {/* Dot pattern watermark */}
-        <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]" style={{ backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         {/* Brand gradient rings */}
         <div className="absolute right-12 top-12 hidden h-64 w-64 rounded-full border-[6px] border-brand-400/20 dark:border-brand-400/10 sm:block sm:h-80 sm:w-80" />
         <div className="absolute right-20 top-20 hidden h-48 w-48 rounded-full border-[4px] border-brand-500/15 dark:border-brand-500/8 sm:block sm:h-60 sm:w-60" />

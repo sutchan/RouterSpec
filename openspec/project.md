@@ -12,7 +12,7 @@
 - **磨砂玻璃效果**：导航栏、对比栏、弹窗等使用 `backdrop-blur-xl` 实现 Apple 风格磨砂玻璃质感
 - **品牌色系**：使用 `brand-50` ~ `brand-900`（基于 #059669）作为主色调，配合 `gradient-text` 渐变文字
 - **大字号排版**：Hero 区域使用 `text-4xl` ~ `text-7xl` 大字号标题，配合 `tracking-tight` 紧凑字间距
-- **充足留白**：Hero 区域上下内边距 `py-20` ~ `py-36`，Section 间距 `py-16` ~ `py-20`
+- **充足留白**：Hero 区域上下内边距 `py-16 sm:py-24 lg:py-32`，Section 间距 `py-16` ~ `py-20`
 - **渐进式动画**：使用 `slideUp`、`fadeIn`、`scaleIn` 三种基础动画，配合 `stagger-1` ~ `stagger-6` 延迟类实现渐进式入场
 - **圆角卡片**：统一使用 `rounded-2xl`（小屏幕）/ `rounded-xl`（数据卡片），营造柔和视觉感受
 - **渐变圆形装饰**：404 页面、空状态页面使用 `blur-2xl` 渐变圆形作为背景装饰
@@ -132,7 +132,7 @@
 ├── openspec/                    # OpenSpec 规范文档
 │   ├── project.md               # 项目约定（本文件）
 │   ├── specs/                   # 功能规范
-│   └── changes/                 # 变更提案
+│   └── changes/                 # 变更提案（暂未使用）
 └── public/                      # 静态资源
     ├── data/routers.json        # 路由器数据源
     ├── images/                  # 图片资源
@@ -197,11 +197,14 @@ npm run lint
 
 ## 技术栈
 - **框架**: Next.js 15.4.9 (App Router)
+- **UI 库**: React 19.2.1
+- **语言**: TypeScript 5.9.3
 - **样式**: Tailwind CSS 4.1.11
 - **图标**: Lucide React 0.553.0
 - **数据**: 本地 JSON 数据模拟，支持 191 款路由器数据（可扩展为数据库）
 - **存储**: LocalStorage (用于保存用户评论及对比列表)
 - **动画**: Motion 12.23.24
+- **代码检查**: ESLint 9.39.1
 
 ## 目录结构
 ```
@@ -329,8 +332,8 @@ npm run lint
 ## 设计风格（Apple 风格设计系统）
 
 ### 色彩系统
-- **品牌主色**: `brand-500` (#10b981) 用于 CTA、激活状态
-- **品牌渐变**: `from-brand-500 to-brand-600` 用于 Logo、标题装饰
+- **品牌主色**: `brand-600` (#059669)，辅助色: `brand-500` (#10b981) 用于 CTA、激活状态
+- **品牌渐变**: `from-brand-500 to-brand-700` 用于 Logo、标题装饰
 - **渐变文字**: `gradient-text` 工具类（135deg 渐变）
 - **背景层次**: `bg-zinc-50` (浅层)、`bg-white` (卡片)、`bg-brand-50` (品牌区域)
 - **深色模式**: `bg-zinc-950` (背景)、`bg-zinc-900` (卡片)、`bg-brand-900/30` (品牌区域)
@@ -361,7 +364,7 @@ npm run lint
 3. **错误边界**: 创建 [app/components/error-boundary.tsx](file:///workspace/app/components/error-boundary.tsx)，全局错误处理
 
 ### 性能优化
-1. **搜索防抖**: [app/routers/page.tsx](file:///workspace/app/routers/page.tsx) 实现 300ms 防抖
+1. **搜索防抖**: [app/routers/routers-content.tsx](file:///workspace/app/routers/routers-content.tsx) 实现 300ms 防抖
 2. **计算缓存**: 使用 `useMemo` 缓存过滤和排序结果
 
 ### 代码重构
@@ -456,7 +459,7 @@ openspec/
 | i18n | 多语言支持 | 已实现 |
 | navigation | 导航栏、对比栏 (Apple 磨砂玻璃) | 已实现 |
 | footer | 页脚展示、统计数据 (Apple 风格) | 已实现 |
-| search | 下拉框搜索功能 | 已实现 |
+| search | 搜索框搜索功能 | 已实现 |
 | theme | 深色/浅色主题切换 | 已实现 |
 | toast | Toast 消息提示 | 已实现 |
 | error-boundary | 错误边界处理 | 已实现 |
@@ -476,10 +479,10 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.10.0 |
-| 组件库规范 | `prototype/component-library.md` | v0.10.0 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.10.0 |
-| 高保真原型 | `prototype/prototype.html` | v0.10.0 |
+| 设计系统规范 | `prototype/design-system.md` | v0.11.0 |
+| 组件库规范 | `prototype/component-library.md` | v0.11.0 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.11.0 |
+| 高保真原型 | `prototype/prototype.html` | v0.11.0 |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 

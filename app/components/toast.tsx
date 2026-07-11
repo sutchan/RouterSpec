@@ -38,7 +38,7 @@ function ToastItem({ toast, onRemove }: { toast: { id: string; message: string; 
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-xl border px-4 py-3 shadow-lg animate-in slide-in-from-right-full duration-300 ${styles.container}`}
+      className={`flex items-center gap-3 rounded-xl border px-4 py-3 shadow-lg ${styles.container}`}
       role="alert"
     >
       <Icon className={`h-5 w-5 flex-shrink-0 ${styles.icon}`} />

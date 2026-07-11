@@ -8,7 +8,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
-import { X, ExternalLink, Wifi, Cpu, MemoryStick } from 'lucide-react';
+import { useComparison } from '@/context/comparison-context';
+import { useToast } from '@/context/toast-context';
+import { X, ExternalLink, Wifi, Cpu, MemoryStick, Plus, Check } from 'lucide-react';
 import { getRouterImage } from '@/lib/router-images';
 
 interface QuickViewModalProps {
@@ -18,7 +20,24 @@ interface QuickViewModalProps {
 
 export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
   const { t } = useTranslation();
+  const { isInComparison, addRouter, removeRouter } = useComparison();
+  const { showToast } = useToast();
   const modalRef = useRef<HTMLDivElement>(null);
+  const selected = isInComparison(router.id);
+
+  const handleToggleCompare = () => {
+    if (isInComparison(router.id)) {
+      removeRouter(router.id);
+      showToast(t('toast.removedFromCompare'), 'info');
+    } else {
+      const added = addRouter(router.id);
+      if (!added) {
+        showToast(t('toast.compareFull'), 'warning');
+      } else {
+        showToast(t('toast.addedToCompare'), 'success');
+      }
+    }
+  };
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -164,12 +183,17 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
                 {t('card.viewDetails')}
                 <ExternalLink className="h-4 w-4" />
               </Link>
-              <Link
-                href="/compare"
-                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 font-bold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 touch-target"
+              <button
+                onClick={handleToggleCompare}
+                className={`flex flex-1 items-center justify-center gap-2 rounded-full border px-6 py-3 font-bold transition-colors touch-target ${
+                  selected
+                    ? 'border-brand-600 bg-brand-50 text-brand-600 hover:bg-brand-100 dark:border-brand-500 dark:bg-brand-900/20 dark:text-brand-400 dark:hover:bg-brand-900/30'
+                    : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700'
+                }`}
               >
-                {t('nav.compare')}
-              </Link>
+                {selected ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                {selected ? t('card.removeFromCompare') : t('card.addToCompare')}
+              </button>
             </div>
           </div>
         </div>

@@ -244,7 +244,7 @@
 | 品牌徽章 | `rounded-md` 按品牌色 |
 | 型号 | `text-base sm:text-lg font-bold` |
 | 参数 | `text-xs sm:text-sm font-mono` |
-| 悬停效果 | `card-hover` → `translateY(-2px)` + 阴影 |
+| 悬停效果 | `card-hover` → `translateY(-4px)` + 阴影 |
 
 #### 统计卡片
 
@@ -260,7 +260,7 @@
 | 容器 | `rounded-xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50` |
 | 数值 | `text-3xl sm:text-4xl lg:text-5xl font-extrabold gradient-text` |
 | 标签 | `text-xs sm:text-sm font-medium text-zinc-500` |
-| 悬停 | `stat-card:hover` → `border-brand-500/30` + 阴影 |
+| 悬停 | `stat-card:hover` → `border-brand-600/40` + 阴影 |
 
 #### Feature 卡片
 
@@ -336,7 +336,7 @@
 | 尺寸 | `max-w-2xl max-h-[90vh] overflow-y-auto` |
 | 关闭按钮 | `h-10 w-10 rounded-full bg-white/90 backdrop-blur-sm` |
 | 规格卡片 | `rounded-xl bg-zinc-50 dark:bg-zinc-800` |
-| WiFi 徽章 | `rounded-full bg-brand-600/90` (替代原型 `bg-black/70`) |
+| WiFi 徽章 | `rounded-full bg-gradient-to-r from-brand-600 to-brand-500` (替代原型 `bg-black/70`) |
 | 品牌徽章 | `rounded-full bg-brand-100` (替代原型 `rounded-full border`) |
 | 主操作按钮 | `rounded-full bg-brand-600` |
 | 次操作按钮 | `rounded-full border border-zinc-200` |

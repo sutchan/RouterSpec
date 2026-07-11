@@ -45,7 +45,7 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, 
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-20 mt-2 w-40 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-xl animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute right-0 top-full z-20 mt-2 w-40 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-xl">
           <div className="p-1">
             {(['date', 'price', 'model'] as SortOption[]).map((option) => (
               <button

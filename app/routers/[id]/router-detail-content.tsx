@@ -10,7 +10,9 @@ import { Reviews } from '@/components/reviews';
 import { ProductJsonLd } from '@/components/json-ld';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
-import { ArrowLeft, Share2, ExternalLink, Wifi } from 'lucide-react';
+import { useComparison } from '@/context/comparison-context';
+import { useToast } from '@/context/toast-context';
+import { ArrowLeft, Share2, Plus, Check, Wifi } from 'lucide-react';
 import type { RouterSpec } from '@/lib/types/router';
 import { getRouterImage } from '@/lib/router-images';
 
@@ -21,6 +23,57 @@ interface RouterDetailContentProps {
 export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
   const router = routers.find((r) => r.id === routerId);
   const { t } = useTranslation();
+  const { isInComparison, addRouter, removeRouter } = useComparison();
+  const { showToast } = useToast();
+
+  const handleToggleCompare = () => {
+    if (!router) return;
+    if (isInComparison(router.id)) {
+      removeRouter(router.id);
+      showToast(t('toast.removedFromCompare'), 'info');
+    } else {
+      const added = addRouter(router.id);
+      if (!added) {
+        showToast(t('toast.compareFull'), 'warning');
+      } else {
+        showToast(t('toast.addedToCompare'), 'success');
+      }
+    }
+  };
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    const shareTitle = router ? `${router.brand} ${router.model}` : document.title;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      } catch {
+        // User cancelled or share failed, fall through to clipboard
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(t('toast.shareCopied'), 'success');
+    } catch {
+      // Fallback to execCommand for older browsers
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(t('toast.shareCopied'), 'success');
+      } catch {
+        showToast(t('toast.shareFailed'), 'error');
+      }
+    }
+  };
 
   if (!router) {
     return (
@@ -61,7 +114,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         <div id="router-hero-section" className="grid gap-6 sm:gap-8 lg:grid-cols-2">
           <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
-              src={getRouterImage(router.id, router.brand, router.model)}
+              src={getRouterImage(router.id, router.brand)}
               alt={`${router.brand} ${router.model}`}
               fill
               className="object-cover"
@@ -106,19 +159,23 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
 
             <div id="router-action-buttons" className="flex gap-2 sm:gap-3">
               <button
-                onClick={() => navigator.share?.({ title: `${router.brand} ${router.model}`, url: window.location.href })}
+                onClick={handleShare}
                 className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-zinc-700 dark:text-white transition-colors hover:border-zinc-400 dark:hover:bg-zinc-700"
               >
                 <Share2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 {t('detail.share')}
               </button>
-              <Link
-                href="/compare"
-                className="flex items-center gap-1.5 sm:gap-2 rounded-full bg-brand-600 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-brand-500"
+              <button
+                onClick={handleToggleCompare}
+                className={`flex items-center gap-1.5 sm:gap-2 rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium transition-colors ${
+                  isInComparison(router.id)
+                    ? 'bg-brand-600 text-white hover:bg-brand-500'
+                    : 'bg-brand-600 text-white hover:bg-brand-500'
+                }`}
               >
-                {t('card.addToCompare')}
-                <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </Link>
+                {isInComparison(router.id) ? <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+                {isInComparison(router.id) ? t('card.removeFromCompare') : t('card.addToCompare')}
+              </button>
             </div>
           </div>
         </div>

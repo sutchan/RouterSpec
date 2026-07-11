@@ -3,7 +3,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useMemo, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import { comparisonStorage } from '@/lib/storage';
 
@@ -22,21 +22,21 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     comparisonStorage.load()
   );
 
+  // Ref to access latest state in callbacks without stale closures
+  const selectedRoutersRef = useRef(selectedRouters);
   useEffect(() => {
+    selectedRoutersRef.current = selectedRouters;
     comparisonStorage.save(selectedRouters);
   }, [selectedRouters]);
 
   const selectedRoutersSet = useMemo(() => new Set(selectedRouters), [selectedRouters]);
 
   const addRouter = useCallback((id: string) => {
-    let added = false;
-    setSelectedRouters((prev) => {
-      if (prev.length >= MAX_COMPARE_COUNT) return prev;
-      if (prev.includes(id)) return prev;
-      added = true;
-      return [...prev, id];
-    });
-    return added;
+    const current = selectedRoutersRef.current;
+    if (current.length >= MAX_COMPARE_COUNT) return false;
+    if (current.includes(id)) return false;
+    setSelectedRouters([...current, id]);
+    return true;
   }, []);
 
   const removeRouter = useCallback((id: string) => {

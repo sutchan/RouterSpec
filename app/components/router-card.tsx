@@ -63,16 +63,16 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
     e.stopPropagation();
     if (isSelected) {
       removeRouter(router.id);
-      showToast('已移除对比', 'info');
+      showToast(t('toast.removedFromCompare'), 'info');
     } else {
       const added = addRouter(router.id);
       if (!added) {
-        showToast('最多只能对比 4 款路由器', 'warning');
+        showToast(t('toast.compareFull'), 'warning');
       } else {
-        showToast('已添加对比', 'success');
+        showToast(t('toast.addedToCompare'), 'success');
       }
     }
-  }, [isSelected, router.id, addRouter, removeRouter, showToast]);
+  }, [isSelected, router.id, addRouter, removeRouter, showToast, t]);
 
   const handleQuickView = useCallback((e: MouseEvent) => {
     e.preventDefault();
@@ -88,7 +88,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
         {/* Image Container */}
         <div className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${getBrandGradient(router.brand)}`}>
           <Image
-            src={getRouterImage(router.id, router.brand, router.model)}
+            src={getRouterImage(router.id, router.brand)}
             alt={`${router.brand} ${router.model}`}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -103,7 +103,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
           </div>
 
           {/* Action Buttons - Only visible on hover (desktop) */}
-          <div className="absolute top-2 right-2 flex flex-col gap-1.5 sm:top-3 sm:right-3 sm:gap-2 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100" role="group" aria-label="操作按钮">
+          <div className="absolute top-2 right-2 flex flex-col gap-1.5 sm:top-3 sm:right-3 sm:gap-2 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100" role="group" aria-label={t('card.addToCompare')}>
             <button
               onClick={toggleCompare}
               className={`flex h-8 w-8 items-center justify-center rounded-full transition-all touch-target sm:h-10 sm:w-10 ${

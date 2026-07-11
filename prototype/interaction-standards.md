@@ -1,6 +1,6 @@
 # RouterSpec 交互标准
 
-> 版本: v0.10.0 | 更新时间: 2026-06-17
+> 版本: v0.11.0 | 更新时间: 2026-06-17
 
 本文档定义了 RouterSpec 项目的交互标准，包括交互模式库、交互反馈规范、错误处理规范和空状态设计规范。
 
@@ -155,8 +155,8 @@
 ```css
 *:focus-visible {
   outline: 2px solid #059669;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 ```
 
@@ -258,8 +258,8 @@
 | 属性 | 值 |
 |------|-----|
 | 垂直间距 | `py-16 sm:py-24` |
-| 图标区 | `w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full` |
-| 图标背景 | `bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-700` |
+| 图标区 | `h-20 w-20 mx-auto rounded-full` |
+| 图标背景 | `bg-gradient-to-br from-brand-100 to-brand-200` |
 | 图标尺寸 | `w-14 h-14 sm:w-16 sm:h-16` |
 | 图标颜色 | `text-zinc-300 dark:text-zinc-600` |
 | 标题 | `text-xl sm:text-2xl font-bold tracking-tight` |

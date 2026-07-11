@@ -54,8 +54,10 @@
 - **WHEN** ErrorBoundary 捕获到错误
 - **THEN** 将错误和错误信息输出到 console.error
 
-### Requirement: 局部错误边界
-系统 SHALL 提供 SectionErrorBoundary 用于局部内容错误捕获。
+### Requirement: 局部错误边界（未来计划）
+系统计划提供 SectionErrorBoundary 用于局部内容错误捕获。
+
+> **注意**: 此功能尚未实现，属于未来计划。当前仅实现了基础的 ErrorBoundary 组件。
 
 #### Scenario: 局部错误处理
 - **WHEN** SectionErrorBoundary 包裹的内容发生错误

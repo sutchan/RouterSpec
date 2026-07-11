@@ -41,7 +41,7 @@ export default function NotFound() {
 
         {/* Description */}
         <p className="mb-8 text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
-          {t('notFound.description')}
+          {t('notFound.message')}
         </p>
 
         {/* Action Buttons */}

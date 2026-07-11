@@ -30,13 +30,13 @@
 
 #### Scenario: 存储键
 - **WHEN** 使用 LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS
-- **THEN** 值为 'comparison_routers'
+- **THEN** 值为 'routerspec_comparison_routers'
 - **WHEN** 使用 LOCAL_STORAGE_KEYS.LOCALE
-- **THEN** 值为 'locale'
+- **THEN** 值为 'routerspec_locale'
 - **WHEN** 使用 LOCAL_STORAGE_KEYS.REVIEWS_PREFIX
-- **THEN** 值为 'reviews_'
+- **THEN** 值为 'routerspec_reviews_'
 - **WHEN** 使用 LOCAL_STORAGE_KEYS.THEME
-- **THEN** 值为 'theme'
+- **THEN** 值为 'routerspec_theme'
 
 ### Requirement: 搜索功能常量
 系统 SHALL 定义搜索相关常量。
@@ -60,11 +60,12 @@
 - **THEN** 返回包含 'WiFi 7', 'WiFi 7 BE', 'WiFi 6E', 'WiFi 6', 'WiFi 6+', 'WiFi 5' 的数组
 
 ### Requirement: 品牌常量
-系统 SHALL 定义支持的路由器品牌。
+系统 SHALL 定义支持的路由器品牌，共 24 个品牌。
 
 #### Scenario: 品牌列表
 - **WHEN** 使用 ROUTER_BRANDS
-- **THEN** 返回包含所有支持品牌的数组
+- **THEN** 返回包含所有 24 个支持品牌的数组
+- **AND** 品牌包括：ASUS, Aruba, Belkin, D-Link, Eero, Google, H3C, Honor, Huawei, Linksys, Mercusys, MikroTik, Netcomm, Netgear, Phicomm, Redmi, Ruijie, Synology, TOTOLINK, TP-Link, Tenda, Ubiquiti, Xiaomi, ZTE
 
 ### Requirement: 排序常量
 系统 SHALL 定义排序选项常量。

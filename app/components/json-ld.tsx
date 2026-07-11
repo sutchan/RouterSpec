@@ -18,7 +18,7 @@ export function WebsiteJsonLd() {
     name: 'RouterSpec',
     alternateName: 'RouterSpec - 路由器硬件参数数据库',
     url: 'https://routerspec.example.com',
-    description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
+    description: '专业的路由器硬件参数数据库，支持 191 款路由器、24 个品牌的参数对比。',
     inLanguage: ['zh-CN', 'en-US'],
     isAccessibleForFree: 'https://schema.org/Free',
     about: {
@@ -129,16 +129,10 @@ export function ProductJsonLd({ routerId }: { routerId: string }) {
     },
     category: `WiFi Router - ${router.wifi_standard}`,
     offers: {
-      '@type': 'AggregateOffer',
+      '@type': 'Offer',
       priceCurrency: 'CNY',
-      lowPrice: parsePrice(router.price_range),
-      highPrice: parsePrice(router.price_range) * 1.5,
-      offerCount: 1,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.5',
-      reviewCount: '10',
+      price: parsePrice(router.price_range),
+      availability: 'https://schema.org/InStock',
     },
     additionalProperty: [
       {

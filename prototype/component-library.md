@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.10.0 | 更新时间: 2026-06-17
+> 版本: v0.11.0 | 更新时间: 2026-06-17
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -331,7 +331,7 @@
 
 | 属性 | 值 |
 |------|-----|
-| 遮罩 | `fixed inset-0 z-[60] bg-black/50 animate-fade-in` |
+| 遮罩 | `fixed inset-0 z-[60] bg-black/45 animate-fade-in` |
 | 容器 | `rounded-3xl bg-white dark:bg-zinc-900 shadow-2xl` |
 | 尺寸 | `max-w-2xl max-h-[90vh] overflow-y-auto` |
 | 关闭按钮 | `h-10 w-10 rounded-full bg-white/90 backdrop-blur-sm` |
@@ -350,8 +350,8 @@
 | 属性 | 值 |
 |------|-----|
 | 容器 | `flex items-center justify-center gap-1.5 sm:gap-2` |
-| 按钮 | `w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-zinc-200 dark:border-zinc-800` |
-| 当前页 | `rounded-lg bg-brand-600 text-white font-semibold` + 下方小圆点标识 |
+| 按钮 | `h-8 w-8 rounded-full border border-zinc-200 dark:border-zinc-800` |
+| 当前页 | `rounded-full bg-zinc-900 text-white font-semibold` |
 | 禁用 | `disabled:opacity-40 disabled:cursor-not-allowed` |
 | 悬停 | `hover:bg-zinc-100 dark:hover:bg-zinc-800` |
 
@@ -372,7 +372,7 @@
 | 高度 | `h-14` (mobile) / `h-16` (desktop) |
 | 背景 | `bg-white/80 backdrop-blur-xl` |
 | 滚动阴影 | `shadow-sm` (滚动后添加) |
-| Logo | `rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 shadow-sm shadow-brand-500/25` |
+| Logo | `rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 shadow-sm shadow-brand-500/25` |
 | 导航链接 | `nav-link rounded-lg px-3 py-2 text-sm font-medium` |
 | 激活颜色 | `text-brand-600 dark:text-brand-400` + 底部线条 100% |
 | 对比按钮 | `rounded-full bg-brand-600` |

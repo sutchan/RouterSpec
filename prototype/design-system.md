@@ -1,6 +1,6 @@
 # RouterSpec 设计规范文档
 
-> 版本: v0.10.0 | 更新时间: 2026-06-17
+> 版本: v0.11.0 | 更新时间: 2026-06-17
 
 本文档定义了 RouterSpec 项目的完整设计规范，包括色彩系统、字体排版、间距布局、图标规范、动效规范等。所有组件实现必须严格遵循本规范。
 
@@ -58,17 +58,17 @@
 | 品牌 | 渐变色 | 徽章色 | 文字色 |
 |------|--------|--------|--------|
 | ASUS | `from-blue-50 to-indigo-100` | `bg-blue-100` | `text-blue-600` |
-| TP-Link | `from-brand-50 to-emerald-100` | `bg-brand-100` | `text-brand-600` |
-| 小米 | `from-orange-50 to-amber-100` | `bg-orange-100` | `text-orange-600` |
+| TP-Link | `from-rose-50 to-orange-100` | `bg-brand-100` | `text-brand-600` |
+| 小米 | `from-amber-50 to-yellow-100` | `bg-orange-100` | `text-orange-600` |
 | 华为 | `from-red-50 to-rose-100` | `bg-red-100` | `text-red-600` |
-| Netgear | `from-slate-50 to-gray-100` | `bg-slate-100` | `text-slate-600` |
+| Netgear | `from-violet-50 to-fuchsia-100` | `bg-slate-100` | `text-slate-600` |
 | Linksys | `from-cyan-50 to-teal-100` | `bg-cyan-100` | `text-cyan-600` |
 
 ### 1.5 渐变文字
 
 ```css
 .gradient-text {
-  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+  background: linear-gradient(135deg, #059669 0%, #10b981 35%, #34d399 70%, #6ee7b7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -107,13 +107,14 @@
 | 500 | `font-medium` | 导航链接，操作按钮 |
 | 600 | `font-semibold` | 小标签，CTA 按钮 |
 | 700 | `font-bold` | 卡片标题，Section 标题 |
-| 800 | `font-extrabold` | Hero 标题，统计数据，Logo |
+| 800 | `font-extrabold` | 统计数据，Logo |
+| 900 | `font-black` | Hero 标题 |
 
 ### 2.3 字号体系
 
 | 场景 | 字号 | Tailwind 类 |
 |------|------|-------------|
-| Hero 主标题 | `64px` / `56px` / `48px` | `text-4xl` ~ `text-7xl` |
+| Hero 主标题 | `44px` / `60px` / `76px` | `text-[44px] sm:text-[60px] lg:text-[76px]` |
 | Section 标题 | `30px` / `24px` | `text-2xl` ~ `text-4xl` |
 | 卡片标题 | `16px` / `18px` | `text-base` ~ `text-lg` |
 | 正文/描述 | `14px` / `16px` | `text-sm` ~ `text-base` |
@@ -187,9 +188,9 @@ max-width: 80rem (1280px) → max-w-7xl
 | 类型 | 值 | Tailwind 类 | 用途 |
 |------|-----|-------------|------|
 | 全圆角 | `9999px` | `rounded-full` | **CTA 按钮、徽章、Chip、操作按钮** |
-| 大圆角 | `1rem` (16px) | `rounded-xl` | 规格卡片、规格表行、输入框 |
-| 卡片圆角 | `1.5rem` (24px) | `rounded-2xl` | **路由器卡片、弹窗、Feature 卡片** |
-| 超大圆角 | `2rem` (32px) | `rounded-3xl` | **QuickView 弹窗容器** |
+| 大圆角 | `0.75rem` (12px) | `rounded-xl` | 规格卡片、规格表行、输入框 |
+| 卡片圆角 | `1rem` (16px) | `rounded-2xl` | **路由器卡片、弹窗、Feature 卡片** |
+| 超大圆角 | `1.5rem` (24px) | `rounded-3xl` | **QuickView 弹窗容器** |
 | Logo 圆角 | `0.5rem` (8px) | `rounded-lg` | Header/Footer Logo 图标背景 |
 | 分割线圆角 | `0.25rem` (4px) | `rounded` | Focus ring、小标签 |
 
@@ -248,20 +249,20 @@ max-width: 80rem (1280px) → max-w-7xl
 
 | 类名 | 延迟 | 用途 |
 |------|------|------|
-| `stagger-1` | 0.05s | 第一个元素 |
-| `stagger-2` | 0.1s | 第二个元素 |
-| `stagger-3` | 0.15s | 第三个元素 |
-| `stagger-4` | 0.2s | 第四个元素 |
-| `stagger-5` | 0.25s | 第五个元素 |
-| `stagger-6` | 0.3s | 第六个元素 |
+| `stagger-1` | 0.08s | 第一个元素 |
+| `stagger-2` | 0.16s | 第二个元素 |
+| `stagger-3` | 0.24s | 第三个元素 |
+| `stagger-4` | 0.32s | 第四个元素 |
+| `stagger-5` | 0.40s | 第五个元素 |
+| `stagger-6` | 0.48s | 第六个元素 |
 
 ### 5.3 悬停动画
 
 | 组件 | 效果 | 时长 | 缓动 |
 |------|------|------|------|
-| 卡片 (`card-hover`) | `translateY(-2px)` + 阴影 | 0.3s | `cubic-bezier(0.4, 0, 0.2, 1)` |
+| 卡片 (`card-hover`) | `translateY(-4px)` + 阴影 | 0.3s | `cubic-bezier(0.4, 0, 0.2, 1)` |
 | 统计卡 (`stat-card`) | `translateY(-2px)` + 边框变色 + 阴影 | 0.3s | `cubic-bezier(0.4, 0, 0.2, 1)` |
-| 导航链接 (`nav-link`) | 底部线条 0%→100% 宽度 | 0.2s | `ease` |
+| 导航链接 (`nav-link`) | 底部线条 0%→100% 宽度 | 0.35s | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | 对比 Chip (`compare-chip`) | 背景渐变为品牌色 | 0.2s | `ease` |
 | 图片 (`group-hover:scale-105`) | 缩放 1→1.05 | 0.3s | `duration-300` |
 | 按钮 | 背景色变化 + 阴影 | 默认 | `transition-all` |
@@ -356,7 +357,7 @@ max-width: 80rem (1280px) → max-w-7xl
 ```css
 background-image: radial-gradient(circle, #059669 1px, transparent 1px);
 background-size: 24px 24px;
-opacity: 0.03 (light) / 0.04 (dark);
+opacity: 0.03 (light) / 0.06 (dark);
 ```
 
 用于 Hero 区域背景。
@@ -386,7 +387,7 @@ radial-gradient(circle_at_30%_20%, rgba(5,150,105,0.08)_0%, transparent_50%)
 | 基础 | 0 | 正常文档流 |
 | 阴影/边框 | 10 | 卡片悬停阴影、分割线叠加 |
 | 固定定位 | 20 | Header（`z-50` → `z-50` 保持）、回到顶部按钮（`z-30`） |
-| 浮层 | 30 | 回到顶部按钮（`z-30`）、移动端菜单遮罩（`z-30`） |
+| 浮层 | 30 | 移动端菜单遮罩（`z-30`） |
 | 移动端导航 | 40 | 移动端底部导航（`z-40`）、移动端菜单面板（`z-40`） |
 | 固定浮层 | 50 | Header（`z-50`）、底部对比栏（`z-50`）、Toast 容器（`z-[100]`）、下拉菜单（`z-50`） |
 | 弹窗 | 60 | QuickView 弹窗（`z-[60]`） |

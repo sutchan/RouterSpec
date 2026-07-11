@@ -33,7 +33,7 @@ export function CompareContent() {
         <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">{t('compare.noSelectionHint')}</p>
         <Link
           href="/routers"
-          className="rounded-full bg-brand-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-hover hover:bg-brand-500"
+          className="rounded-full bg-brand-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-brand-500"
         >
           {t('compare.browse')}
         </Link>

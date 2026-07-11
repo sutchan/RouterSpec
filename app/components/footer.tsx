@@ -17,7 +17,7 @@ export function Footer() {
         <div id="footer-grid" className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div id="footer-brand" className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 shadow-sm shadow-brand-500/25">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 shadow-sm shadow-brand-500/25">
                 <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
                 </svg>
@@ -88,9 +88,9 @@ export function Footer() {
           <div id="footer-links-stats">
             <h4 id="footer-links-stats-heading" className="mb-4 text-sm font-bold text-zinc-900 dark:text-white">RouterSpec</h4>
             <ul id="footer-links-stats-list" className="space-y-2 text-sm text-zinc-500">
-              <li>191 款路由器</li>
-              <li>24 个品牌</li>
-              <li>持续更新</li>
+              <li>{t('footer.routersCount')}</li>
+              <li>{t('footer.brandsCount')}</li>
+              <li>{t('footer.continuouslyUpdated')}</li>
             </ul>
           </div>
         </div>

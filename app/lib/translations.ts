@@ -85,6 +85,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       share: 'Share',
       specs: 'Detailed Specs',
       reviews: 'User Reviews',
+      addedToCompare: 'Added to comparison',
     },
     spec: {
       brand: 'Brand',
@@ -187,6 +188,9 @@ export const translations: Record<Locale, NestedTranslations> = {
       allRouters: 'All Routers',
       compareTool: 'Compare Tool',
       copyright: 'All rights reserved.',
+      routersCount: '191 routers',
+      brandsCount: '24 brands',
+      continuouslyUpdated: 'Continuously updated',
     },
     share: {
       label: 'Share',
@@ -231,6 +235,8 @@ export const translations: Record<Locale, NestedTranslations> = {
     notFound: {
       title: '404 - Page Not Found',
       message: 'Sorry, the page you are looking for does not exist or has been removed.',
+      goHome: 'Back to Home',
+      goBack: 'Go Back',
       backHome: 'Back to Home',
       backToList: 'Back to List',
       routerNotFound: 'Router Not Found',
@@ -246,6 +252,14 @@ export const translations: Record<Locale, NestedTranslations> = {
       message: 'An unexpected error occurred. Please try again.',
       reload: 'Reload Page',
       backHome: 'Back to Home',
+    },
+    toast: {
+      removedFromCompare: 'Removed from comparison',
+      compareFull: 'Maximum 4 routers can be compared',
+      addedToCompare: 'Added to comparison',
+      reviewSubmitted: 'Review submitted successfully',
+      shareCopied: 'Link copied to clipboard',
+      shareFailed: 'Failed to copy link',
     },
   },
   'zh-CN': {
@@ -322,6 +336,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       share: '分享',
       specs: '详细参数',
       reviews: '用户评价',
+      addedToCompare: '已添加对比',
     },
     spec: {
       brand: '品牌',
@@ -414,7 +429,7 @@ export const translations: Record<Locale, NestedTranslations> = {
         title: '外部链接',
         '1': '本网站可能包含指向第三方网站的链接。这些链接仅为方便用户而提供，RouterSpec 不对这些外部网站的内容、隐私政策或做法承担任何责任。',
       },
-      lastUpdated: '最后更新：2026年',
+      lastUpdated: '最后更新：2026年2月',
     },
     footer: {
       description: '路由器硬件参数查询与对比工具，帮助你轻松找到适合的路由器。',
@@ -424,6 +439,9 @@ export const translations: Record<Locale, NestedTranslations> = {
       allRouters: '所有路由器',
       compareTool: '对比工具',
       copyright: 'All rights reserved.',
+      routersCount: '191 款路由器',
+      brandsCount: '24 个品牌',
+      continuouslyUpdated: '持续更新',
     },
     share: {
       label: '分享',
@@ -468,6 +486,8 @@ export const translations: Record<Locale, NestedTranslations> = {
     notFound: {
       title: '404 - 页面未找到',
       message: '抱歉，您访问的页面不存在或已被移除。',
+      goHome: '返回首页',
+      goBack: '返回上一步',
       backHome: '返回首页',
       backToList: '返回列表',
       routerNotFound: '未找到该路由器',
@@ -483,6 +503,14 @@ export const translations: Record<Locale, NestedTranslations> = {
       message: '发生了意外错误，请重试。',
       reload: '刷新页面',
       backHome: '返回首页',
+    },
+    toast: {
+      removedFromCompare: '已移除对比',
+      compareFull: '最多只能对比 4 款路由器',
+      addedToCompare: '已添加对比',
+      reviewSubmitted: '评价提交成功',
+      shareCopied: '链接已复制到剪贴板',
+      shareFailed: '复制链接失败',
     },
   },
 };

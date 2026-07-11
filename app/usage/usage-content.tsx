@@ -14,7 +14,7 @@ export function UsageContent() {
     <div id="usage-page" className="max-w-3xl mx-auto px-4">
       <Link href="/" className="flex items-center gap-2 text-sm sm:text-base text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 sm:mb-8 transition-colors">
         <ArrowLeft className="h-4 w-4" />
-        {t('nav.usage')}
+        {t('nav.home')}
       </Link>
 
       <h1 id="usage-title" className="text-2xl sm:text-3xl font-bold mb-2 text-zinc-900 dark:text-white">{t('usage.title')}</h1>

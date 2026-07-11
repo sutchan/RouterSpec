@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: 'RouterSpec - 路由器硬件参数查询与对比',
     template: '%s | RouterSpec',
   },
-  description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。',
+  description: '专业的路由器硬件参数数据库，支持 191 款路由器、24 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。',
   keywords: ['路由器', 'Router', 'WiFi 7', 'WiFi 6', '硬件参数', '路由器对比', 'ASUS', 'TP-Link', 'Netgear', 'Xiaomi', 'Huawei'],
   authors: [{ name: 'Sut', url: 'https://github.com/sutchan' }],
   creator: 'Sut',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     url: 'https://routerspec.example.com',
     siteName: 'RouterSpec',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
-    description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
+    description: '专业的路由器硬件参数数据库，支持 191 款路由器、24 个品牌的参数对比。',
     images: [
       {
         url: '/images/og-image.png',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
-    description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
+    description: '专业的路由器硬件参数数据库，支持 191 款路由器、24 个品牌的参数对比。',
     site: '@RouterSpec',
     creator: '@sutchan',
     images: ['/images/og-image.png'],

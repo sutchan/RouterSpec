@@ -65,7 +65,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
           {/* Image Section */}
           <div className="relative aspect-[4/3] w-full md:w-2/5">
             <Image
-              src={getRouterImage(router.id, router.brand, router.model)}
+              src={getRouterImage(router.id, router.brand)}
               alt={`${router.brand} ${router.model}`}
               fill
               className="object-cover"

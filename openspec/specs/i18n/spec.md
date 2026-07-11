@@ -21,8 +21,8 @@
 系统 SHALL 支持翻译文本中的变量替换。
 
 #### Scenario: 插值翻译
-- **WHEN** 调用 `t('router.count', { count: 103 })`
-- **THEN** 返回包含变量值的翻译文本，如"共 103 款路由器"
+- **WHEN** 调用 `t('router.count', { count: 191 })`
+- **THEN** 返回包含变量值的翻译文本，如"共 191 款路由器"
 
 ### Requirement: 语言持久化
 系统 SHALL 将用户语言偏好持久化到 LocalStorage。

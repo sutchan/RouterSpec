@@ -3,7 +3,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, useCallback, useRef, useMemo, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useRef, useMemo, useEffect, type ReactNode } from 'react';
 
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
 
@@ -27,7 +27,7 @@ const MAX_TOAST_MESSAGE = 200;
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   // Store timeout IDs in ref for proper cleanup
-  const timeoutIdsRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
+  const timeoutIdsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -45,7 +45,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       ? message.slice(0, MAX_TOAST_MESSAGE) + '...'
       : message;
 
-    const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const id = `toast-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
     const newToast: Toast = { id, message: truncatedMessage, type };
 
     setToasts((prev) => [...prev, newToast]);
@@ -71,6 +71,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     showToast,
     removeToast,
   }), [toasts, showToast, removeToast]);
+
+  // Cleanup all pending timeouts on unmount
+  useEffect(() => {
+    return () => {
+      timeoutIdsRef.current.forEach((timeoutId) => clearTimeout(timeoutId));
+      timeoutIdsRef.current.clear();
+    };
+  }, []);
 
   return (
     <ToastContext.Provider value={value}>

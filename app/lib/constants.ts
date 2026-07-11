@@ -2,7 +2,7 @@
 // Version: v0.11.0
 
 export const APP_NAME = 'RouterSpec';
-export const APP_VERSION = '0.10.0';
+export const APP_VERSION = '0.11.0';
 
 export const ROUTER_LIST_PAGE_SIZE = 12;
 export const MAX_COMPARE_COUNT = 4;
@@ -25,15 +25,24 @@ export const WIFI_STANDARDS = ['WiFi 7', 'WiFi 7 BE', 'WiFi 6E', 'WiFi 6', 'WiFi
 
 export const ROUTER_BRANDS = [
   'ASUS',
+  'Aruba',
+  'Belkin',
+  'D-Link',
+  'Eero',
+  'Google',
   'H3C',
   'Honor',
   'Huawei',
   'Linksys',
   'Mercusys',
   'MikroTik',
+  'Netcomm',
   'Netgear',
+  'Phicomm',
   'Redmi',
   'Ruijie',
+  'Synology',
+  'TOTOLINK',
   'TP-Link',
   'Tenda',
   'Ubiquiti',

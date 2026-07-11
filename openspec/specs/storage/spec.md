@@ -23,19 +23,19 @@
 
 #### Scenario: 对比列表存储
 - **WHEN** 使用 comparisonStorage
-- **THEN** 存储键为 'comparison_routers'
+- **THEN** 存储键为 'routerspec_comparison_routers'
 - **AND** 默认值为空数组
 - **AND** 验证器确保值为字符串数组
 
 #### Scenario: 语言设置存储
 - **WHEN** 使用 localeStorage
-- **THEN** 存储键为 'locale'
+- **THEN** 存储键为 'routerspec_locale'
 - **AND** 默认值为 'zh-CN'
 - **AND** 验证器确保值为 'en' 或 'zh-CN'
 
 #### Scenario: 主题设置存储
 - **WHEN** 使用 themeStorage
-- **THEN** 存储键为 'theme'
+- **THEN** 存储键为 'routerspec_theme'
 - **AND** 默认值为 'dark'
 - **AND** 验证器确保值为 'dark' 或 'light'
 
@@ -45,7 +45,7 @@
 #### Scenario: 创建评价存储
 - **WHEN** 调用 `createReviewsStorage(routerId)`
 - **THEN** 返回该路由器的评价存储实例
-- **AND** 存储键为 'reviews_{routerId}'
+- **AND** 存储键为 'routerspec_reviews_{routerId}'
 
 ### Requirement: 服务端安全处理
 系统 SHALL 在服务端（window 未定义）时安全处理。

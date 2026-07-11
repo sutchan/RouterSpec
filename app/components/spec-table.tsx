@@ -6,8 +6,6 @@
 import type { ReactNode } from 'react';
 import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
-import { Monitor, Smartphone } from 'lucide-react';
-import { useState } from 'react';
 
 interface SpecTableProps {
   router: RouterSpec;
@@ -15,41 +13,9 @@ interface SpecTableProps {
 
 export function SpecTable({ router }: SpecTableProps) {
   const { t } = useTranslation();
-  const [viewMode, setViewMode] = useState<'table' | 'card'>('table');
 
   return (
     <div className="space-y-3">
-      {/* View Mode Toggle - Mobile Only */}
-      <div className="flex items-center justify-between md:hidden">
-        <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-          View Mode
-        </span>
-        <div className="flex rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 p-0.5">
-          <button
-            onClick={() => setViewMode('table')}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors touch-target ${
-              viewMode === 'table'
-                ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white'
-                : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-            }`}
-          >
-            <Monitor className="h-3.5 w-3.5" />
-            Table
-          </button>
-          <button
-            onClick={() => setViewMode('card')}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors touch-target ${
-              viewMode === 'card'
-                ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white'
-                : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-            }`}
-          >
-            <Smartphone className="h-3.5 w-3.5" />
-            Card
-          </button>
-        </div>
-      </div>
-
       {/* Desktop Table View */}
       <div className="hidden md:block overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
         <table className="w-full text-left text-sm">

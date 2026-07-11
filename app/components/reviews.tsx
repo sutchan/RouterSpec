@@ -5,6 +5,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from '@/context/translation-context';
+import { useToast } from '@/context/toast-context';
 import { Star, User } from 'lucide-react';
 import type { Review } from '@/lib/types/router';
 import { createReviewsStorage } from '@/lib/storage';
@@ -14,7 +15,8 @@ const MAX_USERNAME = 50;
 const MAX_COMMENT = 1000;
 
 export function Reviews({ routerId }: { routerId: string }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const { showToast } = useToast();
   const reviewsStorage = createReviewsStorage(routerId);
   const [reviews, setReviews] = useState<Review[]>(() => reviewsStorage.load());
   const [rating, setRating] = useState(5);
@@ -35,7 +37,7 @@ export function Reviews({ routerId }: { routerId: string }) {
       rating,
       comment: trimmedComment,
       userName: trimmedUserName,
-      date: new Date().toLocaleDateString(),
+      date: new Date().toLocaleDateString(locale === 'zh-CN' ? 'zh-CN' : 'en-US'),
     };
 
     const updatedReviews = [newReview, ...reviews];
@@ -44,6 +46,7 @@ export function Reviews({ routerId }: { routerId: string }) {
     setComment('');
     setUserName('');
     setRating(5);
+    showToast(t('toast.reviewSubmitted'), 'success');
   };
 
   return (

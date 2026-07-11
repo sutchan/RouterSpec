@@ -2,8 +2,8 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.10.0
-**描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
+**版本**: v0.11.0
+**描述**: 一个路由器硬件参数查询与对比网站，支持 191 款路由器（24 个品牌）进行横向对比。
 
 ## 设计风格（Apple 风格）
 
@@ -63,10 +63,9 @@
 │  └───────────────────────────────────────────────────┘ │
 │  ┌───────────────────────────────────────────────────┐ │
 │  │  工具与数据层                                      │ │
-│  │  - 数据管理 (lib/data.ts)                          │ │
-│  │  - 工具函数 (lib/utils.ts)                         │ │
-│  │  - 存储抽象 (lib/storage.ts)                       │ │
-│  │  - 类型定义 (lib/types/router.ts)                  │ │
+│  │  - 数据管理 (app/lib/data.ts)                      │ │
+│  │  - 存储抽象 (app/lib/storage.ts)                   │ │
+│  │  - 类型定义 (app/lib/types/router.ts)              │ │
 │  └───────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────┘
 
@@ -88,7 +87,7 @@
 ### 目录架构说明
 ```
 /workspace/
-├── app/                          # Next.js App Router 页面
+├── app/                          # Next.js App Router 页面与代码
 │   ├── page.tsx                 # 首页入口 (Apple 风格 Hero)
 │   ├── layout.tsx               # 全局布局，包含所有 Context Provider
 │   ├── not-found.tsx            # 404 错误页面 (渐变圆形设计)
@@ -100,42 +99,36 @@
 │   │   ├── [id]/page.tsx       # 详情页
 │   ├── compare/page.tsx         # 对比页面
 │   ├── usage/page.tsx           # 使用说明
-│   └── disclaimer/page.tsx      # 免责声明
-├── components/                  # 可复用组件
-│   ├── header.tsx               # 顶部导航栏 (磨砂玻璃)
-│   ├── footer.tsx               # 底部页脚 (品牌 Logo)
-│   ├── router-card.tsx          # 路由器卡片 (品牌色)
-│   ├── router-grid.tsx          # 路由器网格布局
-│   ├── search-filters.tsx       # 搜索筛选组件
-│   ├── spec-table.tsx           # 规格表组件
-│   ├── reviews.tsx              # 用户评价组件
-│   ├── comparison-bar.tsx       # 底部对比栏 (磨砂玻璃)
-│   ├── quick-view-modal.tsx     # 快速预览模态框
-│   ├── toast.tsx                # Toast 消息组件
-│   ├── error-boundary.tsx       # 错误边界组件
-│   └── ... (其他 UI 组件)
-├── context/                     # React Context 状态管理
-│   ├── comparison-context.tsx   # 对比列表状态
-│   ├── translation-context.tsx  # 国际化状态
-│   ├── theme-context.tsx        # 主题切换状态
-│   └── toast-context.tsx        # 消息提示状态
-├── docs/                        # 项目文档
-│   ├── CODE_ORGANIZATION.md     # 代码组织说明
-│   ├── RELEASE_PROCESS.md       # 发布流程
-│   ├── TESTING_GUIDE.md         # 测试指南
-│   └── changelog.md             # 变更日志
-├── hooks/                       # 自定义 Hooks
-│   ├── use-click-outside.ts     # 点击外部检测
-│   ├── use-mobile.ts            # 移动端检测
-│   └── use-share.ts             # 分享功能
-├── lib/                         # 工具库与业务逻辑
-│   ├── data.ts                  # 路由器数据加载与访问
-│   ├── utils.ts                 # 通用工具函数
-│   ├── constants.ts             # 应用常量
-│   ├── storage.ts               # LocalStorage 抽象
-│   ├── translations.ts          # 翻译文本
-│   └── types/                   # TypeScript 类型定义
-│       └── router.ts            # 路由器数据模型
+│   ├── disclaimer/page.tsx      # 免责声明
+│   ├── components/              # 可复用组件
+│   │   ├── header.tsx           # 顶部导航栏 (磨砂玻璃)
+│   │   ├── footer.tsx           # 底部页脚 (品牌 Logo)
+│   │   ├── router-card.tsx      # 路由器卡片 (品牌色)
+│   │   ├── router-grid.tsx      # 路由器网格布局
+│   │   ├── search-filters.tsx   # 搜索筛选组件
+│   │   ├── spec-table.tsx       # 规格表组件
+│   │   ├── reviews.tsx          # 用户评价组件
+│   │   ├── comparison-bar.tsx   # 底部对比栏 (磨砂玻璃)
+│   │   ├── quick-view-modal.tsx # 快速预览模态框
+│   │   ├── toast.tsx            # Toast 消息组件
+│   │   ├── error-boundary.tsx   # 错误边界组件
+│   │   └── ... (其他 UI 组件)
+│   ├── context/                 # React Context 状态管理
+│   │   ├── comparison-context.tsx # 对比列表状态
+│   │   ├── translation-context.tsx # 国际化状态
+│   │   ├── theme-context.tsx    # 主题切换状态
+│   │   └── toast-context.tsx    # 消息提示状态
+│   ├── hooks/                   # 自定义 Hooks
+│   │   ├── use-click-outside.ts # 点击外部检测
+│   │   └── use-share.ts         # 分享功能
+│   └── lib/                     # 工具库与业务逻辑
+│       ├── data.ts              # 路由器数据加载与访问
+│       ├── constants.ts         # 应用常量
+│       ├── storage.ts           # LocalStorage 抽象
+│       ├── translations.ts      # 翻译文本
+│       ├── router-images.ts     # 路由器图片映射
+│       └── types/               # TypeScript 类型定义
+│           └── router.ts        # 路由器数据模型
 ├── openspec/                    # OpenSpec 规范文档
 │   ├── project.md               # 项目约定（本文件）
 │   ├── specs/                   # 功能规范
@@ -206,15 +199,14 @@ npm run lint
 - **框架**: Next.js 15.4.9 (App Router)
 - **样式**: Tailwind CSS 4.1.11
 - **图标**: Lucide React 0.553.0
-- **数据**: 本地 JSON 数据模拟，支持 103 款路由器数据（可扩展为数据库）
+- **数据**: 本地 JSON 数据模拟，支持 191 款路由器数据（可扩展为数据库）
 - **存储**: LocalStorage (用于保存用户评论及对比列表)
 - **动画**: Motion 12.23.24
-- **工具类**: clsx 2.1.1, tailwind-merge 3.3.1, class-variance-authority 0.7.1
 
 ## 目录结构
 ```
 /workspace/
-├── app/                          # Next.js App Router 页面
+├── app/                          # Next.js App Router 页面与代码
 │   ├── page.tsx                  # 首页 (Apple 风格 Hero)
 │   ├── layout.tsx                # 根布局
 │   ├── not-found.tsx             # 404 页面 (渐变圆形)
@@ -228,47 +220,41 @@ npm run lint
 │   ├── usage/                    # 使用说明页
 │   │   ├── page.tsx
 │   │   └── usage-content.tsx
-│   └── disclaimer/               # 免责声明页
-│       ├── page.tsx
-│       └── disclaimer-content.tsx
-├── components/                   # React 组件
-│   ├── header.tsx                # 顶部导航栏 (磨砂玻璃)
-│   ├── footer.tsx                # 底部页脚 (品牌 Logo)
-│   ├── router-card.tsx           # 路由器卡片 (品牌色)
-│   ├── filter-dropdown.tsx        # 筛选下拉框
-│   ├── sort-dropdown.tsx         # 排序下拉框
-│   ├── quick-view-modal.tsx       # 快速预览模态框
-│   ├── spec-table.tsx            # 规格展示表格
-│   ├── reviews.tsx               # 用户评价组件
-│   ├── comparison-bar.tsx        # 底部对比栏 (磨砂玻璃)
-│   ├── share-button.tsx          # 分享按钮
-│   ├── language-switcher.tsx     # 语言切换
-│   ├── theme-switcher.tsx        # 主题切换
-│   ├── toast.tsx                 # Toast 消息提示
-│   ├── error-boundary.tsx        # 错误边界
-│   └── json-ld.tsx               # Schema.org 结构化数据
-├── context/                      # React Context
-│   ├── comparison-context.tsx    # 对比列表状态管理
-│   ├── translation-context.tsx   # 国际化状态管理
-│   ├── theme-context.tsx         # 主题状态管理
-│   └── toast-context.tsx         # Toast 消息管理
-├── docs/                         # 项目文档
-│   ├── CODE_ORGANIZATION.md      # 代码组织说明
-│   ├── RELEASE_PROCESS.md        # 发布流程
-│   ├── TESTING_GUIDE.md          # 测试指南
-│   └── changelog.md              # 变更日志
-├── hooks/                        # 自定义 Hooks
-│   ├── use-click-outside.ts      # 点击外部检测 Hook
-│   ├── use-mobile.ts             # 移动端检测 Hook
-│   └── use-share.ts             # 分享功能 Hook
-├── lib/                          # 工具函数与数据
-│   ├── data.ts                   # 路由器数据
-│   ├── utils.ts                  # 工具函数 (cn)
-│   ├── translations.ts           # 翻译文件
-│   ├── types/                    # TypeScript 类型定义
-│   │   └── router.ts
-│   ├── constants.ts              # 应用常量
-│   └── storage.ts                # LocalStorage 抽象
+│   ├── disclaimer/               # 免责声明页
+│   │   ├── page.tsx
+│   │   └── disclaimer-content.tsx
+│   ├── components/               # React 组件
+│   │   ├── header.tsx            # 顶部导航栏 (磨砂玻璃)
+│   │   ├── footer.tsx            # 底部页脚 (品牌 Logo)
+│   │   ├── router-card.tsx       # 路由器卡片 (品牌色)
+│   │   ├── filter-dropdown.tsx   # 筛选下拉框
+│   │   ├── sort-dropdown.tsx     # 排序下拉框
+│   │   ├── quick-view-modal.tsx  # 快速预览模态框
+│   │   ├── spec-table.tsx        # 规格展示表格
+│   │   ├── reviews.tsx           # 用户评价组件
+│   │   ├── comparison-bar.tsx    # 底部对比栏 (磨砂玻璃)
+│   │   ├── share-button.tsx      # 分享按钮
+│   │   ├── language-switcher.tsx # 语言切换
+│   │   ├── theme-switcher.tsx    # 主题切换
+│   │   ├── toast.tsx             # Toast 消息提示
+│   │   ├── error-boundary.tsx    # 错误边界
+│   │   └── json-ld.tsx           # Schema.org 结构化数据
+│   ├── context/                  # React Context
+│   │   ├── comparison-context.tsx # 对比列表状态管理
+│   │   ├── translation-context.tsx # 国际化状态管理
+│   │   ├── theme-context.tsx     # 主题状态管理
+│   │   └── toast-context.tsx     # Toast 消息管理
+│   ├── hooks/                    # 自定义 Hooks
+│   │   ├── use-click-outside.ts  # 点击外部检测 Hook
+│   │   └── use-share.ts          # 分享功能 Hook
+│   └── lib/                      # 工具函数与数据
+│       ├── data.ts               # 路由器数据
+│       ├── translations.ts       # 翻译文件
+│       ├── router-images.ts      # 路由器图片映射
+│       ├── types/                # TypeScript 类型定义
+│       │   └── router.ts
+│       ├── constants.ts          # 应用常量
+│       └── storage.ts            # LocalStorage 抽象
 ├── openspec/                     # 项目规范文档
 │   ├── project.md                # 项目约定
 │   ├── AGENTS.md                 # AI 助手说明
@@ -311,7 +297,7 @@ npm run lint
 - `removeRouter(id: string)` - 从对比列表移除
 - `clearComparison()` - 清空对比列表
 - `isInComparison(id: string)` - 检查是否已选中
-- 数据持久化到 LocalStorage (key: `comparison_routers`)
+- 数据持久化到 LocalStorage (key: `routerspec_comparison_routers`)
 
 ### TranslationContext
 管理应用语言状态：
@@ -319,14 +305,14 @@ npm run lint
 - `setLocale(locale)` - 切换语言
 - `t(key)` - 翻译函数
 - `interpolate(str, values)` - 字符串插值
-- 数据持久化到 LocalStorage (key: `locale`)
+- 数据持久化到 LocalStorage (key: `routerspec_locale`)
 
 ### ThemeContext
 管理应用主题状态：
 - `theme`: 'dark' | 'light' - 当前主题
 - `setTheme(theme)` - 设置主题
 - `toggleTheme()` - 切换主题
-- 数据持久化到 LocalStorage (key: `theme`)
+- 数据持久化到 LocalStorage (key: `routerspec_theme`)
 
 ### ToastContext
 管理 Toast 消息提示：
@@ -337,7 +323,7 @@ npm run lint
 ## 用户评价系统
 - 评价数据结构：`{ id, routerId, rating, comment, userName, date }`
 - 评分范围：1-5 星
-- 数据存储：LocalStorage (key: `reviews_{routerId}`)
+- 数据存储：LocalStorage (key: `routerspec_reviews_{routerId}`)
 - 支持加载历史评价和提交新评价
 
 ## 设计风格（Apple 风格设计系统）
@@ -370,9 +356,9 @@ npm run lint
 ## 已实施优化
 
 ### 代码组织
-1. **常量提取**: 创建 [lib/constants.ts](file:///workspace/lib/constants.ts)，统一管理魔法数字
-2. **类型定义**: 创建 [lib/types/router.ts](file:///workspace/lib/types/router.ts)，集中管理 TypeScript 类型
-3. **错误边界**: 创建 [components/error-boundary.tsx](file:///workspace/components/error-boundary.tsx)，全局错误处理
+1. **常量提取**: 创建 [app/lib/constants.ts](file:///workspace/app/lib/constants.ts)，统一管理魔法数字
+2. **类型定义**: 创建 [app/lib/types/router.ts](file:///workspace/app/lib/types/router.ts)，集中管理 TypeScript 类型
+3. **错误边界**: 创建 [app/components/error-boundary.tsx](file:///workspace/app/components/error-boundary.tsx)，全局错误处理
 
 ### 性能优化
 1. **搜索防抖**: [app/routers/page.tsx](file:///workspace/app/routers/page.tsx) 实现 300ms 防抖

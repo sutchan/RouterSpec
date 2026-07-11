@@ -7,13 +7,11 @@ import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { routers } from '@/lib/data';
 import Link from 'next/link';
-import { X, ArrowRight, Wifi, ChevronUp, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { X } from 'lucide-react';
 
 export function ComparisonBar() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
-  const [isExpanded, setIsExpanded] = useState(false);
 
   if (selectedRouters.length === 0) return null;
 

@@ -6,6 +6,8 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Star, User } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import type { Review } from '@/lib/types/router';
 import { createReviewsStorage } from '@/lib/storage';
 
@@ -56,12 +58,11 @@ export function Reviews({ routerId }: { routerId: string }) {
         <div className="flex gap-4">
           <div className="flex-1 space-y-2">
             <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.nickname')}</label>
-            <input
+            <Input
               type="text"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               maxLength={MAX_USERNAME}
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-brand-500 focus:outline-none"
               placeholder={t('reviews.yourNickname')}
               required
             />
@@ -100,12 +101,9 @@ export function Reviews({ routerId }: { routerId: string }) {
           />
         </div>
 
-        <button
-          type="submit"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-500"
-        >
+        <Button type="submit">
           {t('reviews.submit')}
-        </button>
+        </Button>
       </form>
 
       <div className="space-y-4">

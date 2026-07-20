@@ -4,7 +4,7 @@
 import type { RouterSpec } from './types/router';
 
 // For Next.js, we can import JSON directly without fs
-import routersData from '../public/data/routers.json';
+import routersData from '../../public/data/routers.json';
 
 export const routers: RouterSpec[] = routersData as unknown as RouterSpec[];
 

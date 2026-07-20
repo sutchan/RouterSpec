@@ -100,7 +100,7 @@ export function Footer() {
           </div>
           <div id="footer-version" className="flex items-center gap-2 text-sm text-zinc-500">
             <span className="rounded bg-zinc-100 px-2 py-1 font-mono text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-              v0.10.0
+              v0.13.0
             </span>
             <span>by Sut</span>
           </div>

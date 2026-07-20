@@ -1,1409 +1,394 @@
-<!DOCTYPE html>
-<html lang="zh-CN" class="dark">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RouterSpec — Design Prototype · v0.11.0</title>
-  <meta name="description" content="High-fidelity design prototype for RouterSpec — a router hardware comparison platform." />
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50:  '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              300: '#6ee7b7',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            },
-          },
-          fontFamily: {
-            sans: ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['SF Mono', 'JetBrains Mono', 'ui-monospace', 'monospace'],
-          },
-          letterSpacing: {
-            tightest: '-0.04em',
-          },
-          maxWidth: {
-            '8xl': '88rem',
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Inter font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Design system styles -->
-  <style>
-    :root {
-      --radius-sm: 0.5rem;
-      --radius-md: 0.75rem;
-      --radius-lg: 1rem;
-      --radius-xl: 1.25rem;
-      --radius-2xl: 1.5rem;
-      --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
-      --shadow-elevated: 0 10px 30px -12px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.04);
-      --shadow-hero: 0 30px 80px -20px rgba(5,150,105,0.35), 0 15px 40px -10px rgba(5,150,105,0.15);
-      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Core page setup */
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-      font-feature-settings: 'cv11', 'ss01', 'ss03';
-    }
-
-    /* Prototype frame styles */
-    .proto-frame { border: 1px solid rgba(229,231,235,0.8); border-radius: 20px; overflow: hidden; background: #fff; }
-    .dark .proto-frame { border-color: rgba(63,63,70,0.6); background: #0a0a0a; }
-
-    /* ---------- Design system shared styles ---------- */
-
-    /* Gradient text */
-    .gradient-text {
-      background: linear-gradient(135deg, #059669 0%, #10b981 35%, #34d399 70%, #6ee7b7 100%);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Glass */
-    .glass { backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); }
-
-    /* Noise texture overlay */
-    .noise {
-      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.06  0 0 0 0 0.04  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
-    }
-
-    /* Grid background pattern */
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(5,150,105,0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(5,150,105,0.06) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-    .dark .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(52,211,153,0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(52,211,153,0.07) 1px, transparent 1px);
-    }
-
-    /* Dot pattern watermark */
-    .dot-pattern { background-image: radial-gradient(circle, #059669 1px, transparent 1px); background-size: 24px 24px; opacity: 0.035; }
-    .dark .dot-pattern { background-image: radial-gradient(circle, #34d399 1px, transparent 1px); opacity: 0.06; }
-
-    /* Hero radial spotlight */
-    .hero-spotlight {
-      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(16,185,129,0.28) 0%, rgba(16,185,129,0.12) 30%, transparent 70%);
-    }
-    .dark .hero-spotlight {
-      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(16,185,129,0.22) 0%, rgba(16,185,129,0.08) 30%, transparent 70%);
-    }
-
-    /* Card hover - unified */
-    .card-hover { transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s var(--transition-smooth), border-color 0.4s var(--transition-smooth); }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
-
-    /* Nav link underline animation */
-    .nav-link { position: relative; }
-    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #059669, #34d399); border-radius: 2px; transition: width 0.35s var(--transition-smooth); }
-    .nav-link:hover::after { width: 100%; }
-    .nav-link.active::after { width: 100%; }
-    .nav-link.active { color: #059669; }
-    .dark .nav-link.active { color: #34d399; }
-
-    /* Button base visual */
-    .btn-primary {
-      background: linear-gradient(180deg, #059669 0%, #047857 100%);
-      box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 2px 6px rgba(5,150,105,0.35), 0 8px 24px -8px rgba(5,150,105,0.5);
-      transition: transform 0.25s var(--transition-smooth), box-shadow 0.25s var(--transition-smooth), filter 0.25s var(--transition-smooth);
-    }
-    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 2px 8px rgba(5,150,105,0.45), 0 16px 40px -12px rgba(5,150,105,0.55); }
-    .btn-primary:active { transform: translateY(0); }
-
-    /* Pill button */
-    .btn-pill {
-      background: #fff; border: 1px solid #e5e7eb;
-      transition: all 0.25s var(--transition-smooth);
-    }
-    .btn-pill:hover { border-color: #d1d5db; background: #fafafa; transform: translateY(-1px); }
-    .dark .btn-pill { background: #18181b; border-color: #3f3f46; color: #f4f4f5; }
-    .dark .btn-pill:hover { background: #27272a; border-color: #52525b; }
-
-    /* Chip/tag */
-    .chip { transition: background 0.25s var(--transition-smooth), transform 0.25s var(--transition-smooth); }
-    .chip:hover { background: #ecfdf5; }
-
-    /* Stagger entrance animations */
-    .fade-up {
-      opacity: 0; transform: translateY(16px);
-      animation: fadeUp 0.9s var(--transition-smooth) forwards;
-    }
-    .fade-up.stagger-1 { animation-delay: 0.08s; }
-    .fade-up.stagger-2 { animation-delay: 0.16s; }
-    .fade-up.stagger-3 { animation-delay: 0.24s; }
-    .fade-up.stagger-4 { animation-delay: 0.32s; }
-    .fade-up.stagger-5 { animation-delay: 0.40s; }
-    .fade-up.stagger-6 { animation-delay: 0.48s; }
-
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-    /* Shimmer skeleton */
-    .skeleton {
-      background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.8s linear infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-    /* Pulse ring for badges */
-    .pulse-ring { position: relative; }
-    .pulse-ring::before {
-      content: ''; position: absolute; inset: 0; border-radius: 9999px;
-      background: inherit; opacity: 0.6;
-      animation: ringPulse 2.2s ease-out infinite;
-    }
-    @keyframes ringPulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.6); opacity: 0; } }
-
-    /* Focus visible for all interactive */
-    *:focus-visible { outline: 2px solid #059669; outline-offset: 3px; border-radius: 6px; }
-
-    /* Mobile nav item */
-    .mnav-item { color: #71717a; transition: color 0.2s ease; }
-    .mnav-item.active { color: #059669; }
-    .dark .mnav-item { color: #71717a; }
-    .dark .mnav-item.active { color: #34d399; }
-
-    /* Decorative gradient border */
-    .gradient-border {
-      position: relative;
-      background: linear-gradient(180deg, rgba(5,150,105,0.08), rgba(52,211,153,0.0));
-      border: 1px solid transparent;
-      background-clip: padding-box;
-    }
-    .gradient-border::before {
-      content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
-      background: linear-gradient(145deg, rgba(16,185,129,0.35), transparent 35%, transparent 65%, rgba(16,185,129,0.2));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    /* Section divider ornament */
-    .section-ornament {
-      width: 40px; height: 2px; background: linear-gradient(90deg, transparent, #059669, transparent);
-    }
-
-    /* Scroll reveal marker (for sections that should appear on scroll) */
-    .reveal {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-    /* Toast sample styling */
-    .toast-sample {
-      min-width: 280px; max-width: 360px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #ffffff, #f9fafb);
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 12px 32px -12px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    /* Modal sample styling */
-    .modal-backdrop {
-      background: rgba(10, 10, 10, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    .modal-card {
-      border-radius: 24px;
-      box-shadow: 0 40px 120px -20px rgba(0,0,0,0.3), 0 10px 30px -10px rgba(0,0,0,0.15);
-    }
-
-    /* Router image placeholder */
-    .router-placeholder {
-      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-      display: flex; align-items: center; justify-content: center;
-      color: #a1a1aa;
-    }
-    .dark .router-placeholder { background: linear-gradient(135deg, #27272a 0%, #18181b 100%); color: #52525b; }
-
-    /* Compare bar chip */
-    .compare-chip { transition: all 0.25s var(--transition-smooth); }
-    .compare-chip:hover { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; border-color: #6ee7b7; }
-    .dark .compare-chip:hover { background: linear-gradient(135deg, #064e3b, #065f46); color: #6ee7b7; border-color: #047857; }
-
-    /* Tab/nav indicator dots */
-    .proto-nav-dot { width: 8px; height: 8px; border-radius: 9999px; background: #d4d4d8; transition: all 0.25s var(--transition-smooth); }
-    .proto-nav-dot.active { width: 24px; background: #059669; }
-
-    /* Subtle animated aurora (for hero) */
-    @keyframes auroraFloat {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(30px, -20px) scale(1.05); }
-      66% { transform: translate(-20px, 30px) scale(0.97); }
-    }
-    .aurora-blob { animation: auroraFloat 16s var(--transition-smooth) infinite; }
-
-    /* Brand color swatch helper */
-    .swatch { width: 100%; aspect-ratio: 1/1; border-radius: 14px; position: relative; overflow: hidden; }
-    .swatch::after { content: attr(data-color); position: absolute; bottom: 8px; left: 8px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.95); letter-spacing: -0.01em; }
-    .swatch.light::after { color: rgba(0,0,0,0.65); }
-
-    /* Typography spec blocks */
-    .type-spec { padding: 16px 20px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; }
-    .dark .type-spec { border-color: #3f3f46; background: #0a0a0a; }
-
-    /* Section title */
-    .proto-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #a1a1aa; }
-    .dark .proto-title { color: #71717a; }
-
-    /* Label pill in prototypes */
-    .proto-label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
-    .dark .proto-label { background: rgba(16,185,129,0.12); color: #6ee7b7; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouterSpec · 高保真可交互原型 (v0.13.0)</title>
+<style>
+:root{
+  --brand-50:#ecfdf5;--brand-100:#d1fae5;--brand-200:#a7f3d0;--brand-300:#6ee7b7;--brand-400:#34d399;
+  --brand-500:#10b981;--brand-600:#059669;--brand-700:#047857;--brand-800:#065f46;--brand-900:#064e3b;
+  --bg:#fafafa;--card:#ffffff;--text:#18181b;--muted:#52525b;--border:#e4e4e7;
+  --header-bg:rgba(255,255,255,.8);--chip:#f4f4f5;
+}
+.dark{--bg:#09090b;--card:#18181b;--text:#fafafa;--muted:#a1a1aa;--border:#27272a;--header-bg:rgba(9,9,11,.8);--chip:#27272a;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.gradient-text{background:linear-gradient(135deg,#059669 0%,#10b981 50%,#34d399 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.container{max-width:1280px;margin:0 auto;padding:0 16px}
+/* Focus visibility (a11y) */
+a:focus-visible,button:focus-visible,input:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,.op-btn:focus-visible,.nav a:focus-visible,.mnav a:focus-visible,.ptool button:focus-visible,.modal .mclose:focus-visible{outline:2px solid var(--brand-600);outline-offset:2px}
+.dark a:focus-visible,.dark button:focus-visible,.dark input:focus-visible{outline-color:var(--brand-400)}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(24px);border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.h-inner{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--brand-500),var(--brand-600));box-shadow:0 1px 2px rgba(5,150,105,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--text)}
+.nav a.active{color:var(--brand-600)}
+.dark .nav a.active{color:var(--brand-400)}
+.actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9999px;font-weight:600;font-size:14px;padding:10px 20px;cursor:pointer;border:none;transition:all .2s}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn-primary{background:var(--brand-600);color:#fff;box-shadow:0 1px 2px rgba(5,150,105,.2)}
+.btn-primary:hover{background:var(--brand-500);box-shadow:0 10px 25px -5px rgba(5,150,105,.25)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:color-mix(in srgb,var(--card) 80%,#000 5%)}
+.btn:active{transform:scale(.98)}
+.icon-btn{width:36px;height:36px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);cursor:pointer;color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:hover{color:var(--text)}
+/* Hero */
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--brand-50),#fff 40%,color-mix(in srgb,var(--brand-50) 30%,transparent))}
+.dark .hero-bg{background:linear-gradient(135deg,#0c1a14,#09090b 40%,rgba(16,185,129,.06))}
+.dots{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#059669 1px,transparent 1px);background-size:24px 24px}
+.ring{position:absolute;border-radius:9999px;border:6px solid color-mix(in srgb,var(--brand-400) 20%,transparent)}
+.hero-inner{position:relative;text-align:center;padding:64px 16px 80px}
+.badge-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9999px;background:var(--brand-100);color:var(--brand-700);font-size:14px;font-weight:600;margin-bottom:24px}
+.badge-pill svg{width:16px;height:16px;flex-shrink:0}
+.dark .badge-pill{color:var(--brand-300)}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.hero p.sub{margin:20px auto 0;max-width:640px;color:var(--muted);font-size:clamp(15px,2vw,20px);line-height:1.6}
+.hero-cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:24px;display:flex;gap:16px;justify-content:center;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.trust-item{display:inline-flex;align-items:center;gap:6px}
+.trust-item svg{width:14px;height:14px;flex-shrink:0}
+/* Sections */
+section.block{padding:64px 0}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head h2{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+.section-head p{margin-top:12px;color:var(--muted)}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:768px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:24px;text-align:center;transition:all .3s}
+.stat:hover{border-color:rgba(5,150,105,.4);box-shadow:0 4px 20px rgba(5,150,105,.1);transform:translateY(-2px)}
+.stat .v{font-size:clamp(28px,4vw,44px);font-weight:800}
+.stat .l{color:var(--muted);font-size:13px;margin-top:6px}
+/* Features */
+.features{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:768px){.features{grid-template-columns:repeat(3,1fr)}}
+.feature{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:32px;text-align:center;transition:all .3s}
+.feature:hover{border-color:rgba(5,150,105,.3);box-shadow:0 10px 30px -12px rgba(0,0,0,.15)}
+.feature .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.feature .ic svg{width:28px;height:28px;flex-shrink:0}
+.feature h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.6}
+/* Grid */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{position:relative;border:1px solid var(--border);background:var(--card);border-radius:24px;overflow:hidden;transition:all .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(0,0,0,.1)}
+.card .img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card .img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;opacity:.85}
+.card .wifi{position:absolute;left:12px;bottom:12px;background:rgba(5,150,105,.9);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px;backdrop-filter:blur(4px)}
+.card .ops{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px}
+.op-btn{width:32px;height:32px;border-radius:9999px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:#52525b;backdrop-filter:blur(4px)}
+.op-btn svg{width:16px;height:16px}
+.op-btn:hover{background:var(--brand-600);color:#fff}
+.op-btn.on{background:var(--brand-600);color:#fff}
+.card .body{padding:16px 20px}
+.brand-badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:12px}
+.spec-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:4px 0}
+.spec-row .mono{font-family:ui-monospace,monospace;color:var(--text)}
+/* Compare empty */
+.empty{text-align:center;padding:64px 16px}
+.empty .ico{width:128px;height:128px;border-radius:9999px;background:linear-gradient(135deg,#f4f4f5,#e5e7eb);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;color:#a1a1aa}
+.empty .ico svg{width:48px;height:48px}
+.dark .empty .ico{background:linear-gradient(135deg,#27272a,#3f3f46)}
+.empty h2{font-size:24px;font-weight:800}
+.empty p{color:var(--muted);margin:12px auto 24px;max-width:420px}
+/* 404 */
+.e404{text-align:center;padding:80px 16px}
+.e404 .big{font-size:120px;font-weight:900;color:rgba(24,24,27,.08);line-height:1}
+.dark .e404 .big{color:rgba(250,250,250,.08)}
+/* Footer */
+footer{border-top:1px solid var(--border);background:var(--card);padding:40px 0;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+@media(min-width:768px){.foot-grid{grid-template-columns:repeat(4,1fr)}}
+.foot-grid h4{font-size:14px;font-weight:700;margin-bottom:16px}
+.foot-grid a{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;margin-bottom:8px}
+.foot-grid a:hover{color:var(--text)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:32px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;flex-wrap:wrap;gap:12px}
+.ver{background:var(--chip);padding:4px 8px;border-radius:6px;font-family:ui-monospace,monospace;font-size:12px}
+/* Mobile nav */
+.mnav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--header-bg);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media(min-width:768px){.mnav{display:none}}
+.mnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);padding:8px 12px;border-radius:8px}
+.mnav a svg{width:20px;height:20px;flex-shrink:0}
+.mnav a.active{color:var(--brand-600)}
+.mnav a span{font-size:10px;font-weight:500}
+/* Prototype toolbar */
+.ptool{position:fixed;top:64px;right:12px;z-index:60;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.2)}
+.ptool button{font-size:12px;padding:6px 10px;border-radius:8px;border:none;background:transparent;color:var(--muted);cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px}
+.ptool button:hover{background:var(--chip);color:var(--text)}
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:var(--card);border-radius:24px;position:relative;animation:scaleIn .3s cubic-bezier(.16,1,.3,1)}
+@keyframes scaleIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal .mimg{position:relative;aspect-ratio:4/3}
+.modal .mimg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:24px}
+.modal .mbody{padding:24px 32px}
+.modal .mclose{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:9999px;background:rgba(255,255,255,.9);border:none;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.modal .mclose svg{width:18px;height:18px}
+.mspecs{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0}
+@media(min-width:640px){.mspecs{grid-template-columns:1fr 1fr}}
+.mspec{border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:var(--chip);color:var(--muted);font-size:12px;padding:4px 12px;border-radius:9999px}
+.page{display:none}
+.page.active{display:block}
+.anim{opacity:0;transform:translateY(20px);animation:slideUp .5s ease-out forwards}
+@keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .anim{animation:none;opacity:1;transform:none}
+}
+</style>
 </head>
-
-<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-
-  <!-- ================================================================= -->
-  <!-- PROTOTYPE PAGE FRAME (scrollable)                                -->
-  <!-- ================================================================= -->
-  <div class="mx-auto max-w-[1800px] px-4 py-10 sm:px-8 lg:px-12">
-
-    <!-- Intro header (prototype meta, not the app header) -->
-    <header class="mb-14">
-      <div class="flex items-center justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <div class="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-brand-500 to-brand-700 shadow-[0_10px_30px_-10px_rgba(5,150,105,0.5)]">
-            <svg viewBox="0 0 24 24" class="h-6 w-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12.55a11 11 0 0 1 14 0" />
-              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-              <circle cx="12" cy="20" r="1.5" fill="currentColor" />
-            </svg>
-          </div>
-          <div>
-            <div class="proto-label">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
-              RouterSpec · Design Prototype
-            </div>
-            <h1 class="mt-2 text-[22px] sm:text-2xl font-extrabold tracking-tight">高保真设计原型 v0.11.0</h1>
-            <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">全站视觉语言、组件与页面基准。用于评审 &amp; 开发对齐。支持深色模式（右上角切换）。</p>
-          </div>
-        </div>
-
-        <div class="hidden md:flex items-center gap-2">
-          <span class="proto-label">11 sections · 45+ components</span>
-        </div>
-      </div>
-
-      <!-- In-page nav -->
-      <nav class="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-zinc-500">
-        <a href="#hero" class="proto-nav-dot active" aria-label="Hero 区"></a>
-        <a href="#hero" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">Hero</a>
-        <a href="#stats" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#stats" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">数据展示</a>
-        <a href="#features" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#features" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">特性卡</a>
-        <a href="#cards" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#cards" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">路由器卡片</a>
-        <a href="#detail" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#detail" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">详情 &amp; 对比</a>
-        <a href="#states" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#states" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">空状态 &amp; 404</a>
-        <a href="#design-system" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#design-system" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">设计系统</a>
-        <a href="#mobile" class="proto-nav-dot" aria-hidden="true"></a>
-        <a href="#mobile" class="px-2 py-1 text-zinc-600 hover:text-brand-600 dark:text-zinc-300">移动端</a>
-      </nav>
-    </header>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 1 — HERO                                                 -->
-    <!-- ================================================================= -->
-    <section id="hero" class="relative mb-10">
-      <div class="flex items-end justify-between mb-4">
-        <div>
-          <span class="proto-label">01 · Hero</span>
-          <h2 class="mt-2 text-xl font-bold tracking-tight">全站入口视觉 + 核心价值主张</h2>
-          <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">渐变光层 + 点阵水印 + 环状装饰，搭配微动画与品牌渐变标题。</p>
-        </div>
-      </div>
-
-      <!-- Hero prototype (simulated page area) -->
-      <div class="proto-frame">
-        <div class="relative overflow-hidden bg-gradient-to-br from-zinc-50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-950">
-
-          <!-- Background layers -->
-          <div class="absolute inset-0 hero-spotlight" aria-hidden="true"></div>
-          <div class="absolute inset-0 grid-bg" style="mask-image: linear-gradient(180deg, black 0%, transparent 60%); -webkit-mask-image: linear-gradient(180deg, black 0%, transparent 60%);" aria-hidden="true"></div>
-          <div class="absolute inset-0 dot-pattern" aria-hidden="true"></div>
-          <div class="absolute -top-24 -right-16 h-96 w-96 rounded-full bg-brand-400/15 blur-3xl aurora-blob" aria-hidden="true"></div>
-          <div class="absolute -bottom-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-emerald-300/10 blur-3xl aurora-blob" style="animation-delay: -6s;" aria-hidden="true"></div>
-
-          <!-- Decorative rings -->
-          <div class="absolute right-8 top-8 hidden h-72 w-72 rounded-full border border-brand-400/15 sm:block lg:h-96 lg:w-96" aria-hidden="true"></div>
-          <div class="absolute right-20 top-20 hidden h-56 w-56 rounded-full border border-brand-300/10 sm:block lg:h-72 lg:w-72" aria-hidden="true"></div>
-
-          <!-- Top nav (simulated) -->
-          <div class="relative border-b border-zinc-200/60 bg-white/70 backdrop-blur-xl dark:border-zinc-800/60 dark:bg-zinc-950/70">
-            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-              <div class="flex items-center gap-2.5">
-                <div class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gradient-to-br from-brand-500 to-brand-700 shadow-sm shadow-brand-500/20">
-                  <svg viewBox="0 0 24 24" class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12.55a11 11 0 0 1 14 0" />
-                    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-                    <circle cx="12" cy="20" r="1.5" fill="currentColor" />
-                  </svg>
-                </div>
-                <span class="text-[17px] font-extrabold tracking-tight">Router<span class="gradient-text">Spec</span></span>
-              </div>
-              <nav class="hidden items-center gap-1 text-sm md:flex">
-                <a href="#" class="nav-link active rounded-lg px-3 py-2 font-medium">首页</a>
-                <a href="#" class="nav-link rounded-lg px-3 py-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white">路由器</a>
-                <a href="#" class="nav-link rounded-lg px-3 py-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white">对比</a>
-                <a href="#" class="nav-link rounded-lg px-3 py-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white">使用说明</a>
-              </nav>
-              <div class="flex items-center gap-2">
-                <button class="hidden rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">English</button>
-                <a href="#" class="rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_20px_-6px_rgba(5,150,105,0.6)] hover:bg-brand-500 btn-primary inline-flex items-center gap-1.5">
-                  开始对比
-                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hero content -->
-          <div class="relative mx-auto max-w-7xl px-6 py-20 sm:py-28 lg:py-36">
-            <div class="mx-auto max-w-3xl text-center">
-
-              <div class="fade-up stagger-1 mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-brand-600/20 bg-brand-50/70 px-4 py-1.5 text-[12px] font-semibold text-brand-700 shadow-sm dark:border-brand-400/20 dark:bg-brand-500/10 dark:text-brand-300">
-                <span class="relative flex h-2 w-2">
-                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-60"></span>
-                  <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
-                </span>
-                103 款路由器 · 15 个品牌 · 50+ 项参数
-              </div>
-
-              <h1 class="fade-up stagger-2 text-[44px] font-black leading-[1.02] tracking-tight sm:text-[60px] lg:text-[76px]">
-                找到最适合你的
-                <br class="hidden sm:block" />
-                <span class="gradient-text">路由器硬件方案</span>
-              </h1>
-
-              <p class="fade-up stagger-3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
-                专业、结构化的路由器硬件参数数据库与对比平台。从 SoC 芯片、无线规格到端口布局，
-                让每一次购买决策都有据可依。
-              </p>
-
-              <div class="fade-up stagger-4 mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-                <a href="#" class="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white btn-primary sm:text-[15px]">
-                  浏览全部路由器
-                  <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-7 py-3.5 text-sm font-semibold text-zinc-800 shadow-sm hover:border-zinc-300 hover:shadow sm:text-[15px] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700">
-                  如何使用
-                </a>
-              </div>
-
-              <!-- Hero sub-meta -->
-              <div class="fade-up stagger-5 mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xs text-zinc-500 dark:text-zinc-400">
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-                  数据每日校验
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-                  完全免费
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-                  无需注册
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-                  本地保存偏好
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Featured "hero card" ribbon below hero -->
-          <div class="relative mx-auto -mt-10 max-w-6xl px-6 pb-16 sm:pb-20">
-            <div class="fade-up stagger-6 relative overflow-hidden rounded-[28px] border border-zinc-200/80 bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.15)] dark:border-zinc-800 dark:bg-zinc-900">
-              <div class="absolute inset-0 opacity-70 dark:opacity-40" style="background-image: linear-gradient(120deg, rgba(16,185,129,0.06) 0%, transparent 35%, transparent 65%, rgba(59,130,246,0.05) 100%);"></div>
-
-              <div class="relative grid grid-cols-1 gap-6 p-6 sm:grid-cols-3 sm:p-10 lg:gap-8">
-                <!-- Card 1 -->
-                <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[12px] bg-brand-500/10 text-brand-600 dark:bg-brand-400/15 dark:text-brand-300">
-                    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-                  </div>
-                  <div>
-                    <h3 class="text-[15px] font-bold">完整规格参数</h3>
-                    <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">CPU、RAM、Flash、芯片组、端口等 50+ 指标结构化展示。</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-4 sm:border-l sm:border-zinc-200 sm:pl-8 dark:sm:border-zinc-800">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[12px] bg-blue-500/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-300">
-                    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l8 6-8 6V6z"/><path d="M3 12h2"/></svg>
-                  </div>
-                  <div>
-                    <h3 class="text-[15px] font-bold">并排多产品对比</h3>
-                    <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">一次最多 4 款路由器对比，关键差异自动高亮。</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-4 sm:border-l sm:border-zinc-200 sm:pl-8 dark:sm:border-zinc-800">
-                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[12px] bg-violet-500/10 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
-                    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                  </div>
-                  <div>
-                    <h3 class="text-[15px] font-bold">即时更新</h3>
-                    <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">新品发布、规格变化第一时间同步到数据库。</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 2 — Stats grid                                          -->
-    <!-- ================================================================= -->
-    <section id="stats" class="mb-10">
-      <div class="mb-4">
-        <span class="proto-label">02 · Stats / Hero Numbers</span>
-        <h2 class="mt-2 text-xl font-bold tracking-tight">平台核心数据</h2>
-        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">巨大数字 + 单位 + 副标题的 Apple 风格层级。</p>
-      </div>
-
-      <div class="proto-frame p-6 sm:p-10">
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6 lg:gap-8">
-
-          <!-- Stat card -->
-          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-50 to-white p-6 text-center dark:from-brand-500/10 dark:to-zinc-900">
-            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-500/10 blur-2xl"></div>
-            <div class="relative">
-              <div class="text-[44px] font-black leading-none gradient-text tracking-tight sm:text-5xl lg:text-6xl">103</div>
-              <div class="mt-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">款路由器</div>
-              <div class="mt-3 h-px w-10 mx-auto bg-gradient-to-r from-transparent via-brand-500/40 to-transparent"></div>
-              <div class="mt-2 text-[11px] text-zinc-400 dark:text-zinc-500">覆盖主流品牌</div>
-            </div>
-          </div>
-
-          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 to-white p-6 text-center dark:from-blue-500/10 dark:to-zinc-900">
-            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-blue-500/10 blur-2xl"></div>
-            <div class="relative">
-              <div class="text-[44px] font-black leading-none text-blue-600 tracking-tight sm:text-5xl lg:text-6xl dark:text-blue-300">15</div>
-              <div class="mt-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">个品牌</div>
-              <div class="mt-3 h-px w-10 mx-auto bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"></div>
-              <div class="mt-2 text-[11px] text-zinc-400 dark:text-zinc-500">含主流与小众</div>
-            </div>
-          </div>
-
-          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-50 to-white p-6 text-center dark:from-violet-500/10 dark:to-zinc-900">
-            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-violet-500/10 blur-2xl"></div>
-            <div class="relative">
-              <div class="text-[44px] font-black leading-none text-violet-600 tracking-tight sm:text-5xl lg:text-6xl dark:text-violet-300">50<span class="text-brand-500">+</span></div>
-              <div class="mt-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">项参数维度</div>
-              <div class="mt-3 h-px w-10 mx-auto bg-gradient-to-r from-transparent via-violet-500/40 to-transparent"></div>
-              <div class="mt-2 text-[11px] text-zinc-400 dark:text-zinc-500">深度结构化</div>
-            </div>
-          </div>
-
-          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-50 to-white p-6 text-center dark:from-amber-500/10 dark:to-zinc-900">
-            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-amber-500/10 blur-2xl"></div>
-            <div class="relative">
-              <div class="text-[44px] font-black leading-none text-amber-600 tracking-tight sm:text-5xl lg:text-6xl dark:text-amber-300">24/7</div>
-              <div class="mt-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">在线查询</div>
-              <div class="mt-3 h-px w-10 mx-auto bg-gradient-to-r from-transparent via-amber-500/40 to-transparent"></div>
-              <div class="mt-2 text-[11px] text-zinc-400 dark:text-zinc-500">毫秒级响应</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 3 — Feature cards                                       -->
-    <!-- ================================================================= -->
-    <section id="features" class="mb-10">
-      <div class="mb-4">
-        <span class="proto-label">03 · Features</span>
-        <h2 class="mt-2 text-xl font-bold tracking-tight">特性矩阵 · 功能价值主张</h2>
-        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">图标底色 = 功能色系；标题 + 副标题双行信息架构；统一圆角与悬停上浮。</p>
-      </div>
-
-      <div class="proto-frame p-6 sm:p-10">
-        <div class="mx-auto mb-10 max-w-2xl text-center">
-          <div class="mb-3 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">
-            <span class="section-ornament" style="width: 24px; height: 1px;"></span>
-            为什么选择 RouterSpec
-            <span class="section-ornament" style="width: 24px; height: 1px;"></span>
-          </div>
-          <h3 class="text-3xl font-black tracking-tight sm:text-4xl">专业的数据，<span class="gradient-text">优雅的对比</span></h3>
-          <p class="mt-3 text-sm text-zinc-500 dark:text-zinc-400 sm:text-base">我们整理并维护最精细的路由器硬件数据库，让每一次对比都透明、可信、高效。</p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-
-          <!-- Feature card -->
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-500/5 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-            <div class="relative">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-600 shadow-sm dark:from-brand-500/20 dark:to-brand-400/10 dark:text-brand-300">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-              </div>
-              <h4 class="mt-5 text-lg font-bold tracking-tight">详细参数对比</h4>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">支持同时对比最多 4 款路由器，50+ 项参数一目了然，差异项自动高亮。</p>
-              <div class="mt-5 flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400 opacity-80">
-                了解更多
-                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-500/5 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-            <div class="relative">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 shadow-sm dark:from-blue-500/20 dark:to-blue-400/10 dark:text-blue-300">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-              </div>
-              <h4 class="mt-5 text-lg font-bold tracking-tight">极速响应体验</h4>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">优化的数据架构与本地缓存，毫秒级查询响应，搜索、筛选、对比全部即时。</p>
-              <div class="mt-5 flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-300 opacity-80">了解更多 →</div>
-            </div>
-          </div>
-
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet-500/5 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-            <div class="relative">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-50 to-violet-100 text-violet-600 shadow-sm dark:from-violet-500/20 dark:to-violet-400/10 dark:text-violet-300">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <h4 class="mt-5 text-lg font-bold tracking-tight">数据安全 &amp; 隐私</h4>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">所有偏好与对比选择本地存储，无需账号、无追踪。平台只开放公共参数信息。</p>
-              <div class="mt-5 flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-300 opacity-80">了解更多 →</div>
-            </div>
-          </div>
-
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-amber-500/5 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-            <div class="relative">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100 text-amber-600 shadow-sm dark:from-amber-500/20 dark:to-amber-400/10 dark:text-amber-300">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              </div>
-              <h4 class="mt-5 text-lg font-bold tracking-tight">即时更新</h4>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">新品上市、固件迭代、规格补充第一时间同步到数据库，持续维护中。</p>
-              <div class="mt-5 flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-300 opacity-80">了解更多 →</div>
-            </div>
-          </div>
-
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-rose-500/5 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-            <div class="relative">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-rose-100 text-rose-600 shadow-sm dark:from-rose-500/20 dark:to-rose-400/10 dark:text-rose-300">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9"/><path d="M21 12a9 9 0 0 1-9 9"/><circle cx="12" cy="12" r="3"/></svg>
-              </div>
-              <h4 class="mt-5 text-lg font-bold tracking-tight">品牌与芯片溯源</h4>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">按品牌、SoC、WiFi 代次多层筛选，一眼识别同方案的不同型号。</p>
-              <div class="mt-5 flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-300 opacity-80">了解更多 →</div>
-            </div>
-          </div>
-
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan-500/5 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-            <div class="relative">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-50 to-cyan-100 text-cyan-600 shadow-sm dark:from-cyan-500/20 dark:to-cyan-400/10 dark:text-cyan-300">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <h4 class="mt-5 text-lg font-bold tracking-tight">用户评论 &amp; 反馈</h4>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">社区化的真实使用体验反馈，帮助你跳出厂商描述，了解真实表现。</p>
-              <div class="mt-5 flex items-center gap-1 text-xs font-semibold text-cyan-600 dark:text-cyan-300 opacity-80">了解更多 →</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 4 — Router cards                                        -->
-    <!-- ================================================================= -->
-    <section id="cards" class="mb-10">
-      <div class="mb-4 flex items-end justify-between">
-        <div>
-          <span class="proto-label">04 · Router Cards</span>
-          <h2 class="mt-2 text-xl font-bold tracking-tight">路由器产品卡片 · 列表态</h2>
-          <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">悬停上浮 + 阴影；对比按钮与快捷查看按钮叠层在右上角。</p>
-        </div>
-      </div>
-
-      <div class="proto-frame p-6 sm:p-10">
-
-        <!-- Search / filter ribbon -->
-        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex flex-1 items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <svg viewBox="0 0 24 24" class="h-5 w-5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input class="w-full bg-transparent text-sm text-zinc-800 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100" placeholder="搜索品牌、型号或芯片关键词…" />
-            <kbd class="hidden rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 text-[10px] font-mono text-zinc-500 sm:inline dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">⌘K</kbd>
-          </div>
-          <div class="flex items-center gap-2">
-            <button class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">品牌 · ASUS ▾</button>
-            <button class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">WiFi 代次 · 全部 ▾</button>
-            <button class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:border-brand-400/30 dark:bg-brand-500/10 dark:text-brand-300">推荐排序 ↕</button>
-          </div>
-        </div>
-
-        <!-- Cards grid -->
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-
-          <!-- Router card - featured -->
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70">
-
-            <!-- Image area -->
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/10">
-              <div class="absolute inset-0 flex items-center justify-center opacity-60 transition-transform duration-500 group-hover:scale-105">
-                <svg viewBox="0 0 120 80" class="h-24 w-36 text-blue-500/40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <rect x="20" y="40" width="80" height="22" rx="6" fill="currentColor" fill-opacity="0.2" />
-                  <circle cx="35" cy="51" r="3" fill="currentColor" />
-                  <circle cx="50" cy="51" r="2" fill="currentColor" fill-opacity="0.5" />
-                  <circle cx="80" cy="51" r="2" fill="currentColor" fill-opacity="0.5" />
-                  <path d="M15 25 Q40 10 60 25 T105 25" />
-                  <path d="M15 35 Q40 20 60 35 T105 35" />
-                  <path d="M25 62 L60 62 M70 62 L95 62" />
-                  <circle cx="60" cy="51" r="5" fill="currentColor" fill-opacity="0.3" />
-                </svg>
-              </div>
-
-              <!-- Quick action buttons -->
-              <div class="absolute top-3 right-3 flex flex-col gap-2">
-                <button aria-label="加入对比" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-zinc-600 backdrop-blur-md shadow-md ring-1 ring-zinc-900/5 transition hover:bg-brand-600 hover:text-white dark:bg-zinc-800/90 dark:text-zinc-300 dark:ring-white/10">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                </button>
-                <button aria-label="快速预览" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-zinc-600 backdrop-blur-md shadow-md ring-1 ring-zinc-900/5 transition hover:bg-blue-600 hover:text-white dark:bg-zinc-800/90 dark:text-zinc-300 dark:ring-white/10">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-
-              <!-- Badge -->
-              <div class="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(5,150,105,0.6)]">
-                <svg viewBox="0 0 24 24" class="h-3 w-3" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
-                推荐
-              </div>
-            </div>
-
-            <!-- Card body -->
-            <div class="p-5">
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">ASUS · 旗舰级</div>
-                  <h4 class="mt-1 truncate text-[17px] font-bold tracking-tight">ZenWiFi AX (XT8)</h4>
-                </div>
-                <div class="flex flex-shrink-0 items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
-                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5" fill="currentColor"><path d="M12 2l3 6 6 .9-4.5 4.2 1 6.1L12 15.8 6.5 19.2l1-6.1L3 8.9 9 8z"/></svg>
-                  4.8
-                </div>
-              </div>
-
-              <!-- Spec line -->
-              <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-950/60">
-                <div>
-                  <div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">WiFi</div>
-                  <div class="mt-0.5 text-xs font-bold">6 · AX6600</div>
-                </div>
-                <div class="border-x border-zinc-200 px-2 dark:border-zinc-800">
-                  <div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">SoC</div>
-                  <div class="mt-0.5 text-xs font-bold">Broadcom 4912</div>
-                </div>
-                <div>
-                  <div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">RAM</div>
-                  <div class="mt-0.5 text-xs font-bold">512 MB</div>
-                </div>
-              </div>
-
-              <!-- Tag row -->
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">三频</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">2.5Gbps</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">Mesh</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">160MHz</span>
-              </div>
-
-              <!-- Footer action -->
-              <div class="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800/60">
-                <div>
-                  <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">参考价格</div>
-                  <div class="mt-0.5 text-sm font-bold text-brand-600 dark:text-brand-400">¥ 1,599</div>
-                </div>
-                <button class="inline-flex items-center gap-1 rounded-full bg-zinc-900 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200">
-                  详情 →
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Router card #2 (compact visual) -->
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-rose-50 to-orange-100 dark:from-rose-900/15 dark:to-orange-900/10">
-              <div class="absolute inset-0 flex items-center justify-center opacity-60">
-                <svg viewBox="0 0 120 80" class="h-20 w-32 text-rose-500/40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <rect x="18" y="38" width="84" height="22" rx="6" fill="currentColor" fill-opacity="0.2" />
-                  <circle cx="45" cy="49" r="2.5" fill="currentColor" />
-                  <circle cx="75" cy="49" r="2.5" fill="currentColor" fill-opacity="0.5" />
-                  <path d="M15 25 Q40 15 60 25 T105 25" />
-                  <path d="M15 33 Q40 23 60 33 T105 33" />
-                </svg>
-              </div>
-            </div>
-            <div class="p-5">
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">TP-Link · 家用</div>
-                <h4 class="mt-1 text-[17px] font-bold tracking-tight">Archer AX72 Pro</h4>
-              </div>
-              <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-950/60">
-                <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">WiFi</div><div class="mt-0.5 text-xs font-bold">6 · AX5400</div></div>
-                <div class="border-x border-zinc-200 px-2 dark:border-zinc-800"><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">SoC</div><div class="mt-0.5 text-xs font-bold">Qualcomm IPQ5322</div></div>
-                <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">RAM</div><div class="mt-0.5 text-xs font-bold">256 MB</div></div>
-              </div>
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">双频</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">2.5G WAN</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">160MHz</span>
-              </div>
-              <div class="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800/60">
-                <div class="text-xs font-bold text-zinc-900 dark:text-zinc-100">¥ 599</div>
-                <button class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700">详情 →</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card #3 -->
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-violet-50 to-fuchsia-100 dark:from-violet-900/15 dark:to-fuchsia-900/10">
-              <div class="absolute inset-0 flex items-center justify-center opacity-60">
-                <svg viewBox="0 0 120 80" class="h-20 w-32 text-violet-500/40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <rect x="18" y="40" width="84" height="20" rx="6" fill="currentColor" fill-opacity="0.2" />
-                  <circle cx="60" cy="50" r="4" fill="currentColor" fill-opacity="0.5" />
-                </svg>
-              </div>
-            </div>
-            <div class="p-5">
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">Netgear · 高端</div>
-                <h4 class="mt-1 text-[17px] font-bold tracking-tight">RAX120 (Nighthawk)</h4>
-              </div>
-              <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-950/60">
-                <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">WiFi</div><div class="mt-0.5 text-xs font-bold">6 · AX6000</div></div>
-                <div class="border-x border-zinc-200 px-2 dark:border-zinc-800"><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">SoC</div><div class="mt-0.5 text-xs font-bold">Broadcom 67152</div></div>
-                <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">RAM</div><div class="mt-0.5 text-xs font-bold">512 MB</div></div>
-              </div>
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">双频</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">5G WAN/LAN</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">MU-MIMO</span>
-              </div>
-              <div class="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800/60">
-                <div class="text-xs font-bold text-zinc-900 dark:text-zinc-100">¥ 2,399</div>
-                <button class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700">详情 →</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card #4 -->
-          <div class="card-hover group relative overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70">
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-amber-50 to-yellow-100 dark:from-amber-900/15 dark:to-yellow-900/10">
-              <div class="absolute inset-0 flex items-center justify-center opacity-60">
-                <svg viewBox="0 0 120 80" class="h-20 w-32 text-amber-500/40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <rect x="22" y="42" width="76" height="18" rx="6" fill="currentColor" fill-opacity="0.2" />
-                  <path d="M30 30 L30 42 M90 30 L90 42" />
-                </svg>
-              </div>
-            </div>
-            <div class="p-5">
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">Xiaomi · 性价比</div>
-                <h4 class="mt-1 text-[17px] font-bold tracking-tight">Xiaomi BE7000</h4>
-              </div>
-              <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-950/60">
-                <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">WiFi</div><div class="mt-0.5 text-xs font-bold">7 · BE7000</div></div>
-                <div class="border-x border-zinc-200 px-2 dark:border-zinc-800"><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">SoC</div><div class="mt-0.5 text-xs font-bold">Qualcomm IPQ9570</div></div>
-                <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">RAM</div><div class="mt-0.5 text-xs font-bold">1 GB</div></div>
-              </div>
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">双频</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">10G</span>
-                <span class="chip rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">4K QAM</span>
-              </div>
-              <div class="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800/60">
-                <div class="text-xs font-bold text-zinc-900 dark:text-zinc-100">¥ 899</div>
-                <button class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700">详情 →</button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Pagination -->
-        <div class="mt-10 flex items-center justify-between text-xs text-zinc-500">
-          <div>显示 <strong class="text-zinc-900 dark:text-zinc-100">1 – 4</strong> / 共 103 款</div>
-          <div class="flex items-center gap-1">
-            <button class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500">←</button>
-            <button class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">1</button>
-            <button class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800">2</button>
-            <button class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800">3</button>
-            <span class="px-1">…</span>
-            <button class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800">26</button>
-            <button class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">→</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 5 — Detail + Quick-view modal                           -->
-    <!-- ================================================================= -->
-    <section id="detail" class="mb-10">
-      <div class="mb-4">
-        <span class="proto-label">05 · Detail / Compare</span>
-        <h2 class="mt-2 text-xl font-bold tracking-tight">详情页 · 参数表 · 快捷预览模态</h2>
-        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">参数表使用左标签 / 右内容的两栏结构，关键参数加粗；模态居中并带背景遮罩模糊。</p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 lg:grid-cols-5">
-
-        <!-- Quick-view modal preview -->
-        <div class="proto-frame relative overflow-hidden lg:col-span-2">
-          <div class="modal-backdrop absolute inset-0" aria-hidden="true"></div>
-          <div class="relative mx-auto my-6 max-w-md">
-            <div class="modal-card overflow-hidden bg-white dark:bg-zinc-900">
-              <!-- Modal header -->
-              <div class="relative h-44 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/20">
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <svg viewBox="0 0 120 80" class="h-28 w-40 text-blue-500/40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <rect x="20" y="40" width="80" height="22" rx="6" fill="currentColor" fill-opacity="0.2" />
-                    <circle cx="60" cy="51" r="4" fill="currentColor" />
-                  </svg>
-                </div>
-                <button class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-zinc-600 shadow-md ring-1 ring-zinc-900/5 hover:bg-zinc-900 hover:text-white dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                </button>
-                <div class="absolute left-3 top-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm shadow-brand-500/30">快速预览</div>
-              </div>
-              <!-- Modal body -->
-              <div class="p-5">
-                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">ASUS · 旗舰 Mesh</div>
-                <h4 class="mt-1 text-xl font-bold tracking-tight">ZenWiFi AX (XT8)</h4>
-                <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">双频旗舰 Mesh 系统，支持 160MHz 信道与 2.5Gbps 端口，覆盖 260㎡ 户型。</p>
-
-                <!-- Specs summary -->
-                <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-950/60">
-                  <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">WiFi</div><div class="mt-0.5 text-xs font-bold">6 · AX6600</div></div>
-                  <div class="border-x border-zinc-200 px-2 dark:border-zinc-800"><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">CPU</div><div class="mt-0.5 text-xs font-bold">1.7 GHz</div></div>
-                  <div><div class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">端口</div><div class="mt-0.5 text-xs font-bold">1× 2.5G · 3× GE</div></div>
-                </div>
-
-                <!-- Actions -->
-                <div class="mt-5 flex items-center gap-2">
-                  <button class="flex-1 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-500/20 hover:bg-brand-500 btn-primary">查看完整参数</button>
-                  <button class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">加入对比</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Parameter table -->
-        <div class="proto-frame lg:col-span-3">
-          <div class="border-b border-zinc-200/60 bg-white p-6 dark:border-zinc-800/60 dark:bg-zinc-950">
-            <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-400">参数详情 · Spec Table</div>
-                <h3 class="mt-1 text-lg font-bold tracking-tight">ASUS ZenWiFi AX (XT8)</h3>
-              </div>
-              <div class="flex items-center gap-2 text-[11px] font-semibold text-zinc-500">
-                <span class="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">更新 · 2025-06</span>
-                <span class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800 dark:text-zinc-300">验证 ✓</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Spec groups -->
-          <div class="space-y-6 p-6">
-            <!-- Group 1 -->
-            <div>
-              <div class="mb-3 flex items-center gap-2">
-                <div class="h-2 w-2 rounded-full bg-brand-500"></div>
-                <h4 class="text-[13px] font-bold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">无线规格</h4>
-              </div>
-              <div class="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
-                <table class="w-full text-sm">
-                  <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800/60">
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">WiFi 标准</th><td class="px-4 py-3 font-bold text-brand-600 dark:text-brand-400">WiFi 6 (802.11ax)</td></tr>
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">无线速率</th><td class="px-4 py-3 font-mono text-xs">574 Mbps (2.4G) + 1201 Mbps (5G1) + 4804 Mbps (5G2)</td></tr>
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">频段数量</th><td class="px-4 py-3">三频 · 2 个 5GHz + 1 个 2.4GHz</td></tr>
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">160MHz 信道</th><td class="px-4 py-3">✓ 支持</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Group 2 -->
-            <div>
-              <div class="mb-3 flex items-center gap-2">
-                <div class="h-2 w-2 rounded-full bg-blue-500"></div>
-                <h4 class="text-[13px] font-bold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">硬件核心</h4>
-              </div>
-              <div class="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
-                <table class="w-full text-sm">
-                  <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800/60">
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">CPU</th><td class="px-4 py-3">Broadcom BCM4912 · 四核 1.7 GHz</td></tr>
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">RAM</th><td class="px-4 py-3 font-mono text-xs">512 MB DDR4</td></tr>
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">Flash</th><td class="px-4 py-3 font-mono text-xs">256 MB NAND</td></tr>
-                    <tr><th class="bg-zinc-50 px-4 py-3 text-left font-semibold text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">2.4G 芯片</th><td class="px-4 py-3">Broadcom BCM6715</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Features + protocols chips -->
-            <div class="flex flex-wrap gap-2 pt-2">
-              <span class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">AiMesh ✓</span>
-              <span class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">WPA3</span>
-              <span class="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">OFDMA</span>
-              <span class="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">MU-MIMO</span>
-              <span class="rounded-full bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">IPsec VPN</span>
-              <span class="rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-300">AiProtection</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Compare table (full-width) -->
-      <div class="mt-5">
-        <div class="proto-frame">
-          <div class="border-b border-zinc-200/60 bg-white p-6 dark:border-zinc-800/60 dark:bg-zinc-950">
-            <div class="flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-400">对比 · Compare</div>
-                <h3 class="mt-1 text-lg font-bold tracking-tight">3 款路由器横向对比</h3>
-              </div>
-              <button class="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">清空对比</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[640px] text-sm">
-              <thead>
-                <tr class="border-b border-zinc-200 dark:border-zinc-800/60">
-                  <th class="bg-zinc-50 p-4 text-left text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:bg-zinc-900/50 dark:text-zinc-400">规格</th>
-                  <th class="p-4 text-left"><div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600">ASUS</div><div class="mt-0.5 font-bold">ZenWiFi AX (XT8)</div></th>
-                  <th class="p-4 text-left"><div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">TP-Link</div><div class="mt-0.5 font-bold">Archer AX72 Pro</div></th>
-                  <th class="p-4 text-left"><div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Xiaomi</div><div class="mt-0.5 font-bold">BE7000</div></th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800/60">
-                <tr><th class="bg-zinc-50/60 p-4 text-left font-semibold text-zinc-500 dark:bg-zinc-900/30 dark:text-zinc-400">WiFi 标准</th><td class="p-4 font-bold text-brand-600 dark:text-brand-400">6</td><td class="p-4">6</td><td class="p-4">7</td></tr>
-                <tr><th class="bg-zinc-50/60 p-4 text-left font-semibold text-zinc-500 dark:bg-zinc-900/30 dark:text-zinc-400">CPU</th><td class="p-4 font-mono text-xs">Broadcom 4912 · 4×1.7GHz</td><td class="p-4 font-mono text-xs">Qualcomm IPQ5322</td><td class="p-4 font-mono text-xs">Qualcomm IPQ9570</td></tr>
-                <tr><th class="bg-zinc-50/60 p-4 text-left font-semibold text-zinc-500 dark:bg-zinc-900/30 dark:text-zinc-400">RAM</th><td class="p-4 font-mono text-xs">512 MB</td><td class="p-4 font-mono text-xs">256 MB</td><td class="p-4 font-mono text-xs font-bold text-brand-600 dark:text-brand-400">1 GB</td></tr>
-                <tr><th class="bg-zinc-50/60 p-4 text-left font-semibold text-zinc-500 dark:bg-zinc-900/30 dark:text-zinc-400">160MHz</th><td class="p-4">✓</td><td class="p-4">✓</td><td class="p-4">✓ 320MHz</td></tr>
-                <tr><th class="bg-zinc-50/60 p-4 text-left font-semibold text-zinc-500 dark:bg-zinc-900/30 dark:text-zinc-400">参考价格</th><td class="p-4 font-bold">¥ 1,599</td><td class="p-4 font-bold">¥ 599</td><td class="p-4 font-bold">¥ 899</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 6 — Empty states + 404                                    -->
-    <!-- ================================================================= -->
-    <section id="states" class="mb-10">
-      <div class="mb-4">
-        <span class="proto-label">06 · Empty states & 404</span>
-        <h2 class="mt-2 text-xl font-bold tracking-tight">空状态 · 搜索无结果 · 404 错误页</h2>
-        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">统一的空状态视觉：大图标 + 主标题 + 描述 + 行动按钮。</p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-
-        <!-- Empty compare state -->
-        <div class="proto-frame p-8 text-center">
-          <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-500/20 dark:to-brand-400/10">
-            <svg viewBox="0 0 24 24" class="h-10 w-10 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="6" height="6" rx="1.5"/>
-              <rect x="14" y="4" width="6" height="6" rx="1.5"/>
-              <rect x="4" y="14" width="6" height="6" rx="1.5"/>
-              <rect x="14" y="14" width="6" height="6" rx="1.5"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold tracking-tight">暂无对比项</h3>
-          <p class="mx-auto mt-2 max-w-xs text-sm text-zinc-500 dark:text-zinc-400">点击路由器卡片右上角的「+」按钮，将它加入对比列表。</p>
-          <button class="mt-6 inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-500/20 hover:bg-brand-500 btn-primary">
-            浏览路由器
-          </button>
-        </div>
-
-        <!-- Empty search state -->
-        <div class="proto-frame p-8 text-center">
-          <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-500/20 dark:to-indigo-400/10">
-            <svg viewBox="0 0 24 24" class="h-10 w-10 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"/>
-              <path d="M21 21l-4.3-4.3"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold tracking-tight">未找到相关路由器</h3>
-          <p class="mx-auto mt-2 max-w-xs text-sm text-zinc-500 dark:text-zinc-400">尝试调整关键词、移除筛选条件，或浏览全部路由器。</p>
-          <button class="mt-6 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
-            重置筛选
-          </button>
-        </div>
-
-        <!-- 404 -->
-        <div class="proto-frame p-8 text-center">
-          <div class="mb-2 text-6xl font-black tracking-tight text-zinc-200 dark:text-zinc-800">404</div>
-          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-rose-50 to-orange-100 dark:from-rose-500/15 dark:to-orange-400/10">
-            <svg viewBox="0 0 24 24" class="h-8 w-8 text-rose-500 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 9l2 2c4-4 8-4 12 0l2-2"/>
-              <path d="M9 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold tracking-tight">页面不存在</h3>
-          <p class="mx-auto mt-2 max-w-xs text-sm text-zinc-500 dark:text-zinc-400">你访问的页面可能已被移除或链接有误。</p>
-          <div class="mt-6 flex items-center justify-center gap-2">
-            <button class="rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-500 btn-primary">返回首页</button>
-            <button class="rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">上一步</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Toast sample -->
-      <div class="mt-5 proto-frame p-8">
-        <div class="mb-4 flex items-center justify-between">
-          <span class="proto-label">Toast / 通知组件</span>
-        </div>
-        <div class="flex flex-wrap items-start gap-3">
-          <div class="toast-sample flex items-start gap-3 p-3">
-            <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-            </div>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold">已加入对比</div>
-              <div class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">已将 ASUS XT8 添加到对比列表</div>
-            </div>
-          </div>
-          <div class="toast-sample flex items-start gap-3 p-3" style="border-color: #fecaca; background: linear-gradient(180deg, #fff5f5, #ffffff);">
-            <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a4 4 0 0 0 3.4 6h12a4 4 0 0 0 3.4-6L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-            </div>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold text-red-700 dark:text-red-300">最多对比 4 款</div>
-              <div class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">请先移除其它路由器再添加</div>
-            </div>
-          </div>
-          <div class="toast-sample flex items-start gap-3 p-3" style="border-color: #c7d2fe; background: linear-gradient(180deg, #eef2ff, #ffffff);">
-            <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-            </div>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold text-blue-700 dark:text-blue-300">数据已更新</div>
-              <div class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">路由器规格数据刷新完成</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 7 — Design System (tokens, typography, radius)           -->
-    <!-- ================================================================= -->
-    <section id="design-system" class="mb-10">
-      <div class="mb-4">
-        <span class="proto-label">07 · Design System</span>
-        <h2 class="mt-2 text-xl font-bold tracking-tight">设计规范 · 颜色 / 字体 / 圆角 / 阴影 / 间距</h2>
-        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">全站复用的 Token 体系，通过 CSS 变量集中管理。</p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-
-        <!-- Color palette -->
-        <div class="proto-frame p-6 lg:col-span-6">
-          <h4 class="mb-5 text-sm font-bold tracking-tight">品牌色 · Brand Palette</h4>
-          <div class="grid grid-cols-5 gap-3">
-            <div><div class="swatch bg-brand-50 dark:bg-brand-900"></div><div class="mt-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">50</div><div class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300">#ecfdf5</div></div>
-            <div><div class="swatch bg-brand-100 dark:bg-brand-800"></div><div class="mt-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">100</div><div class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300">#d1fae5</div></div>
-            <div><div class="swatch bg-brand-300 dark:bg-brand-700"></div><div class="mt-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">300</div><div class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300">#6ee7b7</div></div>
-            <div><div class="swatch bg-brand-500"></div><div class="mt-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">500</div><div class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300">#10b981</div></div>
-            <div><div class="swatch bg-brand-600"></div><div class="mt-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">600</div><div class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300">#059669</div></div>
-          </div>
-
-          <h4 class="mt-6 mb-4 text-sm font-bold tracking-tight">中性色 · Neutrals</h4>
-          <div class="grid grid-cols-6 gap-2">
-            <div><div class="swatch bg-white border border-zinc-200 dark:border-zinc-800" style="aspect-ratio:1/1;"></div><div class="mt-1 text-[10px] font-mono text-zinc-500">white</div></div>
-            <div><div class="swatch bg-zinc-50 border border-zinc-200 dark:border-zinc-800"></div><div class="mt-1 text-[10px] font-mono text-zinc-500">50</div></div>
-            <div><div class="swatch bg-zinc-100"></div><div class="mt-1 text-[10px] font-mono text-zinc-500">100</div></div>
-            <div><div class="swatch bg-zinc-400"></div><div class="mt-1 text-[10px] font-mono text-zinc-500">400</div></div>
-            <div><div class="swatch bg-zinc-700"></div><div class="mt-1 text-[10px] font-mono text-zinc-500">700</div></div>
-            <div><div class="swatch bg-zinc-900"></div><div class="mt-1 text-[10px] font-mono text-zinc-500">900</div></div>
-          </div>
-        </div>
-
-        <!-- Typography -->
-        <div class="proto-frame p-6 lg:col-span-6">
-          <h4 class="mb-5 text-sm font-bold tracking-tight">排版 · Typography</h4>
-          <div class="space-y-4">
-            <div class="flex items-baseline justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/60">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Display · 44 / 700</span>
-              <span class="text-[38px] font-black tracking-tight text-zinc-900 dark:text-white">专业对比</span>
-            </div>
-            <div class="flex items-baseline justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/60">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">H1 · 32 / 700</span>
-              <span class="text-[28px] font-extrabold tracking-tight text-zinc-900 dark:text-white">专业路由器</span>
-            </div>
-            <div class="flex items-baseline justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/60">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">H2 · 22 / 700</span>
-              <span class="text-[20px] font-bold tracking-tight text-zinc-900 dark:text-white">完整参数</span>
-            </div>
-            <div class="flex items-baseline justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/60">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Body · 15 / 400</span>
-              <span class="text-sm text-zinc-700 dark:text-zinc-200">The quick brown fox jumps.</span>
-            </div>
-            <div class="flex items-baseline justify-between">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Caption · 12 / 600</span>
-              <span class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">参考价格 · 512 MB RAM</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Radius & spacing -->
-        <div class="proto-frame p-6 lg:col-span-4">
-          <h4 class="mb-5 text-sm font-bold tracking-tight">圆角 · Radius System</h4>
-          <div class="grid grid-cols-3 gap-4">
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded border border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">sm · 4px</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-lg border border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">md · 8px</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-xl border border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">xl · 12px</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-2xl border border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">2xl · 16px</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-3xl border border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">3xl · 24px</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-full border border-zinc-300 bg-brand-500"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">full · pill</span></div>
-          </div>
-        </div>
-
-        <!-- Shadows -->
-        <div class="proto-frame p-6 lg:col-span-4">
-          <h4 class="mb-5 text-sm font-bold tracking-tight">阴影 · Elevation</h4>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-xl bg-white shadow-sm dark:bg-zinc-900 ring-1 ring-zinc-200/60 dark:ring-zinc-700/60"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">shadow-sm</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-xl bg-white shadow dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">shadow</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-xl bg-white shadow-lg dark:bg-zinc-900"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">shadow-lg</span></div>
-            <div class="flex flex-col items-center"><div class="h-14 w-full rounded-xl bg-brand-600 shadow-xl shadow-brand-500/30"></div><span class="mt-2 text-[10px] font-mono text-zinc-500">brand shadow</span></div>
-          </div>
-        </div>
-
-        <!-- Buttons -->
-        <div class="proto-frame p-6 lg:col-span-4">
-          <h4 class="mb-5 text-sm font-bold tracking-tight">按钮 · Button System</h4>
-          <div class="space-y-3">
-            <div class="flex items-center gap-2">
-              <button class="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-500/20 hover:bg-brand-500 btn-primary">Primary</button>
-              <button class="rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">Secondary</button>
-              <button class="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200">Inverted</button>
-            </div>
-            <div class="flex items-center gap-2">
-              <button class="rounded-full bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-500/20 dark:text-red-400">Danger light</button>
-              <button class="rounded-full bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:bg-brand-500/10 dark:text-brand-300">Brand light</button>
-              <button class="rounded-full bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700">Ghost</button>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">★ 推荐</div>
-              <div class="flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">热门</div>
-              <div class="flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">新品</div>
-              <div class="flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-[11px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">Mesh</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- SECTION 8 — Mobile Responsive Preview                            -->
-    <!-- ================================================================= -->
-    <section id="mobile" class="mb-10">
-      <div class="mb-4">
-        <span class="proto-label">08 · Mobile · ≤ 768px</span>
-        <h2 class="mt-2 text-xl font-bold tracking-tight">移动端设计预览</h2>
-        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">小屏幕下容器紧凑、单列卡片、底部导航常驻。</p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
-        <!-- Mobile phone 1: Nav + hero -->
-        <div class="mx-auto w-full max-w-[320px]">
-          <div class="overflow-hidden rounded-[36px] border-[10px] border-zinc-900 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
-            <div class="relative flex items-center justify-between bg-white px-4 py-3 dark:bg-zinc-950">
-              <div class="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">9:41</div>
-              <div class="absolute left-1/2 top-2 h-3 w-20 -translate-x-1/2 rounded-full bg-zinc-900 dark:bg-zinc-800"></div>
-              <div class="flex items-center gap-1.5 text-[10px] text-zinc-600 dark:text-zinc-300">
-                <span>📶</span><span>🔋</span>
-              </div>
-            </div>
-            <div class="flex items-center justify-between px-4 py-3">
-              <div class="flex items-center gap-2">
-                <div class="flex h-7 w-7 items-center justify-center rounded-md bg-brand-600 text-white shadow-sm">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="1.5"/><path d="M8.5 8.5a5 5 0 0 1 7 0"/></svg>
-                </div>
-                <span class="text-sm font-extrabold tracking-tight text-zinc-900 dark:text-white">RouterSpec</span>
-              </div>
-              <svg viewBox="0 0 24 24" class="h-5 w-5 text-zinc-700 dark:text-zinc-200" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </div>
-            <div class="mx-4 mt-2 rounded-2xl bg-gradient-to-br from-brand-50 to-white p-4 dark:from-brand-500/15 dark:to-zinc-900">
-              <div class="text-[11px] font-semibold text-brand-700 dark:text-brand-300">精选推荐</div>
-              <div class="mt-1 text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">快速<br/>对比<span class="gradient-text">方案</span></div>
-              <button class="mt-3 rounded-full bg-brand-600 px-4 py-2 text-[11px] font-bold text-white shadow-sm shadow-brand-500/20">立即浏览</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 px-4 pb-16 pt-4">
-              <div class="rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-                <div class="h-16 rounded-xl bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-500/15 dark:to-indigo-500/10"></div>
-                <div class="mt-2 text-[11px] font-bold text-zinc-900 dark:text-white">ASUS XT8</div>
-                <div class="text-[10px] text-zinc-500">¥ 1,599</div>
-              </div>
-              <div class="rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-                <div class="h-16 rounded-xl bg-gradient-to-br from-rose-100 to-orange-100 dark:from-rose-500/15 dark:to-orange-500/10"></div>
-                <div class="mt-2 text-[11px] font-bold text-zinc-900 dark:text-white">AX72 Pro</div>
-                <div class="text-[10px] text-zinc-500">¥ 599</div>
-              </div>
-              <div class="rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-                <div class="h-16 rounded-xl bg-gradient-to-br from-amber-100 to-yellow-100 dark:from-amber-500/15 dark:to-yellow-500/10"></div>
-                <div class="mt-2 text-[11px] font-bold text-zinc-900 dark:text-white">BE7000</div>
-                <div class="text-[10px] text-zinc-500">¥ 899</div>
-              </div>
-              <div class="rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-                <div class="h-16 rounded-xl bg-gradient-to-br from-violet-100 to-fuchsia-100 dark:from-violet-500/15 dark:to-fuchsia-500/10"></div>
-                <div class="mt-2 text-[11px] font-bold text-zinc-900 dark:text-white">RAX120</div>
-                <div class="text-[10px] text-zinc-500">¥ 2,399</div>
-              </div>
-            </div>
-            <!-- Bottom nav -->
-            <div class="fixed-placeholder flex items-center justify-around border-t border-zinc-200 bg-white/95 py-2.5 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
-              <div class="flex flex-col items-center gap-0.5 text-brand-600 dark:text-brand-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2V10z"/></svg><span class="text-[9px] font-bold">首页</span></div>
-              <div class="flex flex-col items-center gap-0.5 text-zinc-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="text-[9px] font-bold">搜索</span></div>
-              <div class="flex flex-col items-center gap-0.5 text-zinc-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16"/></svg><span class="text-[9px] font-bold">对比</span></div>
-              <div class="flex flex-col items-center gap-0.5 text-zinc-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="text-[9px] font-bold">我</span></div>
-            </div>
-          </div>
-          <div class="mt-3 text-center text-[11px] font-semibold text-zinc-500">首页 · Home</div>
-        </div>
-
-        <!-- Mobile phone 2: Router detail -->
-        <div class="mx-auto w-full max-w-[320px]">
-          <div class="overflow-hidden rounded-[36px] border-[10px] border-zinc-900 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
-            <div class="relative flex items-center justify-between bg-white px-4 py-3 dark:bg-zinc-950">
-              <div class="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">9:41</div>
-              <div class="absolute left-1/2 top-2 h-3 w-20 -translate-x-1/2 rounded-full bg-zinc-900 dark:bg-zinc-800"></div>
-              <div class="flex items-center gap-1.5 text-[10px] text-zinc-600 dark:text-zinc-300">📶 🔋</div>
-            </div>
-            <div class="flex items-center gap-3 px-4 py-3">
-              <button class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800">
-                <svg class="h-4 w-4 text-zinc-700 dark:text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <span class="text-sm font-bold text-zinc-900 dark:text-white">ASUS ZenWiFi AX</span>
-            </div>
-            <div class="mx-4 h-40 rounded-2xl bg-gradient-to-br from-blue-100 via-indigo-50 to-brand-50 dark:from-blue-500/20 dark:via-indigo-500/10 dark:to-brand-500/10"></div>
-            <div class="px-4 pb-16 pt-4">
-              <div class="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">旗舰级 · WiFi 6</div>
-              <h3 class="mt-1 text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white">ASUS ZenWiFi AX (XT8)</h3>
-              <p class="mt-1.5 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">双频 Mesh 路由器，具备 2.5Gbps WAN/LAN 端口，覆盖 260㎡，支持 AiMesh 扩展。</p>
-              <div class="mt-4 grid grid-cols-3 gap-2">
-                <div class="rounded-xl bg-zinc-50 p-2.5 text-center dark:bg-zinc-900"><div class="text-[9px] font-bold uppercase tracking-widest text-zinc-400">CPU</div><div class="mt-1 text-[11px] font-bold text-zinc-900 dark:text-white">1.7 GHz</div></div>
-                <div class="rounded-xl bg-zinc-50 p-2.5 text-center dark:bg-zinc-900"><div class="text-[9px] font-bold uppercase tracking-widest text-zinc-400">RAM</div><div class="mt-1 text-[11px] font-bold text-zinc-900 dark:text-white">512 MB</div></div>
-                <div class="rounded-xl bg-brand-50 p-2.5 text-center dark:bg-brand-500/10"><div class="text-[9px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">端口</div><div class="mt-1 text-[11px] font-bold text-brand-700 dark:text-brand-300">2.5G GE</div></div>
-              </div>
-              <div class="mt-3 flex flex-wrap gap-1.5">
-                <span class="rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">三频</span>
-                <span class="rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">160MHz</span>
-                <span class="rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">AiMesh</span>
-                <span class="rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">WPA3</span>
-              </div>
-            </div>
-            <div class="sticky-bottom border-t border-zinc-200 bg-white/95 p-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
-              <button class="w-full rounded-full bg-brand-600 py-3 text-[13px] font-bold text-white shadow-sm shadow-brand-500/20 btn-primary">加入对比</button>
-            </div>
-          </div>
-          <div class="mt-3 text-center text-[11px] font-semibold text-zinc-500">详情页 · Detail</div>
-        </div>
-
-        <!-- Mobile phone 3: Compare table -->
-        <div class="mx-auto w-full max-w-[320px]">
-          <div class="overflow-hidden rounded-[36px] border-[10px] border-zinc-900 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
-            <div class="relative flex items-center justify-between bg-white px-4 py-3 dark:bg-zinc-950">
-              <div class="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">9:41</div>
-              <div class="absolute left-1/2 top-2 h-3 w-20 -translate-x-1/2 rounded-full bg-zinc-900 dark:bg-zinc-800"></div>
-              <div class="flex items-center gap-1.5 text-[10px] text-zinc-600 dark:text-zinc-300">📶 🔋</div>
-            </div>
-            <div class="flex items-center justify-between px-4 py-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">对比模式</div>
-                <h3 class="mt-0.5 text-base font-extrabold tracking-tight text-zinc-900 dark:text-white">3 款路由器</h3>
-              </div>
-              <button class="rounded-full bg-red-500/10 px-3 py-1.5 text-[10px] font-bold text-red-600 dark:text-red-400">清空</button>
-            </div>
-            <div class="px-4 pb-16">
-              <div class="grid grid-cols-4 divide-x divide-zinc-200 rounded-2xl border border-zinc-200 bg-white text-center text-[10px] dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
-                <div class="flex flex-col items-start p-3 text-left"><span class="font-bold text-zinc-500">规格</span></div>
-                <div class="p-3"><div class="font-bold text-zinc-900 dark:text-white">XT8</div><div class="mt-1 text-[9px] text-brand-600 dark:text-brand-400">¥1599</div></div>
-                <div class="p-3"><div class="font-bold text-zinc-900 dark:text-white">AX72</div><div class="mt-1 text-[9px] text-zinc-500">¥599</div></div>
-                <div class="p-3"><div class="font-bold text-zinc-900 dark:text-white">BE7000</div><div class="mt-1 text-[9px] text-zinc-500">¥899</div></div>
-                <div class="col-span-4 grid grid-cols-4 divide-x divide-zinc-100 border-t border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
-                  <div class="p-2 text-left text-[9px] font-bold text-zinc-500">WiFi</div>
-                  <div class="p-2 text-[10px] font-bold text-brand-600 dark:text-brand-400">6</div>
-                  <div class="p-2 text-[10px] font-bold">6</div>
-                  <div class="p-2 text-[10px] font-bold">7</div>
-                </div>
-                <div class="col-span-4 grid grid-cols-4 divide-x divide-zinc-100 border-t border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
-                  <div class="p-2 text-left text-[9px] font-bold text-zinc-500">RAM</div>
-                  <div class="p-2 text-[10px] font-bold">512MB</div>
-                  <div class="p-2 text-[10px] font-bold">256MB</div>
-                  <div class="p-2 text-[10px] font-bold text-brand-600 dark:text-brand-400">1GB</div>
-                </div>
-                <div class="col-span-4 grid grid-cols-4 divide-x divide-zinc-100 border-t border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
-                  <div class="p-2 text-left text-[9px] font-bold text-zinc-500">最高频宽</div>
-                  <div class="p-2 text-[10px] font-bold">160MHz</div>
-                  <div class="p-2 text-[10px] font-bold">160MHz</div>
-                  <div class="p-2 text-[10px] font-bold text-brand-600 dark:text-brand-400">320MHz</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="mt-3 text-center text-[11px] font-semibold text-zinc-500">对比页 · Compare</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer meta -->
-    <footer class="border-t border-zinc-200/60 pt-6 pb-12 text-center text-[11px] text-zinc-400 dark:border-zinc-800/60 dark:text-zinc-500">
-      <div class="mb-2">RouterSpec Design Prototype · v0.11.0 · 2025</div>
-      <div>完整实现参考 · Hero / Stats / Features / Cards / Detail / Compare / Empty / 404 / Mobile</div>
-    </footer>
+<body>
+<header>
+  <div class="container h-inner">
+    <a class="logo" href="#"><span class="logo-mark">@</span>Router<span class="gradient-text">Spec</span></a>
+    <nav class="nav" id="topnav" aria-label="主导航">
+      <a href="#" data-page="home" class="active">首页</a>
+      <a href="#" data-page="list">路由器</a>
+      <a href="#" data-page="compare">对比</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题"></button>
+      <a class="btn btn-primary" href="#" data-page="compare" style="padding:8px 16px;font-size:13px">对比栏</a>
+    </div>
   </div>
+</header>
+
+<div class="ptool" id="ptool" aria-label="原型状态导航">
+  <button data-page="home">▸ 首页 Hero</button>
+  <button data-page="list">▸ 列表 / 筛选</button>
+  <button data-page="compare">▸ 对比空状态</button>
+  <button data-page="404">▸ 404 页面</button>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div><div class="dots"></div>
+    <div class="ring" style="top:48px;right:48px;width:256px;height:256px"></div>
+    <div class="hero-inner container">
+      <div class="badge-pill anim" id="bpill"></div>
+      <h1 class="anim" style="animation-delay:.05s">专业路由器硬件参数<br><span class="gradient-text">查询与对比平台</span></h1>
+      <p class="sub anim" style="animation-delay:.1s">涵盖 CPU、内存、闪存、无线芯片、端口配置等 50+ 项详细参数，轻松找到最适合您的路由器。</p>
+      <div class="hero-cta anim" style="animation-delay:.15s">
+        <a class="btn btn-primary" href="#" data-page="list" id="ctaPrimary">浏览全部路由器</a>
+        <a class="btn btn-secondary" href="#" data-page="compare">开始对比</a>
+      </div>
+      <div class="trust anim" id="trust" style="animation-delay:.2s"></div>
+    </div>
+  </section>
+
+  <section class="block container">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="block container" style="background:var(--bg)">
+    <div class="section-head"><h2>为什么选择 RouterSpec？</h2><p>我们提供最全面的路由器参数数据，帮助您做出明智的购买决策。</p></div>
+    <div class="features" id="features"></div>
+  </section>
+
+  <section class="block container">
+    <div class="section-head" style="text-align:left;display:flex;justify-content:space-between;align-items:end">
+      <div><h2>热门推荐</h2><p>最受欢迎的路由器型号</p></div>
+      <a class="btn btn-secondary" href="#" data-page="list" id="viewAll" style="padding:8px 16px;font-size:13px">查看全部</a>
+    </div>
+    <div class="grid" id="home-grid"></div>
+  </section>
+</div>
+
+<!-- LIST -->
+<div class="page" id="page-list">
+  <section class="block container">
+    <div class="section-head"><h2>全部路由器</h2><p>支持搜索、品牌 / WiFi 标准筛选与排序。</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;align-items:center">
+      <input id="search" placeholder="搜索型号或品牌…" aria-label="搜索路由器" style="flex:1;min-width:200px;border:1px solid var(--border);background:var(--card);border-radius:12px;padding:12px 16px;color:var(--text);font-size:14px">
+      <button class="btn btn-secondary" style="padding:10px 16px">品牌 ▾</button>
+      <button class="btn btn-secondary" style="padding:10px 16px">WiFi 标准 ▾</button>
+      <button class="btn btn-secondary" style="padding:10px 16px">排序 ▾</button>
+    </div>
+    <div class="grid" id="list-grid"></div>
+    <div style="display:flex;justify-content:center;gap:6px;margin-top:32px" aria-hidden="true">
+      <span style="width:16px;height:6px;border-radius:9999px;background:var(--brand-500)"></span>
+      <span style="width:6px;height:6px;border-radius:9999px;background:#d4d4d8"></span>
+      <span style="width:6px;height:6px;border-radius:9999px;background:#d4d4d8"></span>
+    </div>
+  </section>
+</div>
+
+<!-- COMPARE EMPTY -->
+<div class="page" id="page-compare">
+  <section class="block container"><div class="empty">
+    <div class="ico" id="emptyIco"></div>
+    <h2>还没有选择路由器</h2>
+    <p>选择最多 4 款路由器进行参数对比，快速找到最强路由。</p>
+    <a class="btn btn-primary" href="#" data-page="list">浏览路由器</a>
+  </div></section>
+</div>
+
+<!-- 404 -->
+<div class="page" id="page-404">
+  <section class="e404 container">
+    <div class="big">404</div>
+    <h2 style="font-size:24px;font-weight:800;margin-top:8px">页面走丢了</h2>
+    <p style="color:var(--muted);margin:12px 0 24px">您访问的页面不存在或已被移动。</p>
+    <a class="btn btn-primary" href="#" data-page="home">返回首页</a>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><div class="logo" style="margin-bottom:16px"><span class="logo-mark">@</span>Router<span class="gradient-text">Spec</span></div><p style="color:var(--muted);font-size:14px">专业的路由器硬件参数数据库。</p></div>
+      <div><h4>快速链接</h4><a href="#" data-page="home">首页</a><a href="#" data-page="list">全部路由器</a><a href="#" data-page="compare">对比工具</a></div>
+      <div><h4>关于</h4><a href="#">免责声明</a><a href="#">使用说明</a></div>
+      <div><h4>数据</h4><p style="color:var(--muted);font-size:14px">103 款路由器<br>15 个品牌<br>持续更新</p></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 RouterSpec</span><span class="ver">v0.13.0</span></div>
+  </div>
+</footer>
+
+<nav class="mnav" id="mnav" aria-label="底部导航"></nav>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="mclose" id="modalClose" aria-label="关闭预览"></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// Lucide-style inline SVG icon set (stroke = currentColor). No emoji icons.
+var ICONS = {
+  zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  'bar-chart':'<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 19.07 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m17.66 6.34-1.41-1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  'arrow-left-right':'<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+  'help-circle':'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'
+};
+function icon(name,size){size=size||20;return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';}
+
+var DATA = {"featured":[{"id":"tp-link-archer-be900","brand":"TP-Link","model":"Archer BE900","wifi_standard":"WiFi 7 BE","cpu":"Qualcomm IPQ9570 ","ram":"2GB DDR4","wireless_speed":"BE22000 (1376+5760+14400 Mbps)","price_range":"¥4500-¥5500","features":["EasyMesh","HomeShield","LED Display","10G Ports"]},{"id":"tp-link-archer-be800","brand":"TP-Link","model":"Archer BE800","wifi_standard":"WiFi 7","cpu":"Qualcomm ","ram":"2GB","wireless_speed":"BE19000 (1376+5760+11520 Mbps)","price_range":"¥3000-¥4000","features":["EasyMesh","HomeShield","LED Display"]},{"id":"tp-link-archer-be23000","brand":"TP-Link","model":"Archer BE23000","wifi_standard":"WiFi 7 BE","cpu":"Qualcomm IPQ9550 ","ram":"1GB DDR4","wireless_speed":"BE23000 (1376+5760+15840 Mbps)","price_range":"¥3500-¥4500","features":["EasyMesh","HomeShield","LED Display"]},{"id":"tp-link-archer-be550","brand":"TP-Link","model":"Archer BE550","wifi_standard":"WiFi 7 BE","cpu":"Qualcomm IPQ5018 ","ram":"512MB DDR4","wireless_speed":"BE6500 (574+2402+3600 Mbps)","price_range":"¥1200-¥1800","features":["EasyMesh","HomeShield","OFDMA"]},{"id":"tp-link-archer-be3600","brand":"TP-Link","model":"Archer BE3600","wifi_standard":"WiFi 7 BE","cpu":"Qualcomm IPQ5018 ","ram":"256MB DDR4","wireless_speed":"BE3600 (574+2402+684 Mbps)","price_range":"¥500-¥800","features":["EasyMesh","HomeShield","OFDMA"]},{"id":"tp-link-archer-ax9000","brand":"TP-Link","model":"Archer AX9000","wifi_standard":"WiFi 6E","cpu":"Broadcom BCM6755 ","ram":"1GB DDR4","wireless_speed":"AX6600 (574+4804+1201 Mbps)","price_range":"¥2000-¥2500","features":["EasyMesh","HomeShield","OFDMA","Gaming Acceleration"]},{"id":"tp-link-archer-ax7800","brand":"TP-Link","model":"Archer AX7800","wifi_standard":"WiFi 6E","cpu":"Broadcom BCM6756 ","ram":"1GB DDR4","wireless_speed":"AX7800 (574+4804+2402 Mbps)","price_range":"¥1500-¥2000","features":["EasyMesh","HomeShield","OFDMA","160MHz Channel"]},{"id":"tp-link-archer-ax72-pro","brand":"TP-Link","model":"Archer AX72 Pro","wifi_standard":"WiFi 6E","cpu":"Broadcom BCM6756 ","ram":"512MB DDR4","wireless_speed":"AX7200 (574+5764 Mbps)","price_range":"¥800-¥1000","features":["EasyMesh","HomeShield","OFDMA"]}],"brandGradient":{"ASUS":"linear-gradient(135deg,#eff6ff,#e0e7ff)","TP-Link":"linear-gradient(135deg,#ecfdf5,#d1fae5)","小米":"linear-gradient(135deg,#fff7ed,#fef3c7)","Xiaomi":"linear-gradient(135deg,#fff7ed,#fef3c7)","华为":"linear-gradient(135deg,#fef2f2,#ffe4e6)","Huawei":"linear-gradient(135deg,#fef2f2,#ffe4e6)","Netgear":"linear-gradient(135deg,#f8fafc,#f1f5f9)","Linksys":"linear-gradient(135deg,#ecfeff,#ccfbf1)"},"brandBadge":{"ASUS":"color:#2563eb;background:#dbeafe","TP-Link":"color:#059669;background:#d1fae5","小米":"color:#ea580c;background:#ffedd5","Xiaomi":"color:#ea580c;background:#ffedd5","华为":"color:#dc2626;background:#fee2e2","Huawei":"color:#dc2626;background:#fee2e2","Netgear":"color:#475569;background:#f1f5f9","Linksys":"color:#0891b2;background:#cffafe"},"fallbackGradient":"linear-gradient(135deg,#f4f4f5,#e5e7eb)","fallbackBadge":"color:#52525b;background:#f4f4f5"};
+var R = DATA.featured, BG = DATA.brandGradient, BB = DATA.brandBadge, FBg = DATA.fallbackGradient, FBb = DATA.fallbackBadge;
+function grad(b){return BG[b]||FBg;}
+function badge(b){return BB[b]||FBb;}
+function card(r){
+  return '<div class="card">'+
+    '<div class="img" style="background:'+grad(r.brand)+'"><div class="ph">'+r.brand.charAt(0)+'</div>'+
+    '<div class="wifi">'+r.wifi_standard+'</div>'+
+    '<div class="ops"><button class="op-btn" aria-label="加入对比" title="对比">'+icon('plus',16)+'</button><button class="op-btn" data-qv="'+r.id+'" aria-label="快速预览" title="快速预览">'+icon('eye',16)+'</button></div>'+
+    '</div>'+
+    '<div class="body"><span class="brand-badge" style="'+badge(r.brand)+'">'+r.brand+'</span>'+
+    '<h3>'+r.model+'</h3>'+
+    '<div class="spec-row"><span>CPU</span><span class="mono">'+r.cpu+'</span></div>'+
+    '<div class="spec-row"><span>RAM</span><span class="mono">'+r.ram+'</span></div>'+
+    '<div class="spec-row"><span>无线速率</span><span class="mono">'+r.wireless_speed.split(' ')[0]+'</span></div>'+
+    '</div></div>';
+}
+function renderGrid(el){el.innerHTML = R.map(card).join('');}
+renderGrid(document.getElementById('home-grid'));
+renderGrid(document.getElementById('list-grid'));
+document.getElementById('stats').innerHTML =
+  [['103','款路由器'],['15','个品牌'],['50+','项参数'],['24/7','在线查询']].map(function(s){
+    return '<div class="stat"><div class="v gradient-text">'+s[0]+'</div><div class="l">'+s[1]+'</div></div>';
+  }).join('');
+document.getElementById('features').innerHTML = [
+  ['bar-chart','详细参数对比','支持同时对比最多 4 款路由器，50+ 项参数一目了然','#059669','#d1fae5'],
+  ['zap','极速响应','优化的数据架构，毫秒级查询响应，无需等待','#2563eb','#dbeafe'],
+  ['shield','数据安全可靠','所有数据本地存储，保护您的隐私安全','#7c3aed','#ede9fe']
+].map(function(f){
+  return '<div class="feature"><div class="ic" style="background:'+f[4]+';color:'+f[3]+'">'+icon(f[0],28)+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>';
+}).join('');
+
+// Static icon injection (single source of truth)
+document.getElementById('themeBtn').innerHTML = icon('moon',18);
+document.getElementById('bpill').innerHTML = icon('check-circle',16)+'<span>支持 103 款路由器 · 15 个品牌</span>';
+document.getElementById('trust').innerHTML = ['数据每日校验','完全免费','无需注册'].map(function(t){
+  return '<span class="trust-item">'+icon('check',14)+t+'</span>';
+}).join('');
+document.getElementById('ctaPrimary').innerHTML = '浏览全部路由器 '+icon('arrow-right',18);
+document.getElementById('viewAll').innerHTML = '查看全部 '+icon('arrow-right',16);
+document.getElementById('emptyIco').innerHTML = icon('arrow-left-right',48);
+document.getElementById('modalClose').innerHTML = icon('x',18);
+document.getElementById('mnav').innerHTML = [['home','首页',true],['list','路由',false],['compare','对比',false],['404','404',false]].map(function(m){
+  return '<a href="#" data-page="'+m[0]+'"'+(m[2]?' class="active"':'')+'>'+icon(m[0]==='404'?'help-circle':m[0],20)+'<span>'+m[1]+'</span></a>';
+}).join('');
+
+// Page switching
+function showPage(p){
+  document.querySelectorAll('.page').forEach(function(x){x.classList.remove('active');});
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(function(a){
+    a.classList.toggle('active', a.getAttribute('data-page')===p && (a.closest('#topnav')||a.closest('#mnav')||a.closest('#ptool')));
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();showPage(a.getAttribute('data-page'));});
+});
+
+// Theme toggle (swap icon)
+document.getElementById('themeBtn').addEventListener('click',function(){
+  var isDark = document.documentElement.classList.toggle('dark');
+  document.getElementById('themeBtn').innerHTML = icon(isDark?'sun':'moon',18);
+});
+
+// Quick view
+function openModal(id){
+  var r = R.find(function(x){return x.id===id;});
+  if(!r) return;
+  var chips = (r.features||[]).map(function(f){return '<span class="chip">'+f+'</span>';}).join('');
+  document.getElementById('modalContent').innerHTML =
+    '<div class="mimg" style="background:'+grad(r.brand)+'"><div class="ph">'+r.brand.charAt(0)+'</div>'+
+    '<div class="wifi" style="position:absolute;left:12px;bottom:12px;background:rgba(5,150,105,.9);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px">'+r.wifi_standard+'</div></div>'+
+    '<div class="mbody"><span class="brand-badge" style="'+badge(r.brand)+'">'+r.brand+'</span>'+
+    '<h2 id="modalTitle" style="font-size:24px;font-weight:800;margin:8px 0">'+r.model+'</h2>'+
+    '<p style="color:var(--muted);font-size:14px">'+r.price_range+'</p>'+
+    '<div class="mspecs">'+
+      mspec('无线速率',r.wireless_speed)+mspec('CPU',r.cpu)+mspec('内存',r.ram)+mspec('标准',r.wifi_standard)+
+    '</div>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<div style="display:flex;gap:12px"><a class="btn btn-primary" href="#" style="flex:1">查看详情 '+icon('arrow-right',16)+'</a><a class="btn btn-secondary" href="#" style="flex:1">加入对比</a></div>'+
+    '</div>';
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function mspec(k,v){return '<div class="mspec"><div><div style="font-size:12px;color:var(--muted)">'+k+'</div><div style="font-family:ui-monospace,monospace;font-size:14px">'+v+'</div></div></div>';}
+document.addEventListener('click',function(e){
+  var t = e.target.closest('[data-qv]');
+  if(t){openModal(t.getAttribute('data-qv'));}
+});
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+function closeModal(){document.getElementById('modal').classList.remove('show');document.body.style.overflow='';}
+</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.10.0
+**版本**: v0.13.0
 **描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
 
 ## 设计风格（Apple 风格）
@@ -102,6 +102,7 @@
 │   ├── usage/page.tsx           # 使用说明
 │   └── disclaimer/page.tsx      # 免责声明
 ├── components/                  # 可复用组件
+│   ├── ui/                      # shadcn/ui 基础组件库
 │   ├── header.tsx               # 顶部导航栏 (磨砂玻璃)
 │   ├── footer.tsx               # 底部页脚 (品牌 Logo)
 │   ├── router-card.tsx          # 路由器卡片 (品牌色)
@@ -232,6 +233,7 @@ npm run lint
 │       ├── page.tsx
 │       └── disclaimer-content.tsx
 ├── components/                   # React 组件
+│   ├── ui/                       # shadcn/ui 基础组件库 (Button/Card/Badge/Input/Dialog/DropdownMenu/Separator/Skeleton/Tooltip)
 │   ├── header.tsx                # 顶部导航栏 (磨砂玻璃)
 │   ├── footer.tsx                # 底部页脚 (品牌 Logo)
 │   ├── router-card.tsx           # 路由器卡片 (品牌色)
@@ -490,14 +492,16 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.10.0 |
-| 组件库规范 | `prototype/component-library.md` | v0.10.0 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.10.0 |
-| 高保真原型 | `prototype/prototype.html` | v0.10.0 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.0 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.0 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.0 |
+| 高保真原型 | `prototype/prototype.html` | v0.13.0 |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.0**: 原型打磨与组件库规范完善 — 原型 HTML 全量替换为 Lucide 内联 SVG 图标（移除所有 emoji）；新增 `:focus-visible` 品牌色焦点环、`prefers-reduced-motion` 支持、`role="dialog"`+`aria-modal`+`aria-label` 无障碍；修正 muted 文本对比度至 zinc-600 (#52525b, 7.7:1 AAA)；404 移出主导航；设计规范补充图标规范与准确的 WCAG 对比度表
+- **v0.13.0**: shadcn/ui 基础组件库落地 — 初始化 `components/ui/`（Button/Card/Badge/Input/Dialog/DropdownMenu/Separator/Skeleton/Tooltip），核心组件改用 UI 原语；修复 `data.ts` 数据导入路径（`../public`→`../../public`）；修复 Tailwind v4 暗色模式（`@custom-variant dark`）；统一版本号至 v0.13.0
 - **v0.10.0**: 设计规范审查与修复 — 修复原型与规范不一致（QuickView 弹窗圆角、按钮圆角、磨砂玻璃效果、移动端菜单遮罩层、卡片 group 类）、Toast spec 与实际代码对齐、统一版本号、补充缺失规范
 - **v0.9.0**: 完善设计规范体系 — 新增设计系统规范（design-system.md）、组件库规范（component-library.md）、交互标准（interaction-standards.md），全局品牌色统一（emerald → brand），原型与文档对齐
 - **v0.8.0**: Apple 风格设计系统全面升级 — 新增全局动画（slideUp/fadeIn/scaleIn + stagger）、品牌色系统（brand-50~900）、磨砂玻璃效果（Header/对比栏）、卡片悬停系统、Nav 激活动画、渐变 Logo 图标、Hero 全宽背景 + 点阵水印 + 渐变装饰环、404 页面渐变圆形设计、Footer 品牌 Logo、RouterCard 品牌色背景

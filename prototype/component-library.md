@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.10.0 | 更新时间: 2026-06-17
+> 版本: v0.13.0 | 更新时间: 2026-07-20
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -15,6 +15,24 @@
 | **业务组件** | 包含特定业务逻辑 | 路由器卡片、对比栏、规格表 |
 
 ---
+
+## 1.1 shadcn/ui 基础组件库（components/ui/）
+
+项目已通过 shadcn/ui (new-york) 初始化 `app/components/ui/` 基础组件库，所有交互组件统一基于 Radix UI primitives 实现，保证键盘可达、ARIA 规范与暗色模式一致。下列原语对应第 2~4 节的手写规范实现：
+
+| 原语 | 文件 | 关键变体 / 属性 | 对应规范 |
+|------|------|----------------|----------|
+| `Button` | `button.tsx` | `variant`: default / secondary / outline / ghost / destructive / link；`size`: default / sm / lg / icon；支持 `asChild` | §2.1 按钮 |
+| `Card` | `card.tsx` | `Card` / `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` / `CardFooter`（`rounded-2xl`） | §3.1 卡片 |
+| `Badge` | `badge.tsx` | `variant`: default / secondary / outline / brand（`rounded-full`） | §2.3 徽章 |
+| `Input` | `input.tsx` | `rounded-xl` + 品牌聚焦环 | §2.2 输入框 |
+| `Dialog` | `dialog.tsx` | `DialogContent`（`rounded-3xl`）+ `DialogTitle` / `DialogDescription`；受控 `open` | §3.4 弹窗 |
+| `DropdownMenu` | `dropdown-menu.tsx` | Radix `DropdownMenuContent`（`rounded-xl`）+ `DropdownMenuItem` | §4.9 下拉菜单 |
+| `Separator` | `separator.tsx` | 横向 / 纵向分割线 | §2.5 分割线 |
+| `Skeleton` | `skeleton.tsx` | `animate-pulse` 骨架占位 | §4.10 骨架屏 |
+| `Tooltip` | `tooltip.tsx` | Radix Tooltip（`z-50`） | §4.12 Tooltip |
+
+> **核心规则**：业务组件（router-card、quick-view-modal、comparison-bar、header、search-filters、sort-dropdown、error-boundary、reviews 等）必须引用 `components/ui/` 原语，禁止重复手写按钮 / 卡片 / 弹窗等基础结构。
 
 ## 2. 基础组件
 
@@ -212,6 +230,27 @@
 ```tsx
 <div className="my-4 border-t border-zinc-200 dark:border-zinc-800" />
 ```
+
+---
+
+## 2.6 图标规范 (Lucide SVG)
+
+所有图标必须使用 **Lucide** 图标库的 SVG（React 端 `lucide-react`，静态原型端内联 Lucide SVG，路径同源），**严禁使用 emoji 作为 UI 图标**（如 ⚡ 📊 🛡️ ◐ 等）。
+
+| 场景 | 尺寸 | 对应实现 |
+|------|------|----------|
+| 移动端底部导航 | 20px | `h-5 w-5` |
+| Header / 操作按钮 | 18–20px | `h-5 w-5` |
+| 卡片操作按钮 | 16px | `h-4 w-4` |
+| Feature 图标 | 28px | `h-7 w-7` |
+| 行内小图标 | 14px | `h-3.5 w-3.5` |
+
+- 描边：`stroke-width="2"`，`fill="none"`，`stroke="currentColor"`
+- 装饰性大图标可降为 `stroke-width="1.5"`
+- 颜色跟随文字（`currentColor`）；禁用 / 占位用 `zinc-400`
+- 图标与文字组合固定 `gap-2`（8px）
+
+> **核心规则**：业务组件中凡需图标，必须引用 Lucide；原型 HTML 已内置 `ICONS` 映射（bar-chart / zap / shield / sun / moon / home / grid / arrow-left-right / help-circle / plus / eye / x / arrow-right / check / check-circle）并由 `icon()` 统一渲染。
 
 ---
 

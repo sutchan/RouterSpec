@@ -1,5 +1,5 @@
 // Filename: components/comparison-bar.tsx
-// Version: v0.8.0
+// Refactored to use shadcn/ui Button — v0.13.0
 
 'use client';
 
@@ -7,8 +7,9 @@ import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { routers } from '@/lib/data';
 import Link from 'next/link';
-import { X, ArrowRight, Wifi, ChevronUp, ChevronDown } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 
 export function ComparisonBar() {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
@@ -37,18 +38,20 @@ export function ComparisonBar() {
             </div>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={clearComparison}
-              className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-full transition-colors whitespace-nowrap"
+              className="rounded-full px-3 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 sm:px-4"
             >
               {t('comparison.clear')}
-            </button>
-            <Link
-              href="/compare"
-              className="px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-full transition-colors shadow-sm shadow-brand-500/20 whitespace-nowrap"
-            >
-              {t('comparison.startCompare')}
-            </Link>
+            </Button>
+            <Button asChild size="sm" className="rounded-full px-4 shadow-sm shadow-brand-500/20 sm:px-5">
+              <Link href="/compare" id="start-compare-btn">
+                {t('comparison.startCompare')}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

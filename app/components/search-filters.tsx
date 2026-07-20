@@ -10,6 +10,7 @@ import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
 import { FilterDropdown } from './filter-dropdown';
 import { SortDropdown } from './sort-dropdown';
 import type { SortOption, SortOrder } from '@/lib/types/router';
+import { Input } from '@/components/ui/input';
 
 interface SearchFiltersProps {
   searchInput: string;
@@ -50,12 +51,12 @@ export function SearchFilters({
       {/* Search Bar - Always Visible */}
       <div className="relative">
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
-        <input
+        <Input
           type="text"
           value={searchInput}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={t('list.search')}
-          className="mobile-input w-full pl-12 pr-12"
+          className="pl-12 pr-12 py-3"
           id="search-input"
           role="searchbox"
         />
@@ -173,7 +174,7 @@ export function SearchFilters({
               <select
                 value={selectedBrand || ''}
                 onChange={(e) => onBrandChange(e.target.value || null)}
-                className="mobile-input w-full appearance-none"
+                className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
               >
                 <option value="">All</option>
                 {ROUTER_BRANDS.map((brand) => (
@@ -189,7 +190,7 @@ export function SearchFilters({
               <select
                 value={selectedStandard || ''}
                 onChange={(e) => onStandardChange(e.target.value || null)}
-                className="mobile-input w-full appearance-none"
+                className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
               >
                 <option value="">All</option>
                 {WIFI_STANDARDS.map((standard) => (

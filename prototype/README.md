@@ -1,5 +1,7 @@
 # RouterSpec 原型设计
 
+> 原型版本: v0.13.0 | 生成日期: 2026-07-20 | 由 scripts/gen-prototype.mjs 生成（高保真 + 真实数据 + Lucide SVG 图标 + a11y）
+
 ## 文件说明
 
 | 文件 | 说明 |
@@ -32,7 +34,7 @@
 
 3. **Section 背景交替** — 原型通过 `bg-white` / `bg-zinc-50` 交替区分不同 section，代码中背景统一导致视觉层次不足。
 
-4. **QuickViewModal 缺少遮罩** — 弹窗没有半透明背景遮罩，点击外部无法关闭且缺少视觉反馈。
+4. ✅ **QuickViewModal 遮罩** — 已通过 shadcn/ui `Dialog` 实现半透明遮罩，支持点击外部 / 关闭按钮 / Escape 关闭。
 
 5. **对比栏与底部导航冲突** — 桌面端对比栏 `bottom-0` 可能与底部导航重叠，需要调整 z-index 和位置逻辑。
 
@@ -56,7 +58,7 @@
 
 13. 移动端底部导航文字偏大（`text-xs` vs `text-[10px]`）
 14. 缺少 Skip to content 链接
-15. 缺少 focus-visible 全局样式
+15. ✅ focus-visible 全局样式 — 原型已通过 `:focus-visible` 实现品牌色焦点环（v0.13.0）
 16. Footer Logo 缺少图标
 17. Feature 网格断点差异（代码 `md:grid-cols-2` vs 原型 `md:grid-cols-3`）
 18. 排序选项不一致（代码 date/price/model vs 原型 品牌/型号 A-Z）

@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
+import { Button } from '@/components/ui/button';
 
 export function Header() {
   const pathname = usePathname();
@@ -143,14 +144,12 @@ export function Header() {
             </button>
 
             {/* Compare Button */}
-            <Link
-              href="/compare"
-              id="compare-btn"
-              className="flex items-center gap-1.5 rounded-full bg-brand-600 px-3 py-1.5 text-xs font-medium text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 sm:px-4 sm:py-2 sm:text-sm"
-            >
-              <BarChart2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              <span className="hidden sm:inline">{t('nav.compare')}</span>
-            </Link>
+            <Button asChild size="sm" id="compare-btn" className="shadow-sm shadow-brand-500/20">
+              <Link href="/compare">
+                <BarChart2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">{t('nav.compare')}</span>
+              </Link>
+            </Button>
           </div>
         </div>
       </header>

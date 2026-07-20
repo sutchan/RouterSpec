@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Version: v0.8.0
+// Refactored to use shadcn/ui primitives (Card, Badge, Button) — v0.13.0
 
 'use client';
 
@@ -12,6 +12,10 @@ import { useTranslation } from '@/context/translation-context';
 import { useToast } from '@/context/toast-context';
 import { Plus, Check, ArrowRight, Eye, Cpu, MemoryStick } from 'lucide-react';
 import { getRouterImage } from '@/lib/router-images';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 interface RouterCardProps {
   router: RouterSpec;
@@ -46,7 +50,6 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
     onQuickView?.(router);
   };
 
-  // Get brand-specific gradient colors
   const getBrandGradient = (brand: string) => {
     const gradients: Record<string, string> = {
       'ASUS': 'from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700',
@@ -79,7 +82,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
 
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
-      <article className="card-hover group/card h-full overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <Card className="card-hover group/card h-full overflow-hidden">
         {/* Image Container */}
         <div className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${getBrandGradient(router.brand)}`}>
           <Image
@@ -92,20 +95,22 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
 
           {/* WiFi Standard Badge */}
           <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3">
-            <span className="rounded-full bg-brand-600/90 px-2 py-1 text-xs font-bold text-white shadow-sm shadow-brand-500/30 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[11px]">
+            <Badge className="bg-brand-600/90 text-white shadow-sm shadow-brand-500/30 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[11px]">
               {router.wifi_standard}
-            </span>
+            </Badge>
           </div>
 
           {/* Action Buttons - Only visible on hover (desktop) */}
           <div className="absolute top-2 right-2 flex flex-col gap-1.5 sm:top-3 sm:right-3 sm:gap-2 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100" role="group" aria-label="操作按钮">
             <button
               onClick={toggleCompare}
-              className={`flex h-8 w-8 items-center justify-center rounded-full transition-all touch-target sm:h-10 sm:w-10 ${
-                isSelected
-                  ? 'bg-brand-600 text-white shadow-lg shadow-brand-500/30'
-                  : 'bg-white/90 text-zinc-600 backdrop-blur-sm hover:bg-brand-600 hover:text-white dark:bg-zinc-800/90 dark:text-zinc-400 dark:hover:bg-brand-600 dark:hover:text-white'
-              }`}
+              className={cn(
+                buttonVariants({ size: 'icon', variant: isSelected ? 'default' : 'secondary' }),
+                'rounded-full backdrop-blur-sm touch-target h-8 w-8 sm:h-10 sm:w-10',
+                !isSelected &&
+                  'border-transparent bg-white/90 text-zinc-600 shadow-none hover:bg-brand-600 hover:text-white dark:bg-zinc-800/90 dark:text-zinc-400 dark:hover:bg-brand-600 dark:hover:text-white',
+                isSelected && 'shadow-lg shadow-brand-500/30'
+              )}
               aria-label={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
               title={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
               aria-pressed={isSelected}
@@ -116,7 +121,10 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
             {onQuickView && (
               <button
                 onClick={handleQuickView}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-zinc-600 backdrop-blur-sm transition-all hover:bg-blue-600 hover:text-white touch-target sm:h-10 sm:w-10 dark:bg-zinc-800/90 dark:text-zinc-400 dark:hover:bg-blue-600 dark:hover:text-white"
+                className={cn(
+                  buttonVariants({ size: 'icon', variant: 'secondary' }),
+                  'rounded-full bg-white/90 text-zinc-600 backdrop-blur-sm shadow-none hover:bg-blue-600 hover:text-white touch-target h-8 w-8 sm:h-10 sm:w-10 dark:bg-zinc-800/90 dark:text-zinc-400 dark:hover:bg-blue-600 dark:hover:text-white'
+                )}
                 aria-label={t('card.quickView')}
                 title={t('card.quickView')}
               >
@@ -130,9 +138,9 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
         <div className="flex flex-col p-4 sm:p-5">
           {/* Brand Badge & Model */}
           <div className="mb-2 flex items-center gap-2">
-            <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${brandColors.text} ${brandColors.bg} ${brandColors.darkBg}`}>
+            <Badge variant="secondary" className={cn('rounded-md font-semibold', brandColors.text, brandColors.bg, brandColors.darkBg)}>
               {router.brand}
-            </span>
+            </Badge>
           </div>
 
           <h3 className="mb-3 text-base font-bold text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg">
@@ -163,7 +171,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
             <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
         </div>
-      </article>
+      </Card>
     </Link>
   );
 }

@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 'use client';
 
@@ -50,7 +50,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
               <Link href="/routers" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.allRouters')}</Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{router.brand} {router.model}</li>
+            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{router.name}</li>
           </ol>
         </nav>
 
@@ -72,9 +72,9 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
           <div id="router-info-section" className="flex flex-col justify-center space-y-4 sm:space-y-6">
             <div id="router-title-section">
               <span className="mb-1.5 sm:mb-2 inline-block rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/50 px-2.5 sm:px-3 py-0.5 sm:py-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {router.brand}
+                {router.brand_zh}
               </span>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white">{router.model}</h1>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white">{router.name}</h1>
             </div>
 
             <div id="router-tags-section" className="flex flex-wrap gap-2 sm:gap-3">

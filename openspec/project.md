@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.5
+**版本**: v0.13.7
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -470,15 +470,17 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.5 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.5 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.5 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.5 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.7 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.7 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.7 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.7 |
 | 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.7**: 工程化版本同步 — 落地 `scripts/update-version.js` 参数化升级脚本（覆盖 app 头注释/package.json/APP_VERSION/README/openspec/project.md/prototype 三件套），补齐 v0.13.6 时 openspec 与 prototype 文档版本滞后缺口
+- **v0.13.6**: 完善品牌与型号数据 — 全 96 款路由器补充 `brand_zh`/`name` 字段；界面改显示中文品牌名与完整型号名；搜索支持中文品牌与型号
 - **v0.13.5**: 文档同步整改 — 统一 OpenSpec 与 prototype 三件套版本戳至 v0.13.5；去除路由器数量硬编码（103 款 → 动态计算）；修正目录结构重复的 app/ 根块；设计规范清单补充主原型 `prototypes.html`；README 版本段与徽章对齐
 - **v0.13.0**: 原型打磨与组件库规范完善 — 原型 HTML 全量替换为 Lucide 内联 SVG 图标（移除所有 emoji）；新增 `:focus-visible` 品牌色焦点环、`prefers-reduced-motion` 支持、`role="dialog"`+`aria-modal`+`aria-label` 无障碍；修正 muted 文本对比度至 zinc-600 (#52525b, 7.7:1 AAA)；404 移出主导航；设计规范补充图标规范与准确的 WCAG 对比度表
 - **v0.13.0**: shadcn/ui 基础组件库落地 — 初始化 `components/ui/`（Button/Card/Badge/Input/Dialog/DropdownMenu/Separator/Skeleton/Tooltip），核心组件改用 UI 原语；修复 `data.ts` 数据导入路径（`../public`→`../../public`）；修复 Tailwind v4 暗色模式（`@custom-variant dark`）；统一版本号至 v0.13.0

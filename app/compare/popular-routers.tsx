@@ -1,5 +1,5 @@
 // Filename: app/compare/popular-routers.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 'use client';
 
@@ -27,8 +27,8 @@ export function PopularRouters() {
               <Wifi className="h-5 w-5 text-zinc-400" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">{router.model}</p>
-              <p className="truncate text-xs text-zinc-500">{router.brand}</p>
+              <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">{router.name}</p>
+              <p className="truncate text-xs text-zinc-500">{router.brand_zh}</p>
             </div>
           </button>
         ))}

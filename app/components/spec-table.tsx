@@ -1,5 +1,5 @@
 // Filename: components/spec-table.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 'use client';
 
@@ -54,8 +54,8 @@ export function SpecTable({ router }: SpecTableProps) {
       <div className="hidden md:block overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
         <table className="w-full text-left text-sm">
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-            <Row label={t('spec.brand')} value={router.brand} />
-            <Row label={t('spec.model')} value={router.model} />
+            <Row label={t('spec.brand')} value={router.brand_zh} />
+            <Row label={t('spec.model')} value={router.name} />
             <Row label={t('spec.priceRange')} value={router.price_range} />
             <Row label={t('spec.releaseYear')} value={router.release_date} />
             <Row label={t('spec.wifiStandard')} value={router.wifi_standard} highlight />
@@ -98,8 +98,8 @@ export function SpecTable({ router }: SpecTableProps) {
 
       {/* Mobile Card View */}
       <div className="md:hidden space-y-3">
-        <CardRow label={t('spec.brand')} value={router.brand} />
-        <CardRow label={t('spec.model')} value={router.model} />
+        <CardRow label={t('spec.brand')} value={router.brand_zh} />
+        <CardRow label={t('spec.model')} value={router.name} />
         <CardRow label={t('spec.priceRange')} value={router.price_range} />
         <CardRow label={t('spec.releaseYear')} value={router.release_date} />
         <CardRow label={t('spec.wifiStandard')} value={router.wifi_standard} highlight />

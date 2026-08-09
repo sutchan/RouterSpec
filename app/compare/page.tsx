@@ -1,5 +1,5 @@
 // Filename: app/compare/page.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 import type { Metadata } from 'next';
 import { CompareContent } from './compare-content';

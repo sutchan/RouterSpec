@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.4
+// Version: v0.13.7
 
 import type { NestedTranslations } from './types';
 
@@ -234,5 +234,4 @@ export const zhCN: NestedTranslations = {
       retry: '重试',
       backHome: '返回首页',
     },
-  },
-}
+  }

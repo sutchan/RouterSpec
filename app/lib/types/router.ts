@@ -1,12 +1,14 @@
 // Filename: lib/types/router.ts
-// Version: v0.13.4
+// Version: v0.13.7
 
 export type WifiStandard = 'WiFi 7' | 'WiFi 7 BE' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 6+' | 'WiFi 5';
 
 export interface RouterSpec {
   id: string;
   brand: string;
+  brand_zh: string;
   model: string;
+  name: string;
   price_range: string;
   release_date: string;
   release_year: number;

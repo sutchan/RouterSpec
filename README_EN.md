@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.9.0-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.13.7-blue.svg" alt="Version">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
@@ -25,7 +25,7 @@
 
 ## About
 
-**RouterSpec** is a professional router hardware parameter query and comparison website, providing detailed router hardware specifications for **103 routers** across **15 brands**, with side-by-side comparison, quick preview, filtering, sorting, and pagination features.
+**RouterSpec** is a professional router hardware parameter query and comparison website, providing detailed router hardware specifications for multiple routers (count and brands from `public/data/routers.json`, computed dynamically in `app/lib/data.ts`), with side-by-side comparison, quick preview, filtering, sorting, and pagination features.
 
 ---
 
@@ -84,7 +84,7 @@ npm run start
 | **Styling** | Tailwind CSS 4.1.11 |
 | **Icons** | Lucide React 0.553.0 |
 | **Animation** | Motion 12.23.24 |
-| **Data** | Local JSON (103 routers, 15 brands) |
+| **Data** | Local JSON (router count and brands computed dynamically in `app/lib/data.ts`) |
 | **Storage** | LocalStorage (reviews & comparison) |
 | **Utils** | clsx, tailwind-merge, class-variance-authority |
 

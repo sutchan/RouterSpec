@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.5-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.7-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -112,7 +112,7 @@ open prototype/prototype.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.5**：同步 OpenSpec 与 prototype 设计规范文档版本戳，去除路由器数量硬编码（改为 `app/lib/data.ts` 动态计算），修正文档目录结构与原型清单（主原型更新为 `prototypes.html`），统一 README 版本段与徽章。
+当前版本 **v0.13.7**：落地 `scripts/update-version.js` 工程化版本同步脚本，将 OpenSpec 与 prototype 文档体系补同步至 v0.13.7（修复 v0.13.6 时文档版本滞后缺口）。功能层面见 [CHANGELOG.md](./CHANGELOG.md) v0.13.6：为全部 96 款路由器补充 `brand_zh`/`name` 字段，界面改显示中文品牌名与完整型号名。
 
 ---
 

@@ -1,5 +1,5 @@
 // Filename: components/language-switcher.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 'use client';
 
@@ -7,7 +7,7 @@ import { useTranslation } from '@/context/translation-context';
 import { Globe } from 'lucide-react';
 
 export function LanguageSwitcher() {
-  const { locale, setLocale } = useTranslation();
+  const { locale, setLocale, t } = useTranslation();
 
   return (
     <div className="relative group">

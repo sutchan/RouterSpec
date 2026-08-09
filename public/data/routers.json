@@ -26,7 +26,9 @@
       "EasyMesh"
     ],
     "dimensions": "300 x 200 x 100 mm",
-    "weight": "2.0 kg"
+    "weight": "2.0 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE900"
   },
   {
     "id": "tp-link-archer-be800",
@@ -54,7 +56,9 @@
       "EasyMesh"
     ],
     "dimensions": "96 × 302 × 262.5 mm",
-    "weight": "1.8 kg"
+    "weight": "1.8 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE800"
   },
   {
     "id": "tp-link-archer-be23000",
@@ -82,7 +86,9 @@
       "EasyMesh"
     ],
     "dimensions": "280 x 180 x 80 mm",
-    "weight": "1.7 kg"
+    "weight": "1.7 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE23000"
   },
   {
     "id": "tp-link-archer-be550",
@@ -110,7 +116,9 @@
       "EasyMesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "500 g"
+    "weight": "500 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE550"
   },
   {
     "id": "tp-link-archer-be3600",
@@ -138,7 +146,9 @@
       "EasyMesh"
     ],
     "dimensions": "230 x 150 x 45 mm",
-    "weight": "400 g"
+    "weight": "400 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE3600"
   },
   {
     "id": "tp-link-archer-ax9000",
@@ -167,7 +177,9 @@
       "EasyMesh"
     ],
     "dimensions": "250 x 250 x 58 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX9000"
   },
   {
     "id": "tp-link-archer-ax7800",
@@ -196,7 +208,9 @@
       "EasyMesh"
     ],
     "dimensions": "260 x 260 x 60 mm",
-    "weight": "1.1 kg"
+    "weight": "1.1 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX7800"
   },
   {
     "id": "tp-link-archer-ax72-pro",
@@ -224,7 +238,9 @@
       "EasyMesh"
     ],
     "dimensions": "260 x 260 x 60 mm",
-    "weight": "700 g"
+    "weight": "700 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX72 Pro"
   },
   {
     "id": "tp-link-archer-ax6000",
@@ -252,7 +268,9 @@
       "EasyMesh"
     ],
     "dimensions": "260 x 260 x 58 mm",
-    "weight": "850 g"
+    "weight": "850 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX6000"
   },
   {
     "id": "tp-link-archer-ax5400",
@@ -280,7 +298,9 @@
       "EasyMesh"
     ],
     "dimensions": "241 x 152 x 58 mm",
-    "weight": "550 g"
+    "weight": "550 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX5400"
   },
   {
     "id": "tp-link-archer-ax3200",
@@ -308,7 +328,9 @@
       "EasyMesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "450 g"
+    "weight": "450 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX3200"
   },
   {
     "id": "tp-link-archer-ax3000",
@@ -336,7 +358,9 @@
       "EasyMesh"
     ],
     "dimensions": "240 x 150 x 50 mm",
-    "weight": "400 g"
+    "weight": "400 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX3000"
   },
   {
     "id": "tp-link-archer-ax1800",
@@ -363,7 +387,9 @@
       "EasyMesh"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "350 g"
+    "weight": "350 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer AX1800"
   },
   {
     "id": "tp-link-archer-c80",
@@ -390,7 +416,9 @@
       "WPA3"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "300 g"
+    "weight": "300 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer C80"
   },
   {
     "id": "tp-link-archer-c7",
@@ -417,7 +445,9 @@
       "WPA2"
     ],
     "dimensions": "243 x 160.6 x 32.5 mm",
-    "weight": "450 g"
+    "weight": "450 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer C7"
   },
   {
     "id": "tp-link-archer-c6",
@@ -444,7 +474,9 @@
       "WPA2"
     ],
     "dimensions": "230 x 145 x 35 mm",
-    "weight": "320 g"
+    "weight": "320 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer C6"
   },
   {
     "id": "asus-rt-be96u",
@@ -473,7 +505,9 @@
       "AiMesh"
     ],
     "dimensions": "300 x 200 x 80 mm",
-    "weight": "1.8 kg"
+    "weight": "1.8 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-BE96U"
   },
   {
     "id": "asus-rt-be88u",
@@ -502,7 +536,9 @@
       "AiMesh"
     ],
     "dimensions": "280 x 180 x 70 mm",
-    "weight": "1.5 kg"
+    "weight": "1.5 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-BE88U"
   },
   {
     "id": "asus-rt-be68u",
@@ -531,7 +567,9 @@
       "AiMesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-BE68U"
   },
   {
     "id": "asus-rt-be36u",
@@ -559,7 +597,9 @@
       "AiMesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "600 g"
+    "weight": "600 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-BE36U"
   },
   {
     "id": "asus-rt-ax86u-pro",
@@ -587,7 +627,9 @@
       "IPTV"
     ],
     "dimensions": "242 x 100 x 325 mm",
-    "weight": "814.5 g"
+    "weight": "814.5 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AX86U Pro"
   },
   {
     "id": "asus-rt-ax89x",
@@ -615,7 +657,9 @@
       "AiMesh"
     ],
     "dimensions": "343 x 343 x 80 mm",
-    "weight": "1.3 kg"
+    "weight": "1.3 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AX89X"
   },
   {
     "id": "asus-gt-ax6000",
@@ -644,7 +688,9 @@
       "AiMesh"
     ],
     "dimensions": "180 x 180 x 60 mm",
-    "weight": "1.0 kg"
+    "weight": "1.0 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS ROG Rapture GT-AX6000"
   },
   {
     "id": "asus-rt-ax82u",
@@ -673,7 +719,9 @@
       "AiMesh"
     ],
     "dimensions": "275 x 165 x 65 mm",
-    "weight": "740 g"
+    "weight": "740 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AX82U"
   },
   {
     "id": "asus-rt-ax58u",
@@ -701,7 +749,9 @@
       "AiMesh"
     ],
     "dimensions": "225 x 135 x 45 mm",
-    "weight": "545 g"
+    "weight": "545 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AX58U"
   },
   {
     "id": "asus-tuf-gaming-ax4200",
@@ -729,7 +779,9 @@
       "AiMesh"
     ],
     "dimensions": "265 x 177 x 65 mm",
-    "weight": "600 g"
+    "weight": "600 g",
+    "brand_zh": "华硕",
+    "name": "ASUS TUF Gaming AX4200"
   },
   {
     "id": "asus-rt-ac86u",
@@ -757,7 +809,9 @@
       "WPA2"
     ],
     "dimensions": "220 x 160 x 83 mm",
-    "weight": "872 g"
+    "weight": "872 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AC86U"
   },
   {
     "id": "asus-rt-ac88u",
@@ -785,7 +839,9 @@
       "WPA2"
     ],
     "dimensions": "300 x 188 x 60.5 mm",
-    "weight": "950 g"
+    "weight": "950 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AC88U"
   },
   {
     "id": "asus-rt-ac66u-plus",
@@ -812,7 +868,9 @@
       "WPA2"
     ],
     "dimensions": "206 x 147 x 52 mm",
-    "weight": "395 g"
+    "weight": "395 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AC66U Plus"
   },
   {
     "id": "netgear-nighthawk-rs700s",
@@ -841,7 +899,9 @@
       "EasyMesh"
     ],
     "dimensions": "300 x 200 x 80 mm",
-    "weight": "1.5 kg"
+    "weight": "1.5 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RS700S"
   },
   {
     "id": "netgear-nighthawk-rs700",
@@ -869,7 +929,9 @@
       "EasyMesh"
     ],
     "dimensions": "280 x 180 x 70 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RS700"
   },
   {
     "id": "netgear-nighthawk-rs500",
@@ -897,7 +959,9 @@
       "EasyMesh"
     ],
     "dimensions": "260 x 160 x 55 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RS500"
   },
   {
     "id": "netgear-nighthawk-rax-e3000",
@@ -924,7 +988,9 @@
       "WPA3"
     ],
     "dimensions": "300 x 200 x 70 mm",
-    "weight": "1.0 kg"
+    "weight": "1.0 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RAXE300"
   },
   {
     "id": "netgear-nighthawk-rax-e500",
@@ -951,7 +1017,9 @@
       "WPA3"
     ],
     "dimensions": "345 x 257 x 85 mm",
-    "weight": "1.3 kg"
+    "weight": "1.3 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RAXE500"
   },
   {
     "id": "netgear-nighthawk-rax120",
@@ -977,7 +1045,9 @@
       "WPA3"
     ],
     "dimensions": "310 x 70 x 28.50 mm",
-    "weight": "1364 g"
+    "weight": "1364 g",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RAX120"
   },
   {
     "id": "netgear-nighthawk-rax80",
@@ -1004,7 +1074,9 @@
       "WPA3"
     ],
     "dimensions": "305 x 202 x 61 mm",
-    "weight": "1201 g"
+    "weight": "1201 g",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RAX80"
   },
   {
     "id": "netgear-nighthawk-rax70",
@@ -1031,7 +1103,9 @@
       "WPA3"
     ],
     "dimensions": "295 x 200 x 65 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RAX70"
   },
   {
     "id": "netgear-nighthawk-rax50",
@@ -1057,7 +1131,9 @@
       "WPA3"
     ],
     "dimensions": "295 x 200 x 55 mm",
-    "weight": "710 g"
+    "weight": "710 g",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RAX50"
   },
   {
     "id": "netgear-orbixr1000",
@@ -1085,7 +1161,9 @@
       "EasyMesh"
     ],
     "dimensions": "231 x 183 x 71 mm",
-    "weight": "680 g"
+    "weight": "680 g",
+    "brand_zh": "网件",
+    "name": "Netgear Orbi RBK752"
   },
   {
     "id": "netgear-r7000p",
@@ -1112,7 +1190,9 @@
       "WPA2"
     ],
     "dimensions": "285 x 185 x 50 mm",
-    "weight": "750 g"
+    "weight": "750 g",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk R7000P"
   },
   {
     "id": "netgear-r6700",
@@ -1139,7 +1219,9 @@
       "WPA2"
     ],
     "dimensions": "285 x 185 x 50 mm",
-    "weight": "700 g"
+    "weight": "700 g",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk R6700"
   },
   {
     "id": "linksys-velop-pro-7",
@@ -1169,7 +1251,9 @@
       "Thread"
     ],
     "dimensions": "180 x 180 x 200 mm",
-    "weight": "1.8 kg"
+    "weight": "1.8 kg",
+    "brand_zh": "领势",
+    "name": "Linksys Velop Pro 7"
   },
   {
     "id": "linksys-archer-be900",
@@ -1198,7 +1282,9 @@
       "Thread"
     ],
     "dimensions": "250 x 250 x 100 mm",
-    "weight": "1.3 kg"
+    "weight": "1.3 kg",
+    "brand_zh": "领势",
+    "name": "Linksys Archer BE900"
   },
   {
     "id": "linksys-hydra-pro-6e",
@@ -1226,7 +1312,9 @@
       "EasyMesh"
     ],
     "dimensions": "280 x 170 x 60 mm",
-    "weight": "950 g"
+    "weight": "950 g",
+    "brand_zh": "领势",
+    "name": "Linksys Hydra Pro 6E"
   },
   {
     "id": "linksys-velop-xl-ax6000",
@@ -1254,7 +1342,9 @@
       "EasyMesh"
     ],
     "dimensions": "280 x 170 x 65 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "领势",
+    "name": "Linksys Velop MX8000 (AX6000)"
   },
   {
     "id": "linksys-mr8300",
@@ -1281,7 +1371,9 @@
       "WPA2"
     ],
     "dimensions": "200 x 180 x 65 mm",
-    "weight": "600 g"
+    "weight": "600 g",
+    "brand_zh": "领势",
+    "name": "Linksys MR8300"
   },
   {
     "id": "xiaomi-be3600",
@@ -1309,7 +1401,9 @@
       "Mesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "500 g"
+    "weight": "500 g",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router BE3600"
   },
   {
     "id": "xiaomi-be6500-pro",
@@ -1338,7 +1432,9 @@
       "Mesh"
     ],
     "dimensions": "260 x 260 x 80 mm",
-    "weight": "900 g"
+    "weight": "900 g",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router BE6500 Pro"
   },
   {
     "id": "xiaomi-be7000",
@@ -1367,7 +1463,9 @@
       "Mesh"
     ],
     "dimensions": "260 x 260 x 80 mm",
-    "weight": "950 g"
+    "weight": "950 g",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router BE7000"
   },
   {
     "id": "xiaomi-ax9000",
@@ -1395,7 +1493,9 @@
       "Mesh"
     ],
     "dimensions": "270 × 270 × 174 mm",
-    "weight": "2.05 kg"
+    "weight": "2.05 kg",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router AX9000"
   },
   {
     "id": "xiaomi-ax6000",
@@ -1423,7 +1523,9 @@
       "Mesh"
     ],
     "dimensions": "247 x 247 x 182 mm",
-    "weight": "1.3 kg"
+    "weight": "1.3 kg",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router AX6000"
   },
   {
     "id": "xiaomi-ax5400",
@@ -1451,7 +1553,9 @@
       "Mesh"
     ],
     "dimensions": "260 x 260 x 165 mm",
-    "weight": "1.1 kg"
+    "weight": "1.1 kg",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router AX5400"
   },
   {
     "id": "xiaomi-ax3600",
@@ -1479,7 +1583,9 @@
       "Mesh"
     ],
     "dimensions": "260 x 260 x 165 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router AX3600"
   },
   {
     "id": "xiaomi-ax3000",
@@ -1507,7 +1613,9 @@
       "Mesh"
     ],
     "dimensions": "247 x 247 x 182 mm",
-    "weight": "900 g"
+    "weight": "900 g",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router AX3000"
   },
   {
     "id": "redmi-ax5400",
@@ -1535,7 +1643,9 @@
       "Mesh"
     ],
     "dimensions": "247 x 247 x 182 mm",
-    "weight": "1.0 kg"
+    "weight": "1.0 kg",
+    "brand_zh": "红米",
+    "name": "Redmi Redmi Router AX5400"
   },
   {
     "id": "redmi-ax6000",
@@ -1563,7 +1673,9 @@
       "Mesh"
     ],
     "dimensions": "260 x 260 x 165 mm",
-    "weight": "1.1 kg"
+    "weight": "1.1 kg",
+    "brand_zh": "红米",
+    "name": "Redmi Redmi Router AX6000"
   },
   {
     "id": "redmi-ax3000",
@@ -1591,7 +1703,9 @@
       "Mesh"
     ],
     "dimensions": "247 x 247 x 182 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "红米",
+    "name": "Redmi Redmi Router AX3000"
   },
   {
     "id": "huawei-be3-pro",
@@ -1620,7 +1734,9 @@
       "Mesh+"
     ],
     "dimensions": "230 x 230 x 130 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "华为",
+    "name": "Huawei Router BE3 Pro"
   },
   {
     "id": "huawei-be7-pro",
@@ -1649,7 +1765,9 @@
       "Mesh+"
     ],
     "dimensions": "260 x 260 x 150 mm",
-    "weight": "1.0 kg"
+    "weight": "1.0 kg",
+    "brand_zh": "华为",
+    "name": "Huawei Router BE7 Pro"
   },
   {
     "id": "huawei-ax6",
@@ -1678,7 +1796,9 @@
       "Mesh+"
     ],
     "dimensions": "280 x 280 x 180 mm",
-    "weight": "1.4 kg"
+    "weight": "1.4 kg",
+    "brand_zh": "华为",
+    "name": "Huawei Router AX6"
   },
   {
     "id": "huawei-ax3-pro",
@@ -1706,7 +1826,9 @@
       "Mesh+"
     ],
     "dimensions": "230 x 230 x 130 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "华为",
+    "name": "Huawei Router AX3 Pro"
   },
   {
     "id": "huawei-ax3",
@@ -1733,7 +1855,9 @@
       "Mesh+"
     ],
     "dimensions": "230 x 230 x 130 mm",
-    "weight": "750 g"
+    "weight": "750 g",
+    "brand_zh": "华为",
+    "name": "Huawei Router AX3"
   },
   {
     "id": "huawei-q6",
@@ -1761,7 +1885,9 @@
       "Mesh+"
     ],
     "dimensions": "230 x 230 x 130 mm",
-    "weight": "850 g"
+    "weight": "850 g",
+    "brand_zh": "华为",
+    "name": "Huawei Router Q6"
   },
   {
     "id": "h3c-magic-nx30-pro",
@@ -1790,7 +1916,9 @@
       "EasyMesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "600 g"
+    "weight": "600 g",
+    "brand_zh": "新华三",
+    "name": "H3C Magic NX30 Pro"
   },
   {
     "id": "h3c-magic-nx54-pro",
@@ -1819,7 +1947,9 @@
       "EasyMesh"
     ],
     "dimensions": "260 x 260 x 80 mm",
-    "weight": "900 g"
+    "weight": "900 g",
+    "brand_zh": "新华三",
+    "name": "H3C Magic NX54 Pro"
   },
   {
     "id": "zte-ax5400-pro",
@@ -1847,7 +1977,9 @@
       "Mesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "650 g"
+    "weight": "650 g",
+    "brand_zh": "中兴",
+    "name": "ZTE X5400 Pro"
   },
   {
     "id": "zte-ax3000-pro",
@@ -1875,7 +2007,9 @@
       "Mesh"
     ],
     "dimensions": "230 x 150 x 45 mm",
-    "weight": "450 g"
+    "weight": "450 g",
+    "brand_zh": "中兴",
+    "name": "ZTE X3000 Pro"
   },
   {
     "id": "zte-ax5400",
@@ -1903,7 +2037,9 @@
       "Mesh"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "550 g"
+    "weight": "550 g",
+    "brand_zh": "中兴",
+    "name": "ZTE X5400"
   },
   {
     "id": "zte-ax3000",
@@ -1930,7 +2066,9 @@
       "Mesh"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "400 g"
+    "weight": "400 g",
+    "brand_zh": "中兴",
+    "name": "ZTE X3000"
   },
   {
     "id": "honor-路由cd28",
@@ -1958,7 +2096,9 @@
       "Mesh"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "380 g"
+    "weight": "380 g",
+    "brand_zh": "荣耀",
+    "name": "Honor 路由 CD28"
   },
   {
     "id": "honor-路由xd30",
@@ -1986,7 +2126,9 @@
       "Mesh"
     ],
     "dimensions": "240 x 150 x 50 mm",
-    "weight": "420 g"
+    "weight": "420 g",
+    "brand_zh": "荣耀",
+    "name": "Honor 路由 XD30"
   },
   {
     "id": "mercusys-mr70x",
@@ -2012,7 +2154,9 @@
       "WPA3"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "350 g"
+    "weight": "350 g",
+    "brand_zh": "水星网络",
+    "name": "Mercusys MR70X"
   },
   {
     "id": "mercusys-mr50g",
@@ -2038,7 +2182,9 @@
       "WPA3"
     ],
     "dimensions": "240 x 160 x 50 mm",
-    "weight": "450 g"
+    "weight": "450 g",
+    "brand_zh": "水星网络",
+    "name": "Mercusys MR50G"
   },
   {
     "id": "tenda-ax3000",
@@ -2065,7 +2211,9 @@
       "WPA3"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "350 g"
+    "weight": "350 g",
+    "brand_zh": "腾达",
+    "name": "Tenda AX3000"
   },
   {
     "id": "tenda-ax1800",
@@ -2091,7 +2239,9 @@
       "WPA3"
     ],
     "dimensions": "220 x 140 x 40 mm",
-    "weight": "320 g"
+    "weight": "320 g",
+    "brand_zh": "腾达",
+    "name": "Tenda AX1800"
   },
   {
     "id": "tenda-ac23",
@@ -2117,7 +2267,9 @@
       "WPA2"
     ],
     "dimensions": "230 x 145 x 40 mm",
-    "weight": "350 g"
+    "weight": "350 g",
+    "brand_zh": "腾达",
+    "name": "Tenda AC23"
   },
   {
     "id": "ruijie-rap2603",
@@ -2145,7 +2297,9 @@
       "Mesh"
     ],
     "dimensions": "240 x 150 x 50 mm",
-    "weight": "400 g"
+    "weight": "400 g",
+    "brand_zh": "锐捷",
+    "name": "Ruijie RG-EW3000GX"
   },
   {
     "id": "ubiquiti-udm-pro",
@@ -2173,7 +2327,9 @@
       "VPN"
     ],
     "dimensions": "442.4 x 43.7 x 285.6 mm",
-    "weight": "3.90 kg"
+    "weight": "3.90 kg",
+    "brand_zh": "优倍快",
+    "name": "Ubiquiti Dream Machine Pro"
   },
   {
     "id": "ubiquiti-dream-machine",
@@ -2201,7 +2357,9 @@
       "VPN"
     ],
     "dimensions": "180 x 180 x 50 mm",
-    "weight": "650 g"
+    "weight": "650 g",
+    "brand_zh": "优倍快",
+    "name": "Ubiquiti Dream Machine (UDM)"
   },
   {
     "id": "mikrotik-rb5009",
@@ -2230,7 +2388,9 @@
       "OSPF"
     ],
     "dimensions": "220 x 125 x 22 mm",
-    "weight": "0.9 kg"
+    "weight": "0.9 kg",
+    "brand_zh": "微客",
+    "name": "MikroTik RB5009UG+S+IN"
   },
   {
     "id": "mikrotik-hap-ac3",
@@ -2258,7 +2418,9 @@
       "QoS"
     ],
     "dimensions": "113 x 89 x 28 mm",
-    "weight": "250 g"
+    "weight": "250 g",
+    "brand_zh": "微客",
+    "name": "MikroTik hAP ac3"
   },
   {
     "id": "tp-link-deco-x60",
@@ -2286,7 +2448,9 @@
       "Deco Mesh"
     ],
     "dimensions": "110 x 110 x 114 mm",
-    "weight": "600 g"
+    "weight": "600 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Deco X60"
   },
   {
     "id": "tp-link-deco-m9-plus",
@@ -2314,7 +2478,9 @@
       "Deco Mesh"
     ],
     "dimensions": "144 x 144 x 46 mm",
-    "weight": "510 g"
+    "weight": "510 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Deco M9 Plus"
   },
   {
     "id": "xiaomi-router-be7000t",
@@ -2342,7 +2508,9 @@
       "MiMo"
     ],
     "dimensions": "280 x 200 x 60 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "小米",
+    "name": "Xiaomi Router BE7000T"
   },
   {
     "id": "xiaomi-router-be5000",
@@ -2370,7 +2538,9 @@
       "MiMo"
     ],
     "dimensions": "240 x 180 x 50 mm",
-    "weight": "650 g"
+    "weight": "650 g",
+    "brand_zh": "小米",
+    "name": "Xiaomi Router BE5000"
   },
   {
     "id": "huawei-router-be7-pro",
@@ -2398,7 +2568,9 @@
       "HarmonyOS"
     ],
     "dimensions": "250 x 180 x 55 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "华为",
+    "name": "Huawei Router BE7 Pro"
   },
   {
     "id": "netgear-rbe700s",
@@ -2426,7 +2598,9 @@
       "Orbi"
     ],
     "dimensions": "280 x 200 x 90 mm",
-    "weight": "2.0 kg"
+    "weight": "2.0 kg",
+    "brand_zh": "网件",
+    "name": "Netgear RB-EORS700S"
   },
   {
     "id": "netgear-rbe600s",
@@ -2454,7 +2628,9 @@
       "Orbi"
     ],
     "dimensions": "220 x 160 x 70 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "brand_zh": "网件",
+    "name": "Netgear RB-EORS600S"
   },
   {
     "id": "asus-gt-axe16000",
@@ -2484,7 +2660,9 @@
       "VPN Fusion"
     ],
     "dimensions": "355 x 355 x 65 mm",
-    "weight": "2.5 kg"
+    "weight": "2.5 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS ROG Rapture GT-AXE16000"
   },
   {
     "id": "asus-ax86u-pro",
@@ -2513,7 +2691,9 @@
       "AiMesh"
     ],
     "dimensions": "242 x 100 x 65 mm",
-    "weight": "880 g"
+    "weight": "880 g",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-AX86U Pro"
   },
   {
     "id": "tp-link-archer-be19000",
@@ -2543,7 +2723,9 @@
       "MLO"
     ],
     "dimensions": "300 x 200 x 90 mm",
-    "weight": "2.2 kg"
+    "weight": "2.2 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE19000"
   },
   {
     "id": "tp-link-deco-be65",
@@ -2571,7 +2753,9 @@
       "Deco Mesh"
     ],
     "dimensions": "120 x 120 x 210 mm",
-    "weight": "800 g"
+    "weight": "800 g",
+    "brand_zh": "普联",
+    "name": "TP-Link Deco BE65"
   },
   {
     "id": "redmi-router-ax6000",
@@ -2599,7 +2783,9 @@
       "MiMo"
     ],
     "dimensions": "250 x 180 x 50 mm",
-    "weight": "750 g"
+    "weight": "750 g",
+    "brand_zh": "红米",
+    "name": "Redmi Router AX6000"
   },
   {
     "id": "redmi-router-ax3000s",
@@ -2625,7 +2811,9 @@
       "WPA3"
     ],
     "dimensions": "220 x 140 x 35 mm",
-    "weight": "400 g"
+    "weight": "400 g",
+    "brand_zh": "红米",
+    "name": "Redmi Router AX3000S"
   },
   {
     "id": "ruijie-rg-ew3000gx-pro",
@@ -2653,7 +2841,9 @@
       "Ruijie"
     ],
     "dimensions": "240 x 160 x 45 mm",
-    "weight": "600 g"
+    "weight": "600 g",
+    "brand_zh": "锐捷",
+    "name": "Ruijie RG-EW3000GX Pro"
   },
   {
     "id": "ruijie-rg-ew1800gx-pro",
@@ -2680,6 +2870,8 @@
       "WPA3"
     ],
     "dimensions": "220 x 140 x 40 mm",
-    "weight": "400 g"
+    "weight": "400 g",
+    "brand_zh": "锐捷",
+    "name": "Ruijie RG-EW1800GX Pro"
   }
 ]

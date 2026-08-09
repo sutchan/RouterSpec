@@ -29,7 +29,7 @@ export function ComparisonBar() {
             <div id="compare-items" className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
               {selectedData.map((router) => (
                 <div key={router.id} className="compare-chip flex items-center gap-2 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap">
-                  <span>{router.model}</span>
+                  <span>{router.name}</span>
                   <button onClick={() => removeRouter(router.id)} className="text-zinc-400 hover:text-red-500 transition-colors">
                     <X className="w-3.5 h-3.5" />
                   </button>

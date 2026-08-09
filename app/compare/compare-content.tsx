@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 'use client';
 
@@ -89,9 +89,9 @@ export function CompareContent() {
                       <Wifi className="h-8 w-8 sm:h-10 sm:w-12 text-zinc-300 dark:text-zinc-700" />
                     </div>
                     <div className="text-center">
-                      <div className="text-xs text-zinc-500 dark:text-zinc-500">{router.brand}</div>
+                      <div className="text-xs text-zinc-500 dark:text-zinc-500">{router.brand_zh}</div>
                       <Link href={`/routers/${router.id}`} className="font-bold text-zinc-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-sm sm:text-base">
-                        {router.model}
+                        {router.name}
                       </Link>
                       <div className="mt-1 text-xs sm:text-sm text-brand-600 dark:text-brand-500">{router.price_range}</div>
                     </div>

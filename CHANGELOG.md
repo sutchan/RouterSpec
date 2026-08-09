@@ -2,6 +2,21 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.7] - 2026-08-09
+
+### 文档 (docs)
+- 落地 `scripts/update-version.js`（规则要求），参数化统一升级最小版本号，覆盖 app 源码头注释、`package.json`、`APP_VERSION`、`README`/`README_EN` 徽章与版本段、`openspec/project.md` 版本与设计规范清单版本戳、`prototype/` 三件套与 README 版本戳。
+- 将全文档体系（含此前遗漏的 `openspec/project.md`、prototype 三件套）同步至 v0.13.7，补齐 v0.13.6 时文档版本滞后的缺口。
+
+## [v0.13.6] - 2026-08-09
+
+### 功能 (feat)
+- 为 `public/data/routers.json` 全部 96 款路由器补充 `brand_zh`（中文品牌名）与 `name`（完整型号名）字段，完善品牌与型号数据维度。
+- `app/lib/types/router.ts` 的 `RouterSpec` 接口新增 `brand_zh`、`name` 字段。
+- 界面展示升级：卡片徽章、详情页标题/面包屑、规格表、快览弹窗、对比表头/对比条、热门对比卡片均改为显示中文品牌名（`brand_zh`）与完整型号名（`name`）。
+- 搜索（`routers-content.tsx`）同时匹配中文品牌名与完整型号名。
+- 清理 `router-card.tsx` 中 `getBrandGradient`/`getBrandColor` 永不命中的中文品牌键死代码，按英文 `brand` 补全 15 个品牌配色映射。
+
 ## [v0.13.5] - 2026-08-09
 
 ### 文档 (docs)

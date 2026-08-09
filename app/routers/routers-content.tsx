@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.4
+// Version: v0.13.7
 
 'use client';
 
@@ -38,7 +38,9 @@ export function RoutersContent() {
   const filteredRouters = useMemo(() => {
     return routers.filter((router) => {
       const matchesSearch =
+        router.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         router.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        router.brand_zh.toLowerCase().includes(searchQuery.toLowerCase()) ||
         router.brand.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesBrand = selectedBrand ? router.brand === selectedBrand : true;
       const matchesStandard = selectedStandard ? router.wifi_standard === selectedStandard : true;

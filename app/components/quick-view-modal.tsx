@@ -54,10 +54,10 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               {/* Header */}
               <div className="mb-4">
                 <Badge variant="brand" className="mb-2">
-                  {router.brand}
+                  {router.brand_zh}
                 </Badge>
                 <DialogTitle className="text-2xl md:text-3xl">
-                  {router.model}
+                  {router.name}
                 </DialogTitle>
                 <DialogDescription className="mt-1 text-sm">
                   {router.price_range}

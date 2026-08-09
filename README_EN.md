@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.15-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.13.16-blue.svg" alt="Version">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">

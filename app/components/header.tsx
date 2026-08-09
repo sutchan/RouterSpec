@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.15
+// Version: v0.13.16
 
 'use client';
 
@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
+import { SettingsDialog } from '@/components/settings-dialog';
 import { DesktopNavLinks } from '@/components/nav-links';
 import { MobileMenu } from '@/components/mobile-menu';
 import { Button } from '@/components/ui/button';
@@ -89,6 +90,11 @@ export function Header() {
             {/* Language Switcher */}
             <div className="hidden sm:block">
               <LanguageSwitcher />
+            </div>
+
+            {/* Settings */}
+            <div className="hidden sm:block">
+              <SettingsDialog />
             </div>
 
             {/* Mobile Search */}

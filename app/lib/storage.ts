@@ -1,5 +1,5 @@
 // Filename: lib/storage.ts
-// Version: v0.13.15
+// Version: v0.13.16
 
 import type { Review } from '@/lib/types/router';
 import type { Locale } from '@/lib/types/router';
@@ -116,6 +116,16 @@ export function isValidTheme(value: unknown): value is Theme {
   return value === 'dark' || value === 'light';
 }
 
+export interface AppSettings {
+  showModelImage: boolean;
+}
+
+export function isValidSettings(value: unknown): value is AppSettings {
+  if (typeof value !== 'object' || value === null) return false;
+  const settings = value as Record<string, unknown>;
+  return typeof settings.showModelImage === 'boolean';
+}
+
 // Pre-configured storage instances
 export const comparisonStorage = createStorage<string[]>({
   key: LOCAL_STORAGE_KEYS.COMPARISON_ROUTERS,
@@ -133,6 +143,12 @@ export const themeStorage = createStorage<Theme>({
   key: LOCAL_STORAGE_KEYS.THEME,
   defaultValue: 'dark',
   validator: isValidTheme
+});
+
+export const settingsStorage = createStorage<AppSettings>({
+  key: LOCAL_STORAGE_KEYS.SETTINGS,
+  defaultValue: { showModelImage: false },
+  validator: isValidSettings
 });
 
 export function createReviewsStorage(routerId: string): Storage<Review[]> {

@@ -2,7 +2,7 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.15] - 2026-08-09
+## [v0.13.16] - 2026-08-09
 
 ### 数据 (feat)
 - `app/lib/types/router.ts` 的 `RouterSpec` 接口新增结构化数值字段（保留原文本字段 `ram`/`ports`/`wireless_speed`/`antennas`/`dimensions`/`weight` 以兼容展示）：
@@ -12,6 +12,9 @@
   - `antennas_count?: number`、`dimensions_mm?: [number,number,number]`、`weight_g?: number`
 - `scripts/struct-fields.cjs` 从现有文本字段批量解析并写入上述字段：155 款中 `ram_mb`/`port_specs`/`dimensions_mm`/`weight_g` 全覆盖；`wireless_speed_mbps` 151 款（4 款无 Wi-Fi 机型如 EdgeRouter X / UDM-Pro 网关合理留空）；`antennas_count` 143 款（12 款内置/无天线机型合理留空）。
 - 全文档体系版本戳同步至 v0.13.15。
+
+### 修复 (fix)
+- 修复分享按钮复制文本缺少应用链接：`use-share.ts` 的 `copyToClipboard` 原仅复制宣传文案，现追加当前站点地址（`window.location.origin`），多环境分享链接均可正确落地。
 
 ## [v0.13.14] - 2026-08-09
 

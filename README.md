@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.15-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.16-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -104,7 +104,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.15**：`RouterSpec` 新增结构化数值字段 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示。
+当前版本 **v0.13.16**：`RouterSpec` 新增结构化数值字段 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示。
 
 ---
 

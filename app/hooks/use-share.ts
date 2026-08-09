@@ -1,5 +1,5 @@
 // Filename: hooks/use-share.ts
-// Version: v0.13.15
+// Version: v0.13.16
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { shareTexts } from '@/lib/data';
@@ -58,11 +58,14 @@ export function useShare() {
     };
   }, []);
 
-  // 复制文案到剪贴板
+  // 复制文案到剪贴板（附上应用链接，便于分享落地）
   const copyToClipboard = useCallback(async () => {
     try {
       const text = getRandomText();
-      await navigator.clipboard.writeText(text);
+      // 动态获取当前站点地址，保证多环境（本地/生产）分享链接均可用
+      const origin = typeof window !== 'undefined' ? window.location.origin : '';
+      const shareText = origin ? `${text}\n${origin}` : text;
+      await navigator.clipboard.writeText(shareText);
       setCopied(true);
 
       if (timeoutRef.current) {

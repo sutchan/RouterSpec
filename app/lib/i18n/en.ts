@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.15
+// Version: v0.13.16
 
 import type { NestedTranslations } from './types';
 
@@ -187,6 +187,12 @@ export const en: NestedTranslations = {
         title: 'Third-Party Products',
         '1': 'All product names, brands, and trademarks mentioned on this website belong to their respective owners. RouterSpec has no affiliation or partnership with these companies.',
         '2': 'Product images and descriptions are for display purposes only and do not represent our endorsement or recommendation of any product.',
+      },
+      settings: {
+        title: 'App Settings',
+        showModelImage: 'Product Model Image',
+        showModelImageDesc: 'When on, detail and card pages use the brand image as the model hero image; when off, a neutral placeholder is used.',
+        close: 'Close',
       },
       usage: {
         title: 'Website Usage',

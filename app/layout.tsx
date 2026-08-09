@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.15
+// Version: v0.13.16
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -126,6 +126,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <OrganizationJsonLd />
         <ThemeProvider>
           <TranslationProvider>
+            <SettingsProvider>
             <ToastProvider>
               <ComparisonProvider>
                 <Header />
@@ -140,6 +141,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <ToastContainer />
               </ComparisonProvider>
             </ToastProvider>
+            </SettingsProvider>
           </TranslationProvider>
         </ThemeProvider>
       </body>

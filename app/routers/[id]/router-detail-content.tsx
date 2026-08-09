@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.15
+// Version: v0.13.16
 
 'use client';
 
@@ -10,6 +10,7 @@ import { Reviews } from '@/components/reviews';
 import { ProductJsonLd } from '@/components/json-ld';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
+import { useSettings } from '@/context/settings-context';
 import { ArrowLeft, Share2, ExternalLink, Wifi } from 'lucide-react';
 import { getRouterImage } from '@/lib/router-images';
 
@@ -60,7 +61,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         <div id="router-hero-section" className="grid gap-6 sm:gap-8 lg:grid-cols-2">
           <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
-              src={router.image || getRouterImage(router.id, router.brand, router.model)}
+              src={showModelImage ? getRouterImage(router.id, router.brand, router.model) : '/images/placeholder-router.svg'}
               alt={`${router.brand} ${router.model}`}
               fill
               className="object-cover"

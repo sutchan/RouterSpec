@@ -1,5 +1,5 @@
 // Filename: app/not-found.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -41,7 +41,7 @@ export default function NotFound() {
 
         {/* Description */}
         <p className="mb-8 text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
-          {t('notFound.description')}
+          {t('notFound.message')}
         </p>
 
         {/* Action Buttons */}
@@ -51,7 +51,7 @@ export default function NotFound() {
             className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 sm:w-auto"
           >
             <Home className="h-4 w-4" />
-            {t('notFound.goHome')}
+            {t('notFound.backHome')}
           </Link>
           <button
             onClick={() => {
@@ -64,7 +64,7 @@ export default function NotFound() {
             className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <ArrowLeft className="h-4 w-4" />
-            {t('notFound.goBack')}
+            {t('notFound.backToList')}
           </button>
         </div>
       </div>

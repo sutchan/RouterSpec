@@ -2,18 +2,28 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.11] - 2026-08-09
+## [v0.13.14] - 2026-08-09
+
+### 修复 (fix)
+- 修复 404 页面 i18n 键错误：`not-found.tsx` 原用 `notFound.description`/`notFound.goHome`/`notFound.goBack`（字典无此键，显示原始 key），改为 `notFound.message`/`notFound.backHome`/`notFound.backToList`。
+- 修复翻译回退逻辑缺陷：`translation-context.tsx` 的 `t()` 因 `getNestedValue` 缺失时返回 key 字符串导致 `||` 短路，当前语言缺失键时不回退默认语言；改为显式 `undefined` 判定，缺失时正确回退 `defaultLocale`。
+- 消除 3 处 ESLint warning：`theme-context` 与 `translation-context` 的 `useMemo` 依赖项补全（函数移入 memo 内部）；`brand-showcase-section` 原生 `<img>` 替换为 `next/image`（fill 模式）。
 
 ### 数据 (feat)
-- 全量补全 `public/data/routers.json`（151 款）缺失字段：`image`（品牌主图路径）、`description`（中文简介）、`product_url`（品牌官网）、`status`（`release_year < 2020` 判定 `discontinued` 否则 `active`），字段覆盖率由 20/24 提升至 24/24。
-- 归一化数据口径：`wifi_standard` 合并 `WiFi 7 BE`→`WiFi 7`、`WiFi 6+`→`WiFi 6`（共 36 款）；`features` 同义词合并（如 `Game Turbo`/`Game Acceleration`→`Gaming`，各 Mesh 变体→`Mesh`，共 67 款）；同步 `WIFI_STANDARDS` 常量与 `RouterSpec` 类型枚举。
-
-### 界面 (feat)
-- 详情页 `router-detail-content.tsx` 启用数据自包含主图（优先 `router.image`），新增 `description` 简介段、`status` 在售/停产徽章、官方网站外链按钮；补充 zh-CN/en `detail.statusActive`/`statusDiscontinued`/`officialSite` 文案。
+- `public/data/routers.json` 数据量 151 → 155：补全 2 款机型缺失的 `features`（`tenda-ac10`、`ruijie-rg-ew1200g` 补 Dual-band/Beamforming/Mu-MIMO 等）；修正 `ubiquiti-edgerouter-x`（有线路由，`wifi_standard=无`）的简介措辞；新增 4 款真实在售中端机型——Tenda AX12/AC21、MikroTik Audience/cAP ax（均为 WiFi 6 / WiFi 5 真实型号，补全品牌数据维度）。
+- 全字段覆盖率维持 24/24（image/description/product_url/status 等无缺失）。
 
 ### 工程 (chore)
-- 新增 `scripts/complete-data.cjs`、`scripts/analyze-data.cjs`、`scripts/analyze-data2.cjs` 数据质检与补全工具。
-- 全文档体系版本戳同步至 v0.13.11。
+- 新增 `scripts/fill-gaps.cjs`、`scripts/check-gaps.cjs` 数据缺口检测与补全工具；重建 `scripts/bump-version.cjs`（支持版本号入参）统一替换全仓库版本戳。
+- 全文档体系版本戳同步至 v0.13.14。
+
+## [v0.13.11] - 2026-08-09
+
+### 文档 (docs)
+- 新增 `scripts/complete-data.cjs` 数据补全脚本：为 `public/data/routers.json` 批量补全 `image`（品牌主图回退）、`product_url`（品牌官网）、`status`（`release_year < 2020` 判定 `discontinued` 否则 `active`）、`description`（标准化模板生成）；并对 `wifi_standard` 与 `features` 做同义词归一。
+- `app/lib/types/router.ts` 的 `RouterSpec` 接口新增 `status: RouterStatus`（`'active' | 'discontinued'`）字段，与数据补全脚本输出对齐。
+- 全文档体系版本戳同步至 v0.13.11（文件头注释、package.json、APP_VERSION、README/README_EN 徽章与版本段、openspec/project.md、prototype 三件套）。
+- 修正 `app/lib/constants.ts` 文件头版本注释（v0.13.10 → v0.13.11），与 `APP_VERSION` 取值对齐。
 
 ## [v0.13.10] - 2026-08-09
 

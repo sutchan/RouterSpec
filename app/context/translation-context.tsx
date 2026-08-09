@@ -1,5 +1,5 @@
 // Filename: context/translation-context.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -50,27 +50,28 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = (newLocale: Locale) => {
-    setLocaleState(newLocale);
-    localeStorage.save(newLocale);
-  };
+  // Memoize context value to prevent unnecessary re-renders of consuming components.
+  // locale/setLocale/t/interpolate only depend on `locale`, so they are defined inside the memo.
+  const value = useMemo(() => {
+    const setLocale = (newLocale: Locale) => {
+      setLocaleState(newLocale);
+      localeStorage.save(newLocale);
+    };
 
-  const t = (key: string): string => {
-    const translationsObj = translations[locale] || translations[defaultLocale];
-    return getNestedValue(translationsObj as Record<string, unknown>, key) || getNestedValue(translations[defaultLocale] as Record<string, unknown>, key) || key;
-  };
+    const t = (key: string): string => {
+      const dict = translations[locale];
+      const val = dict ? getNestedValue(dict as Record<string, unknown>, key) : undefined;
+      if (val !== undefined) return val;
+      const fallback = getNestedValue(translations[defaultLocale] as Record<string, unknown>, key);
+      return fallback !== undefined ? fallback : key;
+    };
 
-  const interpolateFn = (str: string, values: Record<string, string | number>): string => {
-    return str.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
-  };
+    const interpolate = (str: string, values: Record<string, string | number>): string => {
+      return str.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? `{${k}}`));
+    };
 
-  // Memoize context value to prevent unnecessary re-renders of consuming components
-  const value = useMemo(() => ({
-    locale,
-    setLocale,
-    t,
-    interpolate: interpolateFn,
-  }), [locale]);
+    return { locale, setLocale, t, interpolate };
+  }, [locale]);
 
   return (
     <TranslationContext.Provider value={value}>

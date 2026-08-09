@@ -1,5 +1,5 @@
 // Filename: context/theme-context.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -19,16 +19,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => themeStorage.load());
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    themeStorage.save(newTheme);
-  };
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-  };
-
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('dark', 'light');
@@ -36,12 +26,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.colorScheme = theme;
   }, [theme]);
 
-  // Memoize context value to prevent unnecessary re-renders of consuming components
-  const value = useMemo(() => ({
-    theme,
-    setTheme,
-    toggleTheme,
-  }), [theme]);
+  // Memoize context value to prevent unnecessary re-renders of consuming components.
+  // setTheme/toggleTheme only depend on theme, so they are defined inside the memo.
+  const value = useMemo(() => {
+    const setTheme = (newTheme: Theme) => {
+      setThemeState(newTheme);
+      themeStorage.save(newTheme);
+    };
+    const toggleTheme = () => {
+      const newTheme = theme === 'dark' ? 'light' : 'dark';
+      setTheme(newTheme);
+    };
+    return {
+      theme,
+      setTheme,
+      toggleTheme,
+    };
+  }, [theme]);
 
   return (
     <ThemeContext.Provider value={value}>

@@ -1,7 +1,8 @@
 // Filename: components/home/brand-showcase-section.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 
@@ -43,12 +44,13 @@ export function BrandShowcaseSection({ brands }: { brands: BrandShowcaseItem[] }
               href={b.href}
               className="group flex flex-col items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 text-center transition-all duration-300 hover:border-brand-500/40 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-brand-500/40 sm:p-6"
             >
-              <div className="flex h-16 w-full items-center justify-center overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800/60 sm:h-20">
-                <img
+              <div className="relative flex h-16 w-full items-center justify-center overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800/60 sm:h-20">
+                <Image
                   src={b.image}
                   alt={b.brandZh}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 640px) 50vw, 20vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div>

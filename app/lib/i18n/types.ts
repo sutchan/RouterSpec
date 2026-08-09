@@ -1,5 +1,5 @@
 // Filename: lib/i18n/types.ts
-// Version: v0.13.9
+// Version: v0.13.10
 
 export type NestedTranslations = {
   [key: string]: string | NestedTranslations;

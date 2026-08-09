@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.10] - 2026-08-09
+
+### 修复 (fix)
+- 修复首页 i18n 键路径错误：品牌展示区文案 `home.brandShowcase.*` 改为 `brandShowcase.*`，与字典（`en.ts`/`zh-CN.ts` 顶层键）对齐，消除标题/副标题/"查看所有品牌"显示原始 key 的问题。
+- 修正 CHANGELOG v0.13.8 关于 `home.brandShowcase` 的描述，统一为正确键名 `brandShowcase`。
+- 修复 `app/components/ui/dropdown-menu.tsx` 中 6 处弃用的 `React.ElementRef`，替换为 `React.ComponentRef`。
+
+### 重构 (refactor)
+- 拆分 `app/page.tsx`（原 245 行）首页为五个语义独立区块组件，置于 `app/components/home/`：`hero-section`、`stats-section`、`features-section`、`brand-showcase-section`、`featured-section`，并提取复用展示组件 `stat-card`、`feature-card`，使页面入口降为纯组装层（<60 行）。
+
 ## [v0.13.9] - 2026-08-09
 
 ### 功能 (feat)

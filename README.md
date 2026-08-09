@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.9-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.10-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -112,7 +112,7 @@ open prototype/prototype.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.9**：`routers.json` 新增 18 款 WiFi 7 路由器（133 → 151），覆盖 TP-Link/ASUS/Netgear/Xiaomi/Redmi/Huawei/H3C/ZTE/Honor/Mercusys/Ruijie/Ubiquiti 等品牌；修正 `Linksys Velop AX4200` 误标（WiFi 7 → WiFi 6E）；首页品牌展示区与 `?brand=` 筛选保持可用。
+当前版本 **v0.13.10**：`routers.json` 新增 18 款 WiFi 7 路由器（133 → 151），覆盖 TP-Link/ASUS/Netgear/Xiaomi/Redmi/Huawei/H3C/ZTE/Honor/Mercusys/Ruijie/Ubiquiti 等品牌；修正 `Linksys Velop AX4200` 误标（WiFi 7 → WiFi 6E）；首页品牌展示区与 `?brand=` 筛选保持可用。
 
 ---
 

@@ -2,7 +2,12 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.16] - 2026-08-09
+## [v0.13.17] - 2026-08-09
+
+### 修复 (fix)
+- 修复设置对话框 i18n 路径 bug：`settings-dialog.tsx` 引用顶层 `settings.title`/`settings.showModelImage`/`settings.showModelImageDesc`，但字典中这些键位于 `footer.settings` 下，导致中英文均显示原始 key。在 en/zh-CN 字典新增独立顶层 `settings` 块修复。
+- 修复 `toast.dismiss` 缺失：en 字典缺此键，英文环境 toast 关闭按钮显示原始 key；补 `dismiss: 'Dismiss'`。
+- 全文档体系版本戳同步至 v0.13.17。
 
 ### 数据 (feat)
 - `app/lib/types/router.ts` 的 `RouterSpec` 接口新增结构化数值字段（保留原文本字段 `ram`/`ports`/`wireless_speed`/`antennas`/`dimensions`/`weight` 以兼容展示）：
@@ -11,10 +16,18 @@
   - `port_specs?: PortSpec[]`（`PortSpec = { count, speed, type }`，`type: WAN|LAN|WAN/LAN|USB|SFP|Console`）
   - `antennas_count?: number`、`dimensions_mm?: [number,number,number]`、`weight_g?: number`
 - `scripts/struct-fields.cjs` 从现有文本字段批量解析并写入上述字段：155 款中 `ram_mb`/`port_specs`/`dimensions_mm`/`weight_g` 全覆盖；`wireless_speed_mbps` 151 款（4 款无 Wi-Fi 机型如 EdgeRouter X / UDM-Pro 网关合理留空）；`antennas_count` 143 款（12 款内置/无天线机型合理留空）。
-- 全文档体系版本戳同步至 v0.13.15。
+- 全文档体系版本戳同步至 v0.13.16。
 
 ### 修复 (fix)
 - 修复分享按钮复制文本缺少应用链接：`use-share.ts` 的 `copyToClipboard` 原仅复制宣传文案，现追加当前站点地址（`window.location.origin`），多环境分享链接均可正确落地。
+
+### 功能 (feat)
+- 新增「商品型号主图」开关（应用设置，默认关）：`SettingsContext` 持久化至 `localStorage['routerspec_settings']`，`SettingsDialog` 齿轮入口置于 Header；开启时详情页与快速查看以品牌图（`getRouterImage`）作为型号主图，关闭时回退中性占位图 `placeholder-router.svg`。配套 `constants.LOCAL_STORAGE_KEYS.SETTINGS`、`storage.ts` 的 `settingsStorage`/`AppSettings`，以及 i18n `settings.*` 命名空间（中/英）。
+
+## [v0.13.15] - 2026-08-09
+
+### 工程 (chore)
+- 版本号同步至 v0.13.15：因连续发布 bump，`RouterSpec` 结构化数值字段的类型定义（`ram_mb`/`wireless_speed_mbps`/`port_specs`/`antennas_count`/`dimensions_mm`/`weight_g`）与 `scripts/struct-fields.cjs` 解析脚本在本阶段就绪，具体数据回填与功能完善见 v0.13.16。
 
 ## [v0.13.14] - 2026-08-09
 

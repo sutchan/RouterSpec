@@ -1,11 +1,11 @@
 // Filename: scripts/bump-version.cjs
-// Version: v0.13.15
-// 将仓库内所有 v0.13.15 版本戳替换为 TARGET。
+// Version: v0.13.16
+// 将仓库内所有 v0.13.16 版本戳替换为 TARGET。
 const fs = require('fs');
 const path = require('path');
 
-const TARGET = process.argv[2] || '0.13.15';
-const OLD = '0.13.15';
+const TARGET = process.argv[2] || '0.13.16';
+const OLD = '0.13.16';
 const ROOT = path.resolve(__dirname, '..');
 
 const EXTS = ['.ts', '.tsx', '.json', '.md', '.mjs', '.cjs', '.html'];

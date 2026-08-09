@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.13.16 | 更新时间: 2026-08-09
+> 版本: v0.13.17 | 更新时间: 2026-08-09
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -192,6 +192,28 @@
   支持 {count} 款路由器，涵盖 {brands} 个品牌
 </div>
 ```
+
+#### 在售状态徽章 (v0.13.11+)
+
+详情页展示路由器在售状态，由 `RouterSpec.status`（`'active' | 'discontinued'`）驱动，`release_year < 2020` 判定为停产。
+
+```tsx
+{/* active 在售 */}
+<span className="rounded-full px-2.5 py-1 text-xs font-semibold
+  bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+  在售
+</span>
+{/* discontinued 停产 */}
+<span className="rounded-full px-2.5 py-1 text-xs font-semibold
+  bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+  停产
+</span>
+```
+
+| 状态 | 背景 | 文字 |
+|------|------|------|
+| `active` 在售 | `bg-emerald-100` / `dark:bg-emerald-900/30` | `text-emerald-700` / `dark:text-emerald-300` |
+| `discontinued` 停产 | `bg-zinc-200` / `dark:bg-zinc-800` | `text-zinc-600` / `dark:text-zinc-400` |
 
 ### 2.4 Chip 标签
 

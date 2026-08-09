@@ -1,5 +1,5 @@
 // Filename: components/quick-view-modal.tsx
-// Refactored to use shadcn/ui Dialog primitive — v0.13.15
+// Refactored to use shadcn/ui Dialog primitive — v0.13.16
 
 'use client';
 
@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
+import { useSettings } from '@/context/settings-context';
 import { ExternalLink, Wifi, Cpu, MemoryStick } from 'lucide-react';
 import { getRouterImage } from '@/lib/router-images';
 import {
@@ -25,6 +26,7 @@ interface QuickViewModalProps {
 
 export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
   const { t } = useTranslation();
+  const { showModelImage } = useSettings();
 
   return (
     <Dialog open={!!router} onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -34,7 +36,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
             {/* Image Section */}
             <div className="relative aspect-[4/3] w-full md:w-2/5">
               <Image
-                src={getRouterImage(router.id, router.brand, router.model)}
+                src={showModelImage ? getRouterImage(router.id, router.brand, router.model) : '/images/placeholder-router.svg'}
                 alt={`${router.brand} ${router.model}`}
                 fill
                 className="object-cover"

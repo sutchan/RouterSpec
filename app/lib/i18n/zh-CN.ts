@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.16
+// Version: v0.13.17
 
 import type { NestedTranslations } from './types';
 
@@ -205,6 +205,12 @@ export const zhCN: NestedTranslations = {
         '1': '本网站可能包含指向第三方网站的链接。这些链接仅为方便用户而提供，RouterSpec 不对这些外部网站的内容、隐私政策或做法承担任何责任。',
       },
       lastUpdated: '最后更新：2026年',
+    },
+    settings: {
+      title: '应用设置',
+      showModelImage: '商品型号主图',
+      showModelImageDesc: '开启后，详情页与卡片以品牌图作为型号主图；关闭则使用中性占位图。',
+      close: '关闭',
     },
     toast: {
       compareAdded: '已添加对比',

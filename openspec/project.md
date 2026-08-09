@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.16
+**版本**: v0.13.17
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -148,12 +148,14 @@
 
 ## 核心功能
 - 路由器列表浏览和搜索
-- 详细参数展示
-- 多机型对比（最多 4 款）
-- 用户评价系统
+- 详细参数展示（含结构化数值字段：内存/速率/端口/天线/尺寸/重量）
+- 多机型对比（最多 4 款，差异高亮）
+- 用户评价系统（1-5 星，LocalStorage 持久化）
 - 快速预览功能
 - 筛选和排序
 - 多语言支持（中文/英文）
+- 分享（生成含对比选择的链接，自动附带站点地址）
+- 应用设置（「商品型号主图」开关，持久化至 LocalStorage）
 
 ## 目录结构
 ```
@@ -294,7 +296,7 @@
   - `features: string[]` — 特性标签（经同义词归一，如 `Gaming`/`Mesh`/`Security`/`VPN` 等）
   - `dimensions` / `weight` / `image` / `description` / `product_url` — 外观与展示信息
   - `status: RouterStatus`（`'active' | 'discontinued'`）— 在售状态，`release_year < 2020` 判定为 `discontinued`
-  - 结构化数值字段（v0.13.15 新增，可选，由 `scripts/struct-fields.cjs` 从上述文本解析，供筛选/排序/对比使用，原文本字段保留）：
+  - 结构化数值字段（v0.13.16 新增，可选，由 `scripts/struct-fields.cjs` 从上述文本解析，供筛选/排序/对比使用，原文本字段保留）：
     - `ram_mb?: number` — 内存（GB→MB）
     - `wireless_speed_mbps?: number` — 无线合计速率（解析 `BE/AXE/AX/AC` 前缀数字；无 Wi-Fi 机型留空）
     - `port_specs?: PortSpec[]` — `PortSpec = { count: number; speed: string; type: 'WAN'|'LAN'|'WAN/LAN'|'USB'|'SFP'|'Console' }`
@@ -456,16 +458,17 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.16 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.16 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.16 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.16 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.17 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.17 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.17 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.17 |
 | 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
-- **v0.13.15**: 结构化数值字段 — `RouterSpec` 新增 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示
+- **v0.13.16**: 结构化数值字段 + 体验增强 — `RouterSpec` 新增 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`（`scripts/struct-fields.cjs` 批量解析，155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%、wireless_speed_mbps 97%、antennas_count 92%）；修复分享按钮链接缺失；新增「商品型号主图」设置开关
+- **v0.13.15**: 版本同步 — 结构化数值字段类型与 `struct-fields.cjs` 解析脚本就绪，数据回填与功能完善见 v0.13.16
 - **v0.13.14**: 修复与数据补全 — 修复 404 页 i18n 键与翻译回退逻辑、消除 ESLint warning；`routers.json` 151→155（补 features、修正 EdgeRouter X、新增 Tenda/MikroTik 中端机型）；新增 `fill-gaps.cjs`/`check-gaps.cjs`、重建 `bump-version.cjs`
 - **v0.13.13**: README 美化 — 顶部新增 `public/logo.svg` 横幅，「支持的品牌」改为 16 个品牌 logo 图片网格
 - **v0.13.12**: 文档精简 — 去除技术栈与开发部署描述（npm 命令/Node 环境/框架徽章/技术栈节），README 与 README_EN 新增在线演示地址 [https://router.ewuse.com/](https://router.ewuse.com/)

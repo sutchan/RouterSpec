@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.16-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.17-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -50,6 +50,10 @@
 
 ### 📱 响应式设计
 - 桌面端、平板、移动端完美适配
+
+### 🔗 分享与设置
+- 一键分享：生成含当前对比选择的链接，自动附带站点地址，多环境可正确落地
+- 应用设置：Header 齿轮入口可开启「商品型号主图」开关，开启后详情页与快速预览以品牌主图展示，关闭则回退中性占位图
 
 ---
 
@@ -104,7 +108,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.16**：`RouterSpec` 新增结构化数值字段 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示。
+当前版本 **v0.13.17**：`RouterSpec` 新增结构化数值字段 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示。
 
 ---
 

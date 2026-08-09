@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.16
+// Version: v0.13.17
 
 'use client';
 
@@ -21,6 +21,7 @@ interface RouterDetailContentProps {
 export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
   const router = routers.find((r) => r.id === routerId);
   const { t } = useTranslation();
+  const { showModelImage } = useSettings();
 
   if (!router) {
     return (

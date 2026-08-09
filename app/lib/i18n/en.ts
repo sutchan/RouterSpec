@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.16
+// Version: v0.13.17
 
 import type { NestedTranslations } from './types';
 
@@ -206,10 +206,17 @@ export const en: NestedTranslations = {
       },
       lastUpdated: 'Last updated: February 2026',
     },
+    settings: {
+      title: 'App Settings',
+      showModelImage: 'Product Model Image',
+      showModelImageDesc: 'When on, detail and card pages use the brand image as the model hero image; when off, a neutral placeholder is used.',
+      close: 'Close',
+    },
     toast: {
       compareAdded: 'Added to comparison',
       compareRemoved: 'Removed from comparison',
       compareMax: 'You can compare at most 4 routers',
+      dismiss: 'Dismiss',
     },
     footer: {
       description: 'Router hardware parameter query and comparison tool to help you easily find the right router.',

@@ -24,29 +24,27 @@ function toSpeedMbps(v) {
   return m ? parseInt(m[2], 10) : undefined;
 }
 
-// 端口解析： "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0" 或 "2x GbE" 或 "1x GbE PoE"
+// 端口解析： "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0" 或 "2x GbE" 或 "1x GbE PoE" 或 "1x 2.5G... 4x GbE"
 function parsePorts(v) {
   if (!v) return undefined;
-  const clean = String(v).replace(/\.\.\./g, ' '); // 清理省略号
-  const out = [];
-  const parts = clean.split(',').map(x => x.trim()).filter(Boolean);
   const speedMap = { 'GbE': '1G', 'FE': '100M', 'Fast': '100M', 'PoE': 'PoE', 'PoE-in': 'PoE', 'eSATA': 'eSATA' };
-  for (const part of parts) {
-    const m = part.match(/(\d+)\s*x?\s*([\d.]+\s*[A-Za-z]*|GbE|FE|Fast|PoE[\w-]*|eSATA)?\s*(WAN\/LAN|WAN|LAN|USB|SFP|Console|PoE[\w-]*|eSATA)?/i);
-    if (!m || !m[1]) continue;
+  const out = [];
+  // 全局匹配每段 "Nx [speed] [type]"
+  const re = /(\d+)\s*x\s*([\d.]+\s*[A-Za-z]*|GbE|FE|Fast|PoE[\w-]*|eSATA)?\s*(WAN\/LAN|WAN|LAN|USB|SFP|Console|PoE[\w-]*|eSATA)?/gi;
+  let m;
+  while ((m = re.exec(String(v))) !== null) {
+    if (!m[1]) continue;
     const count = parseInt(m[1], 10);
     let speed = (m[2] || '').trim();
     let rawType = (m[3] || '').toUpperCase();
-    // 速度归一
     for (const [k, val] of Object.entries(speedMap)) if (speed.toUpperCase().includes(k.toUpperCase())) speed = val;
-    // 类型判定（无标注默认 LAN）
     let type = 'LAN';
     if (rawType.includes('WAN/LAN')) type = 'WAN/LAN';
     else if (rawType.startsWith('WAN')) type = 'WAN';
     else if (rawType.startsWith('USB')) type = 'USB';
     else if (rawType.startsWith('SFP')) type = 'SFP';
     else if (rawType.startsWith('CONSOLE')) type = 'Console';
-    else if (rawType.startsWith('POE') || rawType.startsWith('ESATA')) type = 'LAN'; // 附属属性，归入 LAN 物理口
+    else if (rawType.startsWith('POE') || rawType.startsWith('ESATA')) type = 'LAN';
     out.push({ count, speed, type });
   }
   return out.length ? out : undefined;

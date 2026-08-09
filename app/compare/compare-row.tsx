@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-row.tsx
-// Version: v0.13.14
+// Version: v0.13.15
 
 import type { RouterSpec } from '@/lib/types/router';
 

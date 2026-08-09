@@ -2,20 +2,38 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.15] - 2026-08-09
+
+### 数据 (feat)
+- `app/lib/types/router.ts` 的 `RouterSpec` 接口新增结构化数值字段（保留原文本字段 `ram`/`ports`/`wireless_speed`/`antennas`/`dimensions`/`weight` 以兼容展示）：
+  - `ram_mb?: number`（内存，GB→MB 换算）
+  - `wireless_speed_mbps?: number`（无线合计速率，解析 BE/AXE/AX/AC 前缀数字）
+  - `port_specs?: PortSpec[]`（`PortSpec = { count, speed, type }`，`type: WAN|LAN|WAN/LAN|USB|SFP|Console`）
+  - `antennas_count?: number`、`dimensions_mm?: [number,number,number]`、`weight_g?: number`
+- `scripts/struct-fields.cjs` 从现有文本字段批量解析并写入上述字段：155 款中 `ram_mb`/`port_specs`/`dimensions_mm`/`weight_g` 全覆盖；`wireless_speed_mbps` 151 款（4 款无 Wi-Fi 机型如 EdgeRouter X / UDM-Pro 网关合理留空）；`antennas_count` 143 款（12 款内置/无天线机型合理留空）。
+- 全文档体系版本戳同步至 v0.13.15。
+
 ## [v0.13.14] - 2026-08-09
 
 ### 修复 (fix)
-- 修复 404 页面 i18n 键错误：`not-found.tsx` 原用 `notFound.description`/`notFound.goHome`/`notFound.goBack`（字典无此键，显示原始 key），改为 `notFound.message`/`notFound.backHome`/`notFound.backToList`。
-- 修复翻译回退逻辑缺陷：`translation-context.tsx` 的 `t()` 因 `getNestedValue` 缺失时返回 key 字符串导致 `||` 短路，当前语言缺失键时不回退默认语言；改为显式 `undefined` 判定，缺失时正确回退 `defaultLocale`。
-- 消除 3 处 ESLint warning：`theme-context` 与 `translation-context` 的 `useMemo` 依赖项补全（函数移入 memo 内部）；`brand-showcase-section` 原生 `<img>` 替换为 `next/image`（fill 模式）。
+- 修复 404 页面 i18n 键错误：`not-found.tsx` 改用 `notFound.message`/`notFound.backHome`/`notFound.backToList`。
+- 修复翻译回退逻辑缺陷：`translation-context.tsx` 的 `t()` 缺失键时正确回退 `defaultLocale`（显式 `undefined` 判定替代 `||` 短路）。
+- 消除 3 处 ESLint warning：`theme-context`/`translation-context` 的 `useMemo` 依赖项补全；`brand-showcase-section` 原生 `<img>` 替换为 `next/image`。
 
 ### 数据 (feat)
-- `public/data/routers.json` 数据量 151 → 155：补全 2 款机型缺失的 `features`（`tenda-ac10`、`ruijie-rg-ew1200g` 补 Dual-band/Beamforming/Mu-MIMO 等）；修正 `ubiquiti-edgerouter-x`（有线路由，`wifi_standard=无`）的简介措辞；新增 4 款真实在售中端机型——Tenda AX12/AC21、MikroTik Audience/cAP ax（均为 WiFi 6 / WiFi 5 真实型号，补全品牌数据维度）。
-- 全字段覆盖率维持 24/24（image/description/product_url/status 等无缺失）。
+- `routers.json` 数据量 151 → 155：补全 2 款缺失 `features`、修正 `ubiquiti-edgerouter-x`（有线路由）简介、新增 Tenda AX12/AC21 与 MikroTik Audience/cAP ax 共 4 款真实中端机型；全字段覆盖率维持 24/24。
+- 新增 `scripts/fill-gaps.cjs`、`scripts/check-gaps.cjs`；重建 `scripts/bump-version.cjs`（支持入参）。
 
-### 工程 (chore)
-- 新增 `scripts/fill-gaps.cjs`、`scripts/check-gaps.cjs` 数据缺口检测与补全工具；重建 `scripts/bump-version.cjs`（支持版本号入参）统一替换全仓库版本戳。
-- 全文档体系版本戳同步至 v0.13.14。
+## [v0.13.13] - 2026-08-09
+
+### 文档 (docs)
+- README 美化：顶部新增 `public/logo.svg` 项目横幅；「支持的品牌」表格改为 16 个品牌官方 logo（`public/images/routers/*.svg`）居中对齐图片网格，提升可读性。
+
+## [v0.13.12] - 2026-08-09
+
+### 文档 (docs)
+- 去除 README / README_EN 技术栈描述与开发部署命令（npm install/dev/build/start/lint、Node 环境要求、框架徽章），openspec/project.md 删除「技术栈」节与「开发指南」中的部署步骤。
+- README、README_EN 新增在线演示地址 [https://router.ewuse.com/](https://router.ewuse.com/)。
 
 ## [v0.13.11] - 2026-08-09
 

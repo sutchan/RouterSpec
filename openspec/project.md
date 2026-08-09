@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.14
+**版本**: v0.13.15
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -290,10 +290,17 @@
   - `id` / `brand` / `brand_zh` / `model` / `name` — 标识与品牌（中英文）
   - `price_range` / `release_date` / `release_year` — 价格区间与发布信息
   - `wifi_standard: WifiStandard`（`'WiFi 7' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 5' | '无'`）
-  - `cpu` / `ram` / `flash` / `wireless_speed` / `ports` / `chipset` / `antennas` / `protocols` — 硬件参数
+  - `cpu` / `ram` / `flash` / `wireless_speed` / `ports` / `chipset` / `antennas` / `protocols` — 硬件参数（文本字段，UI 直接展示）
   - `features: string[]` — 特性标签（经同义词归一，如 `Gaming`/`Mesh`/`Security`/`VPN` 等）
   - `dimensions` / `weight` / `image` / `description` / `product_url` — 外观与展示信息
   - `status: RouterStatus`（`'active' | 'discontinued'`）— 在售状态，`release_year < 2020` 判定为 `discontinued`
+  - 结构化数值字段（v0.13.15 新增，可选，由 `scripts/struct-fields.cjs` 从上述文本解析，供筛选/排序/对比使用，原文本字段保留）：
+    - `ram_mb?: number` — 内存（GB→MB）
+    - `wireless_speed_mbps?: number` — 无线合计速率（解析 `BE/AXE/AX/AC` 前缀数字；无 Wi-Fi 机型留空）
+    - `port_specs?: PortSpec[]` — `PortSpec = { count: number; speed: string; type: 'WAN'|'LAN'|'WAN/LAN'|'USB'|'SFP'|'Console' }`
+    - `antennas_count?: number` — 天线数（内置/无天线机型留空）
+    - `dimensions_mm?: [number, number, number]` — 三维尺寸（mm）
+    - `weight_g?: number` — 重量（kg→g）
 - 数据源：`public/data/routers.json`，数量与品牌由 `app/lib/data.ts` 动态计算（单一数据源，文档禁止硬编码数量）。
 
 ### 工程脚本
@@ -449,18 +456,20 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.14 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.14 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.14 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.14 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.15 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.15 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.15 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.15 |
 | 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
-- **v0.13.14**: README 美化 — 顶部新增 `public/logo.svg` 横幅，「支持的品牌」改为 16 个品牌 logo 图片网格；全文档体系版本戳同步至 v0.13.14
-- **v0.13.12**: 文档精简 — 去除技术栈与开发部署描述（npm 命令/Node 环境/框架徽章/技术栈节），README 与 README_EN 新增在线演示地址 [https://router.ewuse.com/](https://router.ewuse.com/)；全文档体系版本戳同步至 v0.13.12
-- **v0.13.11**: 数据补全脚本与类型增强 — 新增 `scripts/complete-data.cjs`（批量补全 `image`/`product_url`/`status`/`description` 并归一 `wifi_standard`/`features`）；`RouterSpec` 接口新增 `status: RouterStatus`（`active`/`discontinued`）；全文档体系版本戳同步至 v0.13.11
+- **v0.13.15**: 结构化数值字段 — `RouterSpec` 新增 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示
+- **v0.13.14**: 修复与数据补全 — 修复 404 页 i18n 键与翻译回退逻辑、消除 ESLint warning；`routers.json` 151→155（补 features、修正 EdgeRouter X、新增 Tenda/MikroTik 中端机型）；新增 `fill-gaps.cjs`/`check-gaps.cjs`、重建 `bump-version.cjs`
+- **v0.13.13**: README 美化 — 顶部新增 `public/logo.svg` 横幅，「支持的品牌」改为 16 个品牌 logo 图片网格
+- **v0.13.12**: 文档精简 — 去除技术栈与开发部署描述（npm 命令/Node 环境/框架徽章/技术栈节），README 与 README_EN 新增在线演示地址 [https://router.ewuse.com/](https://router.ewuse.com/)
+- **v0.13.11**: 数据补全脚本与类型增强 — 新增 `scripts/complete-data.cjs`（批量补全 `image`/`product_url`/`status`/`description` 并归一 `wifi_standard`/`features`）；`RouterSpec` 接口新增 `status: RouterStatus`（`active`/`discontinued`）
 - **v0.13.7**: 工程化版本同步 — 落地 `scripts/update-version.js` 参数化升级脚本（覆盖 app 头注释/package.json/APP_VERSION/README/openspec/project.md/prototype 三件套），补齐 v0.13.6 时 openspec 与 prototype 文档版本滞后缺口
 - **v0.13.6**: 完善品牌与型号数据 — 全 96 款路由器补充 `brand_zh`/`name` 字段；界面改显示中文品牌名与完整型号名；搜索支持中文品牌与型号
 - **v0.13.5**: 文档同步整改 — 统一 OpenSpec 与 prototype 三件套版本戳至 v0.13.5；去除路由器数量硬编码（103 款 → 动态计算）；修正目录结构重复的 app/ 根块；设计规范清单补充主原型 `prototypes.html`；README 版本段与徽章对齐

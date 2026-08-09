@@ -1,5 +1,5 @@
 // Filename: components/search-filters.tsx
-// Version: v0.13.14
+// Version: v0.13.15
 
 'use client';
 
@@ -98,8 +98,8 @@ export function SearchFilters({
         className={`
           overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/30 p-4
           transition-all duration-300 ease-in-out
-          md:flex md:items-center md:gap-4 md:p-4 md:border-0 md:bg-transparent md:dark:bg-transparent
-          ${filtersExpanded ? 'max-h-[500px] opacity-100' : 'max-h-0 border-0 p-0 md:max-h-none md:opacity-100'}
+          md:flex md:items-center md:gap-4 md:p-4 md:border-0 md:bg-transparent md:dark:bg-transparent md:overflow-visible
+          ${filtersExpanded ? 'max-h-[500px] opacity-100' : 'max-h-0 border-0 p-0 md:max-h-none md:opacity-100 md:overflow-visible'}
         `}
       >
         {/* Desktop Layout */}

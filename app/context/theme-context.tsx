@@ -1,5 +1,5 @@
 // Filename: context/theme-context.tsx
-// Version: v0.13.0
+// Version: v0.13.1
 
 'use client';
 
@@ -30,8 +30,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark', 'light');
-    document.documentElement.classList.add(theme);
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light');
+    root.classList.add(theme);
+    root.style.colorScheme = theme;
   }, [theme]);
 
   // Memoize context value to prevent unnecessary re-renders of consuming components

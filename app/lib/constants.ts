@@ -1,8 +1,8 @@
 // Filename: lib/constants.ts
-// Version: v0.13.0
+// Version: v0.13.1
 
 export const APP_NAME = 'RouterSpec';
-export const APP_VERSION = '0.13.0';
+export const APP_VERSION = '0.13.1';
 
 export const ROUTER_LIST_PAGE_SIZE = 12;
 export const MAX_COMPARE_COUNT = 4;

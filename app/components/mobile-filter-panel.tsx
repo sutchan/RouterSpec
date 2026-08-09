@@ -1,5 +1,5 @@
 // Filename: components/mobile-filter-panel.tsx
-// Version: v0.13.0
+// Version: v0.13.1
 
 'use client';
 

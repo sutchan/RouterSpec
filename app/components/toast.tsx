@@ -1,9 +1,10 @@
 // Filename: components/toast.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
 import { useToast, ToastType } from '@/context/toast-context';
+import { useTranslation } from '@/context/translation-context';
 import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react';
 
 const iconMap: Record<ToastType, typeof Info> = {
@@ -33,6 +34,7 @@ const styleMap: Record<ToastType, { container: string; icon: string }> = {
 };
 
 function ToastItem({ toast, onRemove }: { toast: { id: string; message: string; type: ToastType }; onRemove: () => void }) {
+  const { t } = useTranslation();
   const Icon = iconMap[toast.type];
   const styles = styleMap[toast.type];
 
@@ -48,7 +50,7 @@ function ToastItem({ toast, onRemove }: { toast: { id: string; message: string; 
       <button
         onClick={onRemove}
         className="flex-shrink-0 rounded-lg p-1 text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50 transition-colors"
-        aria-label="Dismiss"
+        aria-label={t('toast.dismiss')}
       >
         <X className="h-4 w-4" />
       </button>

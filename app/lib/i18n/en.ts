@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.11
+// Version: v0.13.14
 
 import type { NestedTranslations } from './types';
 
@@ -67,8 +67,11 @@ export const en: NestedTranslations = {
       clearAll: 'Clear All Filters',
       brand: 'Brand',
       allBrands: 'All Brands',
+      all: 'All',
       wifiStandard: 'WiFi Standard',
       page: 'Page',
+      prevPage: 'Previous page',
+      nextPage: 'Next page',
       of: 'of',
       totalPages: 'pages',
       resultCount: '{count} routers, filter by brand or WiFi standard',
@@ -118,6 +121,9 @@ export const en: NestedTranslations = {
       dimensions: 'Dimensions',
       weight: 'Weight',
       features: 'Features',
+      viewMode: 'View Mode',
+      table: 'Table',
+      card: 'Card',
     },
     reviews: {
       writeReview: 'Write Review',

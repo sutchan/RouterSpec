@@ -1,5 +1,5 @@
 // Filename: components/pagination.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -33,7 +33,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
         className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:hover:bg-white dark:disabled:hover:bg-zinc-900 disabled:hover:text-zinc-600 dark:disabled:hover:text-zinc-400 transition-colors"
-        aria-label="Previous page"
+        aria-label={t('list.prevPage')}
       >
         <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
@@ -43,9 +43,12 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       </span>
 
       <div className="flex items-center gap-1 mx-1">
-        {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+        {Array.from({ length: totalPages }, (_, i) => {
           const page = i + 1;
           const isActive = page === currentPage;
+          const isNear =
+            Math.abs(page - currentPage) <= 2 || page === 1 || page === totalPages;
+          if (!isNear) return null;
           return (
             <button
               key={page}
@@ -55,7 +58,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
                   ? 'w-4 bg-brand-500'
                   : 'w-1.5 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400'
               }`}
-              aria-label={`Go to page ${page}`}
+              aria-label={`${t('list.page')} ${page}`}
               aria-current={isActive ? 'page' : undefined}
             />
           );
@@ -67,7 +70,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
         className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:hover:bg-white dark:disabled:hover:bg-zinc-900 disabled:hover:text-zinc-600 dark:disabled:hover:text-zinc-400 transition-colors"
-        aria-label="Next page"
+        aria-label={t('list.nextPage')}
       >
         <ChevronsRight className="h-4 w-4" />
       </button>

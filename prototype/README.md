@@ -1,6 +1,6 @@
 # RouterSpec 原型设计
 
-> 原型版本: v0.13.11 | 更新日期: 2026-08-09 | 高保真原型 + 组件库规范 + 真实数据 + 可交互动效
+> 原型版本: v0.13.14 | 更新日期: 2026-08-09 | 高保真原型 + 组件库规范 + 真实数据 + 可交互动效
 
 ## 文件说明
 
@@ -10,7 +10,6 @@
 | [wireframes.html](wireframes.html) | **组件库规范**：基础组件、复合组件、业务组件的可交互预览 + 使用规则（命名/无障碍/行为） |
 | [router-detail.html](router-detail.html) | 详情页独立高保真原型（视觉区 + 完整规格表） |
 | [compare.html](compare.html) | 对比页独立高保真原型（差异高亮 + 相同项标识） |
-| [prototype.html](prototype.html) | 早期版本完整原型（桌面/移动全页面静态稿，保留作参考） |
 | [design-system.md](design-system.md) | 设计系统规范（色彩/字体/间距/圆角/阴影令牌） |
 | [component-library.md](component-library.md) | 组件库说明文档 |
 | [interaction-standards.md](interaction-standards.md) | 交互规范（动效/无障碍/状态） |

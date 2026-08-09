@@ -1,9 +1,17 @@
 // Filename: lib/types/router.ts
-// Version: v0.13.11
+// Version: v0.13.15
 
 export type WifiStandard = 'WiFi 7' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 5' | '无';
 
 export type RouterStatus = 'active' | 'discontinued';
+
+export type PortType = 'WAN' | 'LAN' | 'WAN/LAN' | 'USB' | 'SFP' | 'Console';
+
+export interface PortSpec {
+  count: number;
+  speed: string; // '10G' | '2.5G' | '1G' | '3.0'(USB) 等，未知为 ''
+  type: PortType;
+}
 
 export interface RouterSpec {
   id: string;
@@ -17,15 +25,21 @@ export interface RouterSpec {
   wifi_standard: WifiStandard;
   cpu: string;
   ram: string;
+  ram_mb?: number;
   flash: string;
   wireless_speed: string;
+  wireless_speed_mbps?: number;
   ports: string;
+  port_specs?: PortSpec[];
   features: string[];
   chipset: string;
   antennas: string;
+  antennas_count?: number;
   protocols: string[];
   dimensions: string;
+  dimensions_mm?: [number, number, number];
   weight: string;
+  weight_g?: number;
   image: string;
   description: string;
   product_url: string;

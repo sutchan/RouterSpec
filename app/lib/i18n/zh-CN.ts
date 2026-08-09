@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.11
+// Version: v0.13.14
 
 import type { NestedTranslations } from './types';
 
@@ -67,9 +67,12 @@ export const zhCN: NestedTranslations = {
       clearAll: '清除所有筛选',
       brand: '品牌',
       allBrands: '全部品牌',
+      all: '全部',
       wifiStandard: 'WiFi 标准',
       page: '第',
       of: '页，共',
+      prevPage: '上一页',
+      nextPage: '下一页',
       totalPages: '页',
       resultCount: '共 {count} 款路由器，按品牌或 WiFi 标准筛选',
       showing: '显示 {start} - {end} 共 {total} 个结果',
@@ -118,6 +121,9 @@ export const zhCN: NestedTranslations = {
       dimensions: '尺寸',
       weight: '重量',
       features: '特性',
+      viewMode: '视图模式',
+      table: '表格',
+      card: '卡片',
     },
     reviews: {
       writeReview: '撰写评价',
@@ -198,6 +204,7 @@ export const zhCN: NestedTranslations = {
       compareAdded: '已添加对比',
       compareRemoved: '已移除对比',
       compareMax: '最多只能对比 4 款路由器',
+      dismiss: '关闭',
     },
     footer: {
       description: '路由器硬件参数查询与对比工具，帮助你轻松找到适合的路由器。',

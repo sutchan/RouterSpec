@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.11
+**版本**: v0.13.14
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -125,33 +125,7 @@
     └── logo.svg                 # Logo
 ```
 
-## 开发指南
-
-### 环境要求
-- Node.js >= 18.x
-- npm >= 9.x
-- 现代浏览器支持
-
-### 快速开始
-```bash
-# 安装依赖
-npm install
-
-# 开发模式
-npm run dev
-
-# 构建生产版本
-npm run build
-
-# 预览生产版本
-npm start
-
-# 运行测试
-npm test
-
-# 代码检查
-npm run lint
-```
+## 开发约定
 
 ### 代码规范
 1. **组件命名**: 使用 PascalCase 命名 React 组件
@@ -180,15 +154,6 @@ npm run lint
 - 快速预览功能
 - 筛选和排序
 - 多语言支持（中文/英文）
-
-## 技术栈
-- **框架**: Next.js 15.4.9 (App Router)
-- **样式**: Tailwind CSS 4.1.11
-- **图标**: Lucide React 0.553.0
-- **数据**: 本地 JSON 数据模拟（`public/data/routers.json`，机型数量由 `lib/data.ts` 动态计算，可扩展为数据库）
-- **存储**: LocalStorage (用于保存用户评论及对比列表)
-- **动画**: Motion 12.23.24
-- **工具类**: clsx 2.1.1, tailwind-merge 3.3.1, class-variance-authority 0.7.1
 
 ## 目录结构
 ```
@@ -331,11 +296,7 @@ npm run lint
   - `status: RouterStatus`（`'active' | 'discontinued'`）— 在售状态，`release_year < 2020` 判定为 `discontinued`
 - 数据源：`public/data/routers.json`，数量与品牌由 `app/lib/data.ts` 动态计算（单一数据源，文档禁止硬编码数量）。
 
-### 数据补全脚本
-- `scripts/complete-data.cjs`：对 `routers.json` 批量补全缺失字段并归一，输出统计。
-  - 补全 `image`（按品牌回退到 `public/images/routers/<brand>.svg`）、`product_url`（品牌官网）、`status`、`description`（标准模板生成）
-  - 归一 `wifi_standard`（`WiFi 7 BE`→`WiFi 7`、`WiFi 6+`→`WiFi 6` 等）与 `features`（同义词合并为统一标签）
-  - 运行：`node scripts/complete-data.cjs`
+### 工程脚本
 - `scripts/update-version.js <new-version> [repo-root]`：参数化升级最小版本号，覆盖 app 源码头注释、`package.json`、`APP_VERSION`、README/README_EN 徽章与版本段、`openspec/project.md`、prototype 三件套。
 
 ## 设计风格（Apple 风格设计系统）
@@ -488,15 +449,17 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.11 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.11 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.11 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.11 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.14 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.14 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.14 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.14 |
 | 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.14**: README 美化 — 顶部新增 `public/logo.svg` 横幅，「支持的品牌」改为 16 个品牌 logo 图片网格；全文档体系版本戳同步至 v0.13.14
+- **v0.13.12**: 文档精简 — 去除技术栈与开发部署描述（npm 命令/Node 环境/框架徽章/技术栈节），README 与 README_EN 新增在线演示地址 [https://router.ewuse.com/](https://router.ewuse.com/)；全文档体系版本戳同步至 v0.13.12
 - **v0.13.11**: 数据补全脚本与类型增强 — 新增 `scripts/complete-data.cjs`（批量补全 `image`/`product_url`/`status`/`description` 并归一 `wifi_standard`/`features`）；`RouterSpec` 接口新增 `status: RouterStatus`（`active`/`discontinued`）；全文档体系版本戳同步至 v0.13.11
 - **v0.13.7**: 工程化版本同步 — 落地 `scripts/update-version.js` 参数化升级脚本（覆盖 app 头注释/package.json/APP_VERSION/README/openspec/project.md/prototype 三件套），补齐 v0.13.6 时 openspec 与 prototype 文档版本滞后缺口
 - **v0.13.6**: 完善品牌与型号数据 — 全 96 款路由器补充 `brand_zh`/`name` 字段；界面改显示中文品牌名与完整型号名；搜索支持中文品牌与型号

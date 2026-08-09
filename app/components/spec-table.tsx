@@ -1,5 +1,5 @@
 // Filename: components/spec-table.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -22,7 +22,7 @@ export function SpecTable({ router }: SpecTableProps) {
       {/* View Mode Toggle - Mobile Only */}
       <div className="flex items-center justify-between md:hidden">
         <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-          View Mode
+          {t('spec.viewMode')}
         </span>
         <div className="flex rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 p-0.5">
           <button
@@ -34,7 +34,7 @@ export function SpecTable({ router }: SpecTableProps) {
             }`}
           >
             <Monitor className="h-3.5 w-3.5" />
-            Table
+            {t('spec.table')}
           </button>
           <button
             onClick={() => setViewMode('card')}
@@ -45,7 +45,7 @@ export function SpecTable({ router }: SpecTableProps) {
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
-            Card
+            {t('spec.card')}
           </button>
         </div>
       </div>

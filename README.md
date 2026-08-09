@@ -1,8 +1,12 @@
 # RouterSpec
 
 <p align="center">
+  <img src="public/logo.svg" alt="RouterSpec" width="320">
+</p>
+
+<p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.11-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.14-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -16,6 +20,8 @@
 **RouterSpec** 是一个专业的路由器硬件参数查询与对比平台，帮助您快速了解各类路由器的配置差异，做出明智的购买决策。
 
 平台收录了多款路由器（机型与品牌数量见 `public/data/routers.json`，由 `app/lib/data.ts` 动态计算），提供 50+ 项详细参数对比。
+
+> 在线演示：[https://router.ewuse.com/](https://router.ewuse.com/)
 
 ---
 
@@ -49,33 +55,27 @@
 
 ## 支持的品牌
 
-| ASUS | H3C | Honor | Huawei | Linksys |
-|:----:|:---:|:-----:|:------:|:-------:|
-| Mercusys | MikroTik | Netgear | Redmi | Ruijie |
-| TP-Link | Tenda | Ubiquiti | Xiaomi | ZTE |
+<p align="center">
+  <img src="public/images/routers/asus.svg" alt="ASUS" height="40" title="ASUS">
+  <img src="public/images/routers/h3c.svg" alt="H3C" height="40" title="H3C">
+  <img src="public/images/routers/honor.svg" alt="Honor" height="40" title="Honor">
+  <img src="public/images/routers/huawei.svg" alt="Huawei" height="40" title="Huawei">
+  <img src="public/images/routers/linksys.svg" alt="Linksys" height="40" title="Linksys">
+  <img src="public/images/routers/mercusys.svg" alt="Mercusys" height="40" title="Mercusys">
+  <img src="public/images/routers/mikrotik.svg" alt="MikroTik" height="40" title="MikroTik">
+  <img src="public/images/routers/netgear.svg" alt="Netgear" height="40" title="Netgear">
+  <img src="public/images/routers/redmi.svg" alt="Redmi" height="40" title="Redmi">
+  <img src="public/images/routers/ruijie.svg" alt="Ruijie" height="40" title="Ruijie">
+  <img src="public/images/routers/tp-link.svg" alt="TP-Link" height="40" title="TP-Link">
+  <img src="public/images/routers/tenda.svg" alt="Tenda" height="40" title="Tenda">
+  <img src="public/images/routers/ubiquiti.svg" alt="Ubiquiti" height="40" title="Ubiquiti">
+  <img src="public/images/routers/xiaomi.svg" alt="Xiaomi" height="40" title="Xiaomi">
+  <img src="public/images/routers/zte.svg" alt="ZTE" height="40" title="ZTE">
+</p>
 
 ---
 
 ## 快速开始
-
-```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-```
-
-访问 [http://localhost:3000](http://localhost:3000)
-
-### 常用命令
-
-| 命令 | 说明 |
-|------|------|
-| `npm run dev` | 启动开发服务器 |
-| `npm run build` | 构建生产版本 |
-| `npm run start` | 启动生产服务器 |
-| `npm run lint` | 代码检查 |
 
 ### 查看原型图
 
@@ -88,17 +88,9 @@ open prototype/prototypes.html
 # 组件库规范预览
 open prototype/wireframes.html
 
-# 早期完整原型（历史参考）
-open prototype/prototype.html
 ```
 
 原型图包含了完整的页面设计预览，包括桌面端和移动端的所有页面。设计规范详见 `prototype/design-system.md`、`prototype/component-library.md`、`prototype/interaction-standards.md`。
-
----
-
-## 技术栈
-
-本项目基于 [Next.js](https://nextjs.org/) 构建，使用 [Tailwind CSS](https://tailwindcss.com/) 进行样式设计，数据存储采用本地 JSON 文件。
 
 ---
 
@@ -112,7 +104,7 @@ open prototype/prototype.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.11**：全量补全 `routers.json` 151 款字段（`image`/`description`/`product_url`/`status`），归一 `wifi_standard`（`WiFi 7 BE`→`WiFi 7`、`WiFi 6+`→`WiFi 6`）与 `features` 同义词；详情页新增简介、在售/停产徽章、官网外链；类型与 `WIFI_STANDARDS` 同步对齐。
+当前版本 **v0.13.14**：`routers.json` 数据量 151 → 155——补全 2 款机型缺失 `features`、修正 `ubiquiti-edgerouter-x`（有线路由）简介、新增 Tenda AX12/AC21 与 MikroTik Audience/cAP ax 共 4 款真实中端机型；全字段覆盖率维持 24/24。
 
 ---
 

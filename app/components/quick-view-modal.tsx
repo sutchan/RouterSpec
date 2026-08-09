@@ -1,5 +1,5 @@
 // Filename: components/quick-view-modal.tsx
-// Refactored to use shadcn/ui Dialog primitive — v0.13.7
+// Refactored to use shadcn/ui Dialog primitive — v0.13.14
 
 'use client';
 

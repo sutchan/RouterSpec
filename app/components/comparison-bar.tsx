@@ -1,5 +1,5 @@
 // Filename: components/comparison-bar.tsx
-// Refactored to use shadcn/ui Button — v0.13.7
+// Refactored to use shadcn/ui Button — v0.13.14
 
 'use client';
 

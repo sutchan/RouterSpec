@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -12,6 +12,7 @@ import { Pagination } from '@/components/pagination';
 import { QuickViewModal } from '@/components/quick-view-modal';
 import { useTranslation } from '@/context/translation-context';
 import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
+import { parsePrice } from '@/lib/parse-price';
 import Link from 'next/link';
 
 export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
@@ -57,7 +58,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
           comparison = parseInt(a.release_date) - parseInt(b.release_date);
           break;
         case 'price':
-          comparison = getPrice(a.price_range) - getPrice(b.price_range);
+          comparison = parsePrice(a.price_range) - parsePrice(b.price_range);
           break;
         case 'model':
           comparison = a.model.localeCompare(b.model);
@@ -67,11 +68,6 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
       return sortOrder === 'asc' ? comparison : -comparison;
     });
   }, [filteredRouters, sortBy, sortOrder]);
-
-  const getPrice = (p: string) => {
-    const match = p.match(/\d+/);
-    return match ? parseInt(match[0]) : 0;
-  };
 
   const totalPages = Math.ceil(sortedRouters.length / ROUTER_LIST_PAGE_SIZE);
   const paginatedRouters = sortedRouters.slice(

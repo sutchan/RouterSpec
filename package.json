@@ -1,6 +1,6 @@
 {
   "name": "routerspec",
-  "version": "0.13.11",
+  "version": "0.13.14",
   "private": true,
   "scripts": {
     "dev": "next dev",

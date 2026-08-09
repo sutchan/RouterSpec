@@ -1,5 +1,5 @@
 // Filename: components/mobile-filter-panel.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -68,7 +68,7 @@ export function MobileFilterPanel({
             onChange={(e) => onBrandChange(e.target.value || null)}
             className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
           >
-            <option value="">All</option>
+            <option value="">{t('list.all')}</option>
             {ROUTER_BRANDS.map((brand) => (
               <option key={brand} value={brand}>{brand}</option>
             ))}
@@ -84,7 +84,7 @@ export function MobileFilterPanel({
             onChange={(e) => onStandardChange(e.target.value || null)}
             className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
           >
-            <option value="">All</option>
+            <option value="">{t('list.all')}</option>
             {WIFI_STANDARDS.map((standard) => (
               <option key={standard} value={standard}>{standard}</option>
             ))}

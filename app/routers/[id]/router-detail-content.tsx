@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.11
+// Version: v0.13.14
 
 'use client';
 
@@ -99,15 +99,15 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
 
             <div id="router-hardware-info" className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               <div className="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
-                <span className="w-16 sm:w-20 font-medium text-zinc-600 dark:text-zinc-500">CPU</span>
+                <span className="w-16 sm:w-20 font-medium text-zinc-600 dark:text-zinc-500">{t('spec.cpu')}</span>
                 <span className="font-mono text-zinc-900 dark:text-white">{router.cpu}</span>
               </div>
               <div className="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
-                <span className="w-16 sm:w-20 font-medium text-zinc-600 dark:text-zinc-500">RAM</span>
+                <span className="w-16 sm:w-20 font-medium text-zinc-600 dark:text-zinc-500">{t('spec.ram')}</span>
                 <span className="font-mono text-zinc-900 dark:text-white">{router.ram}</span>
               </div>
               <div className="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
-                <span className="w-16 sm:w-20 font-medium text-zinc-600 dark:text-zinc-500">Flash</span>
+                <span className="w-16 sm:w-20 font-medium text-zinc-600 dark:text-zinc-500">{t('spec.flash')}</span>
                 <span className="font-mono text-zinc-900 dark:text-white">{router.flash}</span>
               </div>
             </div>

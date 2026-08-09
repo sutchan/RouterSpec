@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Refactored to use shadcn/ui primitives (Card, Badge, Button) — v0.13.7
+// Refactored to use shadcn/ui primitives (Card, Badge, Button) — v0.13.14
 
 'use client';
 
@@ -166,14 +166,14 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Cpu className="h-3.5 w-3.5 flex-shrink-0 text-zinc-400" />
-                <span>CPU</span>
+                <span>{t('spec.cpu')}</span>
               </span>
               <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.cpu.split('(')[0]}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <MemoryStick className="h-3.5 w-3.5 flex-shrink-0 text-zinc-400" />
-                <span>RAM</span>
+                <span>{t('spec.ram')}</span>
               </span>
               <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.ram}</span>
             </div>

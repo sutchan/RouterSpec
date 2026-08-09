@@ -2,6 +2,26 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.4] - 2026-08-09
+
+### 修复 (fix)
+- 数据清洗：移除 `public/data/routers.json` 中 7 个重复路由器条目（同 id 冗余录入），数据库由 103 条降至 96 条。
+- 消除硬编码数量：首页统计卡片、Hero 徽章、SEO description、JSON-LD 的"103 款/15 品牌"改为从 `routers.length` / `brands.length` 动态计算，遵循单一数据源原则。
+- i18n `hero.badge`、`stats.routers` 文案改造为支持 `{count}` / `{brands}` 动态插值的模板。
+
+## [v0.13.3] - 2026-08-09
+
+### 修复 (fix)
+- 补全所有路由器主图：新增 15 个品牌的本地主图 SVG（`public/images/routers/*.svg`，深色风格、品牌配色、离线可用）。
+- `router-images.ts` 品牌回退映射覆盖全部 15 个品牌（新增 H3C、ZTE、Honor、Mercusys、Tenda、Ruijie、Ubiquiti、MikroTik），消除此前 8 个品牌落占位图的问题。
+- 移除对外部 Unsplash 图片的依赖，主图解析统一走品牌级本地 SVG，确保 103 款路由器均有明确主图。
+
+### 原型 (prototype)
+- 完善高保真原型：新增 `prototypes.html`（单页应用式可交互原型，含首页/列表/详情/对比/使用说明/免责/404/错误边界 + 快速预览弹窗，带动效与真实数据）。
+- 新增 `wireframes.html` 组件库规范（基础/复合/业务组件可交互预览 + 使用规则）。
+- 新增 `router-detail.html`、`compare.html` 独立高保真页面原型。
+- 更新 `prototype/README.md` 文件清单与索引；同步规范文档头部版本至 v0.13.3。
+
 ## [v0.13.2] - 2026-08-09
 
 ### 修复 (fix)

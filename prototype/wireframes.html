@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RouterSpec 组件库规范 · Wireframes v0.13.3</title>
+<style>
+  :root{
+    --brand:#2563eb; --brand-600:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe;
+    --ink:#18181b; --ink-2:#3f3f46; --muted:#71717a; --line:#e4e4e7; --line-2:#d4d4d8;
+    --bg:#ffffff; --bg-2:#fafafa; --bg-3:#f4f4f5; --ok:#16a34a; --warn:#d97706; --err:#dc2626;
+    --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  [data-theme="dark"]{
+    --brand:#3b82f6; --brand-600:#3b82f6; --brand-50:#0b1220; --brand-100:#1e293b;
+    --ink:#fafafa; --ink-2:#e4e4e7; --muted:#a1a1aa; --line:#27272a; --line-2:#3f3f46;
+    --bg:#09090b; --bg-2:#0f0f11; --bg-3:#18181b; --ok:#22c55e; --warn:#f59e0b; --err:#f87171;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg-2);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  /* Top nav */
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:18px}
+  .logo span{color:var(--brand)}
+  .navtabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .navtabs a{padding:7px 12px;border-radius:9px;font-size:13.5px;color:var(--muted);font-weight:500;transition:.18s}
+  .navtabs a:hover{background:var(--bg-3);color:var(--ink)}
+  .navtabs a.active{background:var(--brand);color:#fff}
+  /* Hero */
+  .hero{padding:54px 0 40px;background:radial-gradient(1200px 400px at 80% -10%,var(--brand-50),transparent)}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);background:var(--brand-50);padding:5px 11px;border-radius:999px}
+  .hero h1{font-size:38px;line-height:1.15;margin:16px 0 10px;letter-spacing:-.03em}
+  .hero p{font-size:16px;color:var(--muted);max-width:680px;margin:0}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .chip{font-size:12.5px;font-family:var(--mono);background:var(--bg);border:1px solid var(--line);padding:5px 10px;border-radius:8px;color:var(--ink-2)}
+  /* Sections */
+  .section{padding:40px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-no{font-family:var(--mono);color:var(--brand);font-weight:700;font-size:14px}
+  .sec-head h2{font-size:24px;margin:0;letter-spacing:-.02em}
+  .sec-desc{color:var(--muted);margin:0 0 24px;max-width:720px}
+  /* Component grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 3px;font-size:15px}
+  .card .tag{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:12px}
+  .preview{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:18px 10px;background:var(--bg-3);border-radius:10px;min-height:78px}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:10px;padding:9px 16px;cursor:pointer;transition:.16s;line-height:1}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{filter:brightness(1.07)}
+  .btn-secondary{background:var(--bg);border-color:var(--line-2);color:var(--ink)}.btn-secondary:hover{background:var(--bg-3)}
+  .btn-ghost{background:transparent;color:var(--ink-2)}.btn-ghost:hover{background:var(--bg-3)}
+  .btn-danger{background:var(--err);color:#fff}.btn-danger:hover{filter:brightness(1.06)}
+  .btn-sm{padding:6px 12px;font-size:13px;border-radius:9px}
+  .btn-icon{padding:9px;width:38px;height:38px;justify-content:center}
+  /* Inputs */
+  .field{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;transition:.16s}
+  .field:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+  .field::placeholder{color:var(--muted)}
+  .label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  /* Badge */
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .badge-brand{background:var(--brand);color:#fff}
+  .badge-sec{background:var(--bg-3);color:var(--ink-2);border:1px solid var(--line)}
+  .badge-ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+  .badge-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+  .badge-err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err)}
+  /* Select / toggle */
+  .select{appearance:none;font:inherit;font-size:14px;padding:9px 34px 9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2371717a' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;color:var(--ink)}
+  .toggle{position:relative;width:42px;height:24px;border-radius:999px;background:var(--line-2);cursor:pointer;transition:.2s;border:none}
+  .toggle.on{background:var(--brand)}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .toggle.on::after{left:21px}
+  /* Card component sample */
+  .sample-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:var(--shadow);transition:.2s}
+  .sample-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.10)}
+  .sample-img{aspect-ratio:4/3;background:linear-gradient(135deg,var(--brand-50),var(--bg-3));display:flex;align-items:center;justify-content:center;color:var(--brand);font-weight:700}
+  .sample-body{padding:14px}
+  .sample-body h4{margin:0 0 8px;font-size:15px}
+  .kv{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:3px 0}
+  .kv b{font-family:var(--mono);color:var(--ink-2);font-weight:600}
+  /* Rules table */
+  .rules{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .rules th,.rules td{text-align:left;padding:12px 16px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .rules th{background:var(--bg-3);font-weight:700;color:var(--ink-2)}
+  .rules tr:last-child td{border-bottom:none}
+  .rules code{font-family:var(--mono);font-size:12.5px;background:var(--bg-3);padding:2px 6px;border-radius:6px;color:var(--brand)}
+  .rules .lvl{font-family:var(--mono);font-weight:700}
+  .lvl-a{color:var(--ok)} .lvl-b{color:var(--warn)} .lvl-c{color:var(--err)}
+  /* Code block */
+  pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);line-height:1.7}
+  pre .c{color:var(--muted)} pre .t{color:var(--brand)}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .toc a{font-size:13px;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--ink-2);transition:.16s}
+  .toc a:hover{border-color:var(--brand);color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">Router<span>Spec</span></div>
+    <nav class="navtabs">
+      <a href="#basics" class="active">基础组件</a>
+      <a href="#composite">复合组件</a>
+      <a href="#business">业务组件</a>
+      <a href="#rules">使用规则</a>
+      <a href="prototypes.html">高保真原型 →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">◆ Component Library · 组件库规范</span>
+    <h1>Wireframes — 统一组件规范</h1>
+    <p>基于设计系统 v0.13.3 的组件库。覆盖基础组件、复合组件与业务组件，每个组件均提供可交互预览、可复制的语义化结构，以及明确的使用规则与无障碍要求。</p>
+    <div class="meta-row">
+      <span class="chip">version v0.13.3</span>
+      <span class="chip">shadcn/ui 风格</span>
+      <span class="chip">WCAG 2.1 AA</span>
+      <span class="chip">支持暗色模式</span>
+    </div>
+    <div class="toc">
+      <a href="#basics">1 基础组件</a>
+      <a href="#composite">2 复合组件</a>
+      <a href="#business">3 业务组件</a>
+      <a href="#rules">4 使用规则</a>
+    </div>
+  </div>
+</section>
+
+<!-- 1. 基础组件 -->
+<section class="section" id="basics">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>基础组件 Basic</h2></div>
+    <p class="sec-desc">原子级组件，构成所有界面的底层积木。遵循设计令牌（颜色 / 间距 / 圆角 / 阴影），不承载业务逻辑。</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Button 按钮</h3><span class="tag">variants: primary / secondary / ghost / danger · sizes: sm / md / icon</span>
+        <div class="preview">
+          <button class="btn btn-primary">主要操作</button>
+          <button class="btn btn-secondary">次要</button>
+          <button class="btn btn-ghost">幽灵</button>
+          <button class="btn btn-danger btn-sm">删除</button>
+          <button class="btn btn-secondary btn-icon" aria-label="添加">＋</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Input 输入框</h3><span class="tag">states: default / focus / disabled / error</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch;gap:12px">
+          <div><label class="label">搜索路由器</label><input class="field" placeholder="输入型号或品牌…" /></div>
+          <input class="field" value="Archer BE900" style="border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)" />
+          <input class="field" placeholder="禁用状态" disabled style="opacity:.55;cursor:not-allowed" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Select 下拉选择</h3><span class="tag">品牌 / WiFi 标准 / 排序</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch;gap:12px">
+          <select class="select"><option>全部品牌</option><option>TP-Link</option><option>ASUS</option><option>小米</option></select>
+          <select class="select"><option>默认排序</option><option>价格升序</option><option>发布年份</option></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Badge 徽章</h3><span class="tag">语义：品牌 / 次级 / 成功 / 警告 / 错误</span>
+        <div class="preview">
+          <span class="badge badge-brand">WiFi 7 BE</span>
+          <span class="badge badge-sec">TP-Link</span>
+          <span class="badge badge-ok">已加入对比</span>
+          <span class="badge badge-warn">最多 4 台</span>
+          <span class="badge badge-err">超出上限</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Toggle 开关</h3><span class="tag">aria-checked / role=switch</span>
+        <div class="preview">
+          <button class="toggle on" role="switch" aria-checked="true" aria-label="暗色模式" onclick="this.classList.toggle('on');this.setAttribute('aria-checked',this.classList.contains('on'))"></button>
+          <button class="toggle" role="switch" aria-checked="false" aria-label="仅看 WiFi 7" onclick="this.classList.toggle('on');this.setAttribute('aria-checked',this.classList.contains('on'))"></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Link 链接</h3><span class="tag">inline / nav / breadcrumb</span>
+        <div class="preview" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <a href="#" style="color:var(--brand);text-decoration:underline">查看详情 →</a>
+          <nav style="font-size:13px;color:var(--muted)">首页 <span style="margin:0 6px">/</span> 路由器 <span style="margin:0 6px">/</span> <span style="color:var(--ink)">Archer BE900</span></nav>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tooltip 提示</h3><span class="tag">hover / focus 触发 · 不依赖颜色</span>
+        <div class="preview">
+          <span style="position:relative;cursor:help;border-bottom:1px dotted var(--muted)" title="提示文案：用于解释图标按钮的用途">悬停查看提示</span>
+          <span class="badge badge-sec" title="HomeShield 安全套装">?</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Divider 分隔线</h3><span class="tag">horizontal / vertical</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div style="height:1px;background:var(--line)"></div>
+          <div style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px"><div style="flex:1;height:1px;background:var(--line)"></div>或<div style="flex:1;height:1px;background:var(--line)"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 2. 复合组件 -->
+<section class="section" id="composite">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>复合组件 Composite</h2></div>
+    <p class="sec-desc">由基础组件组合而成，承担局部交互结构。保持单一职责，可作为业务组件的构建块。</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3>SearchBar 搜索栏</h3><span class="tag">input + icon + clear</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch">
+          <div style="position:relative">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)">🔍</span>
+            <input class="field" style="padding-left:36px" placeholder="搜索路由器型号、品牌…" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>FilterGroup 筛选组</h3><span class="tag">label + select × multi</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div><label class="label">品牌</label><select class="select" style="width:100%"><option>所有品牌</option></select></div>
+          <div><label class="label">WiFi 标准</label><select class="select" style="width:100%"><option>全部标准</option></select></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>SortControl 排序控件</h3><span class="tag">select + 方向</span>
+        <div class="preview">
+          <select class="select"><option>价格升序</option><option>价格降序</option><option>最新发布</option></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pagination 分页</h3><span class="tag">prev / pages / next · aria-current</span>
+        <div class="preview">
+          <button class="btn btn-ghost btn-sm" aria-label="上一页">‹</button>
+          <button class="btn btn-sm" style="background:var(--brand);color:#fff">1</button>
+          <button class="btn btn-secondary btn-sm">2</button>
+          <button class="btn btn-secondary btn-sm">3</button>
+          <button class="btn btn-ghost btn-sm" aria-label="下一页">›</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Dialog 对话框</h3><span class="tag">overlay + focus trap + Esc 关闭</span>
+        <div class="preview">
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('dlg').style.display='flex'">打开快速预览</button>
+          <div id="dlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+            <div style="background:var(--bg);border-radius:16px;max-width:420px;width:90%;padding:22px;box-shadow:var(--shadow)">
+              <h3 style="margin:0 0 6px">快速预览</h3>
+              <p style="color:var(--muted);font-size:13.5px;margin:0 0 16px">展示路由器核心规格摘要，点击空白处或 Esc 关闭。</p>
+              <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('dlg').style.display='none'">关闭</button>
+                <button class="btn btn-primary btn-sm" onclick="document.getElementById('dlg').style.display='none'">查看详情</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Toast 轻提示</h3><span class="tag">success / info / warning · 自动消失</span>
+        <div class="preview">
+          <span class="badge badge-ok">✓ 已加入对比</span>
+          <span class="badge badge-warn">⚠ 已达上限 4 台</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Form 表单</h3><span class="tag">label + field + hint + actions</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div><label class="label">邮箱订阅</label><input class="field" placeholder="you@example.com" /></div>
+          <p style="font-size:12px;color:var(--muted);margin:0">我们每周发送一次精选机型对比，不发送垃圾邮件。</p>
+          <button class="btn btn-primary" style="align-self:flex-start">订阅</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Card 卡片</h3><span class="tag">容器 · 可悬停抬升</span>
+        <div class="preview">
+          <div class="sample-card" style="width:150px">
+            <div class="sample-img">IMG</div>
+            <div class="sample-body"><h4>Archer BE900</h4><div class="kv"><span>CPU</span><b>IPQ9570</b></div><div class="kv"><span>RAM</span><b>2GB</b></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. 业务组件 -->
+<section class="section" id="business">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>业务组件 Business</h2></div>
+    <p class="sec-desc">承载 RouterSpec 核心业务语义的复合组件，直接对应页面模块。数据来自真实路由器数据集。</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3>RouterCard 路由器卡片</h3><span class="tag">image + brand + model + 速览 + 对比/预览</span>
+        <div class="preview">
+          <div class="sample-card" style="width:200px">
+            <div class="sample-img" style="position:relative">IMG
+              <span class="badge badge-brand" style="position:absolute;bottom:8px;left:8px">WiFi 7 BE</span>
+              <span style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:var(--shadow)">＋</span>
+            </div>
+            <div class="sample-body">
+              <span class="badge badge-sec" style="margin-bottom:6px">TP-Link</span>
+              <h4>Archer BE900</h4>
+              <div class="kv"><span>CPU</span><b>IPQ9570</b></div>
+              <div class="kv"><span>RAM</span><b>2GB</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>SpecTable 规格表</h3><span class="tag">key/value · 高亮 WiFi 标准 · 移动端卡片视图</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch">
+          <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px">
+            <div style="display:flex;border-bottom:1px solid var(--line)"><div style="width:40%;padding:8px 10px;color:var(--muted)">WiFi 标准</div><div style="width:60%;padding:8px 10px;font-weight:700;color:var(--brand)">WiFi 7 BE</div></div>
+            <div style="display:flex;border-bottom:1px solid var(--line)"><div style="width:40%;padding:8px 10px;color:var(--muted)">无线速率</div><div style="width:60%;padding:8px 10px;font-family:var(--mono)">BE22000</div></div>
+            <div style="display:flex"><div style="width:40%;padding:8px 10px;color:var(--muted)">CPU</div><div style="width:60%;padding:8px 10px;font-family:var(--mono)">IPQ9570</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ComparisonBar 对比栏</h3><span class="tag">fixed bottom · 0–4 台 · 清除/开始对比</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px">
+            <span style="font-size:12.5px;font-weight:600">已选 <b style="color:var(--brand)">2</b>/4</span>
+            <div style="display:flex;gap:6px;flex:1;margin:0 10px;overflow:hidden">
+              <span class="badge badge-sec">BE900 ✕</span><span class="badge badge-sec">BE800 ✕</span>
+            </div>
+            <button class="btn btn-primary btn-sm">对比 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>QuickViewModal 快速预览</h3><span class="tag">image + 速览规格 + features + 动作</span>
+        <div class="preview">
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('qv').style.display='flex'">打开预览</button>
+          <div id="qv" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+            <div style="background:var(--bg);border-radius:16px;max-width:480px;width:92%;overflow:hidden;display:flex;box-shadow:var(--shadow)">
+              <div class="sample-img" style="width:42%;flex-shrink:0">IMG</div>
+              <div style="padding:18px;flex:1">
+                <span class="badge badge-sec">TP-Link</span>
+                <h3 style="margin:8px 0 4px">Archer BE900</h3>
+                <p style="color:var(--muted);font-size:13px;margin:0 0 12px">¥4500-¥5500</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+                  <div style="background:var(--bg-3);border-radius:8px;padding:8px"><span style="color:var(--muted);display:block">速率</span><b>BE22000</b></div>
+                  <div style="background:var(--bg-3);border-radius:8px;padding:8px"><span style="color:var(--muted);display:block">CPU</span><b>IPQ9570</b></div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary btn-sm flex" style="flex:1" onclick="document.getElementById('qv').style.display='none'">查看详情</button><button class="btn btn-secondary btn-sm" onclick="document.getElementById('qv').style.display='none'">对比</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ShareButton 分享按钮</h3><span class="tag">复制链接 / 社交分享 · 反馈 toast</span>
+        <div class="preview">
+          <button class="btn btn-secondary btn-sm">🔗 分享</button>
+          <button class="btn btn-ghost btn-sm">🐦</button>
+          <button class="btn btn-ghost btn-sm">💬</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>CompareRow 对比行</h3><span class="tag">双列并排 · 差异高亮</span>
+        <div class="preview" style="flex-direction:column;align-items:stretch">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px">
+            <div style="padding:8px 10px;background:var(--bg-3);font-weight:600">BE900</div>
+            <div style="padding:8px 10px;background:var(--bg-3);font-weight:600;border-left:1px solid var(--line)">BE800</div>
+            <div style="padding:8px 10px;font-family:var(--mono);color:var(--ok)">2GB</div>
+            <div style="padding:8px 10px;font-family:var(--mono);border-left:1px solid var(--line)">2GB</div>
+            <div style="padding:8px 10px;font-family:var(--mono)">10G×2</div>
+            <div style="padding:8px 10px;font-family:var(--mono);border-left:1px solid var(--line);color:var(--err)">10G×2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>LanguageSwitcher 语言切换</h3><span class="tag">中 / EN · 即时切换</span>
+        <div class="preview">
+          <div style="display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:2px">
+            <button style="border:none;background:var(--brand);color:#fff;font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px">中文</button>
+            <button style="border:none;background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ThemeSwitcher 主题切换</h3><span class="tag">light / dark · 持久化</span>
+        <div class="preview">
+          <button class="btn btn-secondary btn-sm" onclick="const r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">🌓 切换主题</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. 使用规则 -->
+<section class="section" id="rules">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>组件使用规则 Rules</h2></div>
+    <p class="sec-desc">所有组件必须遵循以下规则，确保一致性、可访问性与可维护性。违反规则需在代码评审中说明并处理。</p>
+
+    <h3 style="font-size:16px;margin:0 0 12px">4.1 命名与结构</h3>
+    <table class="rules">
+      <tr><th>类别</th><th>规则</th><th>示例</th></tr>
+      <tr><td>组件文件</td><td>PascalCase，与组件名一致</td><td><code>RouterCard.tsx</code></td></tr>
+      <tr><td>Hooks / 工具</td><td>camelCase</td><td><code>useComparison.ts</code></td></tr>
+      <tr><td>常量 / 配置</td><td>SCREAMING_SNAKE_CASE</td><td><code>MAX_COMPARE = 4</code></td></tr>
+      <tr><td>样式类</td><td>kebab-case（Tailwind 原子类）</td><td><code>card-hover</code></td></tr>
+      <tr><td>变体</td><td>用 <code>cva</code> 统一管理，禁止散落三元</td><td><code>buttonVariants</code></td></tr>
+    </table>
+
+    <h3 style="font-size:16px;margin:28px 0 12px">4.2 无障碍（WCAG 2.1 AA）</h3>
+    <table class="rules">
+      <tr><th>要求</th><th>等级</th><th>实现要点</th></tr>
+      <tr><td>语义化标签</td><td class="lvl lvl-a">A</td><td>用 <code>&lt;button&gt;</code> 而非 <code>&lt;div&gt;</code> 承载点击；列表用 <code>&lt;ul&gt;</code></td></tr>
+      <tr><td>键盘可达</td><td class="lvl lvl-a">A</td><td>所有交互元素可 Tab 聚焦；模态支持 Esc 与 focus trap</td></tr>
+      <tr><td>对比度</td><td class="lvl lvl-a">A</td><td>正文 ≥ 4.5:1，大字号 ≥ 3:1（见设计系统色板）</td></tr>
+      <tr><td>ARIA</td><td class="lvl lvl-a">A</td><td>图标按钮必须 <code>aria-label</code>；开关用 <code>role="switch"</code> + <code>aria-checked</code></td></tr>
+      <tr><td>触摸目标</td><td class="lvl lvl-a">A</td><td>移动端可点击区 ≥ 44×44px（<code>touch-target</code>）</td></tr>
+      <tr><td>动效降级</td><td class="lvl lvl-b">AA</td><td>尊重 <code>prefers-reduced-motion</code>，关闭非必要动画</td></tr>
+    </table>
+
+    <h3 style="font-size:16px;margin:28px 0 12px">4.3 行为与状态</h3>
+    <table class="rules">
+      <tr><th>维度</th><th>规则</th></tr>
+      <tr><td>对比上限</td><td>最多 4 台，超出时禁用添加并提示 <code>toast.compareMax</code></td></tr>
+      <tr><td>加载态</td><td>数据为空/加载中显示骨架屏，禁止空白页</td></tr>
+      <tr><td>错误边界</td><td>页面级包裹 ErrorBoundary，展示重试；禁止白屏</td></tr>
+      <tr><td>国际化</td><td>文案一律走 <code>t(key)</code>，禁止硬编码中/英文</td></tr>
+      <tr><td>动效时长</td><td>微交互 150–250ms；页面过渡 ≤ 350ms，使用 ease-out</td></tr>
+    </table>
+
+    <h3 style="font-size:16px;margin:28px 0 12px">4.4 代码片段示例</h3>
+    <pre><span class="c">&lt;!-- 业务组件：RouterCard 语义结构 --&gt;</span>
+&lt;<span class="t">article</span> class="router-card card-hover"&gt;
+  &lt;<span class="t">img</span> src="..." alt="TP-Link Archer BE900" /&gt;
+  &lt;<span class="t">button</span> aria-label="加入对比" class="btn btn-icon"&gt;＋&lt;/<span class="t">button</span>&gt;
+  &lt;<span class="t">h3</span>&gt;Archer BE900&lt;/<span class="t">h3</span>&gt;
+  &lt;<span class="t">dl</span> class="spec"&gt;
+    &lt;<span class="t">div</span>&gt;&lt;<span class="t">dt</span>&gt;CPU&lt;/<span class="t">dt</span>&gt;&lt;<span class="t">dd</span>&gt;IPQ9570&lt;/<span class="t">dd</span>&gt;&lt;/<span class="t">div</span>&gt;
+  &lt;/<span class="t">dl</span>&gt;
+&lt;/<span class="t">article</span>&gt;</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    RouterSpec 组件库规范 · Wireframes v0.13.3 — 与设计系统（design-system.md）及交互规范（interaction-standards.md）保持一致。
+  </div>
+</footer>
+
+<script>
+  // 全局暗色切换演示（不影响页面默认亮色）
+  document.querySelectorAll('.toggle[aria-label="暗色模式"]').forEach(t=>{
+    t.addEventListener('click',()=>{
+      const r=document.documentElement;
+      r.setAttribute('data-theme', r.getAttribute('data-theme')==='dark'?'light':'dark');
+    });
+  });
+</script>
+</body>
+</html>

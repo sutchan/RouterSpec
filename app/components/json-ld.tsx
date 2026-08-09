@@ -1,7 +1,7 @@
 // Filename: components/json-ld.tsx
-// Version: v0.13.2
+// Version: v0.13.4
 
-import { routers } from '@/lib/data';
+import { routers, brands } from '@/lib/data';
 import { parsePrice } from '@/lib/parse-price';
 
 // Sanitize JSON-LD string to prevent script injection. Escapes closing script tags which could prematurely end the script block.
@@ -16,7 +16,7 @@ export function WebsiteJsonLd() {
     name: 'RouterSpec',
     alternateName: 'RouterSpec - 路由器硬件参数数据库',
     url: 'https://routerspec.example.com',
-    description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
+    description: `专业的路由器硬件参数数据库，支持 ${routers.length} 款路由器、${brands.length} 个品牌的参数对比。`,
     inLanguage: ['zh-CN', 'en-US'],
     isAccessibleForFree: 'https://schema.org/Free',
     about: {

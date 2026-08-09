@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.2
+// Version: v0.13.4
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -15,6 +15,7 @@ import { MobileNav } from '@/components/mobile-nav';
 import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { routers, brands } from '@/lib/data';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -23,13 +24,17 @@ export const viewport: Viewport = {
   themeColor: '#09090b',
 };
 
+const ROUTER_COUNT = routers.length;
+const BRAND_COUNT = brands.length;
+const SEO_DESC = `专业的路由器硬件参数数据库，支持 ${ROUTER_COUNT} 款路由器、${BRAND_COUNT} 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。`;
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://routerspec.example.com'),
   title: {
     default: 'RouterSpec - 路由器硬件参数查询与对比',
     template: '%s | RouterSpec',
   },
-  description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。',
+  description: SEO_DESC,
   keywords: ['路由器', 'Router', 'WiFi 7', 'WiFi 6', '硬件参数', '路由器对比', 'ASUS', 'TP-Link', 'Netgear', 'Xiaomi', 'Huawei'],
   authors: [{ name: 'Sut', url: 'https://github.com/sutchan' }],
   creator: 'Sut',
@@ -52,7 +57,7 @@ export const metadata: Metadata = {
     url: 'https://routerspec.example.com',
     siteName: 'RouterSpec',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
-    description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
+    description: SEO_DESC,
     images: [
       {
         url: '/images/og-image.png',
@@ -66,7 +71,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
-    description: '专业的路由器硬件参数数据库，支持 103 款路由器、15 个品牌的参数对比。',
+    description: SEO_DESC,
     site: '@RouterSpec',
     creator: '@sutchan',
     images: ['/images/og-image.png'],

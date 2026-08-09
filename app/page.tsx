@@ -1,18 +1,18 @@
 // Filename: app/page.tsx
-// Version: v0.13.2
+// Version: v0.13.4
 
 'use client';
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { routers } from '@/lib/data';
+import { routers, brands } from '@/lib/data';
 import { RouterCard } from '@/components/router-card';
 import { ShareButton } from '@/components/share-button';
 import { ArrowRight, Cpu, Zap, Shield } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, interpolate } = useTranslation();
   const featuredRouters = routers.slice(0, 4);
 
   return (
@@ -33,7 +33,7 @@ export default function Home() {
             {/* Badge */}
             <div className="animate-slide-up stagger-1 mb-8 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">
               <Zap className="h-4 w-4" />
-              {t('hero.badge')}
+              {interpolate(t('hero.badge'), { count: routers.length, brands: brands.length })}
             </div>
 
             {/* Hero Title */}
@@ -75,8 +75,8 @@ export default function Home() {
       <section id="stats-section" className="bg-white py-12 dark:bg-zinc-950 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 md:grid-cols-4">
-            <StatCard value="103" label={t('stats.routers')} />
-            <StatCard value="15" label={t('stats.brands')} />
+            <StatCard value={String(routers.length)} label={interpolate(t('stats.routers'), { count: routers.length })} />
+            <StatCard value={String(brands.length)} label={t('stats.brands')} />
             <StatCard value="50+" label={t('stats.params')} />
             <StatCard value="24/7" label={t('stats.online')} />
           </div>

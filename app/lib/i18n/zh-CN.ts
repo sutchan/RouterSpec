@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.2
+// Version: v0.13.4
 
 import type { NestedTranslations } from './types';
 
@@ -16,7 +16,7 @@ export const zhCN: NestedTranslations = {
       zh: '中文',
     },
     hero: {
-      badge: '支持 103 款路由器，涵盖 15 个品牌',
+      badge: '支持 {count} 款路由器，涵盖 {brands} 个品牌',
       title: '探索极致网络性能',
       subtitle: '专业的路由器硬件参数数据库。查看CPU、内存、无线芯片方案，全方位对比，助你选出最强路由器',
       browse: '浏览数据',
@@ -200,7 +200,7 @@ export const zhCN: NestedTranslations = {
       compareTool: '对比工具',
       copyright: '保留所有权利。',
       stats: {
-        routers: '103 款路由器',
+        routers: '{count} 款路由器',
         brands: '15 个品牌',
         updating: '持续更新',
       },

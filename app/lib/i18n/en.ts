@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.2
+// Version: v0.13.4
 
 import type { NestedTranslations } from './types';
 
@@ -16,7 +16,7 @@ export const en: NestedTranslations = {
       zh: '中文',
     },
     hero: {
-      badge: '103 routers supported, covering 15 brands',
+      badge: '{count} routers supported, covering {brands} brands',
       title: 'Explore Extreme Network Performance',
       subtitle: 'Professional router hardware database. Query CPU, RAM, wireless chip solutions, compare all aspects, help you choose the best router.',
       browse: 'Browse Database',
@@ -200,7 +200,7 @@ export const en: NestedTranslations = {
       compareTool: 'Compare Tool',
       copyright: 'All rights reserved.',
       stats: {
-        routers: '103 routers',
+        routers: '{count} routers',
         brands: '15 brands',
         updating: 'Continuously updated',
       },

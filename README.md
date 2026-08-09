@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.2-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.4-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -105,7 +105,7 @@ open prototype/prototype.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.2**：修复浅色模式不生效（SSR 主题初始化）、统一文件头注释为单行；拆分超 200 行模块（translations 按语言拆分为 i18n/en.ts、zh-CN.ts，新增 parse-price.ts）；全站 UI 文本国际化；统一版本号与规范对齐。
+当前版本 **v0.13.3**：为每个品牌生成离线可用的本地主图 SVG（`public/images/routers/`），补全 `router-images.ts` 品牌回退映射覆盖全部 15 个品牌，消除 8 个品牌（H3C/ZTE/Honor/Mercusys/Tenda/Ruijie/Ubiquiti/MikroTik）落到占位图的问题。
 
 ---
 

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.4-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.5-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -15,7 +15,7 @@
 
 **RouterSpec** 是一个专业的路由器硬件参数查询与对比平台，帮助您快速了解各类路由器的配置差异，做出明智的购买决策。
 
-平台收录了 **103 款路由器**，涵盖 **15 个主流品牌**，提供 50+ 项详细参数对比。
+平台收录了多款路由器（机型与品牌数量见 `public/data/routers.json`，由 `app/lib/data.ts` 动态计算），提供 50+ 项详细参数对比。
 
 ---
 
@@ -79,13 +79,20 @@ npm run dev
 
 ### 查看原型图
 
-项目原型设计文件位于 `prototype/prototype.html`，可直接在浏览器中打开预览：
+项目原型设计文件位于 `prototype/` 目录，可直接在浏览器中打开预览：
 
 ```bash
+# 主高保真可交互原型（推荐）
+open prototype/prototypes.html
+
+# 组件库规范预览
+open prototype/wireframes.html
+
+# 早期完整原型（历史参考）
 open prototype/prototype.html
 ```
 
-原型图包含了完整的页面设计预览，包括桌面端和移动端的所有页面。
+原型图包含了完整的页面设计预览，包括桌面端和移动端的所有页面。设计规范详见 `prototype/design-system.md`、`prototype/component-library.md`、`prototype/interaction-standards.md`。
 
 ---
 
@@ -105,7 +112,7 @@ open prototype/prototype.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.3**：为每个品牌生成离线可用的本地主图 SVG（`public/images/routers/`），补全 `router-images.ts` 品牌回退映射覆盖全部 15 个品牌，消除 8 个品牌（H3C/ZTE/Honor/Mercusys/Tenda/Ruijie/Ubiquiti/MikroTik）落到占位图的问题。
+当前版本 **v0.13.5**：同步 OpenSpec 与 prototype 设计规范文档版本戳，去除路由器数量硬编码（改为 `app/lib/data.ts` 动态计算），修正文档目录结构与原型清单（主原型更新为 `prototypes.html`），统一 README 版本段与徽章。
 
 ---
 

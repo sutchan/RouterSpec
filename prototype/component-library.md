@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.13.3 | 更新时间: 2026-08-09
+> 版本: v0.13.5 | 更新时间: 2026-08-09
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -189,7 +189,7 @@
   text-brand-700 dark:text-brand-300
   text-sm font-semibold">
   <svg className="w-4 h-4" ... />
-  支持 103 款路由器，涵盖 15 个品牌
+  支持 {count} 款路由器，涵盖 {brands} 个品牌
 </div>
 ```
 
@@ -289,7 +289,7 @@
 
 ```
 +------------------+
-|    103           | (gradient-text, extrabold)
+|    {count}       | (gradient-text, extrabold)
 |   款路由器        | (text-sm, medium)
 +------------------+
 ```

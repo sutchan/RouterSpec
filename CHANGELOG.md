@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.5] - 2026-08-09
+
+### 文档 (docs)
+- 同步 `openspec/project.md` 与 `prototype/` 三件套设计规范（`design-system.md`、`component-library.md`、`interaction-standards.md`、`README.md`）版本戳至 v0.13.5。
+- 去除文档中路由器数量硬编码（103 款）：`openspec/project.md`、`prototype/component-library.md` 改为由 `app/lib/data.ts` 动态计算，与设计稿 `hero.badge` 模板一致。
+- 修正 `openspec/project.md` 目录结构重复的 `app/` 根块，更新"设计规范文档"清单将主原型更新为 `prototypes.html`。
+- 修正 README 版本段与徽章版本不一致（v0.13.3/v0.13.4 → v0.13.5），原型指引指向主原型 `prototypes.html`。
+- 同步 `openspec/coverage-analysis.md` 版本与执行日期。
+
 ## [v0.13.4] - 2026-08-09
 
 ### 修复 (fix)

@@ -2,8 +2,8 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.2
-**描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
+**版本**: v0.13.5
+**描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
 
@@ -115,35 +115,11 @@
 │   ├── toast.tsx                # Toast 消息组件
 │   ├── error-boundary.tsx       # 错误边界组件
 │   └── ... (其他 UI 组件)
-├── app/                         # Next.js App Router 根目录
-│   ├── context/                 # React Context 状态管理（位于 app/ 下）
-│   │   ├── comparison-context.tsx   # 对比列表状态
-│   │   ├── translation-context.tsx  # 国际化状态
-│   │   ├── theme-context.tsx        # 主题切换状态
-│   │   └── toast-context.tsx        # 消息提示状态
-│   ├── hooks/                   # 自定义 Hooks（位于 app/ 下）
-│   │   ├── use-click-outside.ts     # 点击外部检测
-│   │   └── use-share.ts             # 分享功能
-│   ├── lib/                     # 工具库与业务逻辑（位于 app/ 下）
-│   │   ├── data.ts              # 路由器数据加载与访问
-│   │   ├── utils.ts             # 通用工具函数 (cn)
-│   │   ├── constants.ts         # 应用常量
-│   │   ├── storage.ts           # LocalStorage 抽象
-│   │   ├── parse-price.ts       # 价格区间解析
-│   │   ├── translations.ts      # 翻译 barrel（聚合 en/zh-CN）
-│   │   ├── i18n/                # 国际化语言包
-│   │   │   ├── en.ts            # 英文翻译
-│   │   │   ├── zh-CN.ts         # 中文翻译
-│   │   │   └── types.ts         # NestedTranslations 类型
-│   │   └── types/               # TypeScript 类型定义
-│   │       └── router.ts        # 路由器数据模型
-│   ├── components/              # UI 组件（位于 app/ 下）
-│   └── ...                      # 页面与路由
 ├── openspec/                    # OpenSpec 规范文档
 │   ├── project.md               # 项目约定（本文件）
 │   ├── specs/                   # 功能规范
 │   └── changes/                 # 变更提案
-└── public/                      # 静态资源
+├── public/                      # 静态资源
     ├── data/routers.json        # 路由器数据源
     ├── images/                  # 图片资源
     └── logo.svg                 # Logo
@@ -209,7 +185,7 @@ npm run lint
 - **框架**: Next.js 15.4.9 (App Router)
 - **样式**: Tailwind CSS 4.1.11
 - **图标**: Lucide React 0.553.0
-- **数据**: 本地 JSON 数据模拟，支持 103 款路由器数据（可扩展为数据库）
+- **数据**: 本地 JSON 数据模拟（`public/data/routers.json`，机型数量由 `lib/data.ts` 动态计算，可扩展为数据库）
 - **存储**: LocalStorage (用于保存用户评论及对比列表)
 - **动画**: Motion 12.23.24
 - **工具类**: clsx 2.1.1, tailwind-merge 3.3.1, class-variance-authority 0.7.1
@@ -494,14 +470,16 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.2 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.2 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.2 |
-| 高保真原型 | `prototype/prototype.html` | v0.13.2 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.5 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.5 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.5 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.5 |
+| 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.5**: 文档同步整改 — 统一 OpenSpec 与 prototype 三件套版本戳至 v0.13.5；去除路由器数量硬编码（103 款 → 动态计算）；修正目录结构重复的 app/ 根块；设计规范清单补充主原型 `prototypes.html`；README 版本段与徽章对齐
 - **v0.13.0**: 原型打磨与组件库规范完善 — 原型 HTML 全量替换为 Lucide 内联 SVG 图标（移除所有 emoji）；新增 `:focus-visible` 品牌色焦点环、`prefers-reduced-motion` 支持、`role="dialog"`+`aria-modal`+`aria-label` 无障碍；修正 muted 文本对比度至 zinc-600 (#52525b, 7.7:1 AAA)；404 移出主导航；设计规范补充图标规范与准确的 WCAG 对比度表
 - **v0.13.0**: shadcn/ui 基础组件库落地 — 初始化 `components/ui/`（Button/Card/Badge/Input/Dialog/DropdownMenu/Separator/Skeleton/Tooltip），核心组件改用 UI 原语；修复 `data.ts` 数据导入路径（`../public`→`../../public`）；修复 Tailwind v4 暗色模式（`@custom-variant dark`）；统一版本号至 v0.13.0
 - **v0.10.0**: 设计规范审查与修复 — 修复原型与规范不一致（QuickView 弹窗圆角、按钮圆角、磨砂玻璃效果、移动端菜单遮罩层、卡片 group 类）、Toast spec 与实际代码对齐、统一版本号、补充缺失规范

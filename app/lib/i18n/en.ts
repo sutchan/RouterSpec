@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.7
+// Version: v0.13.9
 
 import type { NestedTranslations } from './types';
 
@@ -40,6 +40,11 @@ export const en: NestedTranslations = {
       title: 'Featured Routers',
       subtitle: 'Currently most popular high-performance routers',
       viewAll: 'View All',
+    },
+    brandShowcase: {
+      title: 'Browse by Brand',
+      subtitle: 'Covering major router vendors, click to jump to a brand',
+      viewAll: 'View all brands',
     },
     stats: {
       routers: 'Routers',

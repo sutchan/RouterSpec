@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Refactored to use shadcn/ui primitives (Card, Badge, Button) — v0.13.0
+// Refactored to use shadcn/ui primitives (Card, Badge, Button) — v0.13.7
 
 'use client';
 

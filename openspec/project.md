@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.7
+**版本**: v0.13.9
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -470,10 +470,10 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.7 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.7 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.7 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.7 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.9 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.9 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.9 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.9 |
 | 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。

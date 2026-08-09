@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = process.argv[2] || process.cwd();
-const TARGET = '0.13.6';
+const TARGET = '0.13.9';
 
 // 1. 更新所有 app 源码文件头部的 // Version: vX.Y.Z 注释
 function walk(dir) {

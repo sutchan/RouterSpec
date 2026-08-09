@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.7
+// Version: v0.13.9
 
 'use client';
 
@@ -52,10 +52,10 @@ export function Header() {
     <>
       <header
         id="site-header"
-        className={`sticky top-0 z-50 w-full border-b border-zinc-200/60 dark:border-zinc-800/60 transition-all duration-300 ${
+        className={`sticky top-0 z-50 w-full border-b border-zinc-200/60 dark:border-zinc-800/60 backdrop-blur-xl transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/80 backdrop-blur-xl dark:bg-zinc-950/80 shadow-sm'
-            : 'bg-white/80 backdrop-blur-xl dark:bg-zinc-950/80'
+            ? 'bg-white/80 dark:bg-zinc-950/80 shadow-sm'
+            : 'bg-white/60 dark:bg-zinc-950/60'
         }`}
       >
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">

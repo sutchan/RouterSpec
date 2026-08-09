@@ -1,5 +1,5 @@
 // Filename: components/sort-dropdown.tsx
-// Refactored to use shadcn/ui DropdownMenu primitive — v0.13.0
+// Refactored to use shadcn/ui DropdownMenu primitive — v0.13.7
 
 'use client';
 

@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.7
+// Version: v0.13.9
 
 import type { NestedTranslations } from './types';
 
@@ -40,6 +40,11 @@ export const zhCN: NestedTranslations = {
       title: '热门机型',
       subtitle: '当前最受关注的高性能路由器',
       viewAll: '查看全部',
+    },
+    brandShowcase: {
+      title: '品牌一览',
+      subtitle: '覆盖主流路由器厂商，点击直达对应品牌机型',
+      viewAll: '查看全部品牌',
     },
     stats: {
       routers: '款路由器',

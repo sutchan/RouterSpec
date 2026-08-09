@@ -1,10 +1,10 @@
 // Filename: app/page.tsx
-// Version: v0.13.7
+// Version: v0.13.9
 
 'use client';
 
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { routers, brands } from '@/lib/data';
 import { RouterCard } from '@/components/router-card';
 import { ShareButton } from '@/components/share-button';
@@ -14,6 +14,21 @@ import { useTranslation } from '@/context/translation-context';
 export default function Home() {
   const { t, interpolate } = useTranslation();
   const featuredRouters = routers.slice(0, 4);
+
+  // 品牌展示区：派生品牌信息（英文、中文名、主图、数量）
+  const brandShowcase = useMemo(() => {
+    const map = new Map<string, { brand: string; brandZh: string; count: number }>();
+    for (const r of routers) {
+      const entry = map.get(r.brand) || { brand: r.brand, brandZh: r.brand_zh, count: 0 };
+      entry.count += 1;
+      map.set(r.brand, entry);
+    }
+    return Array.from(map.values()).map((b) => ({
+      ...b,
+      image: `/images/routers/${b.brand.toLowerCase()}.svg`,
+      href: `/routers?brand=${encodeURIComponent(b.brand)}`,
+    }));
+  }, []);
 
   return (
     <div id="home-page" className="space-y-0">
@@ -116,6 +131,57 @@ export default function Home() {
               title={t('feature.compare.title')}
               description={t('feature.compare.desc')}
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Brand Showcase Section */}
+      <section id="brand-showcase-section" className="bg-zinc-50 py-16 dark:bg-zinc-950/50 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
+                {t('home.brandShowcase.title')}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-500">
+                {t('home.brandShowcase.subtitle')}
+              </p>
+            </div>
+            <Link
+              href="/routers"
+              className="group flex items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-500 dark:text-brand-400"
+            >
+              {t('home.brandShowcase.viewAll')}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+
+          {/* Brand Grid */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+            {brandShowcase.map((b) => (
+              <Link
+                key={b.brand}
+                href={b.href}
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 text-center transition-all duration-300 hover:border-brand-500/40 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-brand-500/40 sm:p-6"
+              >
+                <div className="flex h-16 w-full items-center justify-center overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800/60 sm:h-20">
+                  <img
+                    src={b.image}
+                    alt={b.brandZh}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-zinc-900 dark:text-white sm:text-base">{b.brandZh}</div>
+                  <div className="text-xs text-zinc-400">{b.brand}</div>
+                  <div className="mt-1 text-xs font-medium text-brand-600 dark:text-brand-400">
+                    {b.count} 款
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

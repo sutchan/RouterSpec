@@ -1,5 +1,5 @@
 // Filename: components/json-ld.tsx
-// Version: v0.13.7
+// Version: v0.13.9
 
 import { routers, brands } from '@/lib/data';
 import { parsePrice } from '@/lib/parse-price';

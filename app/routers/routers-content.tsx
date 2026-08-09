@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.7
+// Version: v0.13.9
 
 'use client';
 
@@ -14,11 +14,11 @@ import { useTranslation } from '@/context/translation-context';
 import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 import Link from 'next/link';
 
-export function RoutersContent() {
+export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
   const { t, interpolate } = useTranslation();
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
+  const [selectedBrand, setSelectedBrand] = useState<string | null>(initialBrand);
   const [selectedStandard, setSelectedStandard] = useState<string | null>(null);
   const [selectedRouter, setSelectedRouter] = useState<RouterSpec | null>(null);
 

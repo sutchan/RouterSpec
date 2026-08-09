@@ -1256,13 +1256,13 @@
     "name": "Linksys Velop Pro 7"
   },
   {
-    "id": "linksys-archer-be900",
+    "id": "linksys-velop-ax4200",
     "brand": "Linksys",
-    "model": "Archer BE900",
+    "model": "Velop AX4200",
     "price_range": "¥4000-¥5000",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 6E",
     "cpu": "Qualcomm IPQ9550 (4-core 2.2GHz)",
     "ram": "1GB DDR4",
     "flash": "512MB",
@@ -1284,7 +1284,7 @@
     "dimensions": "250 x 250 x 100 mm",
     "weight": "1.3 kg",
     "brand_zh": "领势",
-    "name": "Linksys Archer BE900"
+    "name": "Linksys Velop AX4200"
   },
   {
     "id": "linksys-hydra-pro-6e",
@@ -2873,5 +2873,1550 @@
     "weight": "400 g",
     "brand_zh": "锐捷",
     "name": "Ruijie RG-EW1800GX Pro"
+  },
+  {
+    "id": "tp-link-deco-xe75",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "Deco XE75",
+    "name": "TP-Link Deco XE75",
+    "price_range": "¥1300-¥1600",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6E",
+    "cpu": "Qualcomm IPQ5332 (4-core 1.5GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "AXE5400 (2402+2402+574 Mbps)",
+    "ports": "2x 2.5G LAN, 1x WAN",
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "AI Roaming"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "110 x 110 x 110 mm",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "tp-link-deco-x50",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "Deco X50",
+    "name": "TP-Link Deco X50",
+    "price_range": "¥800-¥1000",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (2402+574 Mbps)",
+    "ports": "2x GbE",
+    "features": [
+      "EasyMesh",
+      "HomeShield"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "110 x 110 x 110 mm",
+    "weight": "0.5 kg"
+  },
+  {
+    "id": "tp-link-archer-ax73",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "Archer AX73",
+    "name": "TP-Link Archer AX73",
+    "price_range": "¥600-¥800",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6750 (3-core 1.5GHz)",
+    "ram": "512MB",
+    "flash": "16MB",
+    "wireless_speed": "AX5400 (4804+574 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0",
+    "features": [
+      "OneMesh",
+      "HomeShield"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "6x High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "OneMesh"
+    ],
+    "dimensions": "272 x 147 x 49 mm",
+    "weight": "0.8 kg"
+  },
+  {
+    "id": "tp-link-archer-c1200",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "Archer C1200",
+    "name": "TP-Link Archer C1200",
+    "price_range": "¥200-¥300",
+    "release_date": "2019",
+    "release_year": 2019,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Broadcom BCM47189 (2-core 900MHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN",
+    "features": [
+      "IPv6"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "230 x 144 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "asus-rt-ax3000",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "RT-AX3000",
+    "name": "ASUS RT-AX3000",
+    "price_range": "¥700-¥900",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6750 (3-core 1.5GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AX3000 (2402+574 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0",
+    "features": [
+      "AiMesh",
+      "AiProtection"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "224 x 154 x 154 mm",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "asus-rt-ax55",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "RT-AX55",
+    "name": "ASUS RT-AX55",
+    "price_range": "¥400-¥550",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM6755 (4-core 1.5GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (1201+574 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN",
+    "features": [
+      "AiMesh",
+      "AiProtection"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "230 x 134 x 56 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "asus-zenwifi-xt8",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "ZenWiFi XT8",
+    "name": "ASUS ZenWiFi XT8",
+    "price_range": "¥2000-¥2500",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ8074 (4-core 2.2GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AX6600 (4804+1201+574 Mbps)",
+    "ports": "1x 2.5G WAN, 3x GbE LAN",
+    "features": [
+      "AiMesh",
+      "AiProtection",
+      "Tri-band"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "160 x 160 x 160 mm",
+    "weight": "0.7 kg"
+  },
+  {
+    "id": "asus-rt-ac68u",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "RT-AC68U",
+    "name": "ASUS RT-AC68U",
+    "price_range": "¥400-¥500",
+    "release_date": "2018",
+    "release_year": 2018,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Broadcom BCM4709 (2-core 1.0GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AC1900 (1300+600 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN, 2x USB",
+    "features": [
+      "AiMesh"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "3x External",
+    "protocols": [
+      "IPv6",
+      "WPA2",
+      "AiMesh"
+    ],
+    "dimensions": "220 x 160 x 160 mm",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "netgear-nighthawk-rax200",
+    "brand": "Netgear",
+    "brand_zh": "网件",
+    "model": "Nighthawk RAX200",
+    "name": "Netgear Nighthawk RAX200",
+    "price_range": "¥2500-¥3000",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Broadcom BCM4908 (4-core 1.8GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "AX11000 (4804+4804+1148 Mbps)",
+    "ports": "1x 2.5G WAN, 4x GbE LAN, 2x USB 3.0",
+    "features": [
+      "Tri-band",
+      "Armor"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "8x High Gain",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "320 x 250 x 80 mm",
+    "weight": "1.5 kg"
+  },
+  {
+    "id": "netgear-orbi-rbk853",
+    "brand": "Netgear",
+    "brand_zh": "网件",
+    "model": "Orbi RBK853",
+    "name": "Netgear Orbi RBK853",
+    "price_range": "¥3500-¥4500",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ8074 (4-core 2.2GHz)",
+    "ram": "1GB",
+    "flash": "512MB",
+    "wireless_speed": "AX6000 (2402+2402+1148 Mbps)",
+    "ports": "1x 2.5G WAN, 3x GbE LAN",
+    "features": [
+      "Tri-band",
+      "Backhaul",
+      "Armor"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "240 x 240 x 160 mm",
+    "weight": "1.2 kg"
+  },
+  {
+    "id": "netgear-nighthawk-xr500",
+    "brand": "Netgear",
+    "brand_zh": "网件",
+    "model": "Nighthawk XR500",
+    "name": "Netgear Nighthawk XR500",
+    "price_range": "¥1500-¥2000",
+    "release_date": "2019",
+    "release_year": 2019,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Qualcomm IPQ8065 (2-core 1.7GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AC2600 (1733+800 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN, 2x USB 3.0",
+    "features": [
+      "DumaOS",
+      "Gaming"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "280 x 170 x 60 mm",
+    "weight": "0.9 kg"
+  },
+  {
+    "id": "linksys-velop-ax5600",
+    "brand": "Linksys",
+    "brand_zh": "领势",
+    "model": "Velop AX5600",
+    "name": "Linksys Velop AX5600",
+    "price_range": "¥1800-¥2300",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ8174 (4-core 1.4GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AX5600 (2402+2402+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "Tri-band",
+      "EasyMesh"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "210 x 210 x 130 mm",
+    "weight": "0.8 kg"
+  },
+  {
+    "id": "linksys-velop-ac2200",
+    "brand": "Linksys",
+    "brand_zh": "领势",
+    "model": "Velop AC2200",
+    "name": "Linksys Velop AC2200",
+    "price_range": "¥900-¥1200",
+    "release_date": "2018",
+    "release_year": 2018,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Qualcomm IPQ4019 (4-core 717MHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AC2200 (867+867+400 Mbps)",
+    "ports": "1x GbE WAN, 1x GbE LAN",
+    "features": [
+      "Tri-band",
+      "EasyMesh"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "180 x 180 x 110 mm",
+    "weight": "0.5 kg"
+  },
+  {
+    "id": "linksys-wrt3200acm",
+    "brand": "Linksys",
+    "brand_zh": "领势",
+    "model": "WRT3200ACM",
+    "name": "Linksys WRT3200ACM",
+    "price_range": "¥900-¥1100",
+    "release_date": "2017",
+    "release_year": 2017,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Marvell 88F6820 (2-core 1.8GHz)",
+    "ram": "512MB",
+    "flash": "256MB",
+    "wireless_speed": "AC3200 (2600+600 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0, 1x eSATA",
+    "features": [
+      "OpenSource",
+      "MU-MIMO"
+    ],
+    "chipset": "Marvell",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "250 x 190 x 50 mm",
+    "weight": "0.8 kg"
+  },
+  {
+    "id": "xiaomi-mi-router-4a",
+    "brand": "Xiaomi",
+    "brand_zh": "小米",
+    "model": "Mi Router 4A",
+    "name": "Xiaomi Mi Router 4A",
+    "price_range": "¥80-¥120",
+    "release_date": "2019",
+    "release_year": 2019,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7628DA (2-core 880MHz)",
+    "ram": "64MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x 2.5G... 4x GbE",
+    "features": [
+      "MiWiFi"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "180 x 120 x 30 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "xiaomi-mi-router-ac2100",
+    "brand": "Xiaomi",
+    "brand_zh": "小米",
+    "model": "Mi Router AC2100",
+    "name": "Xiaomi Mi Router AC2100",
+    "price_range": "¥130-¥180",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7621DAT (2-core 880MHz)",
+    "ram": "128MB",
+    "flash": "128MB",
+    "wireless_speed": "AC2100 (1733+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "MiWiFi"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "220 x 130 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "xiaomi-mi-router-ax1800",
+    "brand": "Xiaomi",
+    "brand_zh": "小米",
+    "model": "Mi Router AX1800",
+    "name": "Xiaomi Mi Router AX1800",
+    "price_range": "¥180-¥240",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ6000 (4-core 1.2GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (1201+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "MiWiFi",
+      "IoT"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 130 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "redmi-redmi-router-ac2100",
+    "brand": "Redmi",
+    "brand_zh": "红米",
+    "model": "Redmi Router AC2100",
+    "name": "Redmi Redmi Router AC2100",
+    "price_range": "¥120-¥160",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7621DAT (2-core 880MHz)",
+    "ram": "128MB",
+    "flash": "128MB",
+    "wireless_speed": "AC2100 (1733+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "MiWiFi"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "220 x 130 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "redmi-redmi-router-ax5",
+    "brand": "Redmi",
+    "brand_zh": "红米",
+    "model": "Redmi Router AX5",
+    "name": "Redmi Redmi Router AX5",
+    "price_range": "¥150-¥200",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ6000 (4-core 1.2GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (1201+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "MiWiFi"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 130 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "huawei-router-ax2-pro",
+    "brand": "Huawei",
+    "brand_zh": "华为",
+    "model": "Router AX2 Pro",
+    "name": "Huawei Router AX2 Pro",
+    "price_range": "¥150-¥200",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Hi5651T (2-core 1.2GHz)",
+    "ram": "128MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1500 (1201+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "HarmonyOS",
+      "NFC"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "205 x 120 x 35 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "huawei-router-ws7200",
+    "brand": "Huawei",
+    "brand_zh": "华为",
+    "model": "Router WS7200",
+    "name": "Huawei Router WS7200",
+    "price_range": "¥300-¥400",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Hi5651L (2-core 1.4GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (2402+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "HarmonyOS"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "220 x 130 x 38 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "h3c-magic-nx15",
+    "brand": "H3C",
+    "brand_zh": "新华三",
+    "model": "Magic NX15",
+    "name": "H3C Magic NX15",
+    "price_range": "¥150-¥200",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "MediaTek MT7621DA (2-core 880MHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AX1500 (1201+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "Magic"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 120 x 30 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "h3c-magic-r300",
+    "brand": "H3C",
+    "brand_zh": "新华三",
+    "model": "Magic R300",
+    "name": "H3C Magic R300",
+    "price_range": "¥200-¥280",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7621 (2-core 880MHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "Magic"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "190 x 120 x 30 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "zte-e2633",
+    "brand": "ZTE",
+    "brand_zh": "中兴",
+    "model": "E2633",
+    "name": "ZTE E2633",
+    "price_range": "¥200-¥300",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "ZX279128 (2-core 1.0GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (2402+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "ZHINUO"
+    ],
+    "chipset": "ZTE",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "220 x 130 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "zte-e2613",
+    "brand": "ZTE",
+    "brand_zh": "中兴",
+    "model": "E2613",
+    "name": "ZTE E2613",
+    "price_range": "¥120-¥180",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "ZX279128 (2-core 1.0GHz)",
+    "ram": "128MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (1201+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "ZHINUO"
+    ],
+    "chipset": "ZTE",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 120 x 32 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "honor-x4-pro",
+    "brand": "Honor",
+    "brand_zh": "荣耀",
+    "model": "路由 X4 Pro",
+    "name": "Honor 路由 X4 Pro",
+    "price_range": "¥150-¥200",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Hi5651T (2-core 1.2GHz)",
+    "ram": "128MB",
+    "flash": "128MB",
+    "wireless_speed": "AX1500 (1201+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "HarmonyOS"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 120 x 32 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "honor-4",
+    "brand": "Honor",
+    "brand_zh": "荣耀",
+    "model": "路由 4",
+    "name": "Honor 路由 4",
+    "price_range": "¥200-¥260",
+    "release_date": "2021",
+    "release_year": 2021,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Hi5651 (2-core 1.2GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AX3000 (2402+574 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [
+      "HarmonyOS"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "210 x 125 x 35 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "mercusys-ac12",
+    "brand": "Mercusys",
+    "brand_zh": "水星网络",
+    "model": "AC12",
+    "name": "Mercusys AC12",
+    "price_range": "¥80-¥120",
+    "release_date": "2019",
+    "release_year": 2019,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7628NN (2-core 580MHz)",
+    "ram": "64MB",
+    "flash": "8MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x 2.5G... 3x Fast",
+    "features": [
+      "MiWiFi"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "180 x 120 x 30 mm",
+    "weight": "0.25 kg"
+  },
+  {
+    "id": "mercusys-halo-s12",
+    "brand": "Mercusys",
+    "brand_zh": "水星网络",
+    "model": "Halo S12",
+    "name": "Mercusys Halo S12",
+    "price_range": "¥200-¥280",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7621 (2-core 880MHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "2x GbE",
+    "features": [
+      "Mesh"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "2x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "100 x 100 x 90 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "tenda-ac10",
+    "brand": "Tenda",
+    "brand_zh": "腾达",
+    "model": "AC10",
+    "name": "Tenda AC10",
+    "price_range": "¥120-¥160",
+    "release_date": "2018",
+    "release_year": 2018,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Realtek RTL8197F (2-core 1.0GHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [],
+    "chipset": "Realtek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "190 x 120 x 30 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "tenda-mw6",
+    "brand": "Tenda",
+    "brand_zh": "腾达",
+    "model": "MW6",
+    "name": "Tenda MW6",
+    "price_range": "¥500-¥700",
+    "release_date": "2018",
+    "release_year": 2018,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Qualcomm (4-core)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "AC2200 (867+867+400 Mbps)",
+    "ports": "2x GbE",
+    "features": [
+      "Mesh"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "100 x 100 x 100 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "ruijie-rg-ew1200g",
+    "brand": "Ruijie",
+    "brand_zh": "锐捷",
+    "model": "RG-EW1200G",
+    "name": "Ruijie RG-EW1200G",
+    "price_range": "¥150-¥200",
+    "release_date": "2019",
+    "release_year": 2019,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MediaTek MT7621 (2-core 880MHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x GbE WAN, 3x GbE LAN",
+    "features": [],
+    "chipset": "MediaTek",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "190 x 120 x 30 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "ruijie-rg-eg210g",
+    "brand": "Ruijie",
+    "brand_zh": "锐捷",
+    "model": "RG-EG210G",
+    "name": "Ruijie RG-EG210G",
+    "price_range": "¥400-¥600",
+    "release_date": "2020",
+    "release_year": 2020,
+    "wifi_standard": "WiFi 5",
+    "cpu": "MT7621 (2-core 880MHz)",
+    "ram": "256MB",
+    "flash": "16MB",
+    "wireless_speed": "Router",
+    "ports": "1x GbE WAN, 8x GbE LAN",
+    "features": [
+      "VLAN",
+      "AC"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "无",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "250 x 150 x 40 mm",
+    "weight": "0.6 kg"
+  },
+  {
+    "id": "ubiquiti-unifi-dream-router",
+    "brand": "Ubiquiti",
+    "brand_zh": "优倍快",
+    "model": "UniFi Dream Router",
+    "name": "Ubiquiti UniFi Dream Router",
+    "price_range": "¥1800-¥2200",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Quad-core ARM Cortex A57 1.4GHz",
+    "ram": "2GB",
+    "flash": "4GB eMMC",
+    "wireless_speed": "AX5400 (2402+2402+574 Mbps)",
+    "ports": "1x 2.5G WAN, 4x GbE LAN",
+    "features": [
+      "UniFi OS",
+      "IDP/IPS"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "内置",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 200 x 50 mm",
+    "weight": "1.0 kg"
+  },
+  {
+    "id": "ubiquiti-edgerouter-x",
+    "brand": "Ubiquiti",
+    "brand_zh": "优倍快",
+    "model": "EdgeRouter X",
+    "name": "Ubiquiti EdgeRouter X",
+    "price_range": "¥400-¥500",
+    "release_date": "2015",
+    "release_year": 2015,
+    "wifi_standard": "无",
+    "cpu": "MediaTek MT7621A (2-core 880MHz)",
+    "ram": "256MB",
+    "flash": "256MB",
+    "wireless_speed": "无",
+    "ports": "5x GbE",
+    "features": [
+      "RouterOS",
+      "CLI"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "无",
+    "protocols": [
+      "IPv6"
+    ],
+    "dimensions": "150 x 80 x 25 mm",
+    "weight": "0.2 kg"
+  },
+  {
+    "id": "mikrotik-hap-ax3",
+    "brand": "MikroTik",
+    "brand_zh": "微客",
+    "model": "hAP ax3",
+    "name": "MikroTik hAP ax3",
+    "price_range": "¥600-¥800",
+    "release_date": "2022",
+    "release_year": 2022,
+    "wifi_standard": "WiFi 6",
+    "cpu": "Qualcomm IPQ6010 (4-core 1.8GHz)",
+    "ram": "1GB",
+    "flash": "128MB",
+    "wireless_speed": "AX1800 (1201+574 Mbps)",
+    "ports": "1x GbE WAN, 4x GbE LAN, 1x USB",
+    "features": [
+      "RouterOS"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 x 130 x 40 mm",
+    "weight": "0.4 kg"
+  },
+  {
+    "id": "mikrotik-cap-ac",
+    "brand": "MikroTik",
+    "brand_zh": "微客",
+    "model": "cAP ac",
+    "name": "MikroTik cAP ac",
+    "price_range": "¥500-¥650",
+    "release_date": "2017",
+    "release_year": 2017,
+    "wifi_standard": "WiFi 5",
+    "cpu": "Qualcomm IPQ4018 (4-core 716MHz)",
+    "ram": "128MB",
+    "flash": "16MB",
+    "wireless_speed": "AC1200 (867+300 Mbps)",
+    "ports": "1x GbE PoE, 1x GbE",
+    "features": [
+      "RouterOS",
+      "PoE"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "2x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA2"
+    ],
+    "dimensions": "140 x 140 x 30 mm",
+    "weight": "0.3 kg"
+  },
+  {
+    "id": "tp-link-deco-be85",
+    "brand": "TP-Link",
+    "model": "Deco BE85",
+    "price_range": "¥3500-¥4500",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm (4-core 2.2GHz)",
+    "ram": "2GB",
+    "flash": "512MB",
+    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
+    "ports": "2x 10G WAN/LAN, 2x 2.5G LAN",
+    "features": [
+      "EasyMesh",
+      "HomeShield",
+      "10G Ports"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "12x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "125 × 125 × 255 mm",
+    "weight": "1.2 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Deco BE85"
+  },
+  {
+    "id": "tp-link-deco-be75",
+    "brand": "TP-Link",
+    "model": "Deco BE75",
+    "price_range": "¥2000-¥2800",
+    "release_date": "2023",
+    "release_year": 2023,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm (4-core 1.5GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
+    "ports": "2x 2.5G WAN/LAN",
+    "features": [
+      "EasyMesh",
+      "HomeShield"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "8x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "110 × 110 × 210 mm",
+    "weight": "0.9 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Deco BE75"
+  },
+  {
+    "id": "tp-link-archer-be200",
+    "brand": "TP-Link",
+    "model": "Archer BE200",
+    "price_range": "¥1200-¥1600",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek (2-core 1.3GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 1G LAN",
+    "features": [
+      "EasyMesh",
+      "HomeShield"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "200 × 150 × 50 mm",
+    "weight": "0.5 kg",
+    "brand_zh": "普联",
+    "name": "TP-Link Archer BE200"
+  },
+  {
+    "id": "asus-rt-be58u",
+    "brand": "ASUS",
+    "model": "RT-BE58U",
+    "price_range": "¥1200-¥1600",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Broadcom (4-core 2.0GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "BE5800 (688+4323 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 1G LAN, 1x USB 3.0",
+    "features": [
+      "AiMesh",
+      "AiProtection",
+      "2.5G Port"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "230 × 160 × 60 mm",
+    "weight": "0.7 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS RT-BE58U"
+  },
+  {
+    "id": "asus-tuf-be3600",
+    "brand": "ASUS",
+    "model": "TUF-BE3600",
+    "price_range": "¥800-¥1100",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Broadcom (2-core 2.0GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 1G LAN",
+    "features": [
+      "AiMesh",
+      "AiProtection",
+      "Gaming"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "2x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "200 × 130 × 50 mm",
+    "weight": "0.5 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS TUF-BE3600"
+  },
+  {
+    "id": "asus-zenwifi-bt10",
+    "brand": "ASUS",
+    "model": "ZenWiFi BT10",
+    "price_range": "¥2200-¥3000",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Broadcom (4-core 2.0GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "BE11000 (688+4323+5760 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "AiMesh",
+      "AiProtection",
+      "Tri-band"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "6x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "AiMesh"
+    ],
+    "dimensions": "110 × 110 × 180 mm",
+    "weight": "0.8 kg",
+    "brand_zh": "华硕",
+    "name": "ASUS ZenWiFi BT10"
+  },
+  {
+    "id": "netgear-nighthawk-rs200",
+    "brand": "Netgear",
+    "model": "Nighthawk RS200",
+    "price_range": "¥900-¥1300",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Broadcom (2-core 1.5GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE7200 (1376+5760 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 1G LAN",
+    "features": [
+      "Nighthawk App",
+      "WPA3"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "250 × 90 × 60 mm",
+    "weight": "0.6 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RS200"
+  },
+  {
+    "id": "netgear-nighthawk-rs300",
+    "brand": "Netgear",
+    "model": "Nighthawk RS300",
+    "price_range": "¥1100-¥1500",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Broadcom (2-core 1.8GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE9300 (1376+5760+2160 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 1G LAN",
+    "features": [
+      "Nighthawk App",
+      "WPA3",
+      "Tri-band"
+    ],
+    "chipset": "Broadcom",
+    "antennas": "6x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "260 × 100 × 60 mm",
+    "weight": "0.7 kg",
+    "brand_zh": "网件",
+    "name": "Netgear Nighthawk RS300"
+  },
+  {
+    "id": "xiaomi-be3600-pro",
+    "brand": "Xiaomi",
+    "model": "Mi Router BE3600 Pro",
+    "price_range": "¥300-¥450",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Qualcomm (2-core 1.0GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "Xiaomi Mesh",
+      "IoT Gateway"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "200 × 150 × 50 mm",
+    "weight": "0.4 kg",
+    "brand_zh": "小米",
+    "name": "Xiaomi Mi Router BE3600 Pro"
+  },
+  {
+    "id": "redmi-be5000",
+    "brand": "Redmi",
+    "model": "Redmi Router BE5000",
+    "price_range": "¥250-¥350",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek (2-core 1.0GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "BE5000 (688+4323 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "Xiaomi Mesh"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "190 × 140 × 45 mm",
+    "weight": "0.3 kg",
+    "brand_zh": "红米",
+    "name": "Redmi Redmi Router BE5000"
+  },
+  {
+    "id": "huawei-be3-pro-25g",
+    "brand": "Huawei",
+    "model": "Router BE3 Pro 2.5G",
+    "price_range": "¥400-¥550",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Hi5651T (4-core 1.4GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "HarmonyOS Mesh",
+      "Game Turbo"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "210 × 150 × 50 mm",
+    "weight": "0.4 kg",
+    "brand_zh": "华为",
+    "name": "Huawei Router BE3 Pro 2.5G"
+  },
+  {
+    "id": "h3c-magic-be18000",
+    "brand": "H3C",
+    "model": "Magic BE18000",
+    "price_range": "¥2500-¥3200",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7 BE",
+    "cpu": "Qualcomm (4-core 2.2GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "BE18000 (1376+5760+10800 Mbps)",
+    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
+    "features": [
+      "EasyMesh",
+      "10G Ports"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "8x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "260 × 200 × 80 mm",
+    "weight": "1.0 kg",
+    "brand_zh": "新华三",
+    "name": "H3C Magic BE18000"
+  },
+  {
+    "id": "zte-wentian-be7200-pro",
+    "brand": "ZTE",
+    "model": "问天 BE7200 Pro",
+    "price_range": "¥600-¥800",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "ZX279133 (2-core 1.2GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE7200 (1376+5760 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "EasyMesh",
+      "Game Turbo"
+    ],
+    "chipset": "ZTE",
+    "antennas": "6x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "240 × 160 × 60 mm",
+    "weight": "0.6 kg",
+    "brand_zh": "中兴",
+    "name": "ZTE 问天 BE7200 Pro"
+  },
+  {
+    "id": "honor-router-be3-pro",
+    "brand": "Honor",
+    "model": "Router BE3 Pro",
+    "price_range": "¥350-¥450",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Hi5651L (2-core 1.2GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "features": [
+      "Link Turbo",
+      "HarmonyOS Mesh"
+    ],
+    "chipset": "HiSilicon",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 × 140 × 45 mm",
+    "weight": "0.3 kg",
+    "brand_zh": "荣耀",
+    "name": "Honor Router BE3 Pro"
+  },
+  {
+    "id": "mercusys-halo-be25",
+    "brand": "Mercusys",
+    "model": "Halo BE25",
+    "price_range": "¥500-¥700",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek (2-core 1.0GHz)",
+    "ram": "256MB",
+    "flash": "128MB",
+    "wireless_speed": "BE5000 (688+4323 Mbps)",
+    "ports": "2x 2.5G WAN/LAN",
+    "features": [
+      "EasyMesh",
+      "Whole-Home"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "4x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "110 × 110 × 110 mm",
+    "weight": "0.4 kg",
+    "brand_zh": "水星网络",
+    "name": "Mercusys Halo BE25"
+  },
+  {
+    "id": "ruijie-rg-be72",
+    "brand": "Ruijie",
+    "model": "RG-BE72",
+    "price_range": "¥700-¥900",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek (2-core 1.2GHz)",
+    "ram": "512MB",
+    "flash": "128MB",
+    "wireless_speed": "BE7200 (1376+5760 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 1G LAN",
+    "features": [
+      "EasyMesh",
+      "Starlink"
+    ],
+    "chipset": "MediaTek",
+    "antennas": "6x External",
+    "protocols": [
+      "IPv6",
+      "WPA3",
+      "EasyMesh"
+    ],
+    "dimensions": "250 × 160 × 60 mm",
+    "weight": "0.6 kg",
+    "brand_zh": "锐捷",
+    "name": "Ruijie RG-BE72"
+  },
+  {
+    "id": "ubiquiti-u7-pro",
+    "brand": "Ubiquiti",
+    "model": "U7 Pro",
+    "price_range": "¥1500-¥1900",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Qualcomm (4-core 1.5GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "BE8700 (688+5760+2160 Mbps)",
+    "ports": "1x 2.5G LAN",
+    "features": [
+      "UniFi",
+      "PoE+",
+      "Tri-band"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "6x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "200 × 200 × 40 mm",
+    "weight": "0.7 kg",
+    "brand_zh": "优倍快",
+    "name": "Ubiquiti U7 Pro"
+  },
+  {
+    "id": "ubiquiti-u7-pro-max",
+    "brand": "Ubiquiti",
+    "model": "U7 Pro Max",
+    "price_range": "¥2200-¥2800",
+    "release_date": "2024",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Qualcomm (4-core 1.5GHz)",
+    "ram": "1GB",
+    "flash": "256MB",
+    "wireless_speed": "BE11000 (688+5760+4323 Mbps)",
+    "ports": "1x 2.5G LAN",
+    "features": [
+      "UniFi",
+      "PoE+",
+      "Tri-band",
+      "10G Backhaul"
+    ],
+    "chipset": "Qualcomm",
+    "antennas": "8x Internal",
+    "protocols": [
+      "IPv6",
+      "WPA3"
+    ],
+    "dimensions": "220 × 220 × 45 mm",
+    "weight": "0.9 kg",
+    "brand_zh": "优倍快",
+    "name": "Ubiquiti U7 Pro Max"
   }
 ]

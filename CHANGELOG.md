@@ -2,6 +2,21 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.9] - 2026-08-09
+
+### 功能 (feat)
+- `public/data/routers.json` 新增 18 款 WiFi 7 路由器（总数 133 → 151），覆盖 TP-Link/ASUS/Netgear/Xiaomi/Redmi/Huawei/H3C/ZTE/Honor/Mercusys/Ruijie/Ubiquiti 等品牌，含 Deco BE85/BE75、RT-BE58U/TUF-BE3600/ZenWiFi BT10、Nighthawk RS200/RS300、U7 Pro/Pro Max 等真实在售机型，字段完整（含 `brand_zh`/`name`）。
+- 修正数据错误：原误标为 WiFi 7 的 `Linksys Velop AX4200` 改回 `WiFi 6E`。
+- 全文档体系版本戳同步至 v0.13.9。
+
+## [v0.13.8] - 2026-08-09
+
+### 功能 (feat)
+- 新增首页品牌展示区（BrandShowcase）：以主图 + 中文品牌名 + 英文品牌名 + 机型数量展示全部 15 个品牌，点击跳转 `/routers?brand=<品牌>` 进行筛选。i18n 新增 `home.brandShowcase`（中文/英文）。
+- `/routers` 页支持通过 URL `?brand=` 参数初始化品牌筛选（`page.tsx` 读取 `searchParams`、`RoutersContent` 新增 `initialBrand` prop），使品牌展示区跳转可直达对应品牌机型列表。
+- `public/data/routers.json` 补充 37 款新型号（总数 96 → 133），覆盖 TP-Link/ASUS/Netgear/Linksys/Xiaomi/Redmi/Huawei/H3C/ZTE/Honor/Mercusys/Tenda/Ruijie/Ubiquiti/MikroTik 各品牌，字段完整（含 `brand_zh`/`name`）。
+- 修正数据错误：原 Linksys 品牌下错配的 `Archer BE900`（TP-Link 型号名）改为真实 `Linksys Velop` 系列，消除品牌错配。
+
 ## [v0.13.7] - 2026-08-09
 
 ### 文档 (docs)

@@ -1,3 +1,6 @@
+// Filename: components/mobile-nav.tsx
+// Version: v0.13.9
+
 'use client';
 
 import Link from 'next/link';

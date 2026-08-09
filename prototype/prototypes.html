@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouterSpec 高保真原型 · Prototypes v0.13.3</title>
+<title>RouterSpec 高保真原型 · Prototypes v0.13.9</title>
 <style>
   :root{
     --brand:#2563eb; --brand-600:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe; --brand-900:rgba(37,99,235,.18);
@@ -122,6 +122,16 @@
   .ctable .same{color:var(--ok)}
   .ctable tr:last-child td{border-bottom:none}
   .compare-empty{border:2px dashed var(--line-2);border-radius:16px;padding:50px;text-align:center;color:var(--muted)}
+  /* ===== 边界态：加载 / 空 / 错误 ===== */
+  .state-box{text-align:center;padding:48px 20px;color:var(--muted)}
+  .state-box.hidden{display:none}
+  .state-ico{font-size:40px;margin-bottom:8px}
+  .state-title{font-size:17px;font-weight:700;color:var(--fg);margin:0 0 6px}
+  .state-tip{font-size:14px;margin:0 0 16px}
+  .skeleton-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:960px;margin:0 auto 16px}
+  .sk-card{border-radius:16px;border:1px solid var(--line);height:230px;background:linear-gradient(100deg,var(--bg-soft) 30%,var(--line-2) 50%,var(--bg-soft) 70%);background-size:200% 100%;animation:sk 1.2s infinite}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media(max-width:760px){.skeleton-grid{grid-template-columns:repeat(2,1fr)}}
   /* ===== Comparison bar ===== */
   .cbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .3s ease}
   .cbar.show{transform:none}
@@ -232,6 +242,24 @@
       </select>
     </div>
     <div class="grid" id="listGrid"></div>
+    <div id="listLoading" class="state-box hidden" aria-live="polite">
+      <div class="skeleton-grid">
+        <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+      </div>
+      <p class="state-tip">正在加载机型数据…</p>
+    </div>
+    <div id="listEmpty" class="state-box hidden">
+      <div class="state-ico">🔍</div>
+      <p class="state-title">未找到匹配的机型</p>
+      <p class="state-tip">试着更换关键词或清除筛选条件。</p>
+      <button class="btn btn-secondary" onclick="clearFilters()">清除筛选</button>
+    </div>
+    <div id="listError" class="state-box hidden">
+      <div class="state-ico">⚠️</div>
+      <p class="state-title">数据加载失败</p>
+      <p class="state-tip">无法读取路由器数据，请检查网络后重试。</p>
+      <button class="btn btn-primary" onclick="loadData()">重新加载</button>
+    </div>
   </section>
 
   <!-- ============ DETAIL ============ -->
@@ -378,21 +406,23 @@ div>
       </div>
     </div>
   </div>
-  <div style="max-width:1200px;margin:24px auto 0;padding:0 22px;font-size:12.5px;color:var(--muted)">© 2026 RouterSpec · 高保真原型 v0.13.3 · 仅供设计评审使用</div>
+  <div style="max-width:1200px;margin:24px auto 0;padding:0 22px;font-size:12.5px;color:var(--muted)">© 2026 RouterSpec · 高保真原型 v0.13.9 · 仅供设计评审使用</div>
 </footer>
 
 <script>
-/* ============ 真实数据（节选自 public/data/routers.json） ============ */
-const DATA = [
-  {id:"tp-link-archer-be900",brand:"TP-Link",model:"Archer BE900",price_range:"¥4500-¥5500",release_year:2023,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ9570 (4-core 2.2GHz)",ram:"2GB DDR4",wireless_speed:"BE22000",ports:"2x 10G, 4x 2.5G",features:["EasyMesh","HomeShield","LED Display","10G Ports"]},
-  {id:"tp-link-archer-be800",brand:"TP-Link",model:"Archer BE800",price_range:"¥3000-¥4000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm (4-core 2.2GHz)",ram:"2GB",wireless_speed:"BE19000",ports:"2x 10G, 4x 2.5G",features:["EasyMesh","HomeShield","LED Display"]},
-  {id:"tp-link-archer-be550",brand:"TP-Link",model:"Archer BE550",price_range:"¥1200-¥1800",release_year:2024,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ5018",ram:"512MB DDR4",wireless_speed:"BE6500",ports:"1x 2.5G, 4x 1G",features:["EasyMesh","HomeShield","OFDMA"]},
-  {id:"tp-link-archer-ax9000",brand:"TP-Link",model:"Archer AX9000",price_range:"¥2000-¥2500",release_year:2021,wifi_standard:"WiFi 6E",cpu:"Broadcom BCM6755",ram:"1GB DDR4",wireless_speed:"AX6600",ports:"1x 2.5G, 4x 1G",features:["EasyMesh","Gaming","OFDMA"]},
-  {id:"asus-rt-be96u",brand:"ASUS",model:"RT-BE96U",price_range:"¥4000-¥5000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Broadcom BCM4916",ram:"2GB",wireless_speed:"BE19000",ports:"2x 10G, 4x 2.5G",features:["AiMesh","RGB","GAMING"]},
-  {id:"asus-rt-ax88u",brand:"ASUS",model:"RT-AX88U",price_range:"¥1500-¥2000",release_year:2018,wifi_standard:"WiFi 6",cpu:"Broadcom BCM49408",ram:"1GB",wireless_speed:"AX6000",ports:"1x 2.5G, 8x 1G",features:["AiMesh","GAMING"]},
-  {id:"xiaomi-router-7000",brand:"小米",model:"Router 7000",price_range:"¥600-¥900",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm",ram:"1GB",wireless_speed:"BE7000",ports:"1x 2.5G, 3x 1G",features:["IoT","OFDMA"]},
-  {id:"huawei-ax3-pro",brand:"华为",model:"AX3 Pro",price_range:"¥300-¥500",release_year:2020,wifi_standard:"WiFi 6",cpu:"凌霄 Hi5651",ram:"256MB",wireless_speed:"AX3000",ports:"4x 1G",features:["Harmony","NFC"]}
+/* ============ 真实数据（动态加载 public/data/routers.json，降级内置 8 款） ============ */
+const FALLBACK = [
+  {id:"tp-link-archer-be900",brand:"TP-Link",brand_zh:"普联",model:"Archer BE900",name:"TP-Link Archer BE900",price_range:"¥4500-¥5500",release_year:2023,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ9570 (4-core 2.2GHz)",ram:"2GB DDR4",wireless_speed:"BE22000",ports:"2x 10G, 4x 2.5G",features:["EasyMesh","HomeShield","LED Display","10G Ports"]},
+  {id:"tp-link-archer-be800",brand:"TP-Link",brand_zh:"普联",model:"Archer BE800",price_range:"¥3000-¥4000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm (4-core 2.2GHz)",ram:"2GB",wireless_speed:"BE19000",ports:"2x 10G, 4x 2.5G",features:["EasyMesh","HomeShield","LED Display"]},
+  {id:"tp-link-archer-be550",brand:"TP-Link",brand_zh:"普联",model:"Archer BE550",price_range:"¥1200-¥1800",release_year:2024,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ5018",ram:"512MB DDR4",wireless_speed:"BE6500",ports:"1x 2.5G, 4x 1G",features:["EasyMesh","HomeShield","OFDMA"]},
+  {id:"tp-link-archer-ax9000",brand:"TP-Link",brand_zh:"普联",model:"Archer AX9000",price_range:"¥2000-¥2500",release_year:2021,wifi_standard:"WiFi 6E",cpu:"Broadcom BCM6755",ram:"1GB DDR4",wireless_speed:"AX6600",ports:"1x 2.5G, 4x 1G",features:["EasyMesh","Gaming","OFDMA"]},
+  {id:"asus-rt-be96u",brand:"ASUS",brand_zh:"华硕",model:"RT-BE96U",price_range:"¥4000-¥5000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Broadcom BCM4916",ram:"2GB",wireless_speed:"BE19000",ports:"2x 10G, 4x 2.5G",features:["AiMesh","RGB","GAMING"]},
+  {id:"asus-rt-ax88u",brand:"ASUS",brand_zh:"华硕",model:"RT-AX88U",price_range:"¥1500-¥2000",release_year:2018,wifi_standard:"WiFi 6",cpu:"Broadcom BCM49408",ram:"1GB",wireless_speed:"AX6000",ports:"1x 2.5G, 8x 1G",features:["AiMesh","GAMING"]},
+  {id:"xiaomi-router-7000",brand:"小米",brand_zh:"小米",model:"Router 7000",price_range:"¥600-¥900",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm",ram:"1GB",wireless_speed:"BE7000",ports:"1x 2.5G, 3x 1G",features:["IoT","OFDMA"]},
+  {id:"huawei-ax3-pro",brand:"华为",brand_zh:"华为",model:"AX3 Pro",price_range:"¥300-¥500",release_year:2020,wifi_standard:"WiFi 6",cpu:"凌霄 Hi5651",ram:"256MB",wireless_speed:"AX3000",ports:"4x 1G",features:["Harmony","NFC"]}
 ];
+let DATA = [];
+let state = 'loading'; // loading | ready | error
 const MAX=4;
 let compare=[];
 let lang="zh";
@@ -409,8 +439,9 @@ function fmtPrice(p){return p;}
 
 function cardHTML(r){
   const sel=compare.includes(r.id);
+  const title=r.name||`${r.brand} ${r.model}`;
   return `<a href="#" class="rcard" data-detail="${r.id}">
-    <div class="rimg"><span class="ph">${r.brand}</span>
+    <div class="rimg"><span class="ph">${r.brand_zh||r.brand}</span>
       <span class="wifi">${r.wifi_standard}</span>
       <div class="acts">
         <button class="${sel?'on':''}" data-cmp="${r.id}" aria-label="${sel?t('remove'):t('add')}" title="${sel?t('remove'):t('add')}">${sel?'✓':'＋'}</button>
@@ -418,8 +449,8 @@ function cardHTML(r){
       </div>
     </div>
     <div class="rbody">
-      <span class="rbrand">${r.brand}</span>
-      <h3 class="rmodel">${r.model}</h3>
+      <span class="rbrand">${r.brand_zh||r.brand}</span>
+      <h3 class="rmodel">${title}</h3>
       <div class="rkv"><span>CPU</span><b>${r.cpu.split('(')[0]}</b></div>
       <div class="rkv"><span>RAM</span><b>${r.ram}</b></div>
       <div class="rkv"><span>速率</span><b>${r.wireless_speed}</b></div>
@@ -430,7 +461,8 @@ function cardHTML(r){
 
 /* ============ 首页 ============ */
 function renderHome(){
-  $('#homeGrid').innerHTML=DATA.slice(0,4).map(cardHTML).join('');
+  if(state!=='ready')return;
+  $('#homeGrid').innerHTML=DATA.slice(0,8).map(cardHTML).join('');
 }
 
 /* ============ 列表 ============ */
@@ -440,25 +472,35 @@ function buildFilters(){
   $('#brandFilter').innerHTML='<option value="">全部品牌</option>'+brands.map(b=>`<option>${b}</option>`).join('');
   $('#stdFilter').innerHTML='<option value="">全部标准</option>'+stds.map(s=>`<option>${s}</option>`).join('');
 }
+function clearFilters(){
+  $('#searchInput').value='';$('#brandFilter').value='';$('#stdFilter').value='';$('#sortFilter').value='default';
+  renderList();
+}
 function renderList(){
+  const loading=$('#listLoading'),empty=$('#listEmpty'),err=$('#listError'),grid=$('#listGrid');
+  if(state==='loading'){loading.classList.remove('hidden');empty.classList.add('hidden');err.classList.add('hidden');grid.innerHTML='';$('#listCount').textContent='';return;}
+  if(state==='error'){loading.classList.add('hidden');empty.classList.add('hidden');err.classList.remove('hidden');grid.innerHTML='';$('#listCount').textContent='';return;}
+  loading.classList.add('hidden');err.classList.add('hidden');
   const q=$('#searchInput').value.trim().toLowerCase();
   const b=$('#brandFilter').value, s=$('#stdFilter').value, sort=$('#sortFilter').value;
-  let arr=DATA.filter(r=>(!q||r.model.toLowerCase().includes(q)||r.brand.toLowerCase().includes(q))&&(!b||r.brand===b)&&(!s||r.wifi_standard===s));
+  let arr=DATA.filter(r=>{const hay=(r.name||`${r.brand} ${r.model}`).toLowerCase();return (!q||hay.includes(q)||(r.brand_zh||r.brand).toLowerCase().includes(q))&&(!b||r.brand===b)&&(!s||r.wifi_standard===s);});
   if(sort==='year')arr=[...arr].sort((a,b)=>b.release_year-a.release_year);
   if(sort==='price-asc')arr=[...arr].sort((a,b)=>parseInt(a.price_range.slice(1))-parseInt(b.price_range.slice(1)));
   if(sort==='price-desc')arr=[...arr].sort((a,b)=>parseInt(b.price_range.slice(1))-parseInt(a.price_range.slice(1)));
   $('#listCount').textContent=`共 ${arr.length} 款机型`;
-  $('#listGrid').innerHTML=arr.length?arr.map(cardHTML).join(''):'<p style="color:var(--muted)">未找到匹配的机型。</p>';
+  if(arr.length){empty.classList.add('hidden');grid.innerHTML=arr.map(cardHTML).join('');}
+  else{empty.classList.remove('hidden');grid.innerHTML='';}
 }
 
 /* ============ 详情 ============ */
 function renderDetail(id){
   const r=DATA.find(x=>x.id===id); if(!r){show404();return;}
-  $('#dCrumb').textContent=r.model;
+  const title=r.name||`${r.brand} ${r.model}`;
+  $('#dCrumb').textContent=title;
   $('#detailBody').innerHTML=`
-    <div class="dimg"><span class="ph">${r.brand}</span><span class="wifi" style="position:absolute;bottom:14px;left:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px">${r.wifi_standard}</span></div>
+    <div class="dimg"><span class="ph">${r.brand_zh||r.brand}</span><span class="wifi" style="position:absolute;bottom:14px;left:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px">${r.wifi_standard}</span></div>
     <div>
-      <div class="dtitle"><span class="rbrand">${r.brand}</span><h1>${r.model}</h1></div>
+      <div class="dtitle"><span class="rbrand">${r.brand_zh||r.brand}</span><h1>${title}</h1></div>
       <div class="dprice">${r.price_range} · 发布于 ${r.release_year}</div>
       <div class="quick">
         <div class="qc"><div class="l">无线速率</div><div class="v">${r.wireless_speed}</div></div>
@@ -467,7 +509,7 @@ function renderDetail(id){
         <div class="qc"><div class="l">端口</div><div class="v">${r.ports}</div></div>
       </div>
       <div class="speclist">
-        ${[['WiFi 标准',r.wifi_standard,1],['芯片方案',r.cpu,0],['闪存','—',0],['天线','—',0],['协议','IPv6 / WPA3 / EasyMesh',0]].map(([k,v,hl])=>`<div class="row ${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
+        ${[['WiFi 标准',r.wifi_standard,1],['芯片方案',r.cpu,0],['闪存',r.flash||'—',0],['天线',r.antennas||'—',0],['协议',(r.protocols||[]).join(' / ')||'—',0]].map(([k,v,hl])=>`<div class="row ${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
       </div>
       <div class="feat">${r.features.map(f=>`<span>${f}</span>`).join('')}</div>
       <div style="display:flex;gap:10px;margin-top:18px">
@@ -486,7 +528,7 @@ function renderCompare(){
   }
   const sel=compare.map(id=>DATA.find(r=>r.id===id));
   const rows=[['品牌',r=>r.brand],['价格',r=>r.price_range],['WiFi 标准',r=>r.wifi_standard],['CPU',r=>r.cpu.split('(')[0]],['内存',r=>r.ram],['无线速率',r=>r.wireless_speed],['端口',r=>r.ports],['特性',r=>r.features.join(', ')]];
-  let html=`<table class="ctable"><thead><tr><th class="specname">规格</th>${sel.map(r=>`<th>${r.model}<br><span style="font-weight:400;font-size:12px;color:var(--muted)">${r.brand}</span></th>`).join('')}</tr></thead><tbody>`;
+  let html=`<table class="ctable"><thead><tr><th class="specname">规格</th>${sel.map(r=>`<th>${(r.name||r.model)}<br><span style="font-weight:400;font-size:12px;color:var(--muted)">${r.brand_zh||r.brand}</span></th>`).join('')}</tr></thead><tbody>`;
   for(const [label,fn] of rows){
     const vals=sel.map(fn);
     const same=new Set(vals).size===1;
@@ -500,7 +542,7 @@ function renderCompare(){
 function updateCBar(){
   const bar=$('#cbar');
   $('#cCount').textContent=compare.length;
-  $('#cChips').innerHTML=compare.map(id=>{const r=DATA.find(x=>x.id===id);return `<span class="chip">${r.model}<button aria-label="移除" onclick="toggleCompare('${id}')">✕</button></span>`;}).join('');
+  $('#cChips').innerHTML=compare.map(id=>{const r=DATA.find(x=>x.id===id);return `<span class="chip">${(r.name||r.model)}<button aria-label="移除" onclick="toggleCompare('${id}')">✕</button></span>`;}).join('');
   bar.classList.toggle('show',compare.length>0);
 }
 
@@ -527,7 +569,7 @@ function syncCards(){
 let qvId=null;
 function openQV(id){
   const r=DATA.find(x=>x.id===id);if(!r)return;qvId=id;
-  $('#qvPh').textContent=r.brand;$('#qvBrand').textContent=r.brand;$('#qvModel').textContent=r.model;$('#qvPrice').textContent=r.price_range;
+  $('#qvPh').textContent=r.brand_zh||r.brand;$('#qvBrand').textContent=r.brand_zh||r.brand;$('#qvModel').textContent=r.name||r.model;$('#qvPrice').textContent=r.price_range;
   $('#qvQuick').innerHTML=`<div class="qc"><div class="l">速率</div><div class="v">${r.wireless_speed}</div></div><div class="qc"><div class="l">CPU</div><div class="v">${r.cpu.split('(')[0]}</div></div><div class="qc"><div class="l">内存</div><div class="v">${r.ram}</div></div><div class="qc"><div class="l">端口</div><div class="v">${r.ports}</div></div>`;
   $('#qvFeat').innerHTML=r.features.map(f=>`<span>${f}</span>`).join('');
   $('#qvDetail').setAttribute('data-detail',id);
@@ -556,6 +598,22 @@ function go(page,param){
   if(page==='404'){}
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
+/* ============ 动态加载真实数据 ============ */
+async function loadData(){
+  state='loading';
+  renderHome();renderList();
+  try{
+    const res=await fetch('/data/routers.json');
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    DATA=await res.json();
+    state='ready';
+  }catch(e){
+    DATA=FALLBACK;state='ready';
+    toast('已使用离线示例数据 (8 款)','warn');
+  }
+  buildFilters();renderHome();renderList();renderCompare();syncCards();updateCBar();
+}
 function show404(){go('404');}
 function showError(){go('error');}
 function retry(){go('home');toast('已恢复','ok');}
@@ -577,14 +635,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQV();});
 function setLang(l,btn){
   lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b===btn));
   document.documentElement.lang=l==='zh'?'zh-CN':'en';
-  syncCards();renderHome();renderList();renderCompare();
+  if(state==='ready'){syncCards();renderHome();renderList();renderCompare();}
 }
 $('#themeBtn').addEventListener('click',()=>{
   const r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');
 });
 
 /* ============ 初始化 ============ */
-buildFilters();renderHome();updateCBar();
+loadData();updateCBar();
 </script>
 </body>
 </html>

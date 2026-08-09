@@ -12,9 +12,7 @@ export function useShare() {
   // Store usedIndices in ref to avoid dependency issues
   const usedIndicesRef = useRef<Set<number>>(new Set());
 
-  /**
-   * 打乱数组的 Fisher-Yates 洗牌算法
-   */
+  // 打乱数组的 Fisher-Yates 洗牌算法
   const shuffleArray = (array: number[]): number[] => {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
@@ -24,9 +22,7 @@ export function useShare() {
     return newArray;
   };
 
-  /**
-   * 随机选择一条未使用的文案
-   */
+  // 随机选择一条未使用的文案
   const getRandomText = useCallback(() => {
     const availableIndices: number[] = [];
 
@@ -62,9 +58,7 @@ export function useShare() {
     };
   }, []);
 
-  /**
-   * 复制文案到剪贴板
-   */
+  // 复制文案到剪贴板
   const copyToClipboard = useCallback(async () => {
     try {
       const text = getRandomText();

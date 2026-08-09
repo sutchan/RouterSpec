@@ -312,3 +312,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* 应用设置：减少动画（手动开关，优先级高于系统偏好） */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* 应用设置：紧凑密度 */
+html[data-density='compact'] .router-grid {
+  gap: 0.5rem;
+}
+
+html[data-density='compact'] .router-grid .aspect-\[4\/3\] {
+  aspect-ratio: 16 / 9;
+}
+
+html[data-density='compact'] .router-grid .p-4 {
+  padding: 0.625rem;
+}
+
+html[data-density='compact'] .router-grid .sm\:p-5 {
+  padding: 0.625rem;
+}

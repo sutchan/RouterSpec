@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.18
+// Version: v0.13.19
 
 import type { NestedTranslations } from './types';
 
@@ -210,6 +210,14 @@ export const en: NestedTranslations = {
       title: 'App Settings',
       showModelImage: 'Product Model Image',
       showModelImageDesc: 'When on, detail and card pages use the brand image as the model hero image; when off, a neutral placeholder is used.',
+      defaultSort: 'Default Sort',
+      defaultSortDesc: 'Sort order applied when entering the router list.',
+      pageSize: 'Page Size',
+      pageSizeDesc: 'Number of routers shown per page in the list.',
+      compactDensity: 'Compact Density',
+      compactDensityDesc: 'Smaller cards and tighter spacing to show more models per screen.',
+      reduceMotion: 'Reduce Motion',
+      reduceMotionDesc: 'Disable transitions and animations to reduce visual distraction.',
       close: 'Close',
     },
     toast: {

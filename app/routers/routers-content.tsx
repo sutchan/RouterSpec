@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.18
+// Version: v0.13.19
 
 'use client';
 
@@ -11,21 +11,25 @@ import { RouterGrid } from '@/components/router-grid';
 import { Pagination } from '@/components/pagination';
 import { QuickViewModal } from '@/components/quick-view-modal';
 import { useTranslation } from '@/context/translation-context';
+import { useSettings } from '@/context/settings-context';
 import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 import { parsePrice } from '@/lib/parse-price';
 import Link from 'next/link';
 
 export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
   const { t, interpolate } = useTranslation();
+  const { defaultSort, pageSize } = useSettings();
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState<string | null>(initialBrand);
   const [selectedStandard, setSelectedStandard] = useState<string | null>(null);
   const [selectedRouter, setSelectedRouter] = useState<RouterSpec | null>(null);
 
-  const [sortBy, setSortBy] = useState<SortOption>('date');
+  const [sortBy, setSortBy] = useState<SortOption>(defaultSort);
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [currentPage, setCurrentPage] = useState(1);
+
+  const effectivePageSize = pageSize || ROUTER_LIST_PAGE_SIZE;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -69,10 +73,10 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
     });
   }, [filteredRouters, sortBy, sortOrder]);
 
-  const totalPages = Math.ceil(sortedRouters.length / ROUTER_LIST_PAGE_SIZE);
+  const totalPages = Math.ceil(sortedRouters.length / effectivePageSize);
   const paginatedRouters = sortedRouters.slice(
-    (currentPage - 1) * ROUTER_LIST_PAGE_SIZE,
-    currentPage * ROUTER_LIST_PAGE_SIZE
+    (currentPage - 1) * effectivePageSize,
+    currentPage * effectivePageSize
   );
 
   const toggleSort = useCallback((option: SortOption) => {
@@ -143,8 +147,8 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
       <div className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 sm:mt-8">
         <p>
           {interpolate(t('list.showing'), {
-            start: (currentPage - 1) * ROUTER_LIST_PAGE_SIZE + 1,
-            end: Math.min(currentPage * ROUTER_LIST_PAGE_SIZE, sortedRouters.length),
+            start: (currentPage - 1) * effectivePageSize + 1,
+            end: Math.min(currentPage * effectivePageSize, sortedRouters.length),
             total: sortedRouters.length,
           })}
         </p>

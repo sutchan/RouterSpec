@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.18
+// Version: v0.13.19
 
 import type { NestedTranslations } from './types';
 
@@ -210,6 +210,14 @@ export const zhCN: NestedTranslations = {
       title: '应用设置',
       showModelImage: '商品型号主图',
       showModelImageDesc: '开启后，详情页与卡片以品牌图作为型号主图；关闭则使用中性占位图。',
+      defaultSort: '默认排序',
+      defaultSortDesc: '进入列表页时采用的排序方式。',
+      pageSize: '每页数量',
+      pageSizeDesc: '列表单次展示的路由器数量。',
+      compactDensity: '紧凑密度',
+      compactDensityDesc: '缩小卡片尺寸与间距，单位屏幕显示更多机型。',
+      reduceMotion: '减少动画',
+      reduceMotionDesc: '关闭过渡与交互动画，降低视觉干扰。',
       close: '关闭',
     },
     toast: {

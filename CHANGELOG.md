@@ -2,16 +2,21 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.18] - 2026-08-09
+## [v0.13.19] - 2026-08-10
 
-### 修复 (fix)
-- 修复 `prototype/prototypes.html` 详情页/对比页渲染崩溃：`portText()` 函数被调用但未定义，导致 `ReferenceError` 整页瘫痪；补 `portText()` 与 `dimText()` 函数，统一端口与尺寸展示格式。
-- 修复尺寸展示：真实数据为数组 `[300,200,100]`，原直接拼接无单位；`dimText()` 格式化为 `300 × 200 × 100 mm`。
-- 统一 QuickView 弹窗口径：改用 `portText(r)` 与 `ram_mb` 兜底，与详情页一致。
-- 补全 `openspec/project.md` 设计规范清单：新增 `router-detail.html`/`compare.html`/`wireframes.html` 三个独立原型页引用。
+### 新增 (feat)
+- 扩展应用设置面板（齿轮按钮，桌面端显示）：在原有「商品型号主图」开关基础上，新增
+  「默认排序」（date/price/model）、「每页数量」（12/24/48）、「紧凑密度」、
+  「减少动画」四项设置，均持久化到 localStorage。
+- `settings-context.tsx` 新增 `defaultSort`/`pageSize`/`compactDensity`/`reduceMotion`
+  状态与 setter；`storage.ts` 的 `AppSettings` 扩展对应字段并加类型校验。
+- `routers-content.tsx` 读取设置：列表初始排序采用 `defaultSort`，分页大小采用 `pageSize`。
+- `reduceMotion`/`compactDensity` 通过 `<html>` 的 `data-reduce-motion`/`data-density`
+  属性选择器由全局 CSS 生效（紧凑密度作用于 `.router-grid` 间距与卡片图比例）。
+- i18n（zh-CN/en）`settings` 块新增上述选项标题与说明文案。
 
 ### 文档 (docs)
-- 全项目版本戳同步至 v0.13.18。
+- 全项目版本戳同步至 v0.13.19。
 
 ## [v0.13.17] - 2026-08-09
 

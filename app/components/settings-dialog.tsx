@@ -1,14 +1,15 @@
 // Filename: components/settings-dialog.tsx
-// Version: v0.13.18
+// Version: v0.13.19
 
 'use client';
 
 import { useState } from 'react';
 import { Settings as SettingsIcon } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { cn } from '@/lib/utils';
+import type { DefaultSort, PageSize } from '@/lib/storage';
 
 function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -33,10 +34,83 @@ function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: 
   );
 }
 
+function Select<T extends string | number>({
+  value,
+  onChange,
+  options,
+  label,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string }[];
+  label: string;
+}) {
+  return (
+    <select
+      aria-label={label}
+      value={String(value)}
+      onChange={(e) => {
+        const next = options.find((o) => String(o.value) === e.target.value)?.value;
+        if (next !== undefined) onChange(next);
+      }}
+      className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-900 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+    >
+      {options.map((o) => (
+        <option key={String(o.value)} value={String(o.value)}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function SettingRow({
+  title,
+  desc,
+  control,
+}: {
+  title: string;
+  desc: string;
+  control: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
+      <div className="space-y-1">
+        <p className="text-sm font-semibold text-zinc-900 dark:text-white">{title}</p>
+        <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">{desc}</p>
+      </div>
+      <div className="flex-shrink-0">{control}</div>
+    </div>
+  );
+}
+
 export function SettingsDialog() {
   const { t } = useTranslation();
-  const { showModelImage, setShowModelImage } = useSettings();
+  const {
+    showModelImage,
+    setShowModelImage,
+    defaultSort,
+    setDefaultSort,
+    pageSize,
+    setPageSize,
+    compactDensity,
+    setCompactDensity,
+    reduceMotion,
+    setReduceMotion,
+  } = useSettings();
   const [open, setOpen] = useState(false);
+
+  const sortOptions = [
+    { value: 'date' as DefaultSort, label: t('sort.date') },
+    { value: 'price' as DefaultSort, label: t('sort.price') },
+    { value: 'model' as DefaultSort, label: t('sort.model') },
+  ];
+
+  const pageSizeOptions = [
+    { value: 12 as PageSize, label: '12' },
+    { value: 24 as PageSize, label: '24' },
+    { value: 48 as PageSize, label: '48' },
+  ];
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -52,22 +126,34 @@ export function SettingsDialog() {
         <DialogHeader className="px-6 pt-6">
           <DialogTitle className="text-xl">{t('settings.title')}</DialogTitle>
         </DialogHeader>
-        <div className="space-y-4 px-6 py-6">
-          <div className="flex items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-zinc-900 dark:text-white">
-                {t('settings.showModelImage')}
-              </p>
-              <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                {t('settings.showModelImageDesc')}
-              </p>
-            </div>
-            <Switch
-              checked={showModelImage}
-              onChange={setShowModelImage}
-              label={t('settings.showModelImage')}
-            />
-          </div>
+        <div className="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-6">
+          <SettingRow
+            title={t('settings.showModelImage')}
+            desc={t('settings.showModelImageDesc')}
+            control={
+              <Switch checked={showModelImage} onChange={setShowModelImage} label={t('settings.showModelImage')} />
+            }
+          />
+          <SettingRow
+            title={t('settings.defaultSort')}
+            desc={t('settings.defaultSortDesc')}
+            control={<Select value={defaultSort} onChange={setDefaultSort} options={sortOptions} label={t('settings.defaultSort')} />}
+          />
+          <SettingRow
+            title={t('settings.pageSize')}
+            desc={t('settings.pageSizeDesc')}
+            control={<Select value={pageSize} onChange={setPageSize} options={pageSizeOptions} label={t('settings.pageSize')} />}
+          />
+          <SettingRow
+            title={t('settings.compactDensity')}
+            desc={t('settings.compactDensityDesc')}
+            control={<Switch checked={compactDensity} onChange={setCompactDensity} label={t('settings.compactDensity')} />}
+          />
+          <SettingRow
+            title={t('settings.reduceMotion')}
+            desc={t('settings.reduceMotionDesc')}
+            control={<Switch checked={reduceMotion} onChange={setReduceMotion} label={t('settings.reduceMotion')} />}
+          />
         </div>
       </DialogContent>
     </Dialog>

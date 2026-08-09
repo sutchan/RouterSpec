@@ -1,5 +1,5 @@
 // Filename: lib/storage.ts
-// Version: v0.13.18
+// Version: v0.13.19
 
 import type { Review } from '@/lib/types/router';
 import type { Locale } from '@/lib/types/router';
@@ -116,14 +116,27 @@ export function isValidTheme(value: unknown): value is Theme {
   return value === 'dark' || value === 'light';
 }
 
+export type DefaultSort = 'date' | 'price' | 'model';
+export type PageSize = 12 | 24 | 48;
+
 export interface AppSettings {
   showModelImage: boolean;
+  defaultSort: DefaultSort;
+  pageSize: PageSize;
+  compactDensity: boolean;
+  reduceMotion: boolean;
 }
 
 export function isValidSettings(value: unknown): value is AppSettings {
   if (typeof value !== 'object' || value === null) return false;
   const settings = value as Record<string, unknown>;
-  return typeof settings.showModelImage === 'boolean';
+  return (
+    typeof settings.showModelImage === 'boolean' &&
+    (settings.defaultSort === 'date' || settings.defaultSort === 'price' || settings.defaultSort === 'model') &&
+    (settings.pageSize === 12 || settings.pageSize === 24 || settings.pageSize === 48) &&
+    typeof settings.compactDensity === 'boolean' &&
+    typeof settings.reduceMotion === 'boolean'
+  );
 }
 
 // Pre-configured storage instances
@@ -147,7 +160,13 @@ export const themeStorage = createStorage<Theme>({
 
 export const settingsStorage = createStorage<AppSettings>({
   key: LOCAL_STORAGE_KEYS.SETTINGS,
-  defaultValue: { showModelImage: false },
+  defaultValue: {
+    showModelImage: false,
+    defaultSort: 'date',
+    pageSize: 12,
+    compactDensity: false,
+    reduceMotion: false,
+  },
   validator: isValidSettings
 });
 

@@ -1,5 +1,5 @@
 // Filename: components/home/features-section.tsx
-// Version: v0.13.17
+// Version: v0.13.18
 
 import { Cpu, Zap, Shield } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';

@@ -112,6 +112,25 @@ replaceInFile('CHANGELOG.md', (c) =>
   c.replace(/^## \[v\d+\.\d+\.\d+\]/m, `## [v${NEW}]`)
 );
 
+// 8. prototype HTML 版本戳 (标题 / 页脚 / ver chip / design-system 引用)
+for (const f of [
+  'prototype/prototypes.html',
+  'prototype/compare.html',
+  'prototype/router-detail.html',
+  'prototype/wireframes.html',
+]) {
+  replaceInFile(f, (c) =>
+    c
+      .replace(/(\(v)\d+\.\d+\.\d+(\))/, `$1${NEW}$2`) // 标题 (v0.13.x)
+      .replace(/(高保真原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚
+      .replace(/(原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚 (对比/详情页)
+      .replace(/(Wireframes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // wireframes 页脚
+      .replace(/(version v)\d+\.\d+\.\d+/g, `$1${NEW}`) // chip
+      .replace(/(基于设计系统 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 正文引用
+      .replace(/(class="ver">v)\d+\.\d+\.\d+/g, `$1${NEW}`) // ver span
+  );
+}
+
 console.log('已将以下文件同步至 v' + NEW + ':');
 changed.forEach((p) => console.log('  - ' + p));
 if (changed.length === 0) console.log('  (无变更)');

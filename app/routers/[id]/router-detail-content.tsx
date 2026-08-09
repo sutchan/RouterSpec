@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.17
+// Version: v0.13.18
 
 'use client';
 

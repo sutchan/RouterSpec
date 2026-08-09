@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouterSpec 高保真原型 · Prototypes v0.13.9</title>
+<title>RouterSpec 高保真原型 · Prototypes v0.13.18</title>
 <style>
   :root{
     --brand:#2563eb; --brand-600:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe; --brand-900:rgba(37,99,235,.18);
@@ -406,20 +406,20 @@ div>
       </div>
     </div>
   </div>
-  <div style="max-width:1200px;margin:24px auto 0;padding:0 22px;font-size:12.5px;color:var(--muted)">© 2026 RouterSpec · 高保真原型 v0.13.9 · 仅供设计评审使用</div>
+  <div style="max-width:1200px;margin:24px auto 0;padding:0 22px;font-size:12.5px;color:var(--muted)">© 2026 RouterSpec · 高保真原型 v0.13.18 · 仅供设计评审使用</div>
 </footer>
 
 <script>
 /* ============ 真实数据（动态加载 public/data/routers.json，降级内置 8 款） ============ */
 const FALLBACK = [
-  {id:"tp-link-archer-be900",brand:"TP-Link",brand_zh:"普联",model:"Archer BE900",name:"TP-Link Archer BE900",price_range:"¥4500-¥5500",release_year:2023,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ9570 (4-core 2.2GHz)",ram:"2GB DDR4",wireless_speed:"BE22000",ports:"2x 10G, 4x 2.5G",features:["EasyMesh","HomeShield","LED Display","10G Ports"]},
-  {id:"tp-link-archer-be800",brand:"TP-Link",brand_zh:"普联",model:"Archer BE800",price_range:"¥3000-¥4000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm (4-core 2.2GHz)",ram:"2GB",wireless_speed:"BE19000",ports:"2x 10G, 4x 2.5G",features:["EasyMesh","HomeShield","LED Display"]},
-  {id:"tp-link-archer-be550",brand:"TP-Link",brand_zh:"普联",model:"Archer BE550",price_range:"¥1200-¥1800",release_year:2024,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ5018",ram:"512MB DDR4",wireless_speed:"BE6500",ports:"1x 2.5G, 4x 1G",features:["EasyMesh","HomeShield","OFDMA"]},
-  {id:"tp-link-archer-ax9000",brand:"TP-Link",brand_zh:"普联",model:"Archer AX9000",price_range:"¥2000-¥2500",release_year:2021,wifi_standard:"WiFi 6E",cpu:"Broadcom BCM6755",ram:"1GB DDR4",wireless_speed:"AX6600",ports:"1x 2.5G, 4x 1G",features:["EasyMesh","Gaming","OFDMA"]},
-  {id:"asus-rt-be96u",brand:"ASUS",brand_zh:"华硕",model:"RT-BE96U",price_range:"¥4000-¥5000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Broadcom BCM4916",ram:"2GB",wireless_speed:"BE19000",ports:"2x 10G, 4x 2.5G",features:["AiMesh","RGB","GAMING"]},
-  {id:"asus-rt-ax88u",brand:"ASUS",brand_zh:"华硕",model:"RT-AX88U",price_range:"¥1500-¥2000",release_year:2018,wifi_standard:"WiFi 6",cpu:"Broadcom BCM49408",ram:"1GB",wireless_speed:"AX6000",ports:"1x 2.5G, 8x 1G",features:["AiMesh","GAMING"]},
-  {id:"xiaomi-router-7000",brand:"小米",brand_zh:"小米",model:"Router 7000",price_range:"¥600-¥900",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm",ram:"1GB",wireless_speed:"BE7000",ports:"1x 2.5G, 3x 1G",features:["IoT","OFDMA"]},
-  {id:"huawei-ax3-pro",brand:"华为",brand_zh:"华为",model:"AX3 Pro",price_range:"¥300-¥500",release_year:2020,wifi_standard:"WiFi 6",cpu:"凌霄 Hi5651",ram:"256MB",wireless_speed:"AX3000",ports:"4x 1G",features:["Harmony","NFC"]}
+  {id:"tp-link-archer-be900",brand:"TP-Link",brand_zh:"普联",model:"Archer BE900",name:"TP-Link Archer BE900",price_range:"¥4500-¥5500",release_year:2023,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ9570 (4-core 2.2GHz)",ram:"2GB DDR4",ram_mb:2048,wireless_speed:"BE22000",wireless_speed_mbps:22000,ports:"2x 10G, 4x 2.5G",port_specs:[{count:2,type:"10G"},{count:4,type:"2.5G"}],antennas:"8x High Gain",antennas_count:8,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["EasyMesh","HomeShield","LED Display","10G Ports"]},
+  {id:"tp-link-archer-be800",brand:"TP-Link",brand_zh:"普联",model:"Archer BE800",price_range:"¥3000-¥4000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm (4-core 2.2GHz)",ram:"2GB",ram_mb:2048,wireless_speed:"BE19000",wireless_speed_mbps:19000,ports:"2x 10G, 4x 2.5G",port_specs:[{count:2,type:"10G"},{count:4,type:"2.5G"}],antennas:"8x High Gain",antennas_count:8,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["EasyMesh","HomeShield","LED Display"]},
+  {id:"tp-link-archer-be550",brand:"TP-Link",brand_zh:"普联",model:"Archer BE550",price_range:"¥1200-¥1800",release_year:2024,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ5018",ram:"512MB DDR4",ram_mb:512,wireless_speed:"BE6500",wireless_speed_mbps:6500,ports:"1x 2.5G, 4x 1G",port_specs:[{count:1,type:"2.5G"},{count:4,type:"1G"}],antennas:"6x High Gain",antennas_count:6,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["EasyMesh","HomeShield","OFDMA"]},
+  {id:"tp-link-archer-ax9000",brand:"TP-Link",brand_zh:"普联",model:"Archer AX9000",price_range:"¥2000-¥2500",release_year:2021,wifi_standard:"WiFi 6E",cpu:"Broadcom BCM6755",ram:"1GB DDR4",ram_mb:1024,wireless_speed:"AX6600",wireless_speed_mbps:6600,ports:"1x 2.5G, 4x 1G",port_specs:[{count:1,type:"2.5G"},{count:4,type:"1G"}],antennas:"8x High Gain",antennas_count:8,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["EasyMesh","Gaming","OFDMA"]},
+  {id:"asus-rt-be96u",brand:"ASUS",brand_zh:"华硕",model:"RT-BE96U",price_range:"¥4000-¥5000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Broadcom BCM4916",ram:"2GB",ram_mb:2048,wireless_speed:"BE19000",wireless_speed_mbps:19000,ports:"2x 10G, 4x 2.5G",port_specs:[{count:2,type:"10G"},{count:4,type:"2.5G"}],antennas:"8x High Gain",antennas_count:8,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["AiMesh","RGB","GAMING"]},
+  {id:"asus-rt-ax88u",brand:"ASUS",brand_zh:"华硕",model:"RT-AX88U",price_range:"¥1500-¥2000",release_year:2018,wifi_standard:"WiFi 6",cpu:"Broadcom BCM49408",ram:"1GB",ram_mb:1024,wireless_speed:"AX6000",wireless_speed_mbps:6000,ports:"1x 2.5G, 8x 1G",port_specs:[{count:1,type:"2.5G"},{count:8,type:"1G"}],antennas:"4x External",antennas_count:4,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["AiMesh","GAMING"]},
+  {id:"xiaomi-router-7000",brand:"小米",brand_zh:"小米",model:"Router 7000",price_range:"¥600-¥900",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm",ram:"1GB",ram_mb:1024,wireless_speed:"BE7000",wireless_speed_mbps:7000,ports:"1x 2.5G, 3x 1G",port_specs:[{count:1,type:"2.5G"},{count:3,type:"1G"}],antennas:"7x High Gain",antennas_count:7,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["IoT","OFDMA"]},
+  {id:"huawei-ax3-pro",brand:"华为",brand_zh:"华为",model:"AX3 Pro",price_range:"¥300-¥500",release_year:2020,wifi_standard:"WiFi 6",cpu:"凌霄 Hi5651",ram:"256MB",ram_mb:256,wireless_speed:"AX3000",wireless_speed_mbps:3000,ports:"4x 1G",port_specs:[{count:4,type:"1G"}],antennas:"4x High Gain",antennas_count:4,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["Harmony","NFC"]}
 ];
 let DATA = [];
 let state = 'loading'; // loading | ready | error
@@ -436,6 +436,16 @@ const t=k=>I18N[lang][k];
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
 function fmtPrice(p){return p;}
+// 端口文本：优先用结构化 port_specs，兜底旧 ports 字段
+function portText(r){
+  if(r.port_specs&&r.port_specs.length)return r.port_specs.map(p=>`${p.count}× ${p.type}`).join(', ');
+  return r.ports||'—';
+}
+// 尺寸文本：数组格式化为「300 × 200 × 100 mm」，未知原样显示
+function dimText(r){
+  if(Array.isArray(r.dimensions_mm)&&r.dimensions_mm.length)return r.dimensions_mm.join(' × ')+' mm';
+  return r.dimensions_mm||'—';
+}
 
 function cardHTML(r){
   const sel=compare.includes(r.id);
@@ -503,13 +513,13 @@ function renderDetail(id){
       <div class="dtitle"><span class="rbrand">${r.brand_zh||r.brand}</span><h1>${title}</h1></div>
       <div class="dprice">${r.price_range} · 发布于 ${r.release_year}</div>
       <div class="quick">
-        <div class="qc"><div class="l">无线速率</div><div class="v">${r.wireless_speed}</div></div>
+        <div class="qc"><div class="l">无线速率</div><div class="v">${r.wireless_speed}${r.wireless_speed_mbps?' ('+r.wireless_speed_mbps+' Mbps)':''}</div></div>
         <div class="qc"><div class="l">CPU</div><div class="v">${r.cpu.split('(')[0]}</div></div>
-        <div class="qc"><div class="l">内存</div><div class="v">${r.ram}</div></div>
-        <div class="qc"><div class="l">端口</div><div class="v">${r.ports}</div></div>
+        <div class="qc"><div class="l">内存</div><div class="v">${r.ram||(r.ram_mb?r.ram_mb+' MB':'—')}</div></div>
+        <div class="qc"><div class="l">端口</div><div class="v">${portText(r)}</div></div>
       </div>
       <div class="speclist">
-        ${[['WiFi 标准',r.wifi_standard,1],['芯片方案',r.cpu,0],['闪存',r.flash||'—',0],['天线',r.antennas||'—',0],['协议',(r.protocols||[]).join(' / ')||'—',0]].map(([k,v,hl])=>`<div class="row ${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
+        ${[['WiFi 标准',r.wifi_standard,1],['芯片方案',r.cpu,0],['闪存',r.flash||'—',0],['天线',(r.antennas_count?r.antennas_count+' 根':'')+(r.antennas?(' · '+r.antennas):'')||'—',0],['协议',(r.protocols||[]).join(' / ')||'—',0],['尺寸',dimText(r),0],['重量',r.weight_g?r.weight_g+' g':'—',0]].map(([k,v,hl])=>`<div class="row ${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
       </div>
       <div class="feat">${r.features.map(f=>`<span>${f}</span>`).join('')}</div>
       <div style="display:flex;gap:10px;margin-top:18px">
@@ -527,7 +537,7 @@ function renderCompare(){
     return;
   }
   const sel=compare.map(id=>DATA.find(r=>r.id===id));
-  const rows=[['品牌',r=>r.brand],['价格',r=>r.price_range],['WiFi 标准',r=>r.wifi_standard],['CPU',r=>r.cpu.split('(')[0]],['内存',r=>r.ram],['无线速率',r=>r.wireless_speed],['端口',r=>r.ports],['特性',r=>r.features.join(', ')]];
+  const rows=[['品牌',r=>r.brand],['价格',r=>r.price_range],['WiFi 标准',r=>r.wifi_standard],['CPU',r=>r.cpu.split('(')[0]],['内存',r=>r.ram||(r.ram_mb?r.ram_mb+' MB':'—')],['无线速率',r=>r.wireless_speed],['端口',r=>portText(r)],['尺寸',r=>dimText(r)],['重量',r=>r.weight_g?r.weight_g+' g':'—'],['特性',r=>r.features.join(', ')]];
   let html=`<table class="ctable"><thead><tr><th class="specname">规格</th>${sel.map(r=>`<th>${(r.name||r.model)}<br><span style="font-weight:400;font-size:12px;color:var(--muted)">${r.brand_zh||r.brand}</span></th>`).join('')}</tr></thead><tbody>`;
   for(const [label,fn] of rows){
     const vals=sel.map(fn);
@@ -570,7 +580,7 @@ let qvId=null;
 function openQV(id){
   const r=DATA.find(x=>x.id===id);if(!r)return;qvId=id;
   $('#qvPh').textContent=r.brand_zh||r.brand;$('#qvBrand').textContent=r.brand_zh||r.brand;$('#qvModel').textContent=r.name||r.model;$('#qvPrice').textContent=r.price_range;
-  $('#qvQuick').innerHTML=`<div class="qc"><div class="l">速率</div><div class="v">${r.wireless_speed}</div></div><div class="qc"><div class="l">CPU</div><div class="v">${r.cpu.split('(')[0]}</div></div><div class="qc"><div class="l">内存</div><div class="v">${r.ram}</div></div><div class="qc"><div class="l">端口</div><div class="v">${r.ports}</div></div>`;
+  $('#qvQuick').innerHTML=`<div class="qc"><div class="l">速率</div><div class="v">${r.wireless_speed}${r.wireless_speed_mbps?' ('+r.wireless_speed_mbps+' Mbps)':''}</div></div><div class="qc"><div class="l">CPU</div><div class="v">${r.cpu.split('(')[0]}</div></div><div class="qc"><div class="l">内存</div><div class="v">${r.ram||(r.ram_mb?r.ram_mb+' MB':'—')}</div></div><div class="qc"><div class="l">端口</div><div class="v">${portText(r)}</div></div>`;
   $('#qvFeat').innerHTML=r.features.map(f=>`<span>${f}</span>`).join('');
   $('#qvDetail').setAttribute('data-detail',id);
   $('#qv').classList.add('show');

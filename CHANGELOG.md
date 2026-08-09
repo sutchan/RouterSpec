@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.18] - 2026-08-09
+
+### 修复 (fix)
+- 修复 `prototype/prototypes.html` 详情页/对比页渲染崩溃：`portText()` 函数被调用但未定义，导致 `ReferenceError` 整页瘫痪；补 `portText()` 与 `dimText()` 函数，统一端口与尺寸展示格式。
+- 修复尺寸展示：真实数据为数组 `[300,200,100]`，原直接拼接无单位；`dimText()` 格式化为 `300 × 200 × 100 mm`。
+- 统一 QuickView 弹窗口径：改用 `portText(r)` 与 `ram_mb` 兜底，与详情页一致。
+- 补全 `openspec/project.md` 设计规范清单：新增 `router-detail.html`/`compare.html`/`wireframes.html` 三个独立原型页引用。
+
+### 文档 (docs)
+- 全项目版本戳同步至 v0.13.18。
+
 ## [v0.13.17] - 2026-08-09
 
 ### 修复 (fix)

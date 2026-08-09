@@ -1,5 +1,5 @@
 // Filename: components/home/featured-section.tsx
-// Version: v0.13.17
+// Version: v0.13.18
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';

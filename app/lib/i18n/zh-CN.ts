@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.10
+// Version: v0.13.11
 
 import type { NestedTranslations } from './types';
 
@@ -97,6 +97,9 @@ export const zhCN: NestedTranslations = {
       share: '分享',
       specs: '详细参数',
       reviews: '用户评价',
+      statusActive: '在售',
+      statusDiscontinued: '已停产',
+      officialSite: '官方网站',
     },
     spec: {
       brand: '品牌',

@@ -1,5 +1,5 @@
 // Filename: components/home/hero-section.tsx
-// Version: v0.13.10
+// Version: v0.13.11
 
 import Link from 'next/link';
 import { ArrowRight, Zap } from 'lucide-react';

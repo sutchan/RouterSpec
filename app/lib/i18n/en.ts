@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.10
+// Version: v0.13.11
 
 import type { NestedTranslations } from './types';
 
@@ -97,6 +97,9 @@ export const en: NestedTranslations = {
       share: 'Share',
       specs: 'Detailed Specs',
       reviews: 'User Reviews',
+      statusActive: 'Active',
+      statusDiscontinued: 'Discontinued',
+      officialSite: 'Official Site',
     },
     spec: {
       brand: 'Brand',

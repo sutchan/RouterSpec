@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.11] - 2026-08-09
+
+### 数据 (feat)
+- 全量补全 `public/data/routers.json`（151 款）缺失字段：`image`（品牌主图路径）、`description`（中文简介）、`product_url`（品牌官网）、`status`（`release_year < 2020` 判定 `discontinued` 否则 `active`），字段覆盖率由 20/24 提升至 24/24。
+- 归一化数据口径：`wifi_standard` 合并 `WiFi 7 BE`→`WiFi 7`、`WiFi 6+`→`WiFi 6`（共 36 款）；`features` 同义词合并（如 `Game Turbo`/`Game Acceleration`→`Gaming`，各 Mesh 变体→`Mesh`，共 67 款）；同步 `WIFI_STANDARDS` 常量与 `RouterSpec` 类型枚举。
+
+### 界面 (feat)
+- 详情页 `router-detail-content.tsx` 启用数据自包含主图（优先 `router.image`），新增 `description` 简介段、`status` 在售/停产徽章、官方网站外链按钮；补充 zh-CN/en `detail.statusActive`/`statusDiscontinued`/`officialSite` 文案。
+
+### 工程 (chore)
+- 新增 `scripts/complete-data.cjs`、`scripts/analyze-data.cjs`、`scripts/analyze-data2.cjs` 数据质检与补全工具。
+- 全文档体系版本戳同步至 v0.13.11。
+
 ## [v0.13.10] - 2026-08-09
 
 ### 修复 (fix)

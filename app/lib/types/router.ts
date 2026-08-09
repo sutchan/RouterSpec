@@ -1,7 +1,9 @@
 // Filename: lib/types/router.ts
-// Version: v0.13.10
+// Version: v0.13.11
 
-export type WifiStandard = 'WiFi 7' | 'WiFi 7 BE' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 6+' | 'WiFi 5';
+export type WifiStandard = 'WiFi 7' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 5' | '无';
+
+export type RouterStatus = 'active' | 'discontinued';
 
 export interface RouterSpec {
   id: string;
@@ -24,6 +26,10 @@ export interface RouterSpec {
   protocols: string[];
   dimensions: string;
   weight: string;
+  image: string;
+  description: string;
+  product_url: string;
+  status: RouterStatus;
 }
 
 export interface Review {

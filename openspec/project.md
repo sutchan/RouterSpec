@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.10
+**版本**: v0.13.11
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -320,6 +320,24 @@ npm run lint
 - 数据存储：LocalStorage (key: `reviews_{routerId}`)
 - 支持加载历史评价和提交新评价
 
+## 路由器数据模型
+- 类型定义见 `app/lib/types/router.ts` 的 `RouterSpec` 接口，单条记录核心字段：
+  - `id` / `brand` / `brand_zh` / `model` / `name` — 标识与品牌（中英文）
+  - `price_range` / `release_date` / `release_year` — 价格区间与发布信息
+  - `wifi_standard: WifiStandard`（`'WiFi 7' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 5' | '无'`）
+  - `cpu` / `ram` / `flash` / `wireless_speed` / `ports` / `chipset` / `antennas` / `protocols` — 硬件参数
+  - `features: string[]` — 特性标签（经同义词归一，如 `Gaming`/`Mesh`/`Security`/`VPN` 等）
+  - `dimensions` / `weight` / `image` / `description` / `product_url` — 外观与展示信息
+  - `status: RouterStatus`（`'active' | 'discontinued'`）— 在售状态，`release_year < 2020` 判定为 `discontinued`
+- 数据源：`public/data/routers.json`，数量与品牌由 `app/lib/data.ts` 动态计算（单一数据源，文档禁止硬编码数量）。
+
+### 数据补全脚本
+- `scripts/complete-data.cjs`：对 `routers.json` 批量补全缺失字段并归一，输出统计。
+  - 补全 `image`（按品牌回退到 `public/images/routers/<brand>.svg`）、`product_url`（品牌官网）、`status`、`description`（标准模板生成）
+  - 归一 `wifi_standard`（`WiFi 7 BE`→`WiFi 7`、`WiFi 6+`→`WiFi 6` 等）与 `features`（同义词合并为统一标签）
+  - 运行：`node scripts/complete-data.cjs`
+- `scripts/update-version.js <new-version> [repo-root]`：参数化升级最小版本号，覆盖 app 源码头注释、`package.json`、`APP_VERSION`、README/README_EN 徽章与版本段、`openspec/project.md`、prototype 三件套。
+
 ## 设计风格（Apple 风格设计系统）
 
 ### 色彩系统
@@ -470,15 +488,16 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.10 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.10 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.10 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.10 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.11 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.11 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.11 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.11 |
 | 高保真原型（旧） | `prototype/prototype.html` | v0.13.3（历史） |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.11**: 数据补全脚本与类型增强 — 新增 `scripts/complete-data.cjs`（批量补全 `image`/`product_url`/`status`/`description` 并归一 `wifi_standard`/`features`）；`RouterSpec` 接口新增 `status: RouterStatus`（`active`/`discontinued`）；全文档体系版本戳同步至 v0.13.11
 - **v0.13.7**: 工程化版本同步 — 落地 `scripts/update-version.js` 参数化升级脚本（覆盖 app 头注释/package.json/APP_VERSION/README/openspec/project.md/prototype 三件套），补齐 v0.13.6 时 openspec 与 prototype 文档版本滞后缺口
 - **v0.13.6**: 完善品牌与型号数据 — 全 96 款路由器补充 `brand_zh`/`name` 字段；界面改显示中文品牌名与完整型号名；搜索支持中文品牌与型号
 - **v0.13.5**: 文档同步整改 — 统一 OpenSpec 与 prototype 三件套版本戳至 v0.13.5；去除路由器数量硬编码（103 款 → 动态计算）；修正目录结构重复的 app/ 根块；设计规范清单补充主原型 `prototypes.html`；README 版本段与徽章对齐

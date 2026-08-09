@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.10
+// Version: v0.13.11
 
 'use client';
 
@@ -11,7 +11,6 @@ import { ProductJsonLd } from '@/components/json-ld';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Share2, ExternalLink, Wifi } from 'lucide-react';
-import type { RouterSpec } from '@/lib/types/router';
 import { getRouterImage } from '@/lib/router-images';
 
 interface RouterDetailContentProps {
@@ -61,7 +60,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
         <div id="router-hero-section" className="grid gap-6 sm:gap-8 lg:grid-cols-2">
           <div id="router-image-container" className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
-              src={getRouterImage(router.id, router.brand, router.model)}
+              src={router.image || getRouterImage(router.id, router.brand, router.model)}
               alt={`${router.brand} ${router.model}`}
               fill
               className="object-cover"
@@ -87,7 +86,16 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
               <span className="rounded-full bg-purple-500/10 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-purple-600 dark:text-purple-400">
                 {router.price_range}
               </span>
+              <span className={`rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium ${router.status === 'active' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-zinc-500/10 text-zinc-500 dark:text-zinc-400'}`}>
+                {router.status === 'active' ? t('detail.statusActive') : t('detail.statusDiscontinued')}
+              </span>
             </div>
+
+            {router.description && (
+              <p id="router-description" className="text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {router.description}
+              </p>
+            )}
 
             <div id="router-hardware-info" className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               <div className="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
@@ -104,7 +112,7 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
               </div>
             </div>
 
-            <div id="router-action-buttons" className="flex gap-2 sm:gap-3">
+            <div id="router-action-buttons" className="flex flex-wrap gap-2 sm:gap-3">
               <button
                 onClick={() => navigator.share?.({ title: `${router.brand} ${router.model}`, url: window.location.href })}
                 className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-zinc-700 dark:text-white transition-colors hover:border-zinc-400 dark:hover:bg-zinc-700"
@@ -119,6 +127,17 @@ export function RouterDetailContent({ routerId }: RouterDetailContentProps) {
                 {t('card.addToCompare')}
                 <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
+              {router.product_url && (
+                <Link
+                  href={router.product_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-zinc-700 dark:text-white transition-colors hover:border-zinc-400 dark:hover:bg-zinc-700"
+                >
+                  {t('detail.officialSite')}
+                  <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </Link>
+              )}
             </div>
           </div>
         </div>

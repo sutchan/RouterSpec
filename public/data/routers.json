@@ -6,17 +6,17 @@
     "price_range": "¥4500-¥5500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
     "ram": "2GB DDR4",
     "flash": "1GB",
     "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "LED Display",
-      "10G Ports"
+      "10G Port"
     ],
     "chipset": "Qualcomm",
     "antennas": "12x High Gain",
@@ -28,7 +28,11 @@
     "dimensions": "300 x 200 x 100 mm",
     "weight": "2.0 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE900"
+    "name": "TP-Link Archer BE900",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE900 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE22000 (1376+5760+14400 Mbps)，搭载 Qualcomm IPQ9570 (4-core 2.2GHz)，配备 2GB DDR4 内存。主要特性：EasyMesh、HomeShield、LED Display。"
   },
   {
     "id": "tp-link-archer-be800",
@@ -44,8 +48,8 @@
     "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "LED Display"
     ],
     "chipset": "Qualcomm",
@@ -58,7 +62,11 @@
     "dimensions": "96 × 302 × 262.5 mm",
     "weight": "1.8 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE800"
+    "name": "TP-Link Archer BE800",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE800 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1376+5760+11520 Mbps)，搭载 Qualcomm (4-core 2.2GHz)，配备 2GB 内存。主要特性：EasyMesh、HomeShield、LED Display。"
   },
   {
     "id": "tp-link-archer-be23000",
@@ -67,15 +75,15 @@
     "price_range": "¥3500-¥4500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ9550 (4-core 2.2GHz)",
     "ram": "1GB DDR4",
     "flash": "512MB",
     "wireless_speed": "BE23000 (1376+5760+15840 Mbps)",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "LED Display"
     ],
     "chipset": "Qualcomm",
@@ -88,7 +96,11 @@
     "dimensions": "280 x 180 x 80 mm",
     "weight": "1.7 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE23000"
+    "name": "TP-Link Archer BE23000",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE23000 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE23000 (1376+5760+15840 Mbps)，搭载 Qualcomm IPQ9550 (4-core 2.2GHz)，配备 1GB DDR4 内存。主要特性：EasyMesh、HomeShield、LED Display。"
   },
   {
     "id": "tp-link-archer-be550",
@@ -97,15 +109,15 @@
     "price_range": "¥1200-¥1800",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA"
     ],
     "chipset": "Qualcomm",
@@ -118,7 +130,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "500 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE550"
+    "name": "TP-Link Archer BE550",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE550 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6500 (574+2402+3600 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-be3600",
@@ -127,15 +143,15 @@
     "price_range": "¥500-¥800",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "256MB DDR4",
     "flash": "128MB",
     "wireless_speed": "BE3600 (574+2402+684 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA"
     ],
     "chipset": "Qualcomm",
@@ -148,7 +164,11 @@
     "dimensions": "230 x 150 x 45 mm",
     "weight": "400 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE3600"
+    "name": "TP-Link Archer BE3600",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE3600 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (574+2402+684 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 256MB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax9000",
@@ -164,8 +184,8 @@
     "wireless_speed": "AX6600 (574+4804+1201 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA",
       "Gaming Acceleration"
     ],
@@ -179,7 +199,11 @@
     "dimensions": "250 x 250 x 58 mm",
     "weight": "1.2 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX9000"
+    "name": "TP-Link Archer AX9000",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX9000 是 普联 推出的 WiFi 6E 标准路由器，发布于 2021。无线速率 AX6600 (574+4804+1201 Mbps)，搭载 Broadcom BCM6755 (3-core 1.5GHz)，配备 1GB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax7800",
@@ -195,8 +219,8 @@
     "wireless_speed": "AX7800 (574+4804+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 3x 1G LAN, 1x USB 3.0",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA",
       "160MHz Channel"
     ],
@@ -210,7 +234,11 @@
     "dimensions": "260 x 260 x 60 mm",
     "weight": "1.1 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX7800"
+    "name": "TP-Link Archer AX7800",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX7800 是 普联 推出的 WiFi 6E 标准路由器，发布于 2022。无线速率 AX7800 (574+4804+2402 Mbps)，搭载 Broadcom BCM6756 (4-core 1.7GHz)，配备 1GB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax72-pro",
@@ -226,8 +254,8 @@
     "wireless_speed": "AX7200 (574+5764 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA"
     ],
     "chipset": "Broadcom",
@@ -240,7 +268,11 @@
     "dimensions": "260 x 260 x 60 mm",
     "weight": "700 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX72 Pro"
+    "name": "TP-Link Archer AX72 Pro",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX72 Pro 是 普联 推出的 WiFi 6E 标准路由器，发布于 2023。无线速率 AX7200 (574+5764 Mbps)，搭载 Broadcom BCM6756 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax6000",
@@ -256,8 +288,8 @@
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA"
     ],
     "chipset": "Broadcom",
@@ -270,7 +302,11 @@
     "dimensions": "260 x 260 x 58 mm",
     "weight": "850 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX6000"
+    "name": "TP-Link Archer AX6000",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX6000 是 普联 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX6000 (1148+4804 Mbps)，搭载 Broadcom BCM6750 (2-core 1.5GHz)，配备 512MB 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax5400",
@@ -286,8 +322,8 @@
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "160MHz Channel"
     ],
     "chipset": "Broadcom",
@@ -300,7 +336,11 @@
     "dimensions": "241 x 152 x 58 mm",
     "weight": "550 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX5400"
+    "name": "TP-Link Archer AX5400",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX5400 是 普联 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX5400 (574+4804 Mbps)，搭载 Broadcom BCM6755 (3-core 1.7GHz)，配备 512MB 内存。主要特性：EasyMesh、HomeShield、160MHz Channel。"
   },
   {
     "id": "tp-link-archer-ax3200",
@@ -316,8 +356,8 @@
     "wireless_speed": "AX3200 (800+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA"
     ],
     "chipset": "Broadcom",
@@ -330,7 +370,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "450 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX3200"
+    "name": "TP-Link Archer AX3200",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX3200 是 普联 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3200 (800+2402 Mbps)，搭载 Broadcom BCM6755 (2-core 1.0GHz)，配备 512MB 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax3000",
@@ -346,8 +390,8 @@
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "OFDMA"
     ],
     "chipset": "Broadcom",
@@ -360,7 +404,11 @@
     "dimensions": "240 x 150 x 50 mm",
     "weight": "400 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX3000"
+    "name": "TP-Link Archer AX3000",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX3000 是 普联 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX3000 (574+2402 Mbps)，搭载 Broadcom BCM6750 (2-core 1.5GHz)，配备 512MB 内存。主要特性：EasyMesh、HomeShield、OFDMA。"
   },
   {
     "id": "tp-link-archer-ax1800",
@@ -376,7 +424,7 @@
     "wireless_speed": "AX1800 (574+1201 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
+      "Mesh",
       "OFDMA"
     ],
     "chipset": "Qualcomm",
@@ -389,7 +437,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer AX1800"
+    "name": "TP-Link Archer AX1800",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX1800 是 普联 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (574+1201 Mbps)，搭载 Qualcomm IPQ6000 (4-core 1.2GHz)，配备 256MB 内存。主要特性：EasyMesh、OFDMA。"
   },
   {
     "id": "tp-link-archer-c80",
@@ -418,7 +470,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "300 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer C80"
+    "name": "TP-Link Archer C80",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "discontinued",
+    "description": "TP-Link Archer C80 是 普联 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1900 (600+1300 Mbps)，搭载 Qualcomm IPQ4019 (2-core 717MHz)，配备 256MB 内存。主要特性：Mu-MIMO、Beamforming、Parental Controls。"
   },
   {
     "id": "tp-link-archer-c7",
@@ -447,7 +503,11 @@
     "dimensions": "243 x 160.6 x 32.5 mm",
     "weight": "450 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer C7"
+    "name": "TP-Link Archer C7",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "discontinued",
+    "description": "TP-Link Archer C7 是 普联 推出的 WiFi 5 标准路由器，发布于 2015。无线速率 AC1750 (450+1300 Mbps)，搭载 Qualcomm QCA9880 (720MHz)，配备 128MB 内存。主要特性：Dual-Band、Beamforming、USB 2.0。"
   },
   {
     "id": "tp-link-archer-c6",
@@ -476,7 +536,11 @@
     "dimensions": "230 x 145 x 35 mm",
     "weight": "320 g",
     "brand_zh": "普联",
-    "name": "TP-Link Archer C6"
+    "name": "TP-Link Archer C6",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "discontinued",
+    "description": "TP-Link Archer C6 是 普联 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC1200 (300+867 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 128MB 内存。主要特性：Mu-MIMO、Beamforming、IPTV。"
   },
   {
     "id": "asus-rt-be96u",
@@ -485,14 +549,14 @@
     "price_range": "¥5000-¥6000",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM4916 (4-core 2.6GHz)",
     "ram": "2GB DDR4",
     "flash": "1GB",
     "wireless_speed": "BE25000 (1376+5760+17824 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
     "features": [
-      "AiMesh",
+      "Mesh",
       "Gaming Ports",
       "Mobile Game Mode",
       "AiProtection Pro"
@@ -507,7 +571,11 @@
     "dimensions": "300 x 200 x 80 mm",
     "weight": "1.8 kg",
     "brand_zh": "华硕",
-    "name": "ASUS RT-BE96U"
+    "name": "ASUS RT-BE96U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-BE96U 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE25000 (1376+5760+17824 Mbps)，搭载 Broadcom BCM4916 (4-core 2.6GHz)，配备 2GB DDR4 内存。主要特性：AiMesh、Gaming Ports、Mobile Game Mode。"
   },
   {
     "id": "asus-rt-be88u",
@@ -516,14 +584,14 @@
     "price_range": "¥3500-¥4500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM4912 (4-core 2.0GHz)",
     "ram": "1GB DDR4",
     "flash": "512MB",
     "wireless_speed": "BE19000 (1150+5760+11520 Mbps)",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
     "features": [
-      "AiMesh",
+      "Mesh",
       "Gaming Ports",
       "Mobile Game Mode",
       "AiProtection Pro"
@@ -538,7 +606,11 @@
     "dimensions": "280 x 180 x 70 mm",
     "weight": "1.5 kg",
     "brand_zh": "华硕",
-    "name": "ASUS RT-BE88U"
+    "name": "ASUS RT-BE88U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-BE88U 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1150+5760+11520 Mbps)，搭载 Broadcom BCM4912 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：AiMesh、Gaming Ports、Mobile Game Mode。"
   },
   {
     "id": "asus-rt-be68u",
@@ -547,14 +619,14 @@
     "price_range": "¥2000-¥2800",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM6756 (4-core 1.7GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
     "wireless_speed": "BE8800 (574+2402+5764 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
     "features": [
-      "AiMesh",
+      "Mesh",
       "Gaming Ports",
       "Mobile Game Mode",
       "AiProtection Pro"
@@ -569,7 +641,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "800 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-BE68U"
+    "name": "ASUS RT-BE68U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-BE68U 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE8800 (574+2402+5764 Mbps)，搭载 Broadcom BCM6756 (4-core 1.7GHz)，配备 512MB DDR4 内存。主要特性：AiMesh、Gaming Ports、Mobile Game Mode。"
   },
   {
     "id": "asus-rt-be36u",
@@ -578,15 +654,15 @@
     "price_range": "¥1200-¥1600",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM6756 (4-core 1.7GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
     "wireless_speed": "BE6600 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "AiProtection Pro"
     ],
     "chipset": "Broadcom",
@@ -599,7 +675,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "600 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-BE36U"
+    "name": "ASUS RT-BE36U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-BE36U 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6600 (574+2402+3600 Mbps)，搭载 Broadcom BCM6756 (4-core 1.7GHz)，配备 512MB DDR4 内存。主要特性：AiMesh、Gaming Port、AiProtection Pro。"
   },
   {
     "id": "asus-rt-ax86u-pro",
@@ -615,8 +695,8 @@
     "wireless_speed": "AX5700 (861+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "Mobile Game Mode"
     ],
     "chipset": "Broadcom",
@@ -629,7 +709,11 @@
     "dimensions": "242 x 100 x 325 mm",
     "weight": "814.5 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AX86U Pro"
+    "name": "ASUS RT-AX86U Pro",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-AX86U Pro 是 华硕 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5700 (861+4804 Mbps)，搭载 Broadcom BCM4912 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：AiMesh、Gaming Port、Mobile Game Mode。"
   },
   {
     "id": "asus-rt-ax89x",
@@ -645,7 +729,7 @@
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 10G WAN/LAN, 1x 1G WAN, 8x 1G LAN, 2x USB 3.1",
     "features": [
-      "AiMesh",
+      "Mesh",
       "Gaming Center",
       "AiProtection Pro"
     ],
@@ -659,7 +743,11 @@
     "dimensions": "343 x 343 x 80 mm",
     "weight": "1.3 kg",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AX89X"
+    "name": "ASUS RT-AX89X",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "discontinued",
+    "description": "ASUS RT-AX89X 是 华硕 推出的 WiFi 6 标准路由器，发布于 2019。无线速率 AX6000 (1148+4804 Mbps)，搭载 Qualcomm IPQ8074 (4-core 2.2GHz)，配备 1GB DDR4 内存。主要特性：AiMesh、Gaming Center、AiProtection Pro。"
   },
   {
     "id": "asus-gt-ax6000",
@@ -675,8 +763,8 @@
     "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 2x USB 3.2",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "VPN Fusion",
       "AiProtection Pro"
     ],
@@ -690,7 +778,11 @@
     "dimensions": "180 x 180 x 60 mm",
     "weight": "1.0 kg",
     "brand_zh": "华硕",
-    "name": "ASUS ROG Rapture GT-AX6000"
+    "name": "ASUS ROG Rapture GT-AX6000",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS ROG Rapture GT-AX6000 是 华硕 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX6000 (1148+4804 Mbps)，搭载 Broadcom BCM4912 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：AiMesh、Gaming Port、VPN Fusion。"
   },
   {
     "id": "asus-rt-ax82u",
@@ -706,8 +798,8 @@
     "wireless_speed": "AX5400 (574+4804 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.1",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "Mobile Game Mode",
       "AiProtection Pro"
     ],
@@ -721,7 +813,11 @@
     "dimensions": "275 x 165 x 65 mm",
     "weight": "740 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AX82U"
+    "name": "ASUS RT-AX82U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-AX82U 是 华硕 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX5400 (574+4804 Mbps)，搭载 Broadcom BCM6750 (3-core 1.5GHz)，配备 512MB 内存。主要特性：AiMesh、Gaming Port、Mobile Game Mode。"
   },
   {
     "id": "asus-rt-ax58u",
@@ -737,7 +833,7 @@
     "wireless_speed": "AX3000 (574+2402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.1",
     "features": [
-      "AiMesh",
+      "Mesh",
       "AiProtection Pro",
       "OFDMA"
     ],
@@ -751,7 +847,11 @@
     "dimensions": "225 x 135 x 45 mm",
     "weight": "545 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AX58U"
+    "name": "ASUS RT-AX58U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-AX58U 是 华硕 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX3000 (574+2402 Mbps)，搭载 Intel GRX350 (2-core 800MHz)，配备 512MB 内存。主要特性：AiMesh、AiProtection Pro、OFDMA。"
   },
   {
     "id": "asus-tuf-gaming-ax4200",
@@ -767,8 +867,8 @@
     "wireless_speed": "AX4200 (574+3603 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "AiProtection Pro"
     ],
     "chipset": "Broadcom",
@@ -781,7 +881,11 @@
     "dimensions": "265 x 177 x 65 mm",
     "weight": "600 g",
     "brand_zh": "华硕",
-    "name": "ASUS TUF Gaming AX4200"
+    "name": "ASUS TUF Gaming AX4200",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS TUF Gaming AX4200 是 华硕 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX4200 (574+3603 Mbps)，搭载 Broadcom BCM6756 (4-core 1.7GHz)，配备 512MB 内存。主要特性：AiMesh、Gaming Port、AiProtection Pro。"
   },
   {
     "id": "asus-rt-ac86u",
@@ -797,10 +901,10 @@
     "wireless_speed": "AC2900 (750+2166 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "WTFast",
-      "AiProtection"
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "3x External High Gain",
@@ -811,7 +915,11 @@
     "dimensions": "220 x 160 x 83 mm",
     "weight": "872 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AC86U"
+    "name": "ASUS RT-AC86U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "discontinued",
+    "description": "ASUS RT-AC86U 是 华硕 推出的 WiFi 5 标准路由器，发布于 2017。无线速率 AC2900 (750+2166 Mbps)，搭载 Broadcom BCM4906 (2-core 1.8GHz)，配备 512MB 内存。主要特性：AiMesh、Gaming Port、WTFast。"
   },
   {
     "id": "asus-rt-ac88u",
@@ -827,10 +935,10 @@
     "wireless_speed": "AC3100 (1000+2166 Mbps)",
     "ports": "1x 1G WAN, 8x 1G LAN, 4x USB",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "WTFast",
-      "AiProtection"
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "4x External High Gain",
@@ -841,7 +949,11 @@
     "dimensions": "300 x 188 x 60.5 mm",
     "weight": "950 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AC88U"
+    "name": "ASUS RT-AC88U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "discontinued",
+    "description": "ASUS RT-AC88U 是 华硕 推出的 WiFi 5 标准路由器，发布于 2016。无线速率 AC3100 (1000+2166 Mbps)，搭载 Broadcom BCM47094 (2-core 1.4GHz)，配备 512MB 内存。主要特性：AiMesh、Gaming Port、WTFast。"
   },
   {
     "id": "asus-rt-ac66u-plus",
@@ -857,9 +969,9 @@
     "wireless_speed": "AC1750 (450+1300 Mbps)",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
     "features": [
-      "AiMesh",
+      "Mesh",
       "Mu-MIMO",
-      "AiProtection"
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "3x External",
@@ -870,7 +982,11 @@
     "dimensions": "206 x 147 x 52 mm",
     "weight": "395 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AC66U Plus"
+    "name": "ASUS RT-AC66U Plus",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "discontinued",
+    "description": "ASUS RT-AC66U Plus 是 华硕 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC1750 (450+1300 Mbps)，搭载 Broadcom BCM6750 (3-core 1.5GHz)，配备 256MB 内存。主要特性：AiMesh、Mu-MIMO、AiProtection。"
   },
   {
     "id": "netgear-nighthawk-rs700s",
@@ -879,7 +995,7 @@
     "price_range": "¥4500-¥5500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM6756 (4-core 2.0GHz)",
     "ram": "1GB DDR4",
     "flash": "512MB",
@@ -901,7 +1017,11 @@
     "dimensions": "300 x 200 x 80 mm",
     "weight": "1.5 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RS700S"
+    "name": "Netgear Nighthawk RS700S",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS700S 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1150+5760+11520 Mbps)，搭载 Broadcom BCM6756 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：Netgear Armor、Orbi Mesh、Smart Parental Controls。"
   },
   {
     "id": "netgear-nighthawk-rs700",
@@ -910,7 +1030,7 @@
     "price_range": "¥3500-¥4500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM6756 (4-core 2.0GHz)",
     "ram": "1GB DDR4",
     "flash": "512MB",
@@ -931,7 +1051,11 @@
     "dimensions": "280 x 180 x 70 mm",
     "weight": "1.2 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RS700"
+    "name": "Netgear Nighthawk RS700",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS700 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1150+5760+11520 Mbps)，搭载 Broadcom BCM6756 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：Netgear Armor、Orbi Mesh、Smart Parental Controls。"
   },
   {
     "id": "netgear-nighthawk-rs500",
@@ -940,7 +1064,7 @@
     "price_range": "¥1800-¥2200",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom BCM6756 (2-core 1.5GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
@@ -961,7 +1085,11 @@
     "dimensions": "260 x 160 x 55 mm",
     "weight": "800 g",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RS500"
+    "name": "Netgear Nighthawk RS500",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS500 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6600 (574+2402+3600 Mbps)，搭载 Broadcom BCM6756 (2-core 1.5GHz)，配备 512MB DDR4 内存。主要特性：Netgear Armor、Orbi Mesh、Smart Parental Controls。"
   },
   {
     "id": "netgear-nighthawk-rax-e3000",
@@ -990,7 +1118,11 @@
     "dimensions": "300 x 200 x 70 mm",
     "weight": "1.0 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RAXE300"
+    "name": "Netgear Nighthawk RAXE300",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RAXE300 是 网件 推出的 WiFi 6E 标准路由器，发布于 2022。无线速率 AXE7800 (574+4804+2402 Mbps)，搭载 Broadcom BCM6756 (4-core 1.7GHz)，配备 512MB 内存。主要特性：Netgear Armor、Smart Parental Controls、OFDMA。"
   },
   {
     "id": "netgear-nighthawk-rax-e500",
@@ -1019,7 +1151,11 @@
     "dimensions": "345 x 257 x 85 mm",
     "weight": "1.3 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RAXE500"
+    "name": "Netgear Nighthawk RAXE500",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RAXE500 是 网件 推出的 WiFi 6E 标准路由器，发布于 2021。无线速率 AXE11000 (1200+4800+2400 Mbps)，搭载 Broadcom BCM4908 (4-core 1.8GHz)，配备 1GB DDR4 内存。主要特性：Netgear Armor、Smart Parental Controls、VPN。"
   },
   {
     "id": "netgear-nighthawk-rax120",
@@ -1047,7 +1183,11 @@
     "dimensions": "310 x 70 x 28.50 mm",
     "weight": "1364 g",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RAX120"
+    "name": "Netgear Nighthawk RAX120",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "discontinued",
+    "description": "Netgear Nighthawk RAX120 是 网件 推出的 WiFi 6 标准路由器，发布于 2019。无线速率 AX6000 (1200+4800 Mbps)，搭载 Qualcomm IPQ8074 (4-core 2.2GHz)，配备 1GB 内存。主要特性：Netgear Armor、Smart Parental Controls。"
   },
   {
     "id": "netgear-nighthawk-rax80",
@@ -1076,7 +1216,11 @@
     "dimensions": "305 x 202 x 61 mm",
     "weight": "1201 g",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RAX80"
+    "name": "Netgear Nighthawk RAX80",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "discontinued",
+    "description": "Netgear Nighthawk RAX80 是 网件 推出的 WiFi 6 标准路由器，发布于 2019。无线速率 AX6000 (1200+4800 Mbps)，搭载 Broadcom BCM4906 (2-core 1.8GHz)，配备 512MB 内存。主要特性：Netgear Armor、Smart Parental Controls、OFDMA。"
   },
   {
     "id": "netgear-nighthawk-rax70",
@@ -1105,7 +1249,11 @@
     "dimensions": "295 x 200 x 65 mm",
     "weight": "1.2 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RAX70"
+    "name": "Netgear Nighthawk RAX70",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RAX70 是 网件 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX6600 (600+1200+4800 Mbps)，搭载 Broadcom BCM6750 (3-core 1.5GHz)，配备 512MB 内存。主要特性：Netgear Armor、Smart Parental Controls、OFDMA。"
   },
   {
     "id": "netgear-nighthawk-rax50",
@@ -1133,7 +1281,11 @@
     "dimensions": "295 x 200 x 55 mm",
     "weight": "710 g",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RAX50"
+    "name": "Netgear Nighthawk RAX50",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RAX50 是 网件 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX5400 (600+4800 Mbps)，搭载 Broadcom BCM6750 (3-core 1.5GHz)，配备 512MB 内存。主要特性：Netgear Armor、Smart Parental Controls。"
   },
   {
     "id": "netgear-orbixr1000",
@@ -1163,7 +1315,11 @@
     "dimensions": "231 x 183 x 71 mm",
     "weight": "680 g",
     "brand_zh": "网件",
-    "name": "Netgear Orbi RBK752"
+    "name": "Netgear Orbi RBK752",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Orbi RBK752 是 网件 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX4200 (600+1200+2400 Mbps)，搭载 Qualcomm IPQ8174 (4-core 1.4GHz)，配备 1GB 内存。主要特性：Orbi Mesh、Netgear Armor、Smart Parental Controls。"
   },
   {
     "id": "netgear-r7000p",
@@ -1192,7 +1348,11 @@
     "dimensions": "285 x 185 x 50 mm",
     "weight": "750 g",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk R7000P"
+    "name": "Netgear Nighthawk R7000P",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "discontinued",
+    "description": "Netgear Nighthawk R7000P 是 网件 推出的 WiFi 5 标准路由器，发布于 2017。无线速率 AC2300 (600+1625 Mbps)，搭载 Broadcom BCM4706 (2-core 1GHz)，配备 256MB 内存。主要特性：Smart Connect、Beamforming+、OpenVPN。"
   },
   {
     "id": "netgear-r6700",
@@ -1221,7 +1381,11 @@
     "dimensions": "285 x 185 x 50 mm",
     "weight": "700 g",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk R6700"
+    "name": "Netgear Nighthawk R6700",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "discontinued",
+    "description": "Netgear Nighthawk R6700 是 网件 推出的 WiFi 5 标准路由器，发布于 2016。无线速率 AC1750 (450+1300 Mbps)，搭载 Broadcom BCM4708A (2-core 1GHz)，配备 256MB 内存。主要特性：Smart Connect、Beamforming+、VPN。"
   },
   {
     "id": "linksys-velop-pro-7",
@@ -1230,7 +1394,7 @@
     "price_range": "¥6000-¥8000",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
     "ram": "2GB DDR4",
     "flash": "512MB",
@@ -1253,7 +1417,11 @@
     "dimensions": "180 x 180 x 200 mm",
     "weight": "1.8 kg",
     "brand_zh": "领势",
-    "name": "Linksys Velop Pro 7"
+    "name": "Linksys Velop Pro 7",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "active",
+    "description": "Linksys Velop Pro 7 是 领势 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE22000 (1376+5760+14400 Mbps)，搭载 Qualcomm IPQ9570 (4-core 2.2GHz)，配备 2GB DDR4 内存。主要特性：Velop Mesh、Linksys Shield、HomeKit。"
   },
   {
     "id": "linksys-velop-ax4200",
@@ -1284,7 +1452,11 @@
     "dimensions": "250 x 250 x 100 mm",
     "weight": "1.3 kg",
     "brand_zh": "领势",
-    "name": "Linksys Velop AX4200"
+    "name": "Linksys Velop AX4200",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "active",
+    "description": "Linksys Velop AX4200 是 领势 推出的 WiFi 6E 标准路由器，发布于 2023。无线速率 BE19000 (1376+5760+11520 Mbps)，搭载 Qualcomm IPQ9550 (4-core 2.2GHz)，配备 1GB DDR4 内存。主要特性：Linksys Shield、HomeKit、Thread。"
   },
   {
     "id": "linksys-hydra-pro-6e",
@@ -1314,7 +1486,11 @@
     "dimensions": "280 x 170 x 60 mm",
     "weight": "950 g",
     "brand_zh": "领势",
-    "name": "Linksys Hydra Pro 6E"
+    "name": "Linksys Hydra Pro 6E",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "active",
+    "description": "Linksys Hydra Pro 6E 是 领势 推出的 WiFi 6E 标准路由器，发布于 2022。无线速率 AXE6600 (574+1200+4800 Mbps)，搭载 Qualcomm IPQ8072 (4-core 2.2GHz)，配备 1GB 内存。主要特性：Linksys Shield、Velop Mesh、OFDMA。"
   },
   {
     "id": "linksys-velop-xl-ax6000",
@@ -1344,7 +1520,11 @@
     "dimensions": "280 x 170 x 65 mm",
     "weight": "1.2 kg",
     "brand_zh": "领势",
-    "name": "Linksys Velop MX8000 (AX6000)"
+    "name": "Linksys Velop MX8000 (AX6000)",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "active",
+    "description": "Linksys Velop MX8000 (AX6000) 是 领势 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX6000 (1200+4800 Mbps)，搭载 Qualcomm IPQ8072 (4-core 2.2GHz)，配备 1GB 内存。主要特性：Velop Mesh、Linksys Shield、OFDMA。"
   },
   {
     "id": "linksys-mr8300",
@@ -1373,7 +1553,11 @@
     "dimensions": "200 x 180 x 65 mm",
     "weight": "600 g",
     "brand_zh": "领势",
-    "name": "Linksys MR8300"
+    "name": "Linksys MR8300",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "discontinued",
+    "description": "Linksys MR8300 是 领势 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC2200 (400+867+867 Mbps)，搭载 Qualcomm IPQ4019 (4-core 716MHz)，配备 512MB 内存。主要特性：Velop Mesh、Tri-Band、MU-MIMO。"
   },
   {
     "id": "xiaomi-be3600",
@@ -1382,7 +1566,7 @@
     "price_range": "¥399-¥499",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "256MB DDR4",
     "flash": "128MB",
@@ -1403,7 +1587,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "500 g",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router BE3600"
+    "name": "Xiaomi Mi Router BE3600",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router BE3600 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (574+2402+684 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 256MB DDR4 内存。主要特性：Mesh、OFDMA、320MHz Channel。"
   },
   {
     "id": "xiaomi-be6500-pro",
@@ -1412,7 +1600,7 @@
     "price_range": "¥599-¥799",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
@@ -1434,7 +1622,11 @@
     "dimensions": "260 x 260 x 80 mm",
     "weight": "900 g",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router BE6500 Pro"
+    "name": "Xiaomi Mi Router BE6500 Pro",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router BE6500 Pro 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6500 (574+2402+3600 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：Mesh、OFDMA、320MHz Channel。"
   },
   {
     "id": "xiaomi-be7000",
@@ -1443,7 +1635,7 @@
     "price_range": "¥799-¥999",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
@@ -1465,7 +1657,11 @@
     "dimensions": "260 x 260 x 80 mm",
     "weight": "950 g",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router BE7000"
+    "name": "Xiaomi Mi Router BE7000",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router BE7000 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7000 (574+2402+4096 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：Mesh、OFDMA、320MHz Channel。"
   },
   {
     "id": "xiaomi-ax9000",
@@ -1495,7 +1691,11 @@
     "dimensions": "270 × 270 × 174 mm",
     "weight": "2.05 kg",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router AX9000"
+    "name": "Xiaomi Mi Router AX9000",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AX9000 是 小米 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX9000 (1148+2402+4804 Mbps)，搭载 Qualcomm IPQ8072 (4-core 2.2GHz) + NPU (2-core 1.7GHz)，配备 1GB 内存。主要特性：Mesh、Gaming Band、Active Cooling。"
   },
   {
     "id": "xiaomi-ax6000",
@@ -1525,7 +1725,11 @@
     "dimensions": "247 x 247 x 182 mm",
     "weight": "1.3 kg",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router AX6000"
+    "name": "Xiaomi Mi Router AX6000",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AX6000 是 小米 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX6000 (1148+4804 Mbps)，搭载 Qualcomm IPQ6018 (4-core 1.8GHz)，配备 512MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "xiaomi-ax5400",
@@ -1555,7 +1759,11 @@
     "dimensions": "260 x 260 x 165 mm",
     "weight": "1.1 kg",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router AX5400"
+    "name": "Xiaomi Mi Router AX5400",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AX5400 是 小米 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5400 (574+4804 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "xiaomi-ax3600",
@@ -1585,7 +1793,11 @@
     "dimensions": "260 x 260 x 165 mm",
     "weight": "1.2 kg",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router AX3600"
+    "name": "Xiaomi Mi Router AX3600",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AX3600 是 小米 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX3600 (574+2402 Mbps)，搭载 Qualcomm IPQ8071A (4-core 1.4GHz)，配备 512MB 内存。主要特性：Mesh、OFDMA、AIoT Antenna。"
   },
   {
     "id": "xiaomi-ax3000",
@@ -1615,7 +1827,11 @@
     "dimensions": "247 x 247 x 182 mm",
     "weight": "900 g",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router AX3000"
+    "name": "Xiaomi Mi Router AX3000",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AX3000 是 小米 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (574+2402 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 256MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "redmi-ax5400",
@@ -1645,7 +1861,11 @@
     "dimensions": "247 x 247 x 182 mm",
     "weight": "1.0 kg",
     "brand_zh": "红米",
-    "name": "Redmi Redmi Router AX5400"
+    "name": "Redmi Redmi Router AX5400",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Redmi Router AX5400 是 红米 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5400 (574+4804 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "redmi-ax6000",
@@ -1675,7 +1895,11 @@
     "dimensions": "260 x 260 x 165 mm",
     "weight": "1.1 kg",
     "brand_zh": "红米",
-    "name": "Redmi Redmi Router AX6000"
+    "name": "Redmi Redmi Router AX6000",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Redmi Router AX6000 是 红米 推出的 WiFi 6 标准路由器，发布于 2023。无线速率 AX6000 (1148+4804 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "redmi-ax3000",
@@ -1705,7 +1929,11 @@
     "dimensions": "247 x 247 x 182 mm",
     "weight": "800 g",
     "brand_zh": "红米",
-    "name": "Redmi Redmi Router AX3000"
+    "name": "Redmi Redmi Router AX3000",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Redmi Router AX3000 是 红米 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (574+2402 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 256MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "huawei-be3-pro",
@@ -1714,7 +1942,7 @@
     "price_range": "¥599-¥799",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "HiSilicon Hi5651L (2-core 1.4GHz)",
     "ram": "512MB",
     "flash": "128MB",
@@ -1736,7 +1964,11 @@
     "dimensions": "230 x 230 x 130 mm",
     "weight": "800 g",
     "brand_zh": "华为",
-    "name": "Huawei Router BE3 Pro"
+    "name": "Huawei Router BE3 Pro",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router BE3 Pro 是 华为 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (574+2402+684 Mbps)，搭载 HiSilicon Hi5651L (2-core 1.4GHz)，配备 512MB 内存。主要特性：Mesh+、HarmonyOS Connect、NFC One-Tap。"
   },
   {
     "id": "huawei-be7-pro",
@@ -1745,7 +1977,7 @@
     "price_range": "¥799-¥999",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "HiSilicon Hi5651T (2-core 1.4GHz)",
     "ram": "512MB",
     "flash": "256MB",
@@ -1767,7 +1999,11 @@
     "dimensions": "260 x 260 x 150 mm",
     "weight": "1.0 kg",
     "brand_zh": "华为",
-    "name": "Huawei Router BE7 Pro"
+    "name": "Huawei Router BE7 Pro",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router BE7 Pro 是 华为 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6500 (574+2402+3600 Mbps)，搭载 HiSilicon Hi5651T (2-core 1.4GHz)，配备 512MB 内存。主要特性：Mesh+、HarmonyOS Connect、NFC One-Tap。"
   },
   {
     "id": "huawei-ax6",
@@ -1776,7 +2012,7 @@
     "price_range": "¥599-¥799",
     "release_date": "2022",
     "release_year": 2022,
-    "wifi_standard": "WiFi 6+",
+    "wifi_standard": "WiFi 6",
     "cpu": "HiSilicon Hi5651L (2-core 1.4GHz)",
     "ram": "512MB",
     "flash": "128MB",
@@ -1798,7 +2034,11 @@
     "dimensions": "280 x 280 x 180 mm",
     "weight": "1.4 kg",
     "brand_zh": "华为",
-    "name": "Huawei Router AX6"
+    "name": "Huawei Router AX6",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router AX6 是 华为 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX7200 (1376+5764 Mbps)，搭载 HiSilicon Hi5651L (2-core 1.4GHz)，配备 512MB 内存。主要特性：Mesh+、HarmonyOS Connect、NFC One-Tap。"
   },
   {
     "id": "huawei-ax3-pro",
@@ -1807,7 +2047,7 @@
     "price_range": "¥399-¥599",
     "release_date": "2020",
     "release_year": 2020,
-    "wifi_standard": "WiFi 6+",
+    "wifi_standard": "WiFi 6",
     "cpu": "HiSilicon Hi5651T (4-core 1.4GHz)",
     "ram": "256MB",
     "flash": "128MB",
@@ -1828,7 +2068,11 @@
     "dimensions": "230 x 230 x 130 mm",
     "weight": "800 g",
     "brand_zh": "华为",
-    "name": "Huawei Router AX3 Pro"
+    "name": "Huawei Router AX3 Pro",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router AX3 Pro 是 华为 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX3000 (574+2402 Mbps)，搭载 HiSilicon Hi5651T (4-core 1.4GHz)，配备 256MB 内存。主要特性：Mesh+、HarmonyOS Connect、NFC One-Tap。"
   },
   {
     "id": "huawei-ax3",
@@ -1837,7 +2081,7 @@
     "price_range": "¥299-¥399",
     "release_date": "2020",
     "release_year": 2020,
-    "wifi_standard": "WiFi 6+",
+    "wifi_standard": "WiFi 6",
     "cpu": "HiSilicon Hi5651L (2-core 1.2GHz)",
     "ram": "128MB",
     "flash": "128MB",
@@ -1857,7 +2101,11 @@
     "dimensions": "230 x 230 x 130 mm",
     "weight": "750 g",
     "brand_zh": "华为",
-    "name": "Huawei Router AX3"
+    "name": "Huawei Router AX3",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router AX3 是 华为 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX3000 (574+2402 Mbps)，搭载 HiSilicon Hi5651L (2-core 1.2GHz)，配备 128MB 内存。主要特性：Mesh+、HarmonyOS Connect。"
   },
   {
     "id": "huawei-q6",
@@ -1866,7 +2114,7 @@
     "price_range": "¥899-¥1299",
     "release_date": "2022",
     "release_year": 2022,
-    "wifi_standard": "WiFi 6+",
+    "wifi_standard": "WiFi 6",
     "cpu": "HiSilicon Hi5651L (2-core 1.4GHz)",
     "ram": "512MB",
     "flash": "128MB",
@@ -1887,7 +2135,11 @@
     "dimensions": "230 x 230 x 130 mm",
     "weight": "850 g",
     "brand_zh": "华为",
-    "name": "Huawei Router Q6"
+    "name": "Huawei Router Q6",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router Q6 是 华为 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (574+2402 Mbps)，搭载 HiSilicon Hi5651L (2-core 1.4GHz)，配备 512MB 内存。主要特性：PLC Turbo 2.0、Mesh+、HarmonyOS Connect。"
   },
   {
     "id": "h3c-magic-nx30-pro",
@@ -1896,16 +2148,16 @@
     "price_range": "¥800-¥1200",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
     "features": [
-      "Magic Mesh",
+      "Mesh",
       "H3C Cloud",
-      "Game Acceleration",
+      "Gaming",
       "OFDMA"
     ],
     "chipset": "Qualcomm",
@@ -1918,7 +2170,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "600 g",
     "brand_zh": "新华三",
-    "name": "H3C Magic NX30 Pro"
+    "name": "H3C Magic NX30 Pro",
+    "image": "/images/routers/h3c.svg",
+    "product_url": "https://www.h3c.com/",
+    "status": "active",
+    "description": "H3C Magic NX30 Pro 是 新华三 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6500 (574+2402+3600 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：Magic Mesh、H3C Cloud、Game Acceleration。"
   },
   {
     "id": "h3c-magic-nx54-pro",
@@ -1927,16 +2183,16 @@
     "price_range": "¥1200-¥1800",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
     "wireless_speed": "BE8800 (574+4804+3402 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
     "features": [
-      "Magic Mesh",
+      "Mesh",
       "H3C Cloud",
-      "Game Acceleration",
+      "Gaming",
       "160MHz Channel"
     ],
     "chipset": "Qualcomm",
@@ -1949,7 +2205,11 @@
     "dimensions": "260 x 260 x 80 mm",
     "weight": "900 g",
     "brand_zh": "新华三",
-    "name": "H3C Magic NX54 Pro"
+    "name": "H3C Magic NX54 Pro",
+    "image": "/images/routers/h3c.svg",
+    "product_url": "https://www.h3c.com/",
+    "status": "active",
+    "description": "H3C Magic NX54 Pro 是 新华三 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE8800 (574+4804+3402 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：Magic Mesh、H3C Cloud、Game Acceleration。"
   },
   {
     "id": "zte-ax5400-pro",
@@ -1958,7 +2218,7 @@
     "price_range": "¥599-¥799",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "ZTE ZX279133 (4-core 2.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
@@ -1966,7 +2226,7 @@
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
     "features": [
       "Mesh",
-      "Game Acceleration",
+      "Gaming",
       "OFDMA"
     ],
     "chipset": "ZTE",
@@ -1979,7 +2239,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "650 g",
     "brand_zh": "中兴",
-    "name": "ZTE X5400 Pro"
+    "name": "ZTE X5400 Pro",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE X5400 Pro 是 中兴 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5400 (574+2402+2400 Mbps)，搭载 ZTE ZX279133 (4-core 2.0GHz)，配备 512MB DDR4 内存。主要特性：Mesh、Game Acceleration、OFDMA。"
   },
   {
     "id": "zte-ax3000-pro",
@@ -1988,7 +2252,7 @@
     "price_range": "¥399-¥499",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "ZTE ZX279133 (2-core 1.5GHz)",
     "ram": "256MB DDR4",
     "flash": "128MB",
@@ -2009,7 +2273,11 @@
     "dimensions": "230 x 150 x 45 mm",
     "weight": "450 g",
     "brand_zh": "中兴",
-    "name": "ZTE X3000 Pro"
+    "name": "ZTE X3000 Pro",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE X3000 Pro 是 中兴 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3000 (574+2402+84 Mbps)，搭载 ZTE ZX279133 (2-core 1.5GHz)，配备 256MB DDR4 内存。主要特性：Mesh、OFDMA、320MHz Channel。"
   },
   {
     "id": "zte-ax5400",
@@ -2039,7 +2307,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "550 g",
     "brand_zh": "中兴",
-    "name": "ZTE X5400"
+    "name": "ZTE X5400",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE X5400 是 中兴 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5400 (574+4804 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 256MB 内存。主要特性：Mesh、OFDMA、160MHz Channel。"
   },
   {
     "id": "zte-ax3000",
@@ -2068,7 +2340,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "400 g",
     "brand_zh": "中兴",
-    "name": "ZTE X3000"
+    "name": "ZTE X3000",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE X3000 是 中兴 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (574+2402 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 256MB 内存。主要特性：Mesh、OFDMA。"
   },
   {
     "id": "honor-路由cd28",
@@ -2098,7 +2374,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "380 g",
     "brand_zh": "荣耀",
-    "name": "Honor 路由 CD28"
+    "name": "Honor 路由 CD28",
+    "image": "/images/routers/honor.svg",
+    "product_url": "https://www.honor.com/",
+    "status": "active",
+    "description": "Honor 路由 CD28 是 荣耀 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (574+2402 Mbps)，搭载 HiSilicon Hi5651L (2-core 1.2GHz)，配备 256MB 内存。主要特性：Mesh、HiLink、OFDMA。"
   },
   {
     "id": "honor-路由xd30",
@@ -2128,7 +2408,11 @@
     "dimensions": "240 x 150 x 50 mm",
     "weight": "420 g",
     "brand_zh": "荣耀",
-    "name": "Honor 路由 XD30"
+    "name": "Honor 路由 XD30",
+    "image": "/images/routers/honor.svg",
+    "product_url": "https://www.honor.com/",
+    "status": "active",
+    "description": "Honor 路由 XD30 是 荣耀 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (574+2402 Mbps)，搭载 HiSilicon Hi5651L (2-core 1.2GHz)，配备 256MB 内存。主要特性：Mesh、HiLink、OFDMA。"
   },
   {
     "id": "mercusys-mr70x",
@@ -2156,7 +2440,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g",
     "brand_zh": "水星网络",
-    "name": "Mercusys MR70X"
+    "name": "Mercusys MR70X",
+    "image": "/images/routers/mercusys.svg",
+    "product_url": "https://www.mercusys.com/",
+    "status": "active",
+    "description": "Mercusys MR70X 是 水星网络 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX1800 (574+1201 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 256MB 内存。主要特性：OFDMA、Beamforming。"
   },
   {
     "id": "mercusys-mr50g",
@@ -2184,7 +2472,11 @@
     "dimensions": "240 x 160 x 50 mm",
     "weight": "450 g",
     "brand_zh": "水星网络",
-    "name": "Mercusys MR50G"
+    "name": "Mercusys MR50G",
+    "image": "/images/routers/mercusys.svg",
+    "product_url": "https://www.mercusys.com/",
+    "status": "active",
+    "description": "Mercusys MR50G 是 水星网络 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1900 (600+1300 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 128MB 内存。主要特性：Mu-MIMO、Beamforming。"
   },
   {
     "id": "tenda-ax3000",
@@ -2213,7 +2505,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g",
     "brand_zh": "腾达",
-    "name": "Tenda AX3000"
+    "name": "Tenda AX3000",
+    "image": "/images/routers/tenda.svg",
+    "product_url": "https://www.tenda.com.cn/",
+    "status": "active",
+    "description": "Tenda AX3000 是 腾达 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (574+2402 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 256MB 内存。主要特性：OFDMA、Beamforming、BSS Coloring。"
   },
   {
     "id": "tenda-ax1800",
@@ -2241,7 +2537,11 @@
     "dimensions": "220 x 140 x 40 mm",
     "weight": "320 g",
     "brand_zh": "腾达",
-    "name": "Tenda AX1800"
+    "name": "Tenda AX1800",
+    "image": "/images/routers/tenda.svg",
+    "product_url": "https://www.tenda.com.cn/",
+    "status": "active",
+    "description": "Tenda AX1800 是 腾达 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (574+1201 Mbps)，搭载 Realtek RTL8197H (1-core 1GHz)，配备 128MB 内存。主要特性：OFDMA、Beamforming。"
   },
   {
     "id": "tenda-ac23",
@@ -2269,7 +2569,11 @@
     "dimensions": "230 x 145 x 40 mm",
     "weight": "350 g",
     "brand_zh": "腾达",
-    "name": "Tenda AC23"
+    "name": "Tenda AC23",
+    "image": "/images/routers/tenda.svg",
+    "product_url": "https://www.tenda.com.cn/",
+    "status": "discontinued",
+    "description": "Tenda AC23 是 腾达 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC2100 (300+1733 Mbps)，搭载 Realtek RTL8197H (1-core 1GHz)，配备 64MB 内存。主要特性：Mu-MIMO、Beamforming。"
   },
   {
     "id": "ruijie-rap2603",
@@ -2299,7 +2603,11 @@
     "dimensions": "240 x 150 x 50 mm",
     "weight": "400 g",
     "brand_zh": "锐捷",
-    "name": "Ruijie RG-EW3000GX"
+    "name": "Ruijie RG-EW3000GX",
+    "image": "/images/routers/ruijie.svg",
+    "product_url": "https://www.ruijie.com.cn/",
+    "status": "active",
+    "description": "Ruijie RG-EW3000GX 是 锐捷 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (574+2402 Mbps)，搭载 MediaTek MT7621A (2-core 880MHz)，配备 256MB 内存。主要特性：Mesh、OFDMA、Ruijie Cloud。"
   },
   {
     "id": "ubiquiti-udm-pro",
@@ -2329,7 +2637,11 @@
     "dimensions": "442.4 x 43.7 x 285.6 mm",
     "weight": "3.90 kg",
     "brand_zh": "优倍快",
-    "name": "Ubiquiti Dream Machine Pro"
+    "name": "Ubiquiti Dream Machine Pro",
+    "image": "/images/routers/ubiquiti.svg",
+    "product_url": "https://ui.com/",
+    "status": "active",
+    "description": "Ubiquiti Dream Machine Pro 是 优倍快 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 N/A (Gateway only)，搭载 Quad ARM Cortex-A57 Core at 1.7 GHz，配备 4GB DDR4 内存。主要特性：UniFi OS、IPS/IDS、NVR。"
   },
   {
     "id": "ubiquiti-dream-machine",
@@ -2359,7 +2671,11 @@
     "dimensions": "180 x 180 x 50 mm",
     "weight": "650 g",
     "brand_zh": "优倍快",
-    "name": "Ubiquiti Dream Machine (UDM)"
+    "name": "Ubiquiti Dream Machine (UDM)",
+    "image": "/images/routers/ubiquiti.svg",
+    "product_url": "https://ui.com/",
+    "status": "discontinued",
+    "description": "Ubiquiti Dream Machine (UDM) 是 优倍快 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC2033 (1733+800 Mbps)，搭载 ARM Cortex-A57 (4-core 1.7GHz)，配备 2GB DDR4 内存。主要特性：UniFi OS、WiFi 5 Wave 2、MU-MIMO。"
   },
   {
     "id": "mikrotik-rb5009",
@@ -2390,7 +2706,11 @@
     "dimensions": "220 x 125 x 22 mm",
     "weight": "0.9 kg",
     "brand_zh": "微客",
-    "name": "MikroTik RB5009UG+S+IN"
+    "name": "MikroTik RB5009UG+S+IN",
+    "image": "/images/routers/mikrotik.svg",
+    "product_url": "https://mikrotik.com/",
+    "status": "active",
+    "description": "MikroTik RB5009UG+S+IN 是 微客 推出的 WiFi 5 标准路由器，发布于 2021。无线速率 N/A (Wired)，搭载 Marvell Armada 88F7040 (4-core 1.4GHz)，配备 1GB DDR4 内存。主要特性：RouterOS、Container Support、USB 3.0。"
   },
   {
     "id": "mikrotik-hap-ac3",
@@ -2420,7 +2740,11 @@
     "dimensions": "113 x 89 x 28 mm",
     "weight": "250 g",
     "brand_zh": "微客",
-    "name": "MikroTik hAP ac3"
+    "name": "MikroTik hAP ac3",
+    "image": "/images/routers/mikrotik.svg",
+    "product_url": "https://mikrotik.com/",
+    "status": "discontinued",
+    "description": "MikroTik hAP ac3 是 微客 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1300 (400+867 Mbps)，搭载 Qualcomm QCA9556 (1-core 775MHz)，配备 128MB 内存。主要特性：RouterOS、PoE Out、USB 2.0。"
   },
   {
     "id": "tp-link-deco-x60",
@@ -2438,7 +2762,7 @@
     "features": [
       "Deco Mesh",
       "AI-Driven Mesh",
-      "HomeShield"
+      "Security"
     ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
@@ -2450,7 +2774,11 @@
     "dimensions": "110 x 110 x 114 mm",
     "weight": "600 g",
     "brand_zh": "普联",
-    "name": "TP-Link Deco X60"
+    "name": "TP-Link Deco X60",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Deco X60 是 普联 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (574+2402 Mbps)，搭载 Qualcomm IPQ8072 (4-core 2.2GHz)，配备 512MB 内存。主要特性：Deco Mesh、AI-Driven Mesh、HomeShield。"
   },
   {
     "id": "tp-link-deco-m9-plus",
@@ -2480,7 +2808,11 @@
     "dimensions": "144 x 144 x 46 mm",
     "weight": "510 g",
     "brand_zh": "普联",
-    "name": "TP-Link Deco M9 Plus"
+    "name": "TP-Link Deco M9 Plus",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "discontinued",
+    "description": "TP-Link Deco M9 Plus 是 普联 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC2200 (400+867+867 Mbps)，搭载 Qualcomm IPQ4019 (4-core 710MHz)，配备 512MB 内存。主要特性：Deco Mesh、Tri-Band、ZigBee Hub。"
   },
   {
     "id": "xiaomi-router-be7000t",
@@ -2489,7 +2821,7 @@
     "price_range": "¥800-¥1200",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
@@ -2510,7 +2842,11 @@
     "dimensions": "280 x 200 x 60 mm",
     "weight": "1.2 kg",
     "brand_zh": "小米",
-    "name": "Xiaomi Router BE7000T"
+    "name": "Xiaomi Router BE7000T",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Router BE7000T 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7000 (574+2402+4032 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：MiMo Mesh、NAS Support、Gaming Acceleration。"
   },
   {
     "id": "xiaomi-router-be5000",
@@ -2519,7 +2855,7 @@
     "price_range": "¥500-¥800",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "MediaTek Filogic 820 (2-core 1.3GHz)",
     "ram": "256MB DDR4",
     "flash": "128MB",
@@ -2527,7 +2863,7 @@
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
     "features": [
       "MiMo Mesh",
-      "WPA3",
+      "Security",
       "OFDMA"
     ],
     "chipset": "MediaTek",
@@ -2540,7 +2876,11 @@
     "dimensions": "240 x 180 x 50 mm",
     "weight": "650 g",
     "brand_zh": "小米",
-    "name": "Xiaomi Router BE5000"
+    "name": "Xiaomi Router BE5000",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Router BE5000 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5000 (574+2402+2160 Mbps)，搭载 MediaTek Filogic 820 (2-core 1.3GHz)，配备 256MB DDR4 内存。主要特性：MiMo Mesh、WPA3、OFDMA。"
   },
   {
     "id": "huawei-router-be7-pro",
@@ -2549,16 +2889,16 @@
     "price_range": "¥600-¥900",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "HiSilicon LS1017 (2-core 1.4GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
     "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
     "features": [
-      "HarmonyOS Mesh",
+      "Mesh",
       "Game Accelerator",
-      "WPA3"
+      "Security"
     ],
     "chipset": "HiSilicon",
     "antennas": "6x High Gain",
@@ -2570,7 +2910,11 @@
     "dimensions": "250 x 180 x 55 mm",
     "weight": "800 g",
     "brand_zh": "华为",
-    "name": "Huawei Router BE7 Pro"
+    "name": "Huawei Router BE7 Pro",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router BE7 Pro 是 华为 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6500 (574+2402+3600 Mbps)，搭载 HiSilicon LS1017 (2-core 1.4GHz)，配备 512MB DDR4 内存。主要特性：HarmonyOS Mesh、Game Accelerator、WPA3。"
   },
   {
     "id": "netgear-rbe700s",
@@ -2579,7 +2923,7 @@
     "price_range": "¥4000-¥5000",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm (4-core 2.2GHz)",
     "ram": "2GB DDR4",
     "flash": "1GB NAND",
@@ -2600,7 +2944,11 @@
     "dimensions": "280 x 200 x 90 mm",
     "weight": "2.0 kg",
     "brand_zh": "网件",
-    "name": "Netgear RB-EORS700S"
+    "name": "Netgear RB-EORS700S",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear RB-EORS700S 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE22000 (1376+5760+14400 Mbps)，搭载 Qualcomm (4-core 2.2GHz)，配备 2GB DDR4 内存。主要特性：Orbi Mesh、Armor Security、4.2Gbps Backhaul。"
   },
   {
     "id": "netgear-rbe600s",
@@ -2609,7 +2957,7 @@
     "price_range": "¥2500-¥3500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm (4-core 2.2GHz)",
     "ram": "1GB DDR4",
     "flash": "512MB NAND",
@@ -2630,7 +2978,11 @@
     "dimensions": "220 x 160 x 70 mm",
     "weight": "1.2 kg",
     "brand_zh": "网件",
-    "name": "Netgear RB-EORS600S"
+    "name": "Netgear RB-EORS600S",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear RB-EORS600S 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE12000 (1200+4800+5760 Mbps)，搭载 Qualcomm (4-core 2.2GHz)，配备 1GB DDR4 内存。主要特性：Orbi Mesh、Armor Security、2.4Gbps Backhaul。"
   },
   {
     "id": "asus-gt-axe16000",
@@ -2646,9 +2998,9 @@
     "wireless_speed": "AXE16000 (1148+4804+4804+4804 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
     "features": [
-      "AiMesh",
-      "Gaming Port",
-      "Triple-Level Game Acceleration",
+      "Mesh",
+      "Gaming",
+      "Game Acceleration",
       "AiProtection Pro"
     ],
     "chipset": "Broadcom",
@@ -2662,7 +3014,11 @@
     "dimensions": "355 x 355 x 65 mm",
     "weight": "2.5 kg",
     "brand_zh": "华硕",
-    "name": "ASUS ROG Rapture GT-AXE16000"
+    "name": "ASUS ROG Rapture GT-AXE16000",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS ROG Rapture GT-AXE16000 是 华硕 推出的 WiFi 6E 标准路由器，发布于 2022。无线速率 AXE16000 (1148+4804+4804+4804 Mbps)，搭载 Broadcom BCM4912 (4-core 2.0GHz)，配备 2GB DDR4 内存。主要特性：AiMesh、Gaming Port、Triple-Level Game Acceleration。"
   },
   {
     "id": "asus-ax86u-pro",
@@ -2678,8 +3034,8 @@
     "wireless_speed": "AX5700 (861+4804 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN, 2x USB 3.2",
     "features": [
-      "AiMesh",
-      "Gaming Port",
+      "Mesh",
+      "Gaming",
       "Mobile Game Mode",
       "AiProtection Pro"
     ],
@@ -2693,7 +3049,11 @@
     "dimensions": "242 x 100 x 65 mm",
     "weight": "880 g",
     "brand_zh": "华硕",
-    "name": "ASUS RT-AX86U Pro"
+    "name": "ASUS RT-AX86U Pro",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-AX86U Pro 是 华硕 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5700 (861+4804 Mbps)，搭载 Broadcom BCM4912 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：AiMesh、Gaming Port、Mobile Game Mode。"
   },
   {
     "id": "tp-link-archer-be19000",
@@ -2702,14 +3062,14 @@
     "price_range": "¥4000-¥5000",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
     "ram": "2GB DDR4",
     "flash": "1GB",
     "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
     "features": [
-      "EasyMesh",
+      "Mesh",
       "HomeShield Pro",
       "LED Display",
       "MLO"
@@ -2725,7 +3085,11 @@
     "dimensions": "300 x 200 x 90 mm",
     "weight": "2.2 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE19000"
+    "name": "TP-Link Archer BE19000",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE19000 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE19000 (1376+5760+11520 Mbps)，搭载 Qualcomm IPQ9570 (4-core 2.2GHz)，配备 2GB DDR4 内存。主要特性：EasyMesh、HomeShield Pro、LED Display。"
   },
   {
     "id": "tp-link-deco-be65",
@@ -2734,7 +3098,7 @@
     "price_range": "¥800-¥1200",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
     "ram": "512MB DDR4",
     "flash": "256MB",
@@ -2743,7 +3107,7 @@
     "features": [
       "Deco Mesh",
       "AI-Driven Mesh",
-      "HomeShield"
+      "Security"
     ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
@@ -2755,7 +3119,11 @@
     "dimensions": "120 x 120 x 210 mm",
     "weight": "800 g",
     "brand_zh": "普联",
-    "name": "TP-Link Deco BE65"
+    "name": "TP-Link Deco BE65",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Deco BE65 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE11000 (574+2402+4323 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：Deco Mesh、AI-Driven Mesh、HomeShield。"
   },
   {
     "id": "redmi-router-ax6000",
@@ -2773,7 +3141,7 @@
     "features": [
       "MiMo Mesh",
       "Smart Antenna",
-      "WPA3"
+      "Security"
     ],
     "chipset": "MediaTek",
     "antennas": "6x High Gain",
@@ -2785,7 +3153,11 @@
     "dimensions": "250 x 180 x 50 mm",
     "weight": "750 g",
     "brand_zh": "红米",
-    "name": "Redmi Router AX6000"
+    "name": "Redmi Router AX6000",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Router AX6000 是 红米 推出的 WiFi 6 标准路由器，发布于 2023。无线速率 AX6000 (574+4804 Mbps)，搭载 MediaTek MT7986A (4-core 2.0GHz)，配备 512MB DDR4 内存。主要特性：MiMo Mesh、Smart Antenna、WPA3。"
   },
   {
     "id": "redmi-router-ax3000s",
@@ -2802,7 +3174,7 @@
     "ports": "1x 1G WAN, 2x 1G LAN",
     "features": [
       "MiMo Mesh",
-      "WPA3"
+      "Security"
     ],
     "chipset": "MediaTek",
     "antennas": "4x External",
@@ -2813,7 +3185,11 @@
     "dimensions": "220 x 140 x 35 mm",
     "weight": "400 g",
     "brand_zh": "红米",
-    "name": "Redmi Router AX3000S"
+    "name": "Redmi Router AX3000S",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Router AX3000S 是 红米 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (574+2402 Mbps)，搭载 MediaTek MT7981 (2-core 1.3GHz)，配备 256MB DDR4 内存。主要特性：MiMo Mesh、WPA3。"
   },
   {
     "id": "ruijie-rg-ew3000gx-pro",
@@ -2830,7 +3206,7 @@
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
       "Ruijie Cloud",
-      "WPA3",
+      "Security",
       "OFDMA"
     ],
     "chipset": "MediaTek",
@@ -2843,7 +3219,11 @@
     "dimensions": "240 x 160 x 45 mm",
     "weight": "600 g",
     "brand_zh": "锐捷",
-    "name": "Ruijie RG-EW3000GX Pro"
+    "name": "Ruijie RG-EW3000GX Pro",
+    "image": "/images/routers/ruijie.svg",
+    "product_url": "https://www.ruijie.com.cn/",
+    "status": "active",
+    "description": "Ruijie RG-EW3000GX Pro 是 锐捷 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (574+2402 Mbps)，搭载 MediaTek MT7986A (4-core 2.0GHz)，配备 512MB DDR4 内存。主要特性：Ruijie Cloud、WPA3、OFDMA。"
   },
   {
     "id": "ruijie-rg-ew1800gx-pro",
@@ -2860,7 +3240,7 @@
     "ports": "1x 1G WAN, 2x 1G LAN",
     "features": [
       "Ruijie Cloud",
-      "WPA3",
+      "Security",
       "Mesh"
     ],
     "chipset": "MediaTek",
@@ -2872,7 +3252,11 @@
     "dimensions": "220 x 140 x 40 mm",
     "weight": "400 g",
     "brand_zh": "锐捷",
-    "name": "Ruijie RG-EW1800GX Pro"
+    "name": "Ruijie RG-EW1800GX Pro",
+    "image": "/images/routers/ruijie.svg",
+    "product_url": "https://www.ruijie.com.cn/",
+    "status": "active",
+    "description": "Ruijie RG-EW1800GX Pro 是 锐捷 推出的 WiFi 6 标准路由器，发布于 2023。无线速率 AX1800 (574+1201 Mbps)，搭载 MediaTek MT7981 (2-core 1.3GHz)，配备 256MB DDR4 内存。主要特性：Ruijie Cloud、WPA3、Mesh。"
   },
   {
     "id": "tp-link-deco-xe75",
@@ -2890,8 +3274,8 @@
     "wireless_speed": "AXE5400 (2402+2402+574 Mbps)",
     "ports": "2x 2.5G LAN, 1x WAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
+      "Mesh",
+      "Security",
       "AI Roaming"
     ],
     "chipset": "Qualcomm",
@@ -2902,7 +3286,11 @@
       "EasyMesh"
     ],
     "dimensions": "110 x 110 x 110 mm",
-    "weight": "0.6 kg"
+    "weight": "0.6 kg",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Deco XE75 是 普联 推出的 WiFi 6E 标准路由器，发布于 2022。无线速率 AXE5400 (2402+2402+574 Mbps)，搭载 Qualcomm IPQ5332 (4-core 1.5GHz)，配备 512MB 内存。主要特性：EasyMesh、HomeShield、AI Roaming。"
   },
   {
     "id": "tp-link-deco-x50",
@@ -2920,8 +3308,8 @@
     "wireless_speed": "AX3000 (2402+574 Mbps)",
     "ports": "2x GbE",
     "features": [
-      "EasyMesh",
-      "HomeShield"
+      "Mesh",
+      "Security"
     ],
     "chipset": "Qualcomm",
     "antennas": "内置",
@@ -2931,7 +3319,11 @@
       "EasyMesh"
     ],
     "dimensions": "110 x 110 x 110 mm",
-    "weight": "0.5 kg"
+    "weight": "0.5 kg",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Deco X50 是 普联 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (2402+574 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 256MB 内存。主要特性：EasyMesh、HomeShield。"
   },
   {
     "id": "tp-link-archer-ax73",
@@ -2950,7 +3342,7 @@
     "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0",
     "features": [
       "OneMesh",
-      "HomeShield"
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "6x High Gain",
@@ -2960,7 +3352,11 @@
       "OneMesh"
     ],
     "dimensions": "272 x 147 x 49 mm",
-    "weight": "0.8 kg"
+    "weight": "0.8 kg",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer AX73 是 普联 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX5400 (4804+574 Mbps)，搭载 Broadcom BCM6750 (3-core 1.5GHz)，配备 512MB 内存。主要特性：OneMesh、HomeShield。"
   },
   {
     "id": "tp-link-archer-c1200",
@@ -2987,7 +3383,11 @@
       "WPA2"
     ],
     "dimensions": "230 x 144 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "discontinued",
+    "description": "TP-Link Archer C1200 是 普联 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1200 (867+300 Mbps)，搭载 Broadcom BCM47189 (2-core 900MHz)，配备 128MB 内存。主要特性：IPv6。"
   },
   {
     "id": "asus-rt-ax3000",
@@ -3005,8 +3405,8 @@
     "wireless_speed": "AX3000 (2402+574 Mbps)",
     "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0",
     "features": [
-      "AiMesh",
-      "AiProtection"
+      "Mesh",
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "4x External",
@@ -3016,7 +3416,11 @@
       "AiMesh"
     ],
     "dimensions": "224 x 154 x 154 mm",
-    "weight": "0.6 kg"
+    "weight": "0.6 kg",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-AX3000 是 华硕 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX3000 (2402+574 Mbps)，搭载 Broadcom BCM6750 (3-core 1.5GHz)，配备 512MB 内存。主要特性：AiMesh、AiProtection。"
   },
   {
     "id": "asus-rt-ax55",
@@ -3034,8 +3438,8 @@
     "wireless_speed": "AX1800 (1201+574 Mbps)",
     "ports": "1x GbE WAN, 4x GbE LAN",
     "features": [
-      "AiMesh",
-      "AiProtection"
+      "Mesh",
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "4x External",
@@ -3045,7 +3449,11 @@
       "AiMesh"
     ],
     "dimensions": "230 x 134 x 56 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-AX55 是 华硕 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (1201+574 Mbps)，搭载 Broadcom BCM6755 (4-core 1.5GHz)，配备 256MB 内存。主要特性：AiMesh、AiProtection。"
   },
   {
     "id": "asus-zenwifi-xt8",
@@ -3063,8 +3471,8 @@
     "wireless_speed": "AX6600 (4804+1201+574 Mbps)",
     "ports": "1x 2.5G WAN, 3x GbE LAN",
     "features": [
-      "AiMesh",
-      "AiProtection",
+      "Mesh",
+      "Security",
       "Tri-band"
     ],
     "chipset": "Qualcomm",
@@ -3075,7 +3483,11 @@
       "AiMesh"
     ],
     "dimensions": "160 x 160 x 160 mm",
-    "weight": "0.7 kg"
+    "weight": "0.7 kg",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS ZenWiFi XT8 是 华硕 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX6600 (4804+1201+574 Mbps)，搭载 Qualcomm IPQ8074 (4-core 2.2GHz)，配备 512MB 内存。主要特性：AiMesh、AiProtection、Tri-band。"
   },
   {
     "id": "asus-rt-ac68u",
@@ -3093,7 +3505,7 @@
     "wireless_speed": "AC1900 (1300+600 Mbps)",
     "ports": "1x GbE WAN, 4x GbE LAN, 2x USB",
     "features": [
-      "AiMesh"
+      "Mesh"
     ],
     "chipset": "Broadcom",
     "antennas": "3x External",
@@ -3103,7 +3515,11 @@
       "AiMesh"
     ],
     "dimensions": "220 x 160 x 160 mm",
-    "weight": "0.6 kg"
+    "weight": "0.6 kg",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "discontinued",
+    "description": "ASUS RT-AC68U 是 华硕 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC1900 (1300+600 Mbps)，搭载 Broadcom BCM4709 (2-core 1.0GHz)，配备 256MB 内存。主要特性：AiMesh。"
   },
   {
     "id": "netgear-nighthawk-rax200",
@@ -3131,7 +3547,11 @@
       "WPA3"
     ],
     "dimensions": "320 x 250 x 80 mm",
-    "weight": "1.5 kg"
+    "weight": "1.5 kg",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RAX200 是 网件 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX11000 (4804+4804+1148 Mbps)，搭载 Broadcom BCM4908 (4-core 1.8GHz)，配备 1GB 内存。主要特性：Tri-band、Armor。"
   },
   {
     "id": "netgear-orbi-rbk853",
@@ -3160,7 +3580,11 @@
       "WPA3"
     ],
     "dimensions": "240 x 240 x 160 mm",
-    "weight": "1.2 kg"
+    "weight": "1.2 kg",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Orbi RBK853 是 网件 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX6000 (2402+2402+1148 Mbps)，搭载 Qualcomm IPQ8074 (4-core 2.2GHz)，配备 1GB 内存。主要特性：Tri-band、Backhaul、Armor。"
   },
   {
     "id": "netgear-nighthawk-xr500",
@@ -3188,7 +3612,11 @@
       "WPA2"
     ],
     "dimensions": "280 x 170 x 60 mm",
-    "weight": "0.9 kg"
+    "weight": "0.9 kg",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "discontinued",
+    "description": "Netgear Nighthawk XR500 是 网件 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC2600 (1733+800 Mbps)，搭载 Qualcomm IPQ8065 (2-core 1.7GHz)，配备 512MB 内存。主要特性：DumaOS、Gaming。"
   },
   {
     "id": "linksys-velop-ax5600",
@@ -3207,7 +3635,7 @@
     "ports": "1x GbE WAN, 3x GbE LAN",
     "features": [
       "Tri-band",
-      "EasyMesh"
+      "Mesh"
     ],
     "chipset": "Qualcomm",
     "antennas": "内置",
@@ -3216,7 +3644,11 @@
       "WPA3"
     ],
     "dimensions": "210 x 210 x 130 mm",
-    "weight": "0.8 kg"
+    "weight": "0.8 kg",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "active",
+    "description": "Linksys Velop AX5600 是 领势 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5600 (2402+2402+574 Mbps)，搭载 Qualcomm IPQ8174 (4-core 1.4GHz)，配备 512MB 内存。主要特性：Tri-band、EasyMesh。"
   },
   {
     "id": "linksys-velop-ac2200",
@@ -3235,7 +3667,7 @@
     "ports": "1x GbE WAN, 1x GbE LAN",
     "features": [
       "Tri-band",
-      "EasyMesh"
+      "Mesh"
     ],
     "chipset": "Qualcomm",
     "antennas": "内置",
@@ -3244,7 +3676,11 @@
       "WPA2"
     ],
     "dimensions": "180 x 180 x 110 mm",
-    "weight": "0.5 kg"
+    "weight": "0.5 kg",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "discontinued",
+    "description": "Linksys Velop AC2200 是 领势 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC2200 (867+867+400 Mbps)，搭载 Qualcomm IPQ4019 (4-core 717MHz)，配备 256MB 内存。主要特性：Tri-band、EasyMesh。"
   },
   {
     "id": "linksys-wrt3200acm",
@@ -3272,7 +3708,11 @@
       "WPA2"
     ],
     "dimensions": "250 x 190 x 50 mm",
-    "weight": "0.8 kg"
+    "weight": "0.8 kg",
+    "image": "/images/routers/linksys.svg",
+    "product_url": "https://www.linksys.com/",
+    "status": "discontinued",
+    "description": "Linksys WRT3200ACM 是 领势 推出的 WiFi 5 标准路由器，发布于 2017。无线速率 AC3200 (2600+600 Mbps)，搭载 Marvell 88F6820 (2-core 1.8GHz)，配备 512MB 内存。主要特性：OpenSource、MU-MIMO。"
   },
   {
     "id": "xiaomi-mi-router-4a",
@@ -3299,7 +3739,11 @@
       "WPA2"
     ],
     "dimensions": "180 x 120 x 30 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "discontinued",
+    "description": "Xiaomi Mi Router 4A 是 小米 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7628DA (2-core 880MHz)，配备 64MB 内存。主要特性：MiWiFi。"
   },
   {
     "id": "xiaomi-mi-router-ac2100",
@@ -3326,7 +3770,11 @@
       "WPA2"
     ],
     "dimensions": "220 x 130 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AC2100 是 小米 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 AC2100 (1733+300 Mbps)，搭载 MediaTek MT7621DAT (2-core 880MHz)，配备 128MB 内存。主要特性：MiWiFi。"
   },
   {
     "id": "xiaomi-mi-router-ax1800",
@@ -3354,7 +3802,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 130 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router AX1800 是 小米 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (1201+574 Mbps)，搭载 Qualcomm IPQ6000 (4-core 1.2GHz)，配备 256MB 内存。主要特性：MiWiFi、IoT。"
   },
   {
     "id": "redmi-redmi-router-ac2100",
@@ -3381,7 +3833,11 @@
       "WPA2"
     ],
     "dimensions": "220 x 130 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Redmi Router AC2100 是 红米 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 AC2100 (1733+300 Mbps)，搭载 MediaTek MT7621DAT (2-core 880MHz)，配备 128MB 内存。主要特性：MiWiFi。"
   },
   {
     "id": "redmi-redmi-router-ax5",
@@ -3408,7 +3864,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 130 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Redmi Router AX5 是 红米 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (1201+574 Mbps)，搭载 Qualcomm IPQ6000 (4-core 1.2GHz)，配备 256MB 内存。主要特性：MiWiFi。"
   },
   {
     "id": "huawei-router-ax2-pro",
@@ -3436,7 +3896,11 @@
       "WPA3"
     ],
     "dimensions": "205 x 120 x 35 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router AX2 Pro 是 华为 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX1500 (1201+300 Mbps)，搭载 Hi5651T (2-core 1.2GHz)，配备 128MB 内存。主要特性：HarmonyOS、NFC。"
   },
   {
     "id": "huawei-router-ws7200",
@@ -3463,7 +3927,11 @@
       "WPA3"
     ],
     "dimensions": "220 x 130 x 38 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router WS7200 是 华为 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (2402+574 Mbps)，搭载 Hi5651L (2-core 1.4GHz)，配备 256MB 内存。主要特性：HarmonyOS。"
   },
   {
     "id": "h3c-magic-nx15",
@@ -3490,7 +3958,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 120 x 30 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/h3c.svg",
+    "product_url": "https://www.h3c.com/",
+    "status": "active",
+    "description": "H3C Magic NX15 是 新华三 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX1500 (1201+300 Mbps)，搭载 MediaTek MT7621DA (2-core 880MHz)，配备 128MB 内存。主要特性：Magic。"
   },
   {
     "id": "h3c-magic-r300",
@@ -3517,7 +3989,11 @@
       "WPA2"
     ],
     "dimensions": "190 x 120 x 30 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/h3c.svg",
+    "product_url": "https://www.h3c.com/",
+    "status": "active",
+    "description": "H3C Magic R300 是 新华三 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7621 (2-core 880MHz)，配备 128MB 内存。主要特性：Magic。"
   },
   {
     "id": "zte-e2633",
@@ -3544,7 +4020,11 @@
       "WPA3"
     ],
     "dimensions": "220 x 130 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE E2633 是 中兴 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX3000 (2402+574 Mbps)，搭载 ZX279128 (2-core 1.0GHz)，配备 256MB 内存。主要特性：ZHINUO。"
   },
   {
     "id": "zte-e2613",
@@ -3571,7 +4051,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 120 x 32 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE E2613 是 中兴 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX1800 (1201+574 Mbps)，搭载 ZX279128 (2-core 1.0GHz)，配备 128MB 内存。主要特性：ZHINUO。"
   },
   {
     "id": "honor-x4-pro",
@@ -3598,7 +4082,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 120 x 32 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/honor.svg",
+    "product_url": "https://www.honor.com/",
+    "status": "active",
+    "description": "Honor 路由 X4 Pro 是 荣耀 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX1500 (1201+300 Mbps)，搭载 Hi5651T (2-core 1.2GHz)，配备 128MB 内存。主要特性：HarmonyOS。"
   },
   {
     "id": "honor-4",
@@ -3625,7 +4113,11 @@
       "WPA3"
     ],
     "dimensions": "210 x 125 x 35 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/honor.svg",
+    "product_url": "https://www.honor.com/",
+    "status": "active",
+    "description": "Honor 路由 4 是 荣耀 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX3000 (2402+574 Mbps)，搭载 Hi5651 (2-core 1.2GHz)，配备 256MB 内存。主要特性：HarmonyOS。"
   },
   {
     "id": "mercusys-ac12",
@@ -3652,7 +4144,11 @@
       "WPA2"
     ],
     "dimensions": "180 x 120 x 30 mm",
-    "weight": "0.25 kg"
+    "weight": "0.25 kg",
+    "image": "/images/routers/mercusys.svg",
+    "product_url": "https://www.mercusys.com/",
+    "status": "discontinued",
+    "description": "Mercusys AC12 是 水星网络 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7628NN (2-core 580MHz)，配备 64MB 内存。主要特性：MiWiFi。"
   },
   {
     "id": "mercusys-halo-s12",
@@ -3679,7 +4175,11 @@
       "WPA2"
     ],
     "dimensions": "100 x 100 x 90 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/mercusys.svg",
+    "product_url": "https://www.mercusys.com/",
+    "status": "active",
+    "description": "Mercusys Halo S12 是 水星网络 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7621 (2-core 880MHz)，配备 128MB 内存。主要特性：Mesh。"
   },
   {
     "id": "tenda-ac10",
@@ -3704,7 +4204,11 @@
       "WPA2"
     ],
     "dimensions": "190 x 120 x 30 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/tenda.svg",
+    "product_url": "https://www.tenda.com.cn/",
+    "status": "discontinued",
+    "description": "Tenda AC10 是 腾达 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC1200 (867+300 Mbps)，搭载 Realtek RTL8197F (2-core 1.0GHz)，配备 128MB 内存。"
   },
   {
     "id": "tenda-mw6",
@@ -3731,7 +4235,11 @@
       "WPA2"
     ],
     "dimensions": "100 x 100 x 100 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/tenda.svg",
+    "product_url": "https://www.tenda.com.cn/",
+    "status": "discontinued",
+    "description": "Tenda MW6 是 腾达 推出的 WiFi 5 标准路由器，发布于 2018。无线速率 AC2200 (867+867+400 Mbps)，搭载 Qualcomm (4-core)，配备 256MB 内存。主要特性：Mesh。"
   },
   {
     "id": "ruijie-rg-ew1200g",
@@ -3756,7 +4264,11 @@
       "WPA2"
     ],
     "dimensions": "190 x 120 x 30 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/ruijie.svg",
+    "product_url": "https://www.ruijie.com.cn/",
+    "status": "discontinued",
+    "description": "Ruijie RG-EW1200G 是 锐捷 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7621 (2-core 880MHz)，配备 128MB 内存。"
   },
   {
     "id": "ruijie-rg-eg210g",
@@ -3784,7 +4296,11 @@
       "WPA2"
     ],
     "dimensions": "250 x 150 x 40 mm",
-    "weight": "0.6 kg"
+    "weight": "0.6 kg",
+    "image": "/images/routers/ruijie.svg",
+    "product_url": "https://www.ruijie.com.cn/",
+    "status": "active",
+    "description": "Ruijie RG-EG210G 是 锐捷 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 Router，搭载 MT7621 (2-core 880MHz)，配备 256MB 内存。主要特性：VLAN、AC。"
   },
   {
     "id": "ubiquiti-unifi-dream-router",
@@ -3812,7 +4328,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 200 x 50 mm",
-    "weight": "1.0 kg"
+    "weight": "1.0 kg",
+    "image": "/images/routers/ubiquiti.svg",
+    "product_url": "https://ui.com/",
+    "status": "active",
+    "description": "Ubiquiti UniFi Dream Router 是 优倍快 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX5400 (2402+2402+574 Mbps)，搭载 Quad-core ARM Cortex A57 1.4GHz，配备 2GB 内存。主要特性：UniFi OS、IDP/IPS。"
   },
   {
     "id": "ubiquiti-edgerouter-x",
@@ -3839,7 +4359,11 @@
       "IPv6"
     ],
     "dimensions": "150 x 80 x 25 mm",
-    "weight": "0.2 kg"
+    "weight": "0.2 kg",
+    "image": "/images/routers/ubiquiti.svg",
+    "product_url": "https://ui.com/",
+    "status": "discontinued",
+    "description": "Ubiquiti EdgeRouter X 是 优倍快 推出的 无 标准路由器，发布于 2015。无线速率 无，搭载 MediaTek MT7621A (2-core 880MHz)，配备 256MB 内存。主要特性：RouterOS、CLI。"
   },
   {
     "id": "mikrotik-hap-ax3",
@@ -3866,7 +4390,11 @@
       "WPA3"
     ],
     "dimensions": "200 x 130 x 40 mm",
-    "weight": "0.4 kg"
+    "weight": "0.4 kg",
+    "image": "/images/routers/mikrotik.svg",
+    "product_url": "https://mikrotik.com/",
+    "status": "active",
+    "description": "MikroTik hAP ax3 是 微客 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX1800 (1201+574 Mbps)，搭载 Qualcomm IPQ6010 (4-core 1.8GHz)，配备 1GB 内存。主要特性：RouterOS。"
   },
   {
     "id": "mikrotik-cap-ac",
@@ -3894,7 +4422,11 @@
       "WPA2"
     ],
     "dimensions": "140 x 140 x 30 mm",
-    "weight": "0.3 kg"
+    "weight": "0.3 kg",
+    "image": "/images/routers/mikrotik.svg",
+    "product_url": "https://mikrotik.com/",
+    "status": "discontinued",
+    "description": "MikroTik cAP ac 是 微客 推出的 WiFi 5 标准路由器，发布于 2017。无线速率 AC1200 (867+300 Mbps)，搭载 Qualcomm IPQ4018 (4-core 716MHz)，配备 128MB 内存。主要特性：RouterOS、PoE。"
   },
   {
     "id": "tp-link-deco-be85",
@@ -3903,16 +4435,16 @@
     "price_range": "¥3500-¥4500",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm (4-core 2.2GHz)",
     "ram": "2GB",
     "flash": "512MB",
     "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
     "ports": "2x 10G WAN/LAN, 2x 2.5G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield",
-      "10G Ports"
+      "Mesh",
+      "Security",
+      "10G Port"
     ],
     "chipset": "Qualcomm",
     "antennas": "12x Internal",
@@ -3924,7 +4456,11 @@
     "dimensions": "125 × 125 × 255 mm",
     "weight": "1.2 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Deco BE85"
+    "name": "TP-Link Deco BE85",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Deco BE85 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE22000 (1376+5760+14400 Mbps)，搭载 Qualcomm (4-core 2.2GHz)，配备 2GB 内存。主要特性：EasyMesh、HomeShield、10G Ports。"
   },
   {
     "id": "tp-link-deco-be75",
@@ -3933,15 +4469,15 @@
     "price_range": "¥2000-¥2800",
     "release_date": "2023",
     "release_year": 2023,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm (4-core 1.5GHz)",
     "ram": "1GB",
     "flash": "256MB",
     "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "ports": "2x 2.5G WAN/LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield"
+      "Mesh",
+      "Security"
     ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
@@ -3953,7 +4489,11 @@
     "dimensions": "110 × 110 × 210 mm",
     "weight": "0.9 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Deco BE75"
+    "name": "TP-Link Deco BE75",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Deco BE75 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1376+5760+11520 Mbps)，搭载 Qualcomm (4-core 1.5GHz)，配备 1GB 内存。主要特性：EasyMesh、HomeShield。"
   },
   {
     "id": "tp-link-archer-be200",
@@ -3969,8 +4509,8 @@
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
-      "HomeShield"
+      "Mesh",
+      "Security"
     ],
     "chipset": "MediaTek",
     "antennas": "4x Internal",
@@ -3982,7 +4522,11 @@
     "dimensions": "200 × 150 × 50 mm",
     "weight": "0.5 kg",
     "brand_zh": "普联",
-    "name": "TP-Link Archer BE200"
+    "name": "TP-Link Archer BE200",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/",
+    "status": "active",
+    "description": "TP-Link Archer BE200 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，搭载 MediaTek (2-core 1.3GHz)，配备 512MB 内存。主要特性：EasyMesh、HomeShield。"
   },
   {
     "id": "asus-rt-be58u",
@@ -3998,8 +4542,8 @@
     "wireless_speed": "BE5800 (688+4323 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN, 1x USB 3.0",
     "features": [
-      "AiMesh",
-      "AiProtection",
+      "Mesh",
+      "Security",
       "2.5G Port"
     ],
     "chipset": "Broadcom",
@@ -4012,7 +4556,11 @@
     "dimensions": "230 × 160 × 60 mm",
     "weight": "0.7 kg",
     "brand_zh": "华硕",
-    "name": "ASUS RT-BE58U"
+    "name": "ASUS RT-BE58U",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS RT-BE58U 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5800 (688+4323 Mbps)，搭载 Broadcom (4-core 2.0GHz)，配备 1GB 内存。主要特性：AiMesh、AiProtection、2.5G Port。"
   },
   {
     "id": "asus-tuf-be3600",
@@ -4028,8 +4576,8 @@
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
     "features": [
-      "AiMesh",
-      "AiProtection",
+      "Mesh",
+      "Security",
       "Gaming"
     ],
     "chipset": "Broadcom",
@@ -4042,7 +4590,11 @@
     "dimensions": "200 × 130 × 50 mm",
     "weight": "0.5 kg",
     "brand_zh": "华硕",
-    "name": "ASUS TUF-BE3600"
+    "name": "ASUS TUF-BE3600",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS TUF-BE3600 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，搭载 Broadcom (2-core 2.0GHz)，配备 512MB 内存。主要特性：AiMesh、AiProtection、Gaming。"
   },
   {
     "id": "asus-zenwifi-bt10",
@@ -4051,15 +4603,15 @@
     "price_range": "¥2200-¥3000",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Broadcom (4-core 2.0GHz)",
     "ram": "1GB",
     "flash": "256MB",
     "wireless_speed": "BE11000 (688+4323+5760 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
-      "AiMesh",
-      "AiProtection",
+      "Mesh",
+      "Security",
       "Tri-band"
     ],
     "chipset": "Broadcom",
@@ -4072,7 +4624,11 @@
     "dimensions": "110 × 110 × 180 mm",
     "weight": "0.8 kg",
     "brand_zh": "华硕",
-    "name": "ASUS ZenWiFi BT10"
+    "name": "ASUS ZenWiFi BT10",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/",
+    "status": "active",
+    "description": "ASUS ZenWiFi BT10 是 华硕 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE11000 (688+4323+5760 Mbps)，搭载 Broadcom (4-core 2.0GHz)，配备 1GB 内存。主要特性：AiMesh、AiProtection、Tri-band。"
   },
   {
     "id": "netgear-nighthawk-rs200",
@@ -4089,7 +4645,7 @@
     "ports": "1x 2.5G WAN, 4x 1G LAN",
     "features": [
       "Nighthawk App",
-      "WPA3"
+      "Security"
     ],
     "chipset": "Broadcom",
     "antennas": "4x Internal",
@@ -4100,7 +4656,11 @@
     "dimensions": "250 × 90 × 60 mm",
     "weight": "0.6 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RS200"
+    "name": "Netgear Nighthawk RS200",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS200 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7200 (1376+5760 Mbps)，搭载 Broadcom (2-core 1.5GHz)，配备 512MB 内存。主要特性：Nighthawk App、WPA3。"
   },
   {
     "id": "netgear-nighthawk-rs300",
@@ -4117,7 +4677,7 @@
     "ports": "1x 2.5G WAN, 4x 1G LAN",
     "features": [
       "Nighthawk App",
-      "WPA3",
+      "Security",
       "Tri-band"
     ],
     "chipset": "Broadcom",
@@ -4129,7 +4689,11 @@
     "dimensions": "260 × 100 × 60 mm",
     "weight": "0.7 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RS300"
+    "name": "Netgear Nighthawk RS300",
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS300 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE9300 (1376+5760+2160 Mbps)，搭载 Broadcom (2-core 1.8GHz)，配备 512MB 内存。主要特性：Nighthawk App、WPA3、Tri-band。"
   },
   {
     "id": "xiaomi-be3600-pro",
@@ -4145,8 +4709,8 @@
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
-      "Xiaomi Mesh",
-      "IoT Gateway"
+      "Mesh",
+      "IoT"
     ],
     "chipset": "Qualcomm",
     "antennas": "4x Internal",
@@ -4158,7 +4722,11 @@
     "dimensions": "200 × 150 × 50 mm",
     "weight": "0.4 kg",
     "brand_zh": "小米",
-    "name": "Xiaomi Mi Router BE3600 Pro"
+    "name": "Xiaomi Mi Router BE3600 Pro",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Xiaomi Mi Router BE3600 Pro 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，搭载 Qualcomm (2-core 1.0GHz)，配备 512MB 内存。主要特性：Xiaomi Mesh、IoT Gateway。"
   },
   {
     "id": "redmi-be5000",
@@ -4174,7 +4742,7 @@
     "wireless_speed": "BE5000 (688+4323 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
-      "Xiaomi Mesh"
+      "Mesh"
     ],
     "chipset": "MediaTek",
     "antennas": "4x Internal",
@@ -4186,7 +4754,11 @@
     "dimensions": "190 × 140 × 45 mm",
     "weight": "0.3 kg",
     "brand_zh": "红米",
-    "name": "Redmi Redmi Router BE5000"
+    "name": "Redmi Redmi Router BE5000",
+    "image": "/images/routers/redmi.svg",
+    "product_url": "https://www.mi.com/",
+    "status": "active",
+    "description": "Redmi Redmi Router BE5000 是 红米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5000 (688+4323 Mbps)，搭载 MediaTek (2-core 1.0GHz)，配备 256MB 内存。主要特性：Xiaomi Mesh。"
   },
   {
     "id": "huawei-be3-pro-25g",
@@ -4202,8 +4774,8 @@
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
-      "HarmonyOS Mesh",
-      "Game Turbo"
+      "Mesh",
+      "Gaming"
     ],
     "chipset": "HiSilicon",
     "antennas": "4x Internal",
@@ -4214,7 +4786,11 @@
     "dimensions": "210 × 150 × 50 mm",
     "weight": "0.4 kg",
     "brand_zh": "华为",
-    "name": "Huawei Router BE3 Pro 2.5G"
+    "name": "Huawei Router BE3 Pro 2.5G",
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/",
+    "status": "active",
+    "description": "Huawei Router BE3 Pro 2.5G 是 华为 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，搭载 Hi5651T (4-core 1.4GHz)，配备 512MB 内存。主要特性：HarmonyOS Mesh、Game Turbo。"
   },
   {
     "id": "h3c-magic-be18000",
@@ -4223,15 +4799,15 @@
     "price_range": "¥2500-¥3200",
     "release_date": "2024",
     "release_year": 2024,
-    "wifi_standard": "WiFi 7 BE",
+    "wifi_standard": "WiFi 7",
     "cpu": "Qualcomm (4-core 2.2GHz)",
     "ram": "1GB",
     "flash": "256MB",
     "wireless_speed": "BE18000 (1376+5760+10800 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
     "features": [
-      "EasyMesh",
-      "10G Ports"
+      "Mesh",
+      "10G Port"
     ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
@@ -4243,7 +4819,11 @@
     "dimensions": "260 × 200 × 80 mm",
     "weight": "1.0 kg",
     "brand_zh": "新华三",
-    "name": "H3C Magic BE18000"
+    "name": "H3C Magic BE18000",
+    "image": "/images/routers/h3c.svg",
+    "product_url": "https://www.h3c.com/",
+    "status": "active",
+    "description": "H3C Magic BE18000 是 新华三 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE18000 (1376+5760+10800 Mbps)，搭载 Qualcomm (4-core 2.2GHz)，配备 1GB 内存。主要特性：EasyMesh、10G Ports。"
   },
   {
     "id": "zte-wentian-be7200-pro",
@@ -4259,8 +4839,8 @@
     "wireless_speed": "BE7200 (1376+5760 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
-      "EasyMesh",
-      "Game Turbo"
+      "Mesh",
+      "Gaming"
     ],
     "chipset": "ZTE",
     "antennas": "6x External",
@@ -4272,7 +4852,11 @@
     "dimensions": "240 × 160 × 60 mm",
     "weight": "0.6 kg",
     "brand_zh": "中兴",
-    "name": "ZTE 问天 BE7200 Pro"
+    "name": "ZTE 问天 BE7200 Pro",
+    "image": "/images/routers/zte.svg",
+    "product_url": "https://www.zte.com.cn/",
+    "status": "active",
+    "description": "ZTE 问天 BE7200 Pro 是 中兴 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7200 (1376+5760 Mbps)，搭载 ZX279133 (2-core 1.2GHz)，配备 512MB 内存。主要特性：EasyMesh、Game Turbo。"
   },
   {
     "id": "honor-router-be3-pro",
@@ -4288,8 +4872,7 @@
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": [
-      "Link Turbo",
-      "HarmonyOS Mesh"
+      "Mesh"
     ],
     "chipset": "HiSilicon",
     "antennas": "4x Internal",
@@ -4300,7 +4883,11 @@
     "dimensions": "200 × 140 × 45 mm",
     "weight": "0.3 kg",
     "brand_zh": "荣耀",
-    "name": "Honor Router BE3 Pro"
+    "name": "Honor Router BE3 Pro",
+    "image": "/images/routers/honor.svg",
+    "product_url": "https://www.honor.com/",
+    "status": "active",
+    "description": "Honor Router BE3 Pro 是 荣耀 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，搭载 Hi5651L (2-core 1.2GHz)，配备 256MB 内存。主要特性：Link Turbo、HarmonyOS Mesh。"
   },
   {
     "id": "mercusys-halo-be25",
@@ -4316,8 +4903,7 @@
     "wireless_speed": "BE5000 (688+4323 Mbps)",
     "ports": "2x 2.5G WAN/LAN",
     "features": [
-      "EasyMesh",
-      "Whole-Home"
+      "Mesh"
     ],
     "chipset": "MediaTek",
     "antennas": "4x Internal",
@@ -4329,7 +4915,11 @@
     "dimensions": "110 × 110 × 110 mm",
     "weight": "0.4 kg",
     "brand_zh": "水星网络",
-    "name": "Mercusys Halo BE25"
+    "name": "Mercusys Halo BE25",
+    "image": "/images/routers/mercusys.svg",
+    "product_url": "https://www.mercusys.com/",
+    "status": "active",
+    "description": "Mercusys Halo BE25 是 水星网络 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5000 (688+4323 Mbps)，搭载 MediaTek (2-core 1.0GHz)，配备 256MB 内存。主要特性：EasyMesh、Whole-Home。"
   },
   {
     "id": "ruijie-rg-be72",
@@ -4345,7 +4935,7 @@
     "wireless_speed": "BE7200 (1376+5760 Mbps)",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
     "features": [
-      "EasyMesh",
+      "Mesh",
       "Starlink"
     ],
     "chipset": "MediaTek",
@@ -4358,7 +4948,11 @@
     "dimensions": "250 × 160 × 60 mm",
     "weight": "0.6 kg",
     "brand_zh": "锐捷",
-    "name": "Ruijie RG-BE72"
+    "name": "Ruijie RG-BE72",
+    "image": "/images/routers/ruijie.svg",
+    "product_url": "https://www.ruijie.com.cn/",
+    "status": "active",
+    "description": "Ruijie RG-BE72 是 锐捷 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7200 (1376+5760 Mbps)，搭载 MediaTek (2-core 1.2GHz)，配备 512MB 内存。主要特性：EasyMesh、Starlink。"
   },
   {
     "id": "ubiquiti-u7-pro",
@@ -4375,7 +4969,7 @@
     "ports": "1x 2.5G LAN",
     "features": [
       "UniFi",
-      "PoE+",
+      "PoE",
       "Tri-band"
     ],
     "chipset": "Qualcomm",
@@ -4387,7 +4981,11 @@
     "dimensions": "200 × 200 × 40 mm",
     "weight": "0.7 kg",
     "brand_zh": "优倍快",
-    "name": "Ubiquiti U7 Pro"
+    "name": "Ubiquiti U7 Pro",
+    "image": "/images/routers/ubiquiti.svg",
+    "product_url": "https://ui.com/",
+    "status": "active",
+    "description": "Ubiquiti U7 Pro 是 优倍快 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE8700 (688+5760+2160 Mbps)，搭载 Qualcomm (4-core 1.5GHz)，配备 1GB 内存。主要特性：UniFi、PoE+、Tri-band。"
   },
   {
     "id": "ubiquiti-u7-pro-max",
@@ -4404,9 +5002,9 @@
     "ports": "1x 2.5G LAN",
     "features": [
       "UniFi",
-      "PoE+",
+      "PoE",
       "Tri-band",
-      "10G Backhaul"
+      "10G Port"
     ],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
@@ -4417,6 +5015,10 @@
     "dimensions": "220 × 220 × 45 mm",
     "weight": "0.9 kg",
     "brand_zh": "优倍快",
-    "name": "Ubiquiti U7 Pro Max"
+    "name": "Ubiquiti U7 Pro Max",
+    "image": "/images/routers/ubiquiti.svg",
+    "product_url": "https://ui.com/",
+    "status": "active",
+    "description": "Ubiquiti U7 Pro Max 是 优倍快 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE11000 (688+5760+4323 Mbps)，搭载 Qualcomm (4-core 1.5GHz)，配备 1GB 内存。主要特性：UniFi、PoE+、Tri-band。"
   }
 ]

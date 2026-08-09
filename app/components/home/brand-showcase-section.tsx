@@ -1,5 +1,5 @@
 // Filename: components/home/brand-showcase-section.tsx
-// Version: v0.13.10
+// Version: v0.13.11
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';

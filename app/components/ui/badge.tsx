@@ -1,5 +1,5 @@
 // Filename: components/ui/badge.tsx
-// Version: v0.13.10
+// Version: v0.13.11
 // shadcn/ui Badge — themed to the RouterSpec brand system.
 // Core rule: badges / chips use `rounded-full`.
 

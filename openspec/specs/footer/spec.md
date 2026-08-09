@@ -13,7 +13,7 @@
 - **AND** 显示项目描述文字（`text-sm text-zinc-500`）
 - **AND** 显示 GitHub 链接带 ExternalLink 图标
 - **AND** 四列布局：品牌信息、快速链接、关于、统计数据
-- **AND** 底部显示版权信息和版本号（`v0.13.0`）
+- **AND** 底部显示版权信息和版本号（`v0.13.2`）
 - **AND** 使用底部分割线（`border-t border-zinc-200 dark:border-zinc-800`）
 
 ### Requirement: 页脚链接

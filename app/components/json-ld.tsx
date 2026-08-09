@@ -1,7 +1,8 @@
 // Filename: components/json-ld.tsx
-// Version: v0.13.1
+// Version: v0.13.2
 
 import { routers } from '@/lib/data';
+import { parsePrice } from '@/lib/parse-price';
 
 // Sanitize JSON-LD string to prevent script injection. Escapes closing script tags which could prematurely end the script block.
 function sanitizeForJsonLd(json: string): string {
@@ -192,9 +193,4 @@ export function ProductJsonLd({ routerId }: { routerId: string }) {
       dangerouslySetInnerHTML={{ __html: sanitizeForJsonLd(JSON.stringify(schema)) }}
     />
   );
-}
-
-function parsePrice(priceRange: string): number {
-  const match = priceRange.match(/\d+/);
-  return match ? parseInt(match[0]) : 0;
 }

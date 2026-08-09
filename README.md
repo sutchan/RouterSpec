@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.1-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.2-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -105,7 +105,7 @@ open prototype/prototype.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.0**：修复分享键缺失、对比页样式与 404 路由等缺陷；拆分超 200 行模块；全站 UI 文本国际化；统一版本号与规范对齐。
+当前版本 **v0.13.2**：修复浅色模式不生效（SSR 主题初始化）、统一文件头注释为单行；拆分超 200 行模块（translations 按语言拆分为 i18n/en.ts、zh-CN.ts，新增 parse-price.ts）；全站 UI 文本国际化；统一版本号与规范对齐。
 
 ---
 

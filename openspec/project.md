@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.0
+**版本**: v0.13.2
 **描述**: 一个路由器硬件参数查询与对比网站，支持 103 款路由器（15 个品牌）进行横向对比。
 
 ## 设计风格（Apple 风格）
@@ -115,28 +115,30 @@
 │   ├── toast.tsx                # Toast 消息组件
 │   ├── error-boundary.tsx       # 错误边界组件
 │   └── ... (其他 UI 组件)
-├── context/                     # React Context 状态管理
-│   ├── comparison-context.tsx   # 对比列表状态
-│   ├── translation-context.tsx  # 国际化状态
-│   ├── theme-context.tsx        # 主题切换状态
-│   └── toast-context.tsx        # 消息提示状态
-├── docs/                        # 项目文档
-│   ├── CODE_ORGANIZATION.md     # 代码组织说明
-│   ├── RELEASE_PROCESS.md       # 发布流程
-│   ├── TESTING_GUIDE.md         # 测试指南
-│   └── changelog.md             # 变更日志
-├── hooks/                       # 自定义 Hooks
-│   ├── use-click-outside.ts     # 点击外部检测
-│   ├── use-mobile.ts            # 移动端检测
-│   └── use-share.ts             # 分享功能
-├── lib/                         # 工具库与业务逻辑
-│   ├── data.ts                  # 路由器数据加载与访问
-│   ├── utils.ts                 # 通用工具函数
-│   ├── constants.ts             # 应用常量
-│   ├── storage.ts               # LocalStorage 抽象
-│   ├── translations.ts          # 翻译文本
-│   └── types/                   # TypeScript 类型定义
-│       └── router.ts            # 路由器数据模型
+├── app/                         # Next.js App Router 根目录
+│   ├── context/                 # React Context 状态管理（位于 app/ 下）
+│   │   ├── comparison-context.tsx   # 对比列表状态
+│   │   ├── translation-context.tsx  # 国际化状态
+│   │   ├── theme-context.tsx        # 主题切换状态
+│   │   └── toast-context.tsx        # 消息提示状态
+│   ├── hooks/                   # 自定义 Hooks（位于 app/ 下）
+│   │   ├── use-click-outside.ts     # 点击外部检测
+│   │   └── use-share.ts             # 分享功能
+│   ├── lib/                     # 工具库与业务逻辑（位于 app/ 下）
+│   │   ├── data.ts              # 路由器数据加载与访问
+│   │   ├── utils.ts             # 通用工具函数 (cn)
+│   │   ├── constants.ts         # 应用常量
+│   │   ├── storage.ts           # LocalStorage 抽象
+│   │   ├── parse-price.ts       # 价格区间解析
+│   │   ├── translations.ts      # 翻译 barrel（聚合 en/zh-CN）
+│   │   ├── i18n/                # 国际化语言包
+│   │   │   ├── en.ts            # 英文翻译
+│   │   │   ├── zh-CN.ts         # 中文翻译
+│   │   │   └── types.ts         # NestedTranslations 类型
+│   │   └── types/               # TypeScript 类型定义
+│   │       └── router.ts        # 路由器数据模型
+│   ├── components/              # UI 组件（位于 app/ 下）
+│   └── ...                      # 页面与路由
 ├── openspec/                    # OpenSpec 规范文档
 │   ├── project.md               # 项目约定（本文件）
 │   ├── specs/                   # 功能规范
@@ -249,28 +251,28 @@ npm run lint
 │   ├── toast.tsx                 # Toast 消息提示
 │   ├── error-boundary.tsx        # 错误边界
 │   └── json-ld.tsx               # Schema.org 结构化数据
-├── context/                      # React Context
-│   ├── comparison-context.tsx    # 对比列表状态管理
-│   ├── translation-context.tsx   # 国际化状态管理
-│   ├── theme-context.tsx         # 主题状态管理
-│   └── toast-context.tsx         # Toast 消息管理
-├── docs/                         # 项目文档
-│   ├── CODE_ORGANIZATION.md      # 代码组织说明
-│   ├── RELEASE_PROCESS.md        # 发布流程
-│   ├── TESTING_GUIDE.md          # 测试指南
-│   └── changelog.md              # 变更日志
-├── hooks/                        # 自定义 Hooks
-│   ├── use-click-outside.ts      # 点击外部检测 Hook
-│   ├── use-mobile.ts             # 移动端检测 Hook
-│   └── use-share.ts             # 分享功能 Hook
-├── lib/                          # 工具函数与数据
-│   ├── data.ts                   # 路由器数据
-│   ├── utils.ts                  # 工具函数 (cn)
-│   ├── translations.ts           # 翻译文件
-│   ├── types/                    # TypeScript 类型定义
-│   │   └── router.ts
-│   ├── constants.ts              # 应用常量
-│   └── storage.ts                # LocalStorage 抽象
+├── app/                          # Next.js App Router 根目录
+│   ├── context/                  # React Context（位于 app/ 下）
+│   │   ├── comparison-context.tsx   # 对比列表状态管理
+│   │   ├── translation-context.tsx   # 国际化状态管理
+│   │   ├── theme-context.tsx         # 主题状态管理
+│   │   └── toast-context.tsx         # Toast 消息管理
+│   ├── hooks/                    # 自定义 Hooks（位于 app/ 下）
+│   │   ├── use-click-outside.ts      # 点击外部检测 Hook
+│   │   └── use-share.ts              # 分享功能 Hook
+│   ├── lib/                      # 工具函数与数据（位于 app/ 下）
+│   │   ├── data.ts               # 路由器数据
+│   │   ├── utils.ts              # 工具函数 (cn)
+│   │   ├── parse-price.ts        # 价格区间解析
+│   │   ├── translations.ts       # 翻译 barrel（聚合 en/zh-CN）
+│   │   ├── i18n/                 # 国际化语言包
+│   │   │   ├── en.ts
+│   │   │   ├── zh-CN.ts
+│   │   │   └── types.ts
+│   │   ├── types/                # TypeScript 类型定义
+│   │   │   └── router.ts
+│   │   ├── constants.ts          # 应用常量
+│   │   └── storage.ts            # LocalStorage 抽象
 ├── openspec/                     # 项目规范文档
 │   ├── project.md                # 项目约定
 │   ├── AGENTS.md                 # AI 助手说明
@@ -492,10 +494,10 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.0 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.0 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.0 |
-| 高保真原型 | `prototype/prototype.html` | v0.13.0 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.2 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.2 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.2 |
+| 高保真原型 | `prototype/prototype.html` | v0.13.2 |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 

@@ -1,6 +1,6 @@
 # RouterSpec 原型设计
 
-> 原型版本: v0.13.0 | 生成日期: 2026-07-20 | 由 scripts/gen-prototype.mjs 生成（高保真 + 真实数据 + Lucide SVG 图标 + a11y）
+> 原型版本: v0.13.2 | 生成日期: 2026-07-20 | 由 scripts/gen-prototype.mjs 生成（高保真 + 真实数据 + Lucide SVG 图标 + a11y）
 
 ## 文件说明
 

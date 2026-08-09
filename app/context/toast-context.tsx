@@ -1,5 +1,5 @@
 // Filename: context/toast-context.tsx
-// Version: v0.13.1
+// Version: v0.13.2
 
 'use client';
 
@@ -45,7 +45,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       ? message.slice(0, MAX_TOAST_MESSAGE) + '...'
       : message;
 
-    const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     const newToast: Toast = { id, message: truncatedMessage, type };
 
     setToasts((prev) => [...prev, newToast]);

@@ -1,9 +1,9 @@
 // Filename: context/comparison-context.tsx
-// Version: v0.13.1
+// Version: v0.13.2
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import { comparisonStorage } from '@/lib/storage';
 
@@ -26,7 +26,7 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     comparisonStorage.save(selectedRouters);
   }, [selectedRouters]);
 
-  const addRouter = (id: string) => {
+  const addRouter = useCallback((id: string) => {
     if (selectedRouters.length >= MAX_COMPARE_COUNT) {
       return false;
     }
@@ -34,19 +34,19 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
       setSelectedRouters([...selectedRouters, id]);
     }
     return true;
-  };
+  }, [selectedRouters]);
 
-  const removeRouter = (id: string) => {
-    setSelectedRouters(selectedRouters.filter((r: string) => r !== id));
-  };
+  const removeRouter = useCallback((id: string) => {
+    setSelectedRouters((prev) => prev.filter((r: string) => r !== id));
+  }, []);
 
-  const clearComparison = () => {
+  const clearComparison = useCallback(() => {
     setSelectedRouters([]);
-  };
+  }, []);
 
-  const isInComparison = (id: string) => {
+  const isInComparison = useCallback((id: string) => {
     return selectedRouters.includes(id);
-  };
+  }, [selectedRouters]);
 
   // Memoize context value to prevent unnecessary re-renders of consuming components
   const value = useMemo(() => ({
@@ -55,7 +55,7 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     removeRouter,
     clearComparison,
     isInComparison,
-  }), [selectedRouters]);
+  }), [selectedRouters, addRouter, removeRouter, clearComparison, isInComparison]);
 
   return (
     <ComparisonContext.Provider value={value}>

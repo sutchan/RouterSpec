@@ -469,6 +469,9 @@ openspec/
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.19**: 设置面板扩展 — 应用设置新增「默认排序」(date/price/model)、「每页数量」(12/24/48)、「紧凑密度」、「减少动画」四项，持久化至 LocalStorage；`reduceMotion`/`compactDensity` 经 `<html>` 的 `data-*` 属性由全局 CSS 生效；i18n 补 `settings` 块文案
+- **v0.13.18**: 版本同步 — 结构化数值字段与「商品型号主图」开关已在 v0.13.16 落地，设置面板扩展见 v0.13.19
+- **v0.13.17**: 修复 — 设置对话框 i18n 路径 bug（顶层 `settings.*` 替代 `footer.settings.*`）、英文 `toast.dismiss` 缺失；全文档体系版本戳同步至 v0.13.17
 - **v0.13.16**: 结构化数值字段 + 体验增强 — `RouterSpec` 新增 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`（`scripts/struct-fields.cjs` 批量解析，155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%、wireless_speed_mbps 97%、antennas_count 92%）；修复分享按钮链接缺失；新增「商品型号主图」设置开关
 - **v0.13.15**: 版本同步 — 结构化数值字段类型与 `struct-fields.cjs` 解析脚本就绪，数据回填与功能完善见 v0.13.16
 - **v0.13.14**: 修复与数据补全 — 修复 404 页 i18n 键与翻译回退逻辑、消除 ESLint warning；`routers.json` 151→155（补 features、修正 EdgeRouter X、新增 Tenda/MikroTik 中端机型）；新增 `fill-gaps.cjs`/`check-gaps.cjs`、重建 `bump-version.cjs`

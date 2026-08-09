@@ -18,12 +18,19 @@
 ### 文档 (docs)
 - 全项目版本戳同步至 v0.13.19。
 
+## [v0.13.18] - 2026-08-09
+
+### 工程 (chore)
+- 版本号同步至 v0.13.18：结构化数值字段（`ram_mb`/`wireless_speed_mbps`/`port_specs`/`antennas_count`/`dimensions_mm`/`weight_g`）与「商品型号主图」设置开关已在 v0.13.16 落地，设置面板扩展（默认排序/每页数量/紧凑密度/减少动画）见 v0.13.19。
+
 ## [v0.13.17] - 2026-08-09
 
 ### 修复 (fix)
 - 修复设置对话框 i18n 路径 bug：`settings-dialog.tsx` 引用顶层 `settings.title`/`settings.showModelImage`/`settings.showModelImageDesc`，但字典中这些键位于 `footer.settings` 下，导致中英文均显示原始 key。在 en/zh-CN 字典新增独立顶层 `settings` 块修复。
 - 修复 `toast.dismiss` 缺失：en 字典缺此键，英文环境 toast 关闭按钮显示原始 key；补 `dismiss: 'Dismiss'`。
 - 全文档体系版本戳同步至 v0.13.17。
+
+## [v0.13.16] - 2026-08-09
 
 ### 数据 (feat)
 - `app/lib/types/router.ts` 的 `RouterSpec` 接口新增结构化数值字段（保留原文本字段 `ram`/`ports`/`wireless_speed`/`antennas`/`dimensions`/`weight` 以兼容展示）：

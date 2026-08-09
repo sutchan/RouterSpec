@@ -53,7 +53,7 @@
 
 ### 🔗 分享与设置
 - 一键分享：生成含当前对比选择的链接，自动附带站点地址，多环境可正确落地
-- 应用设置：Header 齿轮入口可开启「商品型号主图」开关，开启后详情页与快速预览以品牌主图展示，关闭则回退中性占位图
+- 应用设置：Header 齿轮入口打开设置面板，可配置「商品型号主图」开关、「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」，全部持久化至 LocalStorage 并由全局 CSS 生效
 
 ---
 
@@ -108,7 +108,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.19**：`RouterSpec` 新增结构化数值字段 `ram_mb`/`wireless_speed_mbps`/`port_specs`(`PortSpec`)/`antennas_count`/`dimensions_mm`/`weight_g`，`scripts/struct-fields.cjs` 从文本字段批量解析（155 款覆盖率 ram_mb/port_specs/dimensions_mm/weight_g 100%，wireless_speed_mbps 97%、antennas_count 92% 因无 Wi-Fi/内置天线机型合理留空）；保留原文本字段兼容展示。
+当前版本 **v0.13.19**：应用设置面板扩展（默认排序、每页数量、紧凑密度、减少动画，持久化至 LocalStorage，经 `<html>` 的 `data-*` 属性由全局 CSS 生效）；配套 `RouterSpec` 结构化数值字段与「商品型号主图」开关；全文档体系版本戳同步至 v0.13.19。
 
 ---
 

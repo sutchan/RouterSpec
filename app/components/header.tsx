@@ -1,15 +1,17 @@
 // Filename: components/header.tsx
-// Version: v0.8.0
+// Version: v0.13.0
 
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart2, Search, Menu, X, Home, HelpCircle } from 'lucide-react';
+import { BarChart2, Search, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
+import { DesktopNavLinks } from '@/components/nav-links';
+import { MobileMenu } from '@/components/mobile-menu';
 import { Button } from '@/components/ui/button';
 
 export function Header() {
@@ -17,6 +19,11 @@ export function Header() {
   const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  // 路由切换时关闭移动菜单
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,45 +77,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav
-            id="desktop-nav"
-            className="hidden items-center gap-1 md:flex"
-            role="navigation"
-            aria-label="Main navigation"
-          >
-            <Link
-              href="/"
-              className={`nav-link relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === '/' ? 'active text-brand-600 dark:text-brand-400' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-              }`}
-            >
-              {t('nav.home')}
-            </Link>
-            <Link
-              href="/routers"
-              className={`nav-link relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === '/routers' ? 'active text-brand-600 dark:text-brand-400' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-              }`}
-            >
-              {t('nav.allRouters')}
-            </Link>
-            <Link
-              href="/compare"
-              className={`nav-link relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === '/compare' ? 'active text-brand-600 dark:text-brand-400' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-              }`}
-            >
-              {t('nav.compare')}
-            </Link>
-            <Link
-              href="/usage"
-              className={`nav-link relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === '/usage' ? 'active text-brand-600 dark:text-brand-400' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-              }`}
-            >
-              {t('nav.usage')}
-            </Link>
-          </nav>
+          <DesktopNavLinks />
 
           {/* Header Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
@@ -154,98 +123,8 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
-          onClick={closeMobileMenu}
-          aria-hidden="true"
-        />
-      )}
-
       {/* Mobile Menu */}
-      <nav
-        id="mobile-nav"
-        className={`fixed left-0 right-0 top-14 z-50 w-full overflow-hidden bg-white/95 backdrop-blur-xl dark:bg-zinc-950/95 md:hidden ${
-          mobileMenuOpen ? 'max-h-screen' : 'max-h-0'
-        }`}
-        role="navigation"
-        aria-label="Mobile navigation"
-      >
-        <div className="mx-auto px-4 py-6 space-y-2 sm:px-6">
-          {/* Mobile Navigation Links */}
-          <Link
-            href="/"
-            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
-              pathname === '/'
-                ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400'
-                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
-            }`}
-            onClick={closeMobileMenu}
-          >
-            <Home className="h-5 w-5" />
-            {t('nav.home')}
-          </Link>
-
-          <Link
-            href="/routers"
-            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
-              pathname === '/routers'
-                ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400'
-                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
-            }`}
-            onClick={closeMobileMenu}
-          >
-            <Search className="h-5 w-5" />
-            {t('nav.allRouters')}
-          </Link>
-
-          <Link
-            href="/compare"
-            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
-              pathname === '/compare'
-                ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400'
-                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
-            }`}
-            onClick={closeMobileMenu}
-          >
-            <BarChart2 className="h-5 w-5" />
-            {t('nav.compare')}
-          </Link>
-
-          <Link
-            href="/usage"
-            className={`flex items-center gap-3 rounded-xl px-4 py-4 text-base font-medium transition-colors touch-target ${
-              pathname === '/usage'
-                ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400'
-                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800'
-            }`}
-            onClick={closeMobileMenu}
-          >
-            <HelpCircle className="h-5 w-5" />
-            {t('nav.usage')}
-          </Link>
-
-          {/* Divider */}
-          <div className="my-4 border-t border-zinc-200 dark:border-zinc-800" />
-
-          {/* Theme Toggle - Mobile */}
-          <div className="flex items-center justify-between rounded-xl px-4 py-4 hover:bg-zinc-50 dark:hover:bg-zinc-800 touch-target">
-            <span className="text-base font-medium text-zinc-700 dark:text-zinc-300">
-              Theme
-            </span>
-            <ThemeSwitcher />
-          </div>
-
-          {/* Language Toggle - Mobile */}
-          <div className="flex items-center justify-between rounded-xl px-4 py-4 hover:bg-zinc-50 dark:hover:bg-zinc-800 touch-target">
-            <span className="text-base font-medium text-zinc-700 dark:text-zinc-300">
-              Language
-            </span>
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </nav>
+      <MobileMenu open={mobileMenuOpen} onClose={closeMobileMenu} />
     </>
   );
 }

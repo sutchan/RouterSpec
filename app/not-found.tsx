@@ -1,5 +1,5 @@
 // Filename: app/not-found.tsx
-// Version: v0.8.0
+// Version: v0.13.0
 
 'use client';
 
@@ -54,7 +54,13 @@ export default function NotFound() {
             {t('notFound.goHome')}
           </Link>
           <button
-            onClick={() => window.history.length > 1 ? window.history.back() : window.location.href = '/'}
+            onClick={() => {
+            if (window.history.length > 1) {
+              window.history.back();
+            } else {
+              window.location.href = '/';
+            }
+          }}
             className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <ArrowLeft className="h-4 w-4" />

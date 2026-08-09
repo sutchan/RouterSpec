@@ -1,10 +1,11 @@
 // Filename: components/footer.tsx
-// Version: v0.8.0
+// Version: v0.13.0
 
 'use client';
 
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
+import { APP_VERSION } from '@/lib/constants';
 import { Github, FileText, Shield, ExternalLink, Home, Search, BarChart2 } from 'lucide-react';
 
 export function Footer() {
@@ -87,9 +88,9 @@ export function Footer() {
           <div id="footer-links-stats">
             <h4 id="footer-links-stats-heading" className="mb-4 text-sm font-bold text-zinc-900 dark:text-white">RouterSpec</h4>
             <ul id="footer-links-stats-list" className="space-y-2 text-sm text-zinc-500">
-              <li>103 款路由器</li>
-              <li>15 个品牌</li>
-              <li>持续更新</li>
+              <li>{t('footer.stats.routers')}</li>
+              <li>{t('footer.stats.brands')}</li>
+              <li>{t('footer.stats.updating')}</li>
             </ul>
           </div>
         </div>
@@ -100,7 +101,7 @@ export function Footer() {
           </div>
           <div id="footer-version" className="flex items-center gap-2 text-sm text-zinc-500">
             <span className="rounded bg-zinc-100 px-2 py-1 font-mono text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-              v0.13.0
+              v{APP_VERSION}
             </span>
             <span>by Sut</span>
           </div>

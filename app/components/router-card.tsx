@@ -33,13 +33,13 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
     e.stopPropagation();
     if (isSelected) {
       removeRouter(router.id);
-      showToast('已移除对比', 'info');
+      showToast(t('toast.compareRemoved'), 'info');
     } else {
       const added = addRouter(router.id);
       if (!added) {
-        showToast('最多只能对比 4 款路由器', 'warning');
+        showToast(t('toast.compareMax'), 'warning');
       } else {
-        showToast('已添加对比', 'success');
+        showToast(t('toast.compareAdded'), 'success');
       }
     }
   };

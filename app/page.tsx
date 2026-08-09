@@ -1,5 +1,5 @@
 // Filename: app/page.tsx
-// Version: v0.8.0
+// Version: v0.13.0
 
 'use client';
 
@@ -33,19 +33,17 @@ export default function Home() {
             {/* Badge */}
             <div className="animate-slide-up stagger-1 mb-8 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">
               <Zap className="h-4 w-4" />
-              支持 103 款路由器，涵盖 15 个品牌
+              {t('hero.badge')}
             </div>
 
             {/* Hero Title */}
             <h1 className="animate-slide-up stagger-2 text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1]">
-              专业路由器硬件参数
-              <br className="sm:hidden" />
-              <span className="gradient-text">查询与对比平台</span>
+              {t('hero.title')}
             </h1>
 
             {/* Subtitle */}
             <p className="animate-slide-up stagger-3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-500 sm:text-lg lg:text-xl">
-              涵盖 CPU、内存、闪存、无线芯片、端口配置等 50+ 项详细参数，轻松找到最适合您的路由器
+              {t('hero.subtitle')}
             </p>
 
             {/* CTA Buttons */}
@@ -54,14 +52,14 @@ export default function Home() {
                 href="/routers"
                 className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-8 py-3.5 text-base font-semibold text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 active:scale-[0.98] sm:w-auto"
               >
-                浏览全部路由器
+                {t('hero.browse')}
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/compare"
                 className="w-full rounded-full border border-zinc-200 bg-white px-8 py-3.5 text-base font-semibold text-zinc-700 transition-all hover:bg-zinc-50 active:scale-[0.98] dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800 sm:w-auto"
               >
-                开始对比
+                {t('hero.startCompare')}
               </Link>
             </div>
 
@@ -77,10 +75,10 @@ export default function Home() {
       <section id="stats-section" className="bg-white py-12 dark:bg-zinc-950 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 md:grid-cols-4">
-            <StatCard value="103" label="款路由器" />
-            <StatCard value="15" label="个品牌" />
-            <StatCard value="50+" label="项参数" />
-            <StatCard value="24/7" label="在线查询" />
+            <StatCard value="103" label={t('stats.routers')} />
+            <StatCard value="15" label={t('stats.brands')} />
+            <StatCard value="50+" label={t('stats.params')} />
+            <StatCard value="24/7" label={t('stats.online')} />
           </div>
         </div>
       </section>
@@ -91,10 +89,10 @@ export default function Home() {
           {/* Section Header */}
           <div className="mb-12 text-center sm:mb-16">
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
-              为什么选择 RouterSpec？
+              {t('whyChoose.title')}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500 sm:text-base">
-              我们提供最全面的路由器参数数据，帮助您做出明智的购买决策
+              {t('whyChoose.subtitle')}
             </p>
           </div>
 
@@ -103,20 +101,20 @@ export default function Home() {
             <FeatureCard
               icon={<Cpu className="h-7 w-7 sm:h-10 sm:w-10 text-brand-600 dark:text-brand-400" />}
               iconBg="bg-brand-100 dark:bg-brand-900/30"
-              title="详细参数对比"
-              description="支持同时对比最多 4 款路由器，50+ 项参数一目了然"
+              title={t('feature.hardware.title')}
+              description={t('feature.hardware.desc')}
             />
             <FeatureCard
               icon={<Zap className="h-7 w-7 sm:h-10 sm:w-10 text-blue-600 dark:text-blue-400" />}
               iconBg="bg-blue-100 dark:bg-blue-900/30"
-              title="极速响应"
-              description="优化的数据架构，毫秒级查询响应，无需等待"
+              title={t('feature.wireless.title')}
+              description={t('feature.wireless.desc')}
             />
             <FeatureCard
               icon={<Shield className="h-7 w-7 sm:h-10 sm:w-10 text-purple-600 dark:text-purple-400" />}
               iconBg="bg-purple-100 dark:bg-purple-900/30"
-              title="数据安全可靠"
-              description="所有数据本地存储，保护您的隐私安全"
+              title={t('feature.compare.title')}
+              description={t('feature.compare.desc')}
             />
           </div>
         </div>
@@ -129,17 +127,17 @@ export default function Home() {
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
-                热门推荐
+                {t('featured.title')}
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-zinc-500">
-                最受欢迎的路由器型号
+                {t('featured.subtitle')}
               </p>
             </div>
             <Link
               href="/routers"
               className="group flex items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-500 dark:text-brand-400"
             >
-              查看全部
+              {t('featured.viewAll')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

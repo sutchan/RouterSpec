@@ -1,11 +1,12 @@
 // Filename: components/error-boundary.tsx
-// Version: v0.7.1
+// Version: v0.13.0
 
 'use client';
 
 import React, { Component, type ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TranslationContext } from '@/context/translation-context';
 
 interface Props {
   children: ReactNode;
@@ -18,6 +19,9 @@ interface State {
 }
 
 export class ErrorBoundary extends Component<Props, State> {
+  static contextType = TranslationContext;
+  declare context: React.ContextType<typeof TranslationContext>;
+
   constructor(props: Props) {
     super(props);
     this.state = { hasError: false };
@@ -36,6 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   render() {
+    const { t } = this.context!;
     if (this.state.hasError) {
       if (this.props.fallback) {
         return this.props.fallback;
@@ -47,14 +52,14 @@ export class ErrorBoundary extends Component<Props, State> {
             <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />
           </div>
           <h2 className="mb-2 text-xl font-bold text-zinc-900 dark:text-white">
-            遇到了一些问题
+            {t('error.title')}
           </h2>
           <p className="mb-6 max-w-md text-zinc-600 dark:text-zinc-400">
-            {this.state.error?.message || '请刷新页面重试'}
+            {this.state.error?.message || t('error.message')}
           </p>
           <Button onClick={this.resetError}>
             <RefreshCw className="h-4 w-4" />
-            重试
+            {t('error.retry')}
           </Button>
         </div>
       );

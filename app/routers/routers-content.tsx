@@ -1,10 +1,10 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.8.0
+// Version: v0.13.0
 
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { routers, brands, wifiStandards } from '@/lib/data';
+import { routers } from '@/lib/data';
 import type { RouterSpec, SortOption } from '@/lib/types/router';
 import { SearchFilters } from '@/components/search-filters';
 import { RouterGrid } from '@/components/router-grid';
@@ -15,7 +15,7 @@ import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 import Link from 'next/link';
 
 export function RoutersContent() {
-  const { t } = useTranslation();
+  const { t, interpolate } = useTranslation();
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
@@ -124,7 +124,7 @@ export function RoutersContent() {
           {t('list.title')}
         </h1>
         <p className="text-sm text-zinc-500">
-          共 {sortedRouters.length} 款路由器，按品牌或 WiFi 标准筛选
+          {interpolate(t('list.resultCount'), { count: sortedRouters.length })}
         </p>
       </div>
 
@@ -138,14 +138,18 @@ export function RoutersContent() {
         sortBy={sortBy}
         sortOrder={sortOrder}
         onSortChange={toggleSort}
-        brands={brands}
-        wifiStandards={wifiStandards}
         onClearFilters={clearFilters}
         hasActiveFilters={hasActiveFilters}
       />
 
       <div className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 sm:mt-8">
-        <p>显示 {(currentPage - 1) * ROUTER_LIST_PAGE_SIZE + 1} - {Math.min(currentPage * ROUTER_LIST_PAGE_SIZE, sortedRouters.length)} 共 {sortedRouters.length} 个结果</p>
+        <p>
+          {interpolate(t('list.showing'), {
+            start: (currentPage - 1) * ROUTER_LIST_PAGE_SIZE + 1,
+            end: Math.min(currentPage * ROUTER_LIST_PAGE_SIZE, sortedRouters.length),
+            total: sortedRouters.length,
+          })}
+        </p>
       </div>
 
       <RouterGrid

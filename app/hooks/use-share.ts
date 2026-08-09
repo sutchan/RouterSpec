@@ -1,13 +1,10 @@
 // Filename: hooks/use-share.ts
-// Version: v0.7.1
+// Version: v0.13.0
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { shareTexts } from '@/lib/data';
 
-/**
- * 分享功能钩子
- * 实现随机选择宣传文案、复制到剪贴板和反馈机制
- */
+// 分享功能钩子：实现随机选择宣传文案、复制到剪贴板和反馈机制
 export function useShare() {
   const [usedIndices, setUsedIndices] = useState<Set<number>>(new Set());
   const [copied, setCopied] = useState(false);

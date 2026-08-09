@@ -1,5 +1,5 @@
 // Filename: lib/translations.ts
-// Version: v0.7.1
+// Version: v0.13.0
 
 export type Locale = 'en' | 'zh-CN';
 
@@ -19,7 +19,12 @@ export const translations: Record<Locale, NestedTranslations> = {
       usage: 'Usage',
       disclaimer: 'Disclaimer',
     },
+    lang: {
+      en: 'English',
+      zh: '中文',
+    },
     hero: {
+      badge: '103 routers supported, covering 15 brands',
       title: 'Explore Extreme Network Performance',
       subtitle: 'Professional router hardware database. Query CPU, RAM, wireless chip solutions, compare all aspects, help you choose the best router.',
       browse: 'Browse Database',
@@ -44,6 +49,16 @@ export const translations: Record<Locale, NestedTranslations> = {
       subtitle: 'Currently most popular high-performance routers',
       viewAll: 'View All',
     },
+    stats: {
+      routers: 'Routers',
+      brands: 'Brands',
+      params: 'Specs',
+      online: 'Online',
+    },
+    whyChoose: {
+      title: 'Why Choose RouterSpec?',
+      subtitle: 'We provide the most comprehensive router spec data to help you make informed purchasing decisions.',
+    },
     list: {
       title: 'All Routers',
       search: 'Search brand or model...',
@@ -59,6 +74,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       page: 'Page',
       of: 'of',
       totalPages: 'pages',
+      resultCount: '{count} routers, filter by brand or WiFi standard',
+      showing: 'Showing {start} - {end} of {total} results',
     },
     sort: {
       date: 'Release Date',
@@ -177,6 +194,11 @@ export const translations: Record<Locale, NestedTranslations> = {
       },
       lastUpdated: 'Last updated: February 2026',
     },
+    toast: {
+      compareAdded: 'Added to comparison',
+      compareRemoved: 'Removed from comparison',
+      compareMax: 'You can compare at most 4 routers',
+    },
     footer: {
       description: 'Router hardware parameter query and comparison tool to help you easily find the right router.',
       github: 'GitHub',
@@ -185,6 +207,11 @@ export const translations: Record<Locale, NestedTranslations> = {
       allRouters: 'All Routers',
       compareTool: 'Compare Tool',
       copyright: 'All rights reserved.',
+      stats: {
+        routers: '103 routers',
+        brands: '15 brands',
+        updating: 'Continuously updated',
+      },
     },
     share: {
       label: 'Share',
@@ -212,6 +239,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       title: 'Something went wrong',
       message: 'An unexpected error occurred. Please try again.',
       reload: 'Reload Page',
+      retry: 'Retry',
       backHome: 'Back to Home',
     },
   },
@@ -223,7 +251,12 @@ export const translations: Record<Locale, NestedTranslations> = {
       usage: '使用说明',
       disclaimer: '免责声明',
     },
+    lang: {
+      en: 'English',
+      zh: '中文',
+    },
     hero: {
+      badge: '支持 103 款路由器，涵盖 15 个品牌',
       title: '探索极致网络性能',
       subtitle: '专业的路由器硬件参数数据库。查看CPU、内存、无线芯片方案，全方位对比，助你选出最强路由器',
       browse: '浏览数据',
@@ -248,6 +281,16 @@ export const translations: Record<Locale, NestedTranslations> = {
       subtitle: '当前最受关注的高性能路由器',
       viewAll: '查看全部',
     },
+    stats: {
+      routers: '款路由器',
+      brands: '个品牌',
+      params: '项参数',
+      online: '在线查询',
+    },
+    whyChoose: {
+      title: '为什么选择 RouterSpec？',
+      subtitle: '我们提供最全面的路由器参数数据，帮助您做出明智的购买决策',
+    },
     list: {
       title: '所有路由器',
       search: '搜索品牌或型号...',
@@ -263,6 +306,8 @@ export const translations: Record<Locale, NestedTranslations> = {
       page: '第',
       of: '页，共',
       totalPages: '页',
+      resultCount: '共 {count} 款路由器，按品牌或 WiFi 标准筛选',
+      showing: '显示 {start} - {end} 共 {total} 个结果',
     },
     sort: {
       date: '发布时间',
@@ -381,6 +426,11 @@ export const translations: Record<Locale, NestedTranslations> = {
       },
       lastUpdated: '最后更新：2026年',
     },
+    toast: {
+      compareAdded: '已添加对比',
+      compareRemoved: '已移除对比',
+      compareMax: '最多只能对比 4 款路由器',
+    },
     footer: {
       description: '路由器硬件参数查询与对比工具，帮助你轻松找到适合的路由器。',
       github: 'GitHub',
@@ -388,7 +438,12 @@ export const translations: Record<Locale, NestedTranslations> = {
       about: '关于',
       allRouters: '所有路由器',
       compareTool: '对比工具',
-      copyright: 'All rights reserved.',
+      copyright: '保留所有权利。',
+      stats: {
+        routers: '103 款路由器',
+        brands: '15 个品牌',
+        updating: '持续更新',
+      },
     },
     share: {
       label: '分享',
@@ -416,6 +471,7 @@ export const translations: Record<Locale, NestedTranslations> = {
       title: '出了点问题',
       message: '发生了意外错误，请重试。',
       reload: '刷新页面',
+      retry: '重试',
       backHome: '返回首页',
     },
   },

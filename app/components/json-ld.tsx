@@ -1,12 +1,9 @@
 // Filename: components/json-ld.tsx
-// Version: v0.7.1
+// Version: v0.13.0
 
 import { routers } from '@/lib/data';
 
-/**
- * Sanitize JSON-LD string to prevent script injection.
- * Escapes closing script tags which could prematurely end the script block.
- */
+// Sanitize JSON-LD string to prevent script injection. Escapes closing script tags which could prematurely end the script block.
 function sanitizeForJsonLd(json: string): string {
   return json.replace(/<\/script>/gi, '<\\/script>');
 }

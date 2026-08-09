@@ -1,5 +1,5 @@
 // Filename: context/translation-context.tsx
-// Version: v0.7.1
+// Version: v0.13.0
 
 'use client';
 
@@ -19,7 +19,7 @@ interface TranslationContextType {
   interpolate: (str: string, values: Record<string, string | number>) => string;
 }
 
-const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
+export const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
 function getBrowserFallbackLocale(): Locale {
   if (typeof window === 'undefined') return 'zh-CN';

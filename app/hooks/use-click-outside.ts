@@ -1,14 +1,11 @@
 // Filename: hooks/use-click-outside.ts
-// Version: v0.7.1
+// Version: v0.13.0
 
 import { useEffect, useRef, RefObject } from 'react';
 
 type Handler = (event: MouseEvent | TouchEvent) => void;
 
-/**
- * Hook to detect clicks outside a referenced element.
- * Uses ref to store handler, avoiding re-registration on every render.
- */
+// Hook to detect clicks outside a referenced element. Uses ref to store handler, avoiding re-registration on every render.
 export function useClickOutside<T extends HTMLElement = HTMLElement>(
   ref: RefObject<T | null>,
   handler: Handler

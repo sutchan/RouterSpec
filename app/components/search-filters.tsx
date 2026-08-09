@@ -1,5 +1,5 @@
 // Filename: components/search-filters.tsx
-// Version: v0.7.1
+// Version: v0.13.0
 
 'use client';
 
@@ -7,8 +7,9 @@ import { useState } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Search, X, Filter, ChevronDown, ChevronUp } from 'lucide-react';
 import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
-import { FilterDropdown } from './filter-dropdown';
-import { SortDropdown } from './sort-dropdown';
+import { FilterDropdown } from '@/components/filter-dropdown';
+import { MobileFilterPanel } from '@/components/mobile-filter-panel';
+import { SortControls } from '@/components/sort-controls';
 import type { SortOption, SortOrder } from '@/lib/types/router';
 import { Input } from '@/components/ui/input';
 
@@ -22,8 +23,6 @@ interface SearchFiltersProps {
   sortBy: SortOption;
   sortOrder: SortOrder;
   onSortChange: (option: SortOption) => void;
-  brands: string[];
-  wifiStandards: string[];
   onClearFilters: () => void;
   hasActiveFilters: boolean;
 }
@@ -38,8 +37,6 @@ export function SearchFilters({
   sortBy,
   sortOrder,
   onSortChange,
-  brands,
-  wifiStandards,
   onClearFilters,
   hasActiveFilters,
 }: SearchFiltersProps) {
@@ -138,114 +135,17 @@ export function SearchFilters({
         </div>
 
         {/* Mobile Layout */}
-        <div className="flex flex-col gap-4 md:hidden">
-          {/* Active Filters Summary */}
-          <div className="flex flex-wrap gap-2">
-            {selectedBrand && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-sm font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
-                {selectedBrand}
-                <button
-                  onClick={() => onBrandChange(null)}
-                  className="ml-1 hover:text-brand-900 dark:hover:text-brand-300"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </span>
-            )}
-            {selectedStandard && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1.5 text-sm font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
-                {selectedStandard}
-                <button
-                  onClick={() => onStandardChange(null)}
-                  className="ml-1 hover:text-blue-900 dark:hover:text-blue-300"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </span>
-            )}
-          </div>
+        <MobileFilterPanel
+          selectedBrand={selectedBrand}
+          onBrandChange={onBrandChange}
+          selectedStandard={selectedStandard}
+          onStandardChange={onStandardChange}
+          hasActiveFilters={hasActiveFilters}
+          onClearFilters={onClearFilters}
+        />
 
-          {/* Filter Options */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="mb-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                {t('list.brand')}
-              </label>
-              <select
-                value={selectedBrand || ''}
-                onChange={(e) => onBrandChange(e.target.value || null)}
-                className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
-              >
-                <option value="">All</option>
-                {ROUTER_BRANDS.map((brand) => (
-                  <option key={brand} value={brand}>{brand}</option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                {t('list.wifiStandard')}
-              </label>
-              <select
-                value={selectedStandard || ''}
-                onChange={(e) => onStandardChange(e.target.value || null)}
-                className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
-              >
-                <option value="">All</option>
-                {WIFI_STANDARDS.map((standard) => (
-                  <option key={standard} value={standard}>{standard}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Clear Filters */}
-          {hasActiveFilters && (
-            <button
-              id="clear-filters-btn"
-              onClick={onClearFilters}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 py-3 text-sm font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 touch-target md:hidden"
-            >
-              <X className="h-4 w-4" />
-              {t('list.clearFilters')}
-            </button>
-          )}
-        </div>
-
-        {/* Divider and Sort */}
-        <div id="sort-divider" className="hidden h-7 w-px bg-zinc-200 dark:bg-zinc-800 md:block" />
-
-        {/* Sort Controls - Desktop */}
-        <div id="sort-controls" className="hidden items-center gap-2 md:flex">
-          <span id="sort-label" className="text-sm text-zinc-500 dark:text-zinc-500">{t('list.sort')}:</span>
-          <SortDropdown
-            sortBy={sortBy}
-            sortOrder={sortOrder}
-            onSortChange={onSortChange}
-          />
-        </div>
-      </div>
-
-      {/* Mobile Sort Toggle - Always Visible */}
-      <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-700 dark:bg-zinc-900/30 md:hidden touch-target">
-        <span className="text-sm text-zinc-500 dark:text-zinc-500">{t('list.sort')}:</span>
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 capitalize">
-            {t(`sort.${sortBy}`)}
-          </span>
-          <button
-            onClick={() => onSortChange(sortBy)}
-            className="rounded p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 touch-target"
-            aria-label="Toggle sort order"
-          >
-            {sortOrder === 'asc' ? (
-              <ChevronUp className="h-5 w-5 text-zinc-400" />
-            ) : (
-              <ChevronDown className="h-5 w-5 text-zinc-400" />
-            )}
-          </button>
-        </div>
+        {/* Sort Controls (desktop + mobile) */}
+        <SortControls sortBy={sortBy} sortOrder={sortOrder} onSortChange={onSortChange} />
       </div>
     </div>
   );

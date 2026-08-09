@@ -1,17 +1,18 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.9.0
+// Version: v0.13.0
 
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
 import { routers } from '@/lib/data';
-import type { RouterSpec } from '@/lib/types/router';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
+import { CompareRow } from './compare-row';
+import { PopularRouters } from './popular-routers';
 
 export function CompareContent() {
-  const { selectedRouters, addRouter, removeRouter, clearComparison } = useComparison();
+  const { selectedRouters, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
   
   const comparisonData = routers.filter((r) => selectedRouters.includes(r.id));
@@ -33,30 +34,11 @@ export function CompareContent() {
         <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">{t('compare.noSelectionHint')}</p>
         <Link
           href="/routers"
-          className="rounded-full bg-brand-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-hover hover:bg-brand-500"
+          className="rounded-full bg-brand-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-brand-500"
         >
           {t('compare.browse')}
         </Link>
-        <div className="mt-8 w-full max-w-2xl">
-          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-3">{t('compare.popularRouters')}</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {routers.slice(0, 6).map((router) => (
-              <button
-                key={router.id}
-                onClick={() => addRouter(router.id)}
-                className="group flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 p-3 text-left transition-all hover:border-brand-500/50 hover:shadow-md"
-              >
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
-                  <Wifi className="h-5 w-5 text-zinc-400" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">{router.model}</p>
-                  <p className="truncate text-xs text-zinc-500">{router.brand}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
+        <PopularRouters />
       </div>
     );
   }
@@ -172,34 +154,5 @@ export function CompareContent() {
         </Link>
       </div>
     </div>
-  );
-}
-
-function CompareRow({
-  label,
-  data,
-  field,
-  highlight = false,
-  index = 0,
-}: {
-  label: string;
-  data: RouterSpec[];
-  field: keyof RouterSpec;
-  highlight?: boolean;
-  index?: number;
-}) {
-  const isEven = index % 2 === 0;
-  return (
-    <tr className={`hover:bg-zinc-50 dark:hover:bg-zinc-900/30 ${isEven ? 'bg-zinc-50/50 dark:bg-zinc-900/20' : ''}`}>
-      <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">{label}</th>
-      {data.map((router) => (
-        <td
-          key={router.id}
-          className={`p-3 sm:p-4 text-xs sm:text-sm font-mono ${highlight ? 'font-bold text-brand-600 dark:text-brand-400' : 'text-zinc-700 dark:text-zinc-200'}`}
-        >
-          {String(router[field])}
-        </td>
-      ))}
-    </tr>
   );
 }

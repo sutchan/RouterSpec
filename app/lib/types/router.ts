@@ -1,5 +1,5 @@
 // Filename: lib/types/router.ts
-// Version: v0.13.19
+// Version: v0.13.20
 
 export type WifiStandard = 'WiFi 7' | 'WiFi 6E' | 'WiFi 6' | 'WiFi 5' | '无';
 

@@ -1,5 +1,5 @@
 // Filename: components/home/brand-showcase-section.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 
 import Link from 'next/link';
 import Image from 'next/image';

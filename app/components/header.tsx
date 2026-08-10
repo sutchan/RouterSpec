@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 
 'use client';
 
@@ -8,8 +8,6 @@ import { usePathname } from 'next/navigation';
 import { BarChart2, Search, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
-import { LanguageSwitcher } from '@/components/language-switcher';
-import { ThemeSwitcher } from '@/components/theme-switcher';
 import { SettingsDialog } from '@/components/settings-dialog';
 import { DesktopNavLinks } from '@/components/nav-links';
 import { MobileMenu } from '@/components/mobile-menu';
@@ -82,20 +80,8 @@ export function Header() {
 
           {/* Header Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Theme Switcher */}
-            <div className="hidden sm:block">
-              <ThemeSwitcher />
-            </div>
-
-            {/* Language Switcher */}
-            <div className="hidden sm:block">
-              <LanguageSwitcher />
-            </div>
-
-            {/* Settings */}
-            <div className="hidden sm:block">
-              <SettingsDialog />
-            </div>
+            {/* Settings（含外观与语言切换） */}
+            <SettingsDialog />
 
             {/* Mobile Search */}
             <Link

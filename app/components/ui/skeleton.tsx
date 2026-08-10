@@ -1,5 +1,5 @@
 // Filename: components/ui/skeleton.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 // shadcn/ui Skeleton — themed to the RouterSpec brand system.
 
 import { cn } from '@/lib/utils';

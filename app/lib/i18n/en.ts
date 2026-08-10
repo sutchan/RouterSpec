@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.19
+// Version: v0.13.20
 
 import type { NestedTranslations } from './types';
 
@@ -218,6 +218,10 @@ export const en: NestedTranslations = {
       compactDensityDesc: 'Smaller cards and tighter spacing to show more models per screen.',
       reduceMotion: 'Reduce Motion',
       reduceMotionDesc: 'Disable transitions and animations to reduce visual distraction.',
+      appearance: 'Appearance',
+      appearanceDesc: 'Choose the light or dark theme for the app.',
+      language: 'Language',
+      languageDesc: 'Set the interface display language.',
       close: 'Close',
     },
     toast: {

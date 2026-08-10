@@ -1,5 +1,5 @@
 // Filename: components/home/stats-section.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 
 import { useTranslation } from '@/context/translation-context';
 import { StatCard } from '@/components/home/stat-card';

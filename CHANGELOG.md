@@ -2,21 +2,21 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.19] - 2026-08-10
+## [v0.13.20] - 2026-08-10
 
 ### 新增 (feat)
-- 扩展应用设置面板（齿轮按钮，桌面端显示）：在原有「商品型号主图」开关基础上，新增
-  「默认排序」（date/price/model）、「每页数量」（12/24/48）、「紧凑密度」、
-  「减少动画」四项设置，均持久化到 localStorage。
-- `settings-context.tsx` 新增 `defaultSort`/`pageSize`/`compactDensity`/`reduceMotion`
-  状态与 setter；`storage.ts` 的 `AppSettings` 扩展对应字段并加类型校验。
-- `routers-content.tsx` 读取设置：列表初始排序采用 `defaultSort`，分页大小采用 `pageSize`。
-- `reduceMotion`/`compactDensity` 通过 `<html>` 的 `data-reduce-motion`/`data-density`
-  属性选择器由全局 CSS 生效（紧凑密度作用于 `.router-grid` 间距与卡片图比例）。
-- i18n（zh-CN/en）`settings` 块新增上述选项标题与说明文案。
+- 设置面板新增「外观」分段切换（浅色/深色）与「语言」分段切换（中文/English），
+  将原有的独立主题切换器与语言切换器收入设置面板统一管理。
+- 设置按钮（齿轮）移至所有端显示（移除 `hidden sm:block`），成为外观与语言的唯一入口。
+- 设置面板现含：外观、语言、商品型号主图、默认排序、每页数量、紧凑密度、减少动画共 7 项。
+
+### 重构 (refactor)
+- 删除 `theme-switcher.tsx` 与 `language-switcher.tsx`，相关功能由 `settings-dialog.tsx`
+  的 `Segmented` 分段控件承载；`header.tsx` 与 `mobile-menu.tsx` 移除对两者的引用。
+- i18n（zh-CN/en）`settings` 块新增 `appearance`/`language` 标题与说明文案。
 
 ### 文档 (docs)
-- 全项目版本戳同步至 v0.13.19。
+- 全项目版本戳同步至 v0.13.20。
 
 ## [v0.13.18] - 2026-08-09
 

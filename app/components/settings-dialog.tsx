@@ -1,5 +1,5 @@
 // Filename: components/settings-dialog.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 
 'use client';
 
@@ -8,8 +8,10 @@ import { Settings as SettingsIcon } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
+import { useTheme } from '@/context/theme-context';
 import { cn } from '@/lib/utils';
 import type { DefaultSort, PageSize } from '@/lib/storage';
+import type { Locale } from '@/lib/types/router';
 
 function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -64,6 +66,44 @@ function Select<T extends string | number>({
   );
 }
 
+function Segmented<T extends string>({
+  value,
+  onChange,
+  options,
+  label,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string }[];
+  label: string;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="inline-flex flex-shrink-0 rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-700 dark:bg-zinc-800"
+    >
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="radio"
+          aria-checked={value === o.value}
+          onClick={() => onChange(o.value)}
+          className={cn(
+            'rounded-md px-3 py-1 text-xs font-medium transition-colors',
+            value === o.value
+              ? 'bg-white text-brand-600 shadow-sm dark:bg-zinc-950 dark:text-brand-400'
+              : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+          )}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function SettingRow({
   title,
   desc,
@@ -85,7 +125,8 @@ function SettingRow({
 }
 
 export function SettingsDialog() {
-  const { t } = useTranslation();
+  const { t, locale, setLocale } = useTranslation();
+  const { theme, setTheme } = useTheme();
   const {
     showModelImage,
     setShowModelImage,
@@ -112,6 +153,16 @@ export function SettingsDialog() {
     { value: 48 as PageSize, label: '48' },
   ];
 
+  const themeOptions = [
+    { value: 'light' as const, label: t('theme.light') },
+    { value: 'dark' as const, label: t('theme.dark') },
+  ];
+
+  const localeOptions = [
+    { value: 'zh-CN' as Locale, label: t('lang.zh') },
+    { value: 'en' as Locale, label: t('lang.en') },
+  ];
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <button
@@ -127,6 +178,16 @@ export function SettingsDialog() {
           <DialogTitle className="text-xl">{t('settings.title')}</DialogTitle>
         </DialogHeader>
         <div className="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-6">
+          <SettingRow
+            title={t('settings.appearance')}
+            desc={t('settings.appearanceDesc')}
+            control={<Segmented value={theme} onChange={setTheme} options={themeOptions} label={t('settings.appearance')} />}
+          />
+          <SettingRow
+            title={t('settings.language')}
+            desc={t('settings.languageDesc')}
+            control={<Segmented value={locale} onChange={setLocale} options={localeOptions} label={t('settings.language')} />}
+          />
           <SettingRow
             title={t('settings.showModelImage')}
             desc={t('settings.showModelImageDesc')}

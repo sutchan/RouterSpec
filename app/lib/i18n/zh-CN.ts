@@ -1,5 +1,5 @@
 // Filename: lib/i18n/zh-CN.ts
-// Version: v0.13.19
+// Version: v0.13.20
 
 import type { NestedTranslations } from './types';
 
@@ -218,6 +218,10 @@ export const zhCN: NestedTranslations = {
       compactDensityDesc: '缩小卡片尺寸与间距，单位屏幕显示更多机型。',
       reduceMotion: '减少动画',
       reduceMotionDesc: '关闭过渡与交互动画，降低视觉干扰。',
+      appearance: '外观',
+      appearanceDesc: '选择应用的浅色或深色主题。',
+      language: '语言',
+      languageDesc: '设置界面显示语言。',
       close: '关闭',
     },
     toast: {

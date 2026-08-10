@@ -1,5 +1,5 @@
 // Filename: components/home/feature-card.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 
 import type { ReactNode } from 'react';
 

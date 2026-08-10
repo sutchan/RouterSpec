@@ -1,5 +1,5 @@
 // Filename: components/mobile-menu.tsx
-// Version: v0.13.19
+// Version: v0.13.20
 
 'use client';
 
@@ -7,8 +7,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, Search, BarChart2, HelpCircle } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import { ThemeSwitcher } from '@/components/theme-switcher';
-import { LanguageSwitcher } from '@/components/language-switcher';
 import { NAV_LINKS } from '@/components/nav-links';
 
 const NAV_ICONS: Record<string, typeof Home> = {
@@ -71,21 +69,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           {/* 分隔线 */}
           <div className="my-4 border-t border-zinc-200 dark:border-zinc-800" />
 
-          {/* 主题切换 - 移动端 */}
-          <div className="flex items-center justify-between rounded-xl px-4 py-4 hover:bg-zinc-50 dark:hover:bg-zinc-800 touch-target">
-            <span className="text-base font-medium text-zinc-700 dark:text-zinc-300">
-              Theme
-            </span>
-            <ThemeSwitcher />
-          </div>
-
-          {/* 语言切换 - 移动端 */}
-          <div className="flex items-center justify-between rounded-xl px-4 py-4 hover:bg-zinc-50 dark:hover:bg-zinc-800 touch-target">
-            <span className="text-base font-medium text-zinc-700 dark:text-zinc-300">
-              Language
-            </span>
-            <LanguageSwitcher />
-          </div>
+          {/* 外观与语言切换已收入设置面板 */}
         </div>
       </nav>
     </>

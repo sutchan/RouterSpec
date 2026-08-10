@@ -1,5 +1,5 @@
 // Filename: components/home/stat-card.tsx
-// Version: v0.13.22
+// Version: v0.13.23
 
 interface StatCardProps {
   value: string;

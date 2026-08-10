@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.22
+// Version: v0.13.23
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';

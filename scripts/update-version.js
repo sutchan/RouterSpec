@@ -122,9 +122,12 @@ for (const f of [
   replaceInFile(f, (c) =>
     c
       .replace(/(\(v)\d+\.\d+\.\d+(\))/, `$1${NEW}$2`) // 标题 (v0.13.x)
+      .replace(/(Prototypes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 主原型标题 (无括号)
+      .replace(/(对比页原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 对比页标题
+      .replace(/(详情页原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 详情页标题
       .replace(/(高保真原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚
       .replace(/(原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚 (对比/详情页)
-      .replace(/(Wireframes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // wireframes 页脚
+      .replace(/(Wireframes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // wireframes 标题/页脚
       .replace(/(version v)\d+\.\d+\.\d+/g, `$1${NEW}`) // chip
       .replace(/(基于设计系统 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 正文引用
       .replace(/(class="ver">v)\d+\.\d+\.\d+/g, `$1${NEW}`) // ver span

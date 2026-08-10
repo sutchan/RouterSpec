@@ -1,5 +1,5 @@
 // Filename: components/ui/input.tsx
-// Version: v0.13.22
+// Version: v0.13.23
 // shadcn/ui Input — themed to the RouterSpec brand system.
 // Core rule: inputs use `rounded-xl` with brand focus ring.
 

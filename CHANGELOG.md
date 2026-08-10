@@ -2,7 +2,7 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.22] - 2026-08-10
+## [v0.13.23] - 2026-08-10
 
 ### 重构 (refactor)
 - 全量复核页面/区块/交互主容器语义化 `id`：布局（`site-header`/`mobile-nav`/`main-content`/

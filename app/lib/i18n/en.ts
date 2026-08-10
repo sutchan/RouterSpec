@@ -1,5 +1,5 @@
 // Filename: lib/i18n/en.ts
-// Version: v0.13.22
+// Version: v0.13.23
 
 import type { NestedTranslations } from './types';
 

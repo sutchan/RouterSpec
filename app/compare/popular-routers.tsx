@@ -1,5 +1,5 @@
 // Filename: app/compare/popular-routers.tsx
-// Version: v0.13.22
+// Version: v0.13.23
 
 'use client';
 

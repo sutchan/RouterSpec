@@ -1,5 +1,5 @@
 // Filename: lib/data.ts
-// Version: v0.13.22
+// Version: v0.13.23
 
 import type { RouterSpec } from './types/router';
 

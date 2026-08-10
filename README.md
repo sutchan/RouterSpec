@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.22-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.23-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -108,7 +108,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.22**：顶部「主题切换」与「语言切换」整合进应用设置面板（外观/语言分段控件，统一由 SettingsDialog 承载），移除独立的 `ThemeSwitcher`/`LanguageSwitcher` 组件；延续设置面板四项设置（默认排序、每页数量、紧凑密度、减少动画）持久化至 LocalStorage；全文档体系版本戳同步至 v0.13.20。
+当前版本 **v0.13.23**：顶部「主题切换」与「语言切换」整合进应用设置面板（外观/语言分段控件，统一由 SettingsDialog 承载），移除独立的 `ThemeSwitcher`/`LanguageSwitcher` 组件；延续设置面板四项设置（默认排序、每页数量、紧凑密度、减少动画）持久化至 LocalStorage；全文档体系版本戳同步至 v0.13.20。
 
 ---
 

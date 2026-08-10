@@ -1,5 +1,5 @@
 // Filename: app/routers/page.tsx
-// Version: v0.13.22
+// Version: v0.13.23
 
 import type { Metadata } from 'next';
 import { RoutersContent } from './routers-content';

@@ -1,5 +1,5 @@
 // Filename: components/home/stats-section.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 import { useTranslation } from '@/context/translation-context';
 import { StatCard } from '@/components/home/stat-card';
@@ -9,7 +9,7 @@ export function StatsSection({ routerCount, brandCount }: { routerCount: number;
   return (
     <section id="stats-section" className="bg-white py-12 dark:bg-zinc-950 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 md:grid-cols-4">
+        <div id="stats-grid" className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 md:grid-cols-4">
           <StatCard value={String(routerCount)} label={interpolate(t('stats.routers'), { count: routerCount })} />
           <StatCard value={String(brandCount)} label={t('stats.brands')} />
           <StatCard value="50+" label={t('stats.params')} />

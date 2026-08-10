@@ -96,9 +96,9 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
 
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
-      <Card className="card-hover group/card h-full overflow-hidden">
+      <Card id="router-card" className="card-hover group/card h-full overflow-hidden">
         {/* Image Container */}
-        <div className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${getBrandGradient(router.brand)}`}>
+        <div id="router-card-media" className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${getBrandGradient(router.brand)}`}>
           <Image
             src={getRouterImage(router.id, router.brand, router.model)}
             alt={router.name}
@@ -149,9 +149,9 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
         </div>
 
         {/* Content Container */}
-        <div className="flex flex-col p-4 sm:p-5">
+        <div id="router-card-body" className="flex flex-col p-4 sm:p-5">
           {/* Brand Badge & Model */}
-          <div className="mb-2 flex items-center gap-2">
+          <div id="router-card-brand" className="mb-2 flex items-center gap-2">
             <Badge variant="secondary" className={cn('rounded-md font-semibold', brandColors.text, brandColors.bg, brandColors.darkBg)}>
               {router.brand_zh}
             </Badge>
@@ -162,7 +162,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
           </h3>
 
           {/* Quick Specs */}
-          <div className="mb-3 space-y-1 text-xs text-zinc-500 sm:text-sm">
+          <div id="router-card-specs" className="mb-3 space-y-1 text-xs text-zinc-500 sm:text-sm">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Cpu className="h-3.5 w-3.5 flex-shrink-0 text-zinc-400" />
@@ -180,7 +180,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
           </div>
 
           {/* View Details Link */}
-          <div className="mt-auto flex items-center text-sm font-medium text-brand-600 dark:text-brand-400 opacity-0 transition-opacity group-hover:opacity-100">
+          <div id="router-card-cta" className="mt-auto flex items-center text-sm font-medium text-brand-600 dark:text-brand-400 opacity-0 transition-opacity group-hover:opacity-100">
             {t('card.viewDetails')}
             <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>

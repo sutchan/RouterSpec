@@ -1,5 +1,5 @@
 // Filename: components/mobile-filter-panel.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -28,9 +28,9 @@ export function MobileFilterPanel({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-4 md:hidden">
+    <div id="mobile-filter-panel" className="flex flex-col gap-4 md:hidden">
       {/* 已选条件摘要 */}
-      <div className="flex flex-wrap gap-2">
+      <div id="mobile-active-filters" className="flex flex-wrap gap-2">
         {selectedBrand && (
           <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-sm font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
             {selectedBrand}
@@ -58,8 +58,8 @@ export function MobileFilterPanel({
       </div>
 
       {/* 筛选选项 */}
-      <div className="grid grid-cols-2 gap-3">
-        <div>
+      <div id="mobile-filter-fields" className="grid grid-cols-2 gap-3">
+        <div id="mobile-brand-field">
           <label className="mb-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
             {t('list.brand')}
           </label>
@@ -75,7 +75,7 @@ export function MobileFilterPanel({
           </select>
         </div>
 
-        <div>
+        <div id="mobile-standard-field">
           <label className="mb-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
             {t('list.wifiStandard')}
           </label>

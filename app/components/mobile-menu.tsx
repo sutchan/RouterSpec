@@ -1,5 +1,5 @@
 // Filename: components/mobile-menu.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -30,6 +30,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       {/* 遮罩层 */}
       {open && (
         <div
+          id="mobile-nav-overlay"
           className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
           onClick={onClose}
           aria-hidden="true"
@@ -45,7 +46,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         role="navigation"
         aria-label="Mobile navigation"
       >
-        <div className="mx-auto px-4 py-6 space-y-2 sm:px-6">
+        <div id="mobile-nav-list" className="mx-auto px-4 py-6 space-y-2 sm:px-6">
           {NAV_LINKS.map((link) => {
             const Icon = NAV_ICONS[link.href] ?? Home;
             const active = pathname === link.href;

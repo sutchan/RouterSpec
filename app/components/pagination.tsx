@@ -1,5 +1,5 @@
 // Filename: components/pagination.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 

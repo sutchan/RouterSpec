@@ -1,5 +1,5 @@
 // Filename: components/settings-dialog.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -16,6 +16,7 @@ import type { Locale } from '@/lib/types/router';
 function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button
+      id="setting-switch"
       type="button"
       role="switch"
       aria-checked={checked}
@@ -49,6 +50,7 @@ function Select<T extends string | number>({
 }) {
   return (
     <select
+      id="setting-select"
       aria-label={label}
       value={String(value)}
       onChange={(e) => {
@@ -79,6 +81,7 @@ function Segmented<T extends string>({
 }) {
   return (
     <div
+      id="setting-segmented"
       role="radiogroup"
       aria-label={label}
       className="inline-flex flex-shrink-0 rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-700 dark:bg-zinc-800"
@@ -114,7 +117,7 @@ function SettingRow({
   control: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
+    <div id="setting-row" className="flex items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
       <div className="space-y-1">
         <p className="text-sm font-semibold text-zinc-900 dark:text-white">{title}</p>
         <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">{desc}</p>
@@ -173,11 +176,11 @@ export function SettingsDialog() {
       >
         <SettingsIcon className="h-5 w-5" />
       </button>
-      <DialogContent>
+      <DialogContent id="settings-dialog-content">
         <DialogHeader className="px-6 pt-6">
           <DialogTitle className="text-xl">{t('settings.title')}</DialogTitle>
         </DialogHeader>
-        <div className="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-6">
+        <div id="settings-body" className="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-6">
           <SettingRow
             title={t('settings.appearance')}
             desc={t('settings.appearanceDesc')}

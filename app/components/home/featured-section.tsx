@@ -1,5 +1,5 @@
 // Filename: components/home/featured-section.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -30,7 +30,7 @@ export function FeaturedSection({ routers }: { routers: RouterSpec[] }) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div id="featured-grid" className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {routers.map((router) => (
             <RouterCard key={router.id} router={router} />
           ))}

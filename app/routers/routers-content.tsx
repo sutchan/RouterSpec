@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -121,7 +121,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
       </nav>
 
       {/* Page Header */}
-      <div className="mb-8">
+      <div id="routers-page-header" className="mb-8">
         <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
           {t('list.title')}
         </h1>
@@ -144,7 +144,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
         hasActiveFilters={hasActiveFilters}
       />
 
-      <div className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 sm:mt-8">
+      <div id="routers-result-meta" className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 sm:mt-8">
         <p>
           {interpolate(t('list.showing'), {
             start: (currentPage - 1) * effectivePageSize + 1,

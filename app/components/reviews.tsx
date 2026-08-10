@@ -1,5 +1,5 @@
 // Filename: components/reviews.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -49,10 +49,10 @@ export function Reviews({ routerId }: { routerId: string }) {
   };
 
   return (
-    <div className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6">
+    <div id="reviews-container" className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6">
       <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">{t('detail.reviews')}</h3>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-4 border border-zinc-200 dark:border-zinc-800">
+      <form id="reviews-form" onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-4 border border-zinc-200 dark:border-zinc-800">
         <h4 className="font-medium text-zinc-700 dark:text-zinc-200">{t('reviews.writeReview')}</h4>
 
         <div className="flex gap-4">
@@ -106,12 +106,12 @@ export function Reviews({ routerId }: { routerId: string }) {
         </Button>
       </form>
 
-      <div className="space-y-4">
+      <div id="reviews-list" className="space-y-4">
         {reviews.length === 0 ? (
           <p className="text-center text-zinc-500 dark:text-zinc-400">{t('reviews.noReviews')}</p>
         ) : (
           reviews.map((review) => (
-            <div key={review.id} className="border-b border-zinc-200 dark:border-zinc-800 pb-4 last:border-0">
+            <div id="review-card" key={review.id} className="border-b border-zinc-200 dark:border-zinc-800 pb-4 last:border-0">
               <div className="mb-2 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">

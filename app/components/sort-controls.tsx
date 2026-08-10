@@ -1,5 +1,5 @@
 // Filename: components/sort-controls.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -29,7 +29,7 @@ export function SortControls({ sortBy, sortOrder, onSortChange }: SortControlsPr
       </div>
 
       {/* 移动端排序切换 */}
-      <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-700 dark:bg-zinc-900/30 md:hidden touch-target">
+      <div id="mobile-sort-controls" className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-700 dark:bg-zinc-900/30 md:hidden touch-target">
         <span className="text-sm text-zinc-500 dark:text-zinc-500">{t('list.sort')}:</span>
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 capitalize">

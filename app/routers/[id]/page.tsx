@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/page.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 import type { Metadata } from 'next';
 import { routers } from '@/lib/data';

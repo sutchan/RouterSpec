@@ -2,21 +2,18 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [v0.13.21] - 2026-08-10
-
-### 新增 (feat)
-- 设置面板新增「外观」分段切换（浅色/深色）与「语言」分段切换（中文/English），
-  将原有的独立主题切换器与语言切换器收入设置面板统一管理。
-- 设置按钮（齿轮）移至所有端显示（移除 `hidden sm:block`），成为外观与语言的唯一入口。
-- 设置面板现含：外观、语言、商品型号主图、默认排序、每页数量、紧凑密度、减少动画共 7 项。
+## [v0.13.22] - 2026-08-10
 
 ### 重构 (refactor)
-- 删除 `theme-switcher.tsx` 与 `language-switcher.tsx`，相关功能由 `settings-dialog.tsx`
-  的 `Segmented` 分段控件承载；`header.tsx` 与 `mobile-menu.tsx` 移除对两者的引用。
-- i18n（zh-CN/en）`settings` 块新增 `appearance`/`language` 标题与说明文案。
+- 全量复核页面/区块/交互主容器语义化 `id`：布局（`site-header`/`mobile-nav`/`main-content`/
+  `site-footer`）、页面（`home-page`/`routers-list-page`/`router-detail-page`/`compare-page`/
+  `disclaimer-page`）、区块与各 section（`hero-section`/`stats-section`/`features-section`/
+  `featured-section`/`brand-showcase-section`/`router-hero-section` 等）。
+- 补齐 `routers-content.tsx` 列表结果区 `id="routers-result-meta"`，覆盖此前遗漏的语义容器。
+- 纯装饰性叶子 `div`（无语义、仅为 Tailwind 布局）保持不加 `id`，避免 id 膨胀与潜在重复。
 
 ### 文档 (docs)
-- 全项目版本戳同步至 v0.13.20。
+- 全项目版本戳同步至 v0.13.22。
 
 ## [v0.13.19] - 2026-08-10
 

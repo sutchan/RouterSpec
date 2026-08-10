@@ -39,12 +39,12 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400 dark:hover:text-white">
+        <button id="sort-dropdown-trigger" className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400 dark:hover:text-white">
           <span>{getLabel(sortBy)}</span>
           <ArrowUpDown className="h-3 w-3" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent id="sort-dropdown-menu" align="end">
         {(['date', 'price', 'model'] as SortOption[]).map((option) => (
           <DropdownMenuItem
             key={option}

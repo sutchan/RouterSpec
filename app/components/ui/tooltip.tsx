@@ -1,5 +1,5 @@
 // Filename: components/ui/tooltip.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 // shadcn/ui Tooltip — themed to the RouterSpec brand system.
 
 'use client';

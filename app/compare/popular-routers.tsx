@@ -1,5 +1,5 @@
 // Filename: app/compare/popular-routers.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -14,9 +14,9 @@ export function PopularRouters() {
   const { t } = useTranslation();
 
   return (
-    <div className="mt-8 w-full max-w-2xl">
+    <div id="popular-routers" className="mt-8 w-full max-w-2xl">
       <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-3">{t('compare.popularRouters')}</p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div id="popular-routers-grid" className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {routers.slice(0, 6).map((router) => (
           <button
             key={router.id}

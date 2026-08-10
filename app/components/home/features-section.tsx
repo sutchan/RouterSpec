@@ -1,5 +1,5 @@
 // Filename: components/home/features-section.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 import { Cpu, Zap, Shield } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
@@ -19,7 +19,7 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+        <div id="features-grid" className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
           <FeatureCard
             icon={<Cpu className="h-7 w-7 sm:h-10 sm:w-10 text-brand-600 dark:text-brand-400" />}
             iconBg="bg-brand-100 dark:bg-brand-900/30"

@@ -1,5 +1,5 @@
 // Filename: components/spec-table.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -18,9 +18,9 @@ export function SpecTable({ router }: SpecTableProps) {
   const [viewMode, setViewMode] = useState<'table' | 'card'>('table');
 
   return (
-    <div className="space-y-3">
+    <div id="spec-table" className="space-y-3">
       {/* View Mode Toggle - Mobile Only */}
-      <div className="flex items-center justify-between md:hidden">
+      <div id="spec-view-toggle" className="flex items-center justify-between md:hidden">
         <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
           {t('spec.viewMode')}
         </span>
@@ -51,7 +51,7 @@ export function SpecTable({ router }: SpecTableProps) {
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+      <div id="spec-table-view" className="hidden md:block overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
         <table className="w-full text-left text-sm">
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
             <Row label={t('spec.brand')} value={router.brand_zh} />
@@ -97,7 +97,7 @@ export function SpecTable({ router }: SpecTableProps) {
       </div>
 
       {/* Mobile Card View */}
-      <div className="md:hidden space-y-3">
+      <div id="spec-card-view" className="md:hidden space-y-3">
         <CardRow label={t('spec.brand')} value={router.brand_zh} />
         <CardRow label={t('spec.model')} value={router.name} />
         <CardRow label={t('spec.priceRange')} value={router.price_range} />
@@ -143,7 +143,7 @@ export function SpecTable({ router }: SpecTableProps) {
 
 function Row({ label, value, highlight = false }: { label: string; value: ReactNode; highlight?: boolean }) {
   return (
-    <tr className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+    <tr id="spec-row" className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
       <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200">{label}</th>
       <td className={`px-6 py-4 font-mono ${highlight ? 'text-brand-600 dark:text-brand-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}>
         {value}
@@ -154,7 +154,7 @@ function Row({ label, value, highlight = false }: { label: string; value: ReactN
 
 function CardRow({ label, value, highlight = false }: { label: string; value: ReactNode; highlight?: boolean }) {
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:bg-zinc-800/30">
+    <div id="spec-card-row" className="rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:bg-zinc-800/30">
       <div className="mb-1.5 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
         {label}
       </div>

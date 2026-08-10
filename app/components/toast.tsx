@@ -1,5 +1,5 @@
 // Filename: components/toast.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -71,7 +71,7 @@ export function ToastContainer() {
       aria-label="Notifications"
     >
       {toasts.map((toast) => (
-        <div key={toast.id} className="pointer-events-auto">
+        <div key={toast.id} id="toast-item-wrapper" className="pointer-events-auto">
           <ToastItem toast={toast} onRemove={() => removeToast(toast.id)} />
         </div>
       ))}

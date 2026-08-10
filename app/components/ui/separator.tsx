@@ -1,5 +1,5 @@
 // Filename: components/ui/separator.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 // shadcn/ui Separator — themed to the RouterSpec brand system.
 
 import * as React from 'react';

@@ -32,9 +32,9 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
     <Dialog open={!!router} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent>
         {router && (
-          <div className="flex flex-col md:flex-row">
+          <div id="quick-view-body" className="flex flex-col md:flex-row">
             {/* Image Section */}
-            <div className="relative aspect-[4/3] w-full md:w-2/5">
+            <div id="quick-view-media" className="relative aspect-[4/3] w-full md:w-2/5">
               <Image
                 src={showModelImage ? getRouterImage(router.id, router.brand, router.model) : '/images/placeholder-router.svg'}
                 alt={`${router.brand} ${router.model}`}
@@ -52,9 +52,9 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
             </div>
 
             {/* Content Section */}
-            <div className="flex flex-1 flex-col p-5 md:p-8">
+            <div id="quick-view-content" className="flex flex-1 flex-col p-5 md:p-8">
               {/* Header */}
-              <div className="mb-4">
+              <div id="quick-view-header" className="mb-4">
                 <Badge variant="brand" className="mb-2">
                   {router.brand_zh}
                 </Badge>
@@ -67,7 +67,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               </div>
 
               {/* Quick Specs */}
-              <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div id="quick-view-specs" className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 dark:bg-brand-900/30">
                     <Wifi className="h-5 w-5 text-brand-600 dark:text-brand-400" />
@@ -112,7 +112,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               </div>
 
               {/* Features */}
-              <div className="mb-6">
+              <div id="quick-view-features" className="mb-6">
                 <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">{t('spec.features')}</h3>
                 <div className="flex flex-wrap gap-2">
                   {router.features.slice(0, 6).map((feature) => (
@@ -127,7 +127,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               </div>
 
               {/* Actions */}
-              <div className="mt-auto flex flex-col gap-3 sm:flex-row">
+              <div id="quick-view-actions" className="mt-auto flex flex-col gap-3 sm:flex-row">
                 <Button asChild className="flex-1 font-bold">
                   <Link href={`/routers/${router.id}`}>
                     {t('card.viewDetails')}

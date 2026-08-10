@@ -1,5 +1,5 @@
 // Filename: components/error-boundary.tsx
-// Version: v0.13.21
+// Version: v0.13.22
 
 'use client';
 
@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center">
+        <div id="error-fallback" className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center">
           <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/20">
             <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />
           </div>

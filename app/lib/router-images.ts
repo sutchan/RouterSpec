@@ -1,5 +1,5 @@
 // Filename: lib/router-images.ts
-// Version: v0.13.20
+// Version: v0.13.21
 
 export function getRouterImage(routerId: string, brand: string, model: string): string {
   // 品牌级别的默认主图（按品牌生成，离线可用，统一深色风格）

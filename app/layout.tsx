@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.20
+// Version: v0.13.21
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -7,6 +7,7 @@ import './globals.css';
 import { ComparisonProvider } from '@/context/comparison-context';
 import { TranslationProvider } from '@/context/translation-context';
 import { ThemeProvider } from '@/context/theme-context';
+import { SettingsProvider } from '@/context/settings-context';
 import { ToastProvider } from '@/context/toast-context';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';

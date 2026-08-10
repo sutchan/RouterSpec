@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.20-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.21-blue.svg" alt="版本">
   </a>
   <a href="https://github.com/Sut/*/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -53,7 +53,7 @@
 
 ### 🔗 分享与设置
 - 一键分享：生成含当前对比选择的链接，自动附带站点地址，多环境可正确落地
-- 应用设置：Header 齿轮入口打开设置面板，可配置「商品型号主图」开关、「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」，全部持久化至 LocalStorage 并由全局 CSS 生效
+- 应用设置：Header 齿轮入口打开设置面板，统一配置「外观」（浅色/深色）、「语言」（中文/English）、「商品型号主图」、「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」共 7 项，全部持久化至 LocalStorage 并由全局 CSS 生效
 
 ---
 
@@ -108,7 +108,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.20**：顶部「主题切换」与「语言切换」整合进应用设置面板（外观/语言分段控件，统一由 SettingsDialog 承载），移除独立的 `ThemeSwitcher`/`LanguageSwitcher` 组件；延续设置面板四项设置（默认排序、每页数量、紧凑密度、减少动画）持久化至 LocalStorage；全文档体系版本戳同步至 v0.13.20。
+当前版本 **v0.13.21**：顶部「主题切换」与「语言切换」整合进应用设置面板（外观/语言分段控件，统一由 SettingsDialog 承载），移除独立的 `ThemeSwitcher`/`LanguageSwitcher` 组件；延续设置面板四项设置（默认排序、每页数量、紧凑密度、减少动画）持久化至 LocalStorage；全文档体系版本戳同步至 v0.13.20。
 
 ---
 

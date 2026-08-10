@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.13.20 | 更新时间: 2026-08-09
+> 版本: v0.13.21 | 更新时间: 2026-08-10
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -214,6 +214,15 @@
 |------|------|------|
 | `active` 在售 | `bg-emerald-100` / `dark:bg-emerald-900/30` | `text-emerald-700` / `dark:text-emerald-300` |
 | `discontinued` 停产 | `bg-zinc-200` / `dark:bg-zinc-800` | `text-zinc-600` / `dark:text-zinc-400` |
+
+#### 设置面板与 Segmented 分段控件 (v0.13.16+)
+
+应用设置由 Header 齿轮按钮（`SettingsDialog`）统一承载，v0.13.20 起整合外观与语言，共 7 项：外观（浅色/深色）、语言（中文/English）、商品型号主图、默认排序、每页数量、紧凑密度、减少动画。**设置按钮在所有端显示**（不限定 `sm:block`）。
+
+- 外观/语言等二元或枚举选项使用 `Segmented` 分段控件（如浅色|深色、中文|English）。
+- 设置项以 `Switch` 承载开关（商品型号主图、紧凑密度、减少动画），以 `Select` 承载选项（默认排序、每页数量）。
+- 全部持久化至 `localStorage['routerspec_settings']`（`settingsStorage`/`AppSettings`）；`reduceMotion`/`compactDensity` 经 `<html>` 的 `data-*` 属性由全局 CSS 生效。
+- i18n 文案位于 `settings` 顶层块（`settings.appearance`/`settings.language` 等）。
 
 ### 2.4 Chip 标签
 

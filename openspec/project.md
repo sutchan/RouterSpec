@@ -2,7 +2,7 @@
 
 ## 项目概述
 **项目名称**: RouterSpec
-**版本**: v0.13.20
+**版本**: v0.13.21
 **描述**: 一个路由器硬件参数查询与对比网站，支持多品牌路由器进行横向对比（机型与品牌数量见 `public/data/routers.json`，由 `lib/data.ts` 动态计算）。
 
 ## 设计风格（Apple 风格）
@@ -458,10 +458,10 @@ openspec/
 
 | 文档 | 路径 | 版本 |
 |------|------|------|
-| 设计系统规范 | `prototype/design-system.md` | v0.13.20 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.20 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.20 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.20 |
+| 设计系统规范 | `prototype/design-system.md` | v0.13.21 |
+| 组件库规范 | `prototype/component-library.md` | v0.13.21 |
+| 交互标准 | `prototype/interaction-standards.md` | v0.13.21 |
+| 高保真原型（主） | `prototype/prototypes.html` | v0.13.21 |
 | 详情页原型 | `prototype/router-detail.html` | v0.13.18 |
 | 对比页原型 | `prototype/compare.html` | v0.13.18 |
 | 组件库规范预览 | `prototype/wireframes.html` | v0.13.18 |
@@ -469,6 +469,7 @@ openspec/
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 
 ## 版本历史
+- **v0.13.20**: 设置面板整合外观/语言 — 设置面板新增「外观」(浅色/深色) 与「语言」(中文/English) 分段切换，整合原独立主题/语言切换器；设置按钮全端显示（移除 `hidden sm:block`）；现含外观/语言/主图/排序/每页数/紧凑/减少动画共 7 项；删除 `theme-switcher.tsx`/`language-switcher.tsx`
 - **v0.13.19**: 设置面板扩展 — 应用设置新增「默认排序」(date/price/model)、「每页数量」(12/24/48)、「紧凑密度」、「减少动画」四项，持久化至 LocalStorage；`reduceMotion`/`compactDensity` 经 `<html>` 的 `data-*` 属性由全局 CSS 生效；i18n 补 `settings` 块文案
 - **v0.13.18**: 版本同步 — 结构化数值字段与「商品型号主图」开关已在 v0.13.16 落地，设置面板扩展见 v0.13.19
 - **v0.13.17**: 修复 — 设置对话框 i18n 路径 bug（顶层 `settings.*` 替代 `footer.settings.*`）、英文 `toast.dismiss` 缺失；全文档体系版本戳同步至 v0.13.17

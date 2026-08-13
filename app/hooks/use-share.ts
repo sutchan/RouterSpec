@@ -1,15 +1,14 @@
 // Filename: hooks/use-share.ts
-// Version: v0.13.23
+// Version: v0.13.24
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { shareTexts } from '@/lib/data';
 
 // 分享功能钩子：实现随机选择宣传文案、复制到剪贴板和反馈机制
 export function useShare() {
-  const [usedIndices, setUsedIndices] = useState<Set<number>>(new Set());
   const [copied, setCopied] = useState(false);
   const [currentText, setCurrentText] = useState<string | null>(null);
-  // Store usedIndices in ref to avoid dependency issues
+  // 已使用过的文案索引，仅用 ref 维护即可（无渲染消费方，避免无意义 re-render）
   const usedIndicesRef = useRef<Set<number>>(new Set());
 
   // 打乱数组的 Fisher-Yates 洗牌算法
@@ -43,7 +42,6 @@ export function useShare() {
     }
 
     usedIndicesRef.current = new Set(usedIndicesRef.current).add(selectedIndex);
-    setUsedIndices(new Set(usedIndicesRef.current));
     setCurrentText(shareTexts[selectedIndex]);
     return shareTexts[selectedIndex];
   }, []);

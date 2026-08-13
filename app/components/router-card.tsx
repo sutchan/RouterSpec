@@ -50,55 +50,52 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
     onQuickView?.(router);
   };
 
-  const getBrandGradient = (brand: string) => {
-    const gradients: Record<string, string> = {
-      'ASUS': 'from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700',
-      'TP-Link': 'from-brand-50 to-emerald-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Xiaomi': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Redmi': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Huawei': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Netgear': 'from-slate-50 to-gray-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Linksys': 'from-cyan-50 to-teal-100 dark:from-zinc-800 dark:to-zinc-700',
-      'H3C': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
-      'ZTE': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Honor': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Mercusys': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Tenda': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Ruijie': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
-      'Ubiquiti': 'from-zinc-50 to-slate-100 dark:from-zinc-800 dark:to-zinc-700',
-      'MikroTik': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
-    };
-    return gradients[brand] || 'from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-700';
+  // 品牌徽章配色映射，模块级常量避免每次渲染重建。
+  const brandColorMap: Record<string, { text: string; bg: string; darkBg: string }> = {
+    'ASUS': { text: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100', darkBg: 'dark:bg-blue-900/30' },
+    'TP-Link': { text: 'text-brand-600 dark:text-brand-400', bg: 'bg-brand-100', darkBg: 'dark:bg-brand-900/30' },
+    'Xiaomi': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
+    'Redmi': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
+    'Huawei': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
+    'Netgear': { text: 'text-slate-600 dark:text-slate-400', bg: 'bg-slate-100', darkBg: 'dark:bg-slate-900/30' },
+    'Linksys': { text: 'text-cyan-600 dark:text-cyan-400', bg: 'bg-cyan-100', darkBg: 'dark:bg-cyan-900/30' },
+    'H3C': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
+    'ZTE': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
+    'Honor': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
+    'Mercusys': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
+    'Tenda': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
+    'Ruijie': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
+    'Ubiquiti': { text: 'text-zinc-600 dark:text-zinc-400', bg: 'bg-zinc-100', darkBg: 'dark:bg-zinc-900/30' },
+    'MikroTik': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
   };
+  const fallbackBrandColor = { text: 'text-zinc-600 dark:text-zinc-400', bg: 'bg-zinc-100', darkBg: 'dark:bg-zinc-900/30' };
+  const brandColors = brandColorMap[router.brand] || fallbackBrandColor;
 
-  const getBrandColor = (brand: string) => {
-    const colors: Record<string, { text: string; bg: string; darkBg: string }> = {
-      'ASUS': { text: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100', darkBg: 'dark:bg-blue-900/30' },
-      'TP-Link': { text: 'text-brand-600 dark:text-brand-400', bg: 'bg-brand-100', darkBg: 'dark:bg-brand-900/30' },
-      'Xiaomi': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
-      'Redmi': { text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100', darkBg: 'dark:bg-orange-900/30' },
-      'Huawei': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
-      'Netgear': { text: 'text-slate-600 dark:text-slate-400', bg: 'bg-slate-100', darkBg: 'dark:bg-slate-900/30' },
-      'Linksys': { text: 'text-cyan-600 dark:text-cyan-400', bg: 'bg-cyan-100', darkBg: 'dark:bg-cyan-900/30' },
-      'H3C': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
-      'ZTE': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
-      'Honor': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
-      'Mercusys': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
-      'Tenda': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
-      'Ruijie': { text: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-100', darkBg: 'dark:bg-sky-900/30' },
-      'Ubiquiti': { text: 'text-zinc-600 dark:text-zinc-400', bg: 'bg-zinc-100', darkBg: 'dark:bg-zinc-900/30' },
-      'MikroTik': { text: 'text-red-600 dark:text-red-400', bg: 'bg-red-100', darkBg: 'dark:bg-red-900/30' },
-    };
-    return colors[brand] || { text: 'text-zinc-600 dark:text-zinc-400', bg: 'bg-zinc-100', darkBg: 'dark:bg-zinc-900/30' };
+  // 品牌背景渐变映射，模块级常量避免每次渲染重建。
+  const brandGradientMap: Record<string, string> = {
+    'ASUS': 'from-blue-50 to-indigo-100 dark:from-zinc-800 dark:to-zinc-700',
+    'TP-Link': 'from-brand-50 to-emerald-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Xiaomi': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Redmi': 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Huawei': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Netgear': 'from-slate-50 to-gray-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Linksys': 'from-cyan-50 to-teal-100 dark:from-zinc-800 dark:to-zinc-700',
+    'H3C': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
+    'ZTE': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Honor': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Mercusys': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Tenda': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Ruijie': 'from-sky-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
+    'Ubiquiti': 'from-zinc-50 to-slate-100 dark:from-zinc-800 dark:to-zinc-700',
+    'MikroTik': 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
   };
-
-  const brandColors = getBrandColor(router.brand);
+  const brandGradient = brandGradientMap[router.brand] || 'from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-700';
 
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
       <Card id="router-card" className="card-hover group/card h-full overflow-hidden">
         {/* Image Container */}
-        <div id="router-card-media" className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${getBrandGradient(router.brand)}`}>
+        <div id="router-card-media" className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${brandGradient}`}>
           <Image
             src={getRouterImage(router.id, router.brand, router.model)}
             alt={router.name}
@@ -168,7 +165,7 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
                 <Cpu className="h-3.5 w-3.5 flex-shrink-0 text-zinc-400" />
                 <span>{t('spec.cpu')}</span>
               </span>
-              <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.cpu.split('(')[0]}</span>
+              <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.cpu?.split('(')[0] ?? '—'}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">

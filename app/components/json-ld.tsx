@@ -1,8 +1,8 @@
 // Filename: components/json-ld.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 
 import { routers, brands } from '@/lib/data';
-import { parsePrice } from '@/lib/parse-price';
+import { parsePrice, parsePriceHigh } from '@/lib/parse-price';
 
 // Sanitize JSON-LD string to prevent script injection. Escapes closing script tags which could prematurely end the script block.
 function sanitizeForJsonLd(json: string): string {
@@ -130,13 +130,8 @@ export function ProductJsonLd({ routerId }: { routerId: string }) {
       '@type': 'AggregateOffer',
       priceCurrency: 'CNY',
       lowPrice: parsePrice(router.price_range),
-      highPrice: parsePrice(router.price_range) * 1.5,
+      highPrice: parsePriceHigh(router.price_range),
       offerCount: 1,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.5',
-      reviewCount: '10',
     },
     additionalProperty: [
       {

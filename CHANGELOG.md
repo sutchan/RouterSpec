@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.24] - 2026-08-13
+
+### 重构 (refactor)
+- 拆分 `settings-dialog.tsx`（226→116 行）：将 Switch/Select/Segmented/SettingRow 抽离至
+  `components/settings/controls.tsx`，满足单文件 ≤200 行规则，公开 API 不变。
+
+### 修复 (fix)
+- `router-card.tsx`：删除未使用的 `getBrandColor` 死代码，品牌配色/渐变映射提升为模块级常量，
+  避免每次渲染重建；`cpu` 字段加空值保护（`?.split('(')[0] ?? '—'`），防止数据缺失时整卡崩溃。
+- `json-ld.tsx`：移除硬编码的虚假 `aggregateRating`（4.5/10，非真实聚合评分，存在 Google 富媒体
+  处罚风险）；`highPrice` 改用真实价格区间上限（`parsePriceHigh`），替代虚构的 `*1.5`。
+- `parse-price.ts`：新增 `parsePriceHigh` 解析价格区间上限。
+
 ## [v0.13.23] - 2026-08-10
 
 ### 重构 (refactor)

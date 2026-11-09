@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node 运行时
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: 按锁文件安装依赖
+        run: npm ci
+
+      - name: 依赖安全审计
+        run: npm audit --audit-level=high
+
+      - name: 校验数据索引与源数据一致
+        run: |
+          npm run build:data
+          git diff --exit-code -- public/data/routers.index.json
+
+      - name: 三语词条对齐校验
+        run: npm run check:i18n
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Stylelint
+        run: npm run lint:css
+
+      - name: TypeScript 严格检查
+        run: npm run typecheck
+
+      - name: 单元测试与覆盖率
+        run: npm run test:coverage
+
+      - name: 生产构建
+        run: npm run build

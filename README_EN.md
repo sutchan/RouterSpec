@@ -1,10 +1,10 @@
 # RouterSpec
 
 <p align="center">
-  <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.23-blue.svg" alt="Version">
+  <a href="https://github.com/Sut">
+    <img src="https://img.shields.io/badge/version-v0.13.24-blue.svg" alt="Version">
   </a>
-  <a href="https://github.com/Sut/*/blob/main/LICENSE">
+  <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
   </a>
 </p>
@@ -27,16 +27,16 @@
 
 ## Features
 
-| Feature | Description |
-|---------|-------------|
-| 📋 **Router List** | Browse all routers with brand and WiFi standard filtering |
-| 🔍 **Detailed Specs** | View CPU, RAM, flash, wireless chips, port configuration, antennas, protocols, dimensions and weight |
-| ⚖️ **Comparison** | Compare up to 4 routers side-by-side |
-| ⭐ **User Reviews** | Rate and review routers |
-| 👁️ **Quick View** | Modal preview of router core specs |
-| 🔎 **Search** | Searchable filter dropdowns |
-| 🌐 **Internationalization** | English and Simplified Chinese support |
-| 📱 **Responsive Design** | Adapts to desktop and mobile |
+| Feature                     | Description                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 📋 **Router List**          | Browse all routers with brand and WiFi standard filtering                                            |
+| 🔍 **Detailed Specs**       | View CPU, RAM, flash, wireless chips, port configuration, antennas, protocols, dimensions and weight |
+| ⚖️ **Comparison**           | Compare up to 4 routers side-by-side                                                                 |
+| ⭐ **User Reviews**         | Rate and review routers                                                                              |
+| 👁️ **Quick View**           | Modal preview of router core specs                                                                   |
+| 🔎 **Search**               | Searchable filter dropdowns                                                                          |
+| 🌐 **Internationalization** | Simplified Chinese, Traditional Chinese and English                                                  |
+| 📱 **Responsive Design**    | Adapts to desktop and mobile                                                                         |
 
 ---
 
@@ -44,10 +44,10 @@
 
 <div align="center">
 
-| ASUS | H3C | Honor | Huawei | Linksys |
-|:----:|:---:|:-----:|:------:|:-------:|
-| Mercusys | MikroTik | Netgear | Redmi | Ruijie |
-| TP-Link | Tenda | Ubiquiti | Xiaomi | ZTE |
+|   ASUS   |   H3C    |  Honor   | Huawei | Linksys |
+| :------: | :------: | :------: | :----: | :-----: |
+| Mercusys | MikroTik | Netgear  | Redmi  | Ruijie  |
+| TP-Link  |  Tenda   | Ubiquiti | Xiaomi |   ZTE   |
 
 </div>
 

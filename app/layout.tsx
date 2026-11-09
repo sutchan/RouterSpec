@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -17,6 +17,7 @@ import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { routers, brands } from '@/lib/data';
+import { absoluteUrl } from '@/lib/site';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -30,118 +31,81 @@ const BRAND_COUNT = brands.length;
 const SEO_DESC = `专业的路由器硬件参数数据库，支持 ${ROUTER_COUNT} 款路由器、${BRAND_COUNT} 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://routerspec.example.com'),
+  metadataBase: new URL(absoluteUrl('/')),
   title: {
     default: 'RouterSpec - 路由器硬件参数查询与对比',
     template: '%s | RouterSpec',
   },
   description: SEO_DESC,
-  keywords: ['路由器', 'Router', 'WiFi 7', 'WiFi 6', '硬件参数', '路由器对比', 'ASUS', 'TP-Link', 'Netgear', 'Xiaomi', 'Huawei'],
-  authors: [{ name: 'Sut', url: 'https://github.com/sutchan' }],
-  creator: 'Sut',
-  publisher: 'RouterSpec',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  keywords: ['路由器', 'Router', 'WiFi 7', 'WiFi 6', '硬件参数', '路由器对比'],
+  authors: [{ name: 'Sut' }],
+  robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
-    locale: 'zh_CN',
-    alternateLocale: ['en_US'],
-    url: 'https://routerspec.example.com',
+    locale: 'zh',
+    url: absoluteUrl('/'),
     siteName: 'RouterSpec',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
     description: SEO_DESC,
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'RouterSpec Banner',
-        type: 'image/png',
-      },
-    ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
     description: SEO_DESC,
-    site: '@RouterSpec',
-    creator: '@sutchan',
-    images: ['/images/og-image.png'],
   },
   alternates: {
-    canonical: 'https://routerspec.example.com',
-    languages: {
-      'zh-CN': 'https://routerspec.example.com',
-      'en-US': 'https://routerspec.example.com?lang=en',
-    },
+    canonical: absoluteUrl('/'),
   },
   category: 'Technology',
-  other: {
-    'geo.region': 'CN-31',
-    'geo.placename': 'Shanghai',
-    'geo.position': '31.2304;121.4737',
-    'ICBM': '31.2304, 121.4737',
-    'application-name': 'RouterSpec',
-    'msapplication-TileColor': '#09090b',
-    'theme-color': '#09090b',
-  },
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/images/apple-touch-icon.png',
-    other: [
-      { url: '/manifest.json', rel: 'manifest' },
-    ],
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    other: [{ url: '/manifest.json', rel: 'manifest' }],
   },
   manifest: '/manifest.json',
 };
 
+// 首屏同步应用主题与语言，避免闪烁；内容均为静态字符串，不注入用户输入
+const BOOTSTRAP_SCRIPT = `(function(){try{var e=document.documentElement;var s=localStorage.getItem('routerspec_theme');var t=s?JSON.parse(s):'dark';var d=t==='dark';e.classList.remove('dark','light');e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var l=localStorage.getItem('routerspec_locale');try{l=JSON.parse(l)}catch(_){l=null}e.lang=l==='zh-Hant'?'zh-Hant':l==='en'?'en':'zh';}catch(_){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="zh" suppressHydrationWarning>
       <head>
-        {/* 在 HTML 解析阶段同步应用主题，避免首屏闪烁与浅色不生效 */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('routerspec_theme');var t=s?JSON.parse(s):'dark';var d=t==='dark';var e=document.documentElement;e.classList.remove('dark','light');e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';}catch(_){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-brand-200 flex flex-col pb-16 md:pb-0">
-        {/* Skip to content link - WCAG A11y */}
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-lg focus:font-semibold">
+        {/* 跳转到主内容链接：WCAG A11y */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-lg focus:font-semibold"
+        >
           跳到内容
         </a>
-        <WebsiteJsonLd />
+        <WebsiteJsonLd routerCount={ROUTER_COUNT} brandCount={BRAND_COUNT} />
         <OrganizationJsonLd />
         <ThemeProvider>
           <TranslationProvider>
             <SettingsProvider>
-            <ToastProvider>
-              <ComparisonProvider>
-                <Header />
-                <main id="main-content" className="container mx-auto px-4 py-8 flex-1" role="main">
+              <ToastProvider>
+                <ComparisonProvider>
                   <ErrorBoundary>
-                    <div id="page-transition" className="page-slide-up-fade">{children}</div>
+                    <Header />
+                    <main
+                      id="main-content"
+                      className="container mx-auto px-4 py-8 flex-1"
+                      role="main"
+                    >
+                      <div id="page-transition" className="page-slide-up-fade">
+                        {children}
+                      </div>
+                    </main>
+                    <ComparisonBar />
+                    <MobileNav />
+                    <Footer />
+                    <ToastContainer />
                   </ErrorBoundary>
-                </main>
-                <ComparisonBar />
-                <MobileNav />
-                <Footer />
-                <ToastContainer />
-              </ComparisonProvider>
-            </ToastProvider>
+                </ComparisonProvider>
+              </ToastProvider>
             </SettingsProvider>
           </TranslationProvider>
         </ThemeProvider>

@@ -23,13 +23,13 @@ export function SettingsSwitch({
       onClick={() => onChange(!checked)}
       className={cn(
         'relative inline-flex h-6 w-11 flex-shrink-0 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
-        checked ? 'bg-brand-600' : 'bg-zinc-300 dark:bg-zinc-700'
+        checked ? 'bg-brand-600' : 'bg-zinc-300 dark:bg-zinc-700',
       )}
     >
       <span
         className={cn(
           'inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform',
-          checked ? 'translate-x-5' : 'translate-x-0.5'
+          checked ? 'translate-x-5' : 'translate-x-0.5',
         )}
       />
     </button>
@@ -82,7 +82,6 @@ export function SettingsSegmented<T extends string>({
 }) {
   return (
     <div
-      id="setting-segmented"
       role="radiogroup"
       aria-label={label}
       className="inline-flex flex-shrink-0 rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-700 dark:bg-zinc-800"
@@ -98,7 +97,7 @@ export function SettingsSegmented<T extends string>({
             'rounded-md px-3 py-1 text-xs font-medium transition-colors',
             value === o.value
               ? 'bg-white text-brand-600 shadow-sm dark:bg-zinc-950 dark:text-brand-400'
-              : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+              : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white',
           )}
         >
           {o.label}
@@ -119,10 +118,7 @@ export function SettingRow({
   control: React.ReactNode;
 }) {
   return (
-    <div
-      id="setting-row"
-      className="flex items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40"
-    >
+    <div className="flex items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
       <div className="space-y-1">
         <p className="text-sm font-semibold text-zinc-900 dark:text-white">{title}</p>
         <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">{desc}</p>

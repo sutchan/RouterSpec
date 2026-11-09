@@ -1,10 +1,11 @@
-// Filename: context/theme-context.tsx
-// Version: v0.13.23
+// Filename: app/context/theme-context.tsx
+// Version: v0.13.24
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { themeStorage } from '@/lib/storage';
+import { useStoredState } from '@/hooks/use-stored-state';
 
 export type Theme = 'dark' | 'light';
 
@@ -17,7 +18,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => themeStorage.load());
+  const { value: theme, update: setThemeState } = useStoredState(themeStorage);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -26,29 +27,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.colorScheme = theme;
   }, [theme]);
 
-  // Memoize context value to prevent unnecessary re-renders of consuming components.
-  // setTheme/toggleTheme only depend on theme, so they are defined inside the memo.
   const value = useMemo(() => {
-    const setTheme = (newTheme: Theme) => {
-      setThemeState(newTheme);
-      themeStorage.save(newTheme);
-    };
-    const toggleTheme = () => {
-      const newTheme = theme === 'dark' ? 'light' : 'dark';
-      setTheme(newTheme);
-    };
-    return {
-      theme,
-      setTheme,
-      toggleTheme,
-    };
-  }, [theme]);
+    const setTheme = (newTheme: Theme) => setThemeState(newTheme);
+    const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+    return { theme, setTheme, toggleTheme };
+  }, [theme, setThemeState]);
 
-  return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

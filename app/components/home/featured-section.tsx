@@ -1,13 +1,13 @@
-// Filename: components/home/featured-section.tsx
-// Version: v0.13.23
+// Filename: app/components/home/featured-section.tsx
+// Version: v0.13.24
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import type { RouterSpec } from '@/lib/types/router';
+import type { RouterSummary } from '@/lib/types/router-summary';
 import { RouterCard } from '@/components/router-card';
 
-export function FeaturedSection({ routers }: { routers: RouterSpec[] }) {
+export function FeaturedSection({ routers }: { routers: RouterSummary[] }) {
   const { t } = useTranslation();
   return (
     <section id="featured-routers-section" className="bg-white py-16 dark:bg-zinc-950 sm:py-20">
@@ -17,9 +17,7 @@ export function FeaturedSection({ routers }: { routers: RouterSpec[] }) {
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
               {t('featured.title')}
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-zinc-500">
-              {t('featured.subtitle')}
-            </p>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-500">{t('featured.subtitle')}</p>
           </div>
           <Link
             href="/routers"
@@ -30,7 +28,10 @@ export function FeaturedSection({ routers }: { routers: RouterSpec[] }) {
           </Link>
         </div>
 
-        <div id="featured-grid" className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          id="featured-grid"
+          className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {routers.map((router) => (
             <RouterCard key={router.id} router={router} />
           ))}

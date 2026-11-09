@@ -1,13 +1,15 @@
-// Filename: lib/constants.ts
+// Filename: app/lib/constants.ts
 // Version: v0.13.24
 
 export const APP_NAME = 'RouterSpec';
+// 版本号以 package.json 为权威源；此值仅供构建期 env 缺失时兜底
 export const APP_VERSION = '0.13.24';
 
 export const ROUTER_LIST_PAGE_SIZE = 12;
 export const MAX_COMPARE_COUNT = 4;
+export const SEARCH_DEBOUNCE_MS = 300;
 
-// Storage key prefix to prevent collisions in shared domain environments
+// 存储键统一前缀，避免同域多应用冲突
 export const STORAGE_PREFIX = 'routerspec_';
 
 export const LOCAL_STORAGE_KEYS = {
@@ -18,37 +20,4 @@ export const LOCAL_STORAGE_KEYS = {
   SETTINGS: `${STORAGE_PREFIX}settings`,
 } as const;
 
-export const SEARCH_DEBOUNCE_MS = 300;
-
-export const MOBILE_BREAKPOINT = 768;
-
 export const WIFI_STANDARDS = ['WiFi 7', 'WiFi 6E', 'WiFi 6', 'WiFi 5', '无'] as const;
-
-export const ROUTER_BRANDS = [
-  'ASUS',
-  'H3C',
-  'Honor',
-  'Huawei',
-  'Linksys',
-  'Mercusys',
-  'MikroTik',
-  'Netgear',
-  'Redmi',
-  'Ruijie',
-  'TP-Link',
-  'Tenda',
-  'Ubiquiti',
-  'Xiaomi',
-  'ZTE',
-] as const;
-
-export const SORT_OPTIONS = {
-  DATE: 'date',
-  PRICE: 'price',
-  MODEL: 'model',
-} as const;
-
-export const SORT_ORDERS = {
-  ASC: 'asc',
-  DESC: 'desc',
-} as const;

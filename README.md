@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sut/*/releases">
-    <img src="https://img.shields.io/badge/version-v0.13.23-blue.svg" alt="版本">
+  <a href="https://github.com/Sut">
+    <img src="https://img.shields.io/badge/version-v0.13.24-blue.svg" alt="版本">
   </a>
-  <a href="https://github.com/Sut/*/blob/main/LICENSE">
+  <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
   </a>
 </p>
@@ -28,31 +28,38 @@
 ## 核心功能
 
 ### 🔍 查询路由器
+
 - 按品牌、WiFi 标准等条件筛选
 - 搜索框快速定位目标型号
 - 支持多种排序方式
 
 ### ⚖️ 参数对比
+
 - 最多选择 4 款路由器同屏对比
 - 50+ 项参数一目了然
 - 底部对比栏随时查看已选产品
 
 ### 👁️ 快速预览
+
 - 列表页直接查看核心参数
 - 无需进入详情页即可了解关键信息
 
 ### ⭐ 用户评价
+
 - 查看其他用户的使用反馈
 - 支持 1-5 星评分
 
 ### 🌐 多语言支持
-- 简体中文 / English
+
+- 简体中文 / 繁體中文 / English
 
 ### 📱 响应式设计
+
 - 桌面端、平板、移动端完美适配
 
 ### 🔗 分享与设置
-- 一键分享：生成含当前对比选择的链接，自动附带站点地址，多环境可正确落地
+
+- 一键分享：复制含当前对比选择的 `/compare?ids=` 链接与站点地址，接收方打开即自动加入对比
 - 应用设置：Header 齿轮入口打开设置面板，统一配置「外观」（浅色/深色）、「语言」（中文/English）、「商品型号主图」、「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」共 7 项，全部持久化至 LocalStorage 并由全局 CSS 生效
 
 ---
@@ -81,6 +88,20 @@
 
 ## 快速开始
 
+```bash
+npm ci                 # 按锁文件安装依赖
+npm run dev            # 本地开发
+npm run lint           # ESLint
+npm run lint:css       # Stylelint
+npm run typecheck      # TypeScript 严格检查
+npm run test:coverage  # 单元测试与覆盖率
+npm run check:i18n     # 三语词条校验
+npm run build:data     # 由 routers.json 生成客户端精简索引
+npm run build          # 生产构建
+```
+
+> 站点域名由 `NEXT_PUBLIC_SITE_URL` 注入，默认 `https://router.ewuse.com`；版本号取自 `package.json`，页脚 build 编号由构建期生成。
+
 ### 查看原型图
 
 项目原型设计文件位于 `prototype/` 目录，可直接在浏览器中打开预览：
@@ -108,7 +129,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.23**：顶部「主题切换」与「语言切换」整合进应用设置面板（外观/语言分段控件，统一由 SettingsDialog 承载），移除独立的 `ThemeSwitcher`/`LanguageSwitcher` 组件；延续设置面板四项设置（默认排序、每页数量、紧凑密度、减少动画）持久化至 LocalStorage；全文档体系版本戳同步至 v0.13.20。
+当前版本 **v0.13.24**：修复 hydration 不一致、SEO 占位域名、客户端数据体积与依赖安全；建立 ESLint / Stylelint / TypeScript / Vitest / 依赖审计与 CI 门禁；i18n 支持简中 / 繁中 / 英文三语。
 
 ---
 

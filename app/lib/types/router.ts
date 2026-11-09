@@ -57,4 +57,4 @@ export interface Review {
 
 export type SortOption = 'date' | 'price' | 'model';
 export type SortOrder = 'asc' | 'desc';
-export type Locale = 'en' | 'zh-CN';
+export type { Locale } from '@/lib/i18n/config';

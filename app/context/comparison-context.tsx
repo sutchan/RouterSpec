@@ -1,11 +1,13 @@
-// Filename: context/comparison-context.tsx
-// Version: v0.13.23
+// Filename: app/context/comparison-context.tsx
+// Version: v0.13.24
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useCallback, useMemo, type ReactNode } from 'react';
 import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import { comparisonStorage } from '@/lib/storage';
+import { useStoredState } from '@/hooks/use-stored-state';
+import { routerSummaries } from '@/lib/summaries';
 
 interface ComparisonContextType {
   selectedRouters: string[];
@@ -17,51 +19,57 @@ interface ComparisonContextType {
 
 const ComparisonContext = createContext<ComparisonContextType | undefined>(undefined);
 
+// 分享链接 /compare?ids=... 落地：合并已存储选择与 URL 中经过校验的 id
+function mergeSharedIds(stored: string[]): string[] {
+  let shared: string[] = [];
+  if (typeof window !== 'undefined') {
+    const raw = new URLSearchParams(window.location.search).get('ids');
+    if (raw) {
+      shared = raw
+        .split(',')
+        .filter((id) => /^[A-Za-z0-9_-]{1,64}$/.test(id))
+        .filter((id) => routerSummaries.some((router) => router.id === id));
+    }
+  }
+  return Array.from(new Set([...stored, ...shared])).slice(0, MAX_COMPARE_COUNT);
+}
+
 export function ComparisonProvider({ children }: { children: ReactNode }) {
-  const [selectedRouters, setSelectedRouters] = useState<string[]>(() =>
-    comparisonStorage.load()
+  const { value: selectedRouters, update: setSelectedRouters } = useStoredState(
+    comparisonStorage,
+    mergeSharedIds,
   );
 
-  useEffect(() => {
-    comparisonStorage.save(selectedRouters);
-  }, [selectedRouters]);
-
-  const addRouter = useCallback((id: string) => {
-    if (selectedRouters.length >= MAX_COMPARE_COUNT) {
-      return false;
-    }
-    if (!selectedRouters.includes(id)) {
-      setSelectedRouters([...selectedRouters, id]);
-    }
-    return true;
-  }, [selectedRouters]);
-
-  const removeRouter = useCallback((id: string) => {
-    setSelectedRouters((prev) => prev.filter((r: string) => r !== id));
-  }, []);
-
-  const clearComparison = useCallback(() => {
-    setSelectedRouters([]);
-  }, []);
-
-  const isInComparison = useCallback((id: string) => {
-    return selectedRouters.includes(id);
-  }, [selectedRouters]);
-
-  // Memoize context value to prevent unnecessary re-renders of consuming components
-  const value = useMemo(() => ({
-    selectedRouters,
-    addRouter,
-    removeRouter,
-    clearComparison,
-    isInComparison,
-  }), [selectedRouters, addRouter, removeRouter, clearComparison, isInComparison]);
-
-  return (
-    <ComparisonContext.Provider value={value}>
-      {children}
-    </ComparisonContext.Provider>
+  const addRouter = useCallback(
+    (id: string) => {
+      if (selectedRouters.includes(id) || selectedRouters.length >= MAX_COMPARE_COUNT) return false;
+      // 函数式更新 + updater 内二次校验，避免快速连点越界
+      setSelectedRouters((prev) =>
+        prev.length >= MAX_COMPARE_COUNT || prev.includes(id) ? prev : [...prev, id],
+      );
+      return true;
+    },
+    [selectedRouters, setSelectedRouters],
   );
+
+  const removeRouter = useCallback(
+    (id: string) => setSelectedRouters((prev) => prev.filter((r) => r !== id)),
+    [setSelectedRouters],
+  );
+
+  const clearComparison = useCallback(() => setSelectedRouters([]), [setSelectedRouters]);
+
+  const isInComparison = useCallback(
+    (id: string) => selectedRouters.includes(id),
+    [selectedRouters],
+  );
+
+  const value = useMemo(
+    () => ({ selectedRouters, addRouter, removeRouter, clearComparison, isInComparison }),
+    [selectedRouters, addRouter, removeRouter, clearComparison, isInComparison],
+  );
+
+  return <ComparisonContext.Provider value={value}>{children}</ComparisonContext.Provider>;
 }
 
 export function useComparison() {

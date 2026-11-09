@@ -2,13 +2,43 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [Unreleased] - 2026-11-09
+
+### 安全与工程基线 (security / chore)
+
+- `next` / `react` / `eslint-config-next` 升级到 `16.4.5` / `19.3.1` 安全版本线，恢复 `package-lock.json`，补充 `engines.node`。
+- 移除未使用的 `motion`、`@radix-ui/react-tooltip`、`@radix-ui/react-separator` 依赖；删除 `next.config.ts` 中未使用的远程图片白名单。
+- 新增 CI 门禁（`npm ci` + `npm audit` + 数据索引一致性 + 三语校验 + ESLint + Stylelint + typecheck + 测试覆盖率 + build）、husky/lint-staged、Prettier/Stylelint 配置；`set-state-in-effect` 由全局关闭改为逐处豁免 + 警告。
+
+### 架构与性能 (refactor)
+
+- 新增 `scripts/build-router-index.mjs` 生成 `public/data/routers.index.json`（155 条 / 81 KB，源数据 222 KB）；所有客户端组件改用精简索引，全量数据仅存于服务端模块。
+- 首页、详情页、对比页改为服务端取数并以 props 下发；筛选/排序/分页抽为 `app/lib/router-query.ts` 纯函数。
+- 品牌配色、渐变与主图配置收敛到 `app/lib/brand-config.ts`；导航配置由 `NAV_LINKS` / `NAV_ICONS` 单一来源派生。
+
+### 修复 (fix)
+
+- 4 个 Context 改为挂载后恢复本地偏好，消除 SSR/CSR hydration 不一致。
+- 全站 SEO 元数据、sitemap、robots、JSON-LD 改用 `NEXT_PUBLIC_SITE_URL`；移除不存在的 OG 图 / favicon 与未核实的组织地理信息。
+- 修复页码越界空白、URL 品牌参数同步与白名单、设置即时生效、页脚 `{count}` 与统计数字、分享链接落地与失败提示、未知详情页 404、重复 DOM id、对比状态竞态、QuickView `cpu` 空值、外链协议白名单与 `navigator.share` 未处理拒绝。
+- 页脚统一展示 `V{semver} · build {yymmddhhmm}`，版本号与 build 编号由构建期注入。
+
+### 国际化与测试 (feat / test)
+
+- i18n 补齐繁体中文（台湾用语），语言优先级简中 → 繁中 → 英文；语言包按命名空间拆分至单文件 ≤200 行；新增 `scripts/check-i18n.mjs` 校验三语 179 个词条。
+- 新增 Vitest 25 个用例覆盖存储校验器、价格解析、筛选排序分页、版本格式、语言配置与站点域名。
+
+---
+
 ## [v0.13.24] - 2026-08-13
 
 ### 重构 (refactor)
+
 - 拆分 `settings-dialog.tsx`（226→116 行）：将 Switch/Select/Segmented/SettingRow 抽离至
   `components/settings/controls.tsx`，满足单文件 ≤200 行规则，公开 API 不变。
 
 ### 修复 (fix)
+
 - `router-card.tsx`：删除未使用的 `getBrandColor` 死代码，品牌配色/渐变映射提升为模块级常量，
   避免每次渲染重建；`cpu` 字段加空值保护（`?.split('(')[0] ?? '—'`），防止数据缺失时整卡崩溃。
 - `json-ld.tsx`：移除硬编码的虚假 `aggregateRating`（4.5/10，非真实聚合评分，存在 Google 富媒体
@@ -18,6 +48,7 @@
 ## [v0.13.23] - 2026-08-10
 
 ### 重构 (refactor)
+
 - 全量复核页面/区块/交互主容器语义化 `id`：布局（`site-header`/`mobile-nav`/`main-content`/
   `site-footer`）、页面（`home-page`/`routers-list-page`/`router-detail-page`/`compare-page`/
   `disclaimer-page`）、区块与各 section（`hero-section`/`stats-section`/`features-section`/
@@ -26,22 +57,26 @@
 - 纯装饰性叶子 `div`（无语义、仅为 Tailwind 布局）保持不加 `id`，避免 id 膨胀与潜在重复。
 
 ### 文档 (docs)
+
 - 全项目版本戳同步至 v0.13.22。
 
 ## [v0.13.19] - 2026-08-10
 
 ### 功能 (feat)
+
 - 设置面板扩展：应用设置新增「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」四项，全部持久化至 LocalStorage。
 - `reduceMotion`/`compactDensity` 经 `<html>` 的 `data-*` 属性由全局 CSS 生效；i18n 补 `settings` 块文案。
 
 ## [v0.13.18] - 2026-08-09
 
 ### 工程 (chore)
+
 - 版本号同步至 v0.13.18：结构化数值字段（`ram_mb`/`wireless_speed_mbps`/`port_specs`/`antennas_count`/`dimensions_mm`/`weight_g`）与「商品型号主图」设置开关已在 v0.13.16 落地，设置面板扩展（默认排序/每页数量/紧凑密度/减少动画）见 v0.13.19。
 
 ## [v0.13.17] - 2026-08-09
 
 ### 修复 (fix)
+
 - 修复设置对话框 i18n 路径 bug：`settings-dialog.tsx` 引用顶层 `settings.title`/`settings.showModelImage`/`settings.showModelImageDesc`，但字典中这些键位于 `footer.settings` 下，导致中英文均显示原始 key。在 en/zh-CN 字典新增独立顶层 `settings` 块修复。
 - 修复 `toast.dismiss` 缺失：en 字典缺此键，英文环境 toast 关闭按钮显示原始 key；补 `dismiss: 'Dismiss'`。
 - 全文档体系版本戳同步至 v0.13.17。
@@ -49,6 +84,7 @@
 ## [v0.13.16] - 2026-08-09
 
 ### 数据 (feat)
+
 - `app/lib/types/router.ts` 的 `RouterSpec` 接口新增结构化数值字段（保留原文本字段 `ram`/`ports`/`wireless_speed`/`antennas`/`dimensions`/`weight` 以兼容展示）：
   - `ram_mb?: number`（内存，GB→MB 换算）
   - `wireless_speed_mbps?: number`（无线合计速率，解析 BE/AXE/AX/AC 前缀数字）
@@ -58,41 +94,49 @@
 - 全文档体系版本戳同步至 v0.13.16。
 
 ### 修复 (fix)
+
 - 修复分享按钮复制文本缺少应用链接：`use-share.ts` 的 `copyToClipboard` 原仅复制宣传文案，现追加当前站点地址（`window.location.origin`），多环境分享链接均可正确落地。
 
 ### 功能 (feat)
+
 - 新增「商品型号主图」开关（应用设置，默认关）：`SettingsContext` 持久化至 `localStorage['routerspec_settings']`，`SettingsDialog` 齿轮入口置于 Header；开启时详情页与快速查看以品牌图（`getRouterImage`）作为型号主图，关闭时回退中性占位图 `placeholder-router.svg`。配套 `constants.LOCAL_STORAGE_KEYS.SETTINGS`、`storage.ts` 的 `settingsStorage`/`AppSettings`，以及 i18n `settings.*` 命名空间（中/英）。
 
 ## [v0.13.15] - 2026-08-09
 
 ### 工程 (chore)
+
 - 版本号同步至 v0.13.15：因连续发布 bump，`RouterSpec` 结构化数值字段的类型定义（`ram_mb`/`wireless_speed_mbps`/`port_specs`/`antennas_count`/`dimensions_mm`/`weight_g`）与 `scripts/struct-fields.cjs` 解析脚本在本阶段就绪，具体数据回填与功能完善见 v0.13.16。
 
 ## [v0.13.14] - 2026-08-09
 
 ### 修复 (fix)
+
 - 修复 404 页面 i18n 键错误：`not-found.tsx` 改用 `notFound.message`/`notFound.backHome`/`notFound.backToList`。
 - 修复翻译回退逻辑缺陷：`translation-context.tsx` 的 `t()` 缺失键时正确回退 `defaultLocale`（显式 `undefined` 判定替代 `||` 短路）。
 - 消除 3 处 ESLint warning：`theme-context`/`translation-context` 的 `useMemo` 依赖项补全；`brand-showcase-section` 原生 `<img>` 替换为 `next/image`。
 
 ### 数据 (feat)
+
 - `routers.json` 数据量 151 → 155：补全 2 款缺失 `features`、修正 `ubiquiti-edgerouter-x`（有线路由）简介、新增 Tenda AX12/AC21 与 MikroTik Audience/cAP ax 共 4 款真实中端机型；全字段覆盖率维持 24/24。
 - 新增 `scripts/fill-gaps.cjs`、`scripts/check-gaps.cjs`；重建 `scripts/bump-version.cjs`（支持入参）。
 
 ## [v0.13.13] - 2026-08-09
 
 ### 文档 (docs)
+
 - README 美化：顶部新增 `public/logo.svg` 项目横幅；「支持的品牌」表格改为 16 个品牌官方 logo（`public/images/routers/*.svg`）居中对齐图片网格，提升可读性。
 
 ## [v0.13.12] - 2026-08-09
 
 ### 文档 (docs)
+
 - 去除 README / README_EN 技术栈描述与开发部署命令（npm install/dev/build/start/lint、Node 环境要求、框架徽章），openspec/project.md 删除「技术栈」节与「开发指南」中的部署步骤。
 - README、README_EN 新增在线演示地址 [https://router.ewuse.com/](https://router.ewuse.com/)。
 
 ## [v0.13.11] - 2026-08-09
 
 ### 文档 (docs)
+
 - 新增 `scripts/complete-data.cjs` 数据补全脚本：为 `public/data/routers.json` 批量补全 `image`（品牌主图回退）、`product_url`（品牌官网）、`status`（`release_year < 2020` 判定 `discontinued` 否则 `active`）、`description`（标准化模板生成）；并对 `wifi_standard` 与 `features` 做同义词归一。
 - `app/lib/types/router.ts` 的 `RouterSpec` 接口新增 `status: RouterStatus`（`'active' | 'discontinued'`）字段，与数据补全脚本输出对齐。
 - 全文档体系版本戳同步至 v0.13.11（文件头注释、package.json、APP_VERSION、README/README_EN 徽章与版本段、openspec/project.md、prototype 三件套）。
@@ -101,16 +145,19 @@
 ## [v0.13.10] - 2026-08-09
 
 ### 修复 (fix)
+
 - 修复首页 i18n 键路径错误：品牌展示区文案 `home.brandShowcase.*` 改为 `brandShowcase.*`，与字典（`en.ts`/`zh-CN.ts` 顶层键）对齐，消除标题/副标题/"查看所有品牌"显示原始 key 的问题。
 - 修正 CHANGELOG v0.13.8 关于 `home.brandShowcase` 的描述，统一为正确键名 `brandShowcase`。
 - 修复 `app/components/ui/dropdown-menu.tsx` 中 6 处弃用的 `React.ElementRef`，替换为 `React.ComponentRef`。
 
 ### 重构 (refactor)
+
 - 拆分 `app/page.tsx`（原 245 行）首页为五个语义独立区块组件，置于 `app/components/home/`：`hero-section`、`stats-section`、`features-section`、`brand-showcase-section`、`featured-section`，并提取复用展示组件 `stat-card`、`feature-card`，使页面入口降为纯组装层（<60 行）。
 
 ## [v0.13.9] - 2026-08-09
 
 ### 功能 (feat)
+
 - `public/data/routers.json` 新增 18 款 WiFi 7 路由器（总数 133 → 151），覆盖 TP-Link/ASUS/Netgear/Xiaomi/Redmi/Huawei/H3C/ZTE/Honor/Mercusys/Ruijie/Ubiquiti 等品牌，含 Deco BE85/BE75、RT-BE58U/TUF-BE3600/ZenWiFi BT10、Nighthawk RS200/RS300、U7 Pro/Pro Max 等真实在售机型，字段完整（含 `brand_zh`/`name`）。
 - 修正数据错误：原误标为 WiFi 7 的 `Linksys Velop AX4200` 改回 `WiFi 6E`。
 - 全文档体系版本戳同步至 v0.13.9。
@@ -118,6 +165,7 @@
 ## [v0.13.8] - 2026-08-09
 
 ### 功能 (feat)
+
 - 新增首页品牌展示区（BrandShowcase）：以主图 + 中文品牌名 + 英文品牌名 + 机型数量展示全部 15 个品牌，点击跳转 `/routers?brand=<品牌>` 进行筛选。i18n 新增 `home.brandShowcase`（中文/英文）。
 - `/routers` 页支持通过 URL `?brand=` 参数初始化品牌筛选（`page.tsx` 读取 `searchParams`、`RoutersContent` 新增 `initialBrand` prop），使品牌展示区跳转可直达对应品牌机型列表。
 - `public/data/routers.json` 补充 37 款新型号（总数 96 → 133），覆盖 TP-Link/ASUS/Netgear/Linksys/Xiaomi/Redmi/Huawei/H3C/ZTE/Honor/Mercusys/Tenda/Ruijie/Ubiquiti/MikroTik 各品牌，字段完整（含 `brand_zh`/`name`）。
@@ -126,12 +174,14 @@
 ## [v0.13.7] - 2026-08-09
 
 ### 文档 (docs)
+
 - 落地 `scripts/update-version.js`（规则要求），参数化统一升级最小版本号，覆盖 app 源码头注释、`package.json`、`APP_VERSION`、`README`/`README_EN` 徽章与版本段、`openspec/project.md` 版本与设计规范清单版本戳、`prototype/` 三件套与 README 版本戳。
 - 将全文档体系（含此前遗漏的 `openspec/project.md`、prototype 三件套）同步至 v0.13.7，补齐 v0.13.6 时文档版本滞后的缺口。
 
 ## [v0.13.6] - 2026-08-09
 
 ### 功能 (feat)
+
 - 为 `public/data/routers.json` 全部 96 款路由器补充 `brand_zh`（中文品牌名）与 `name`（完整型号名）字段，完善品牌与型号数据维度。
 - `app/lib/types/router.ts` 的 `RouterSpec` 接口新增 `brand_zh`、`name` 字段。
 - 界面展示升级：卡片徽章、详情页标题/面包屑、规格表、快览弹窗、对比表头/对比条、热门对比卡片均改为显示中文品牌名（`brand_zh`）与完整型号名（`name`）。
@@ -141,6 +191,7 @@
 ## [v0.13.5] - 2026-08-09
 
 ### 文档 (docs)
+
 - 同步 `openspec/project.md` 与 `prototype/` 三件套设计规范（`design-system.md`、`component-library.md`、`interaction-standards.md`、`README.md`）版本戳至 v0.13.5。
 - 去除文档中路由器数量硬编码（103 款）：`openspec/project.md`、`prototype/component-library.md` 改为由 `app/lib/data.ts` 动态计算，与设计稿 `hero.badge` 模板一致。
 - 修正 `openspec/project.md` 目录结构重复的 `app/` 根块，更新"设计规范文档"清单将主原型更新为 `prototypes.html`。
@@ -150,6 +201,7 @@
 ## [v0.13.4] - 2026-08-09
 
 ### 修复 (fix)
+
 - 数据清洗：移除 `public/data/routers.json` 中 7 个重复路由器条目（同 id 冗余录入），数据库由 103 条降至 96 条。
 - 消除硬编码数量：首页统计卡片、Hero 徽章、SEO description、JSON-LD 的"103 款/15 品牌"改为从 `routers.length` / `brands.length` 动态计算，遵循单一数据源原则。
 - i18n `hero.badge`、`stats.routers` 文案改造为支持 `{count}` / `{brands}` 动态插值的模板。
@@ -157,11 +209,13 @@
 ## [v0.13.3] - 2026-08-09
 
 ### 修复 (fix)
+
 - 补全所有路由器主图：新增 15 个品牌的本地主图 SVG（`public/images/routers/*.svg`，深色风格、品牌配色、离线可用）。
 - `router-images.ts` 品牌回退映射覆盖全部 15 个品牌（新增 H3C、ZTE、Honor、Mercusys、Tenda、Ruijie、Ubiquiti、MikroTik），消除此前 8 个品牌落占位图的问题。
 - 移除对外部 Unsplash 图片的依赖，主图解析统一走品牌级本地 SVG，确保 103 款路由器均有明确主图。
 
 ### 原型 (prototype)
+
 - 完善高保真原型：新增 `prototypes.html`（单页应用式可交互原型，含首页/列表/详情/对比/使用说明/免责/404/错误边界 + 快速预览弹窗，带动效与真实数据）。
 - 新增 `wireframes.html` 组件库规范（基础/复合/业务组件可交互预览 + 使用规则）。
 - 新增 `router-detail.html`、`compare.html` 独立高保真页面原型。
@@ -170,16 +224,19 @@
 ## [v0.13.2] - 2026-08-09
 
 ### 修复 (fix)
+
 - 修复浅色模式不生效：在 `app/layout.tsx` 注入同步主题初始化脚本，SSR 阶段即按 `localStorage` 应用主题，消除首屏空窗与浅色表现异常。
 - `theme-context` 切换主题时同步 `root.style.colorScheme`，原生控件/滚动条跟随浅色。
 
 ### 重构 (refactor)
+
 - 拆分超过 200 行的 `translations.ts`（481 行）为按语言分包：`app/lib/i18n/en.ts`、`app/lib/i18n/zh-CN.ts`、`app/lib/i18n/types.ts`，`translations.ts` 改为 barrel。
 - 提取 `parsePrice` 到独立 `app/lib/parse-price.ts`（修复 `json-ld.tsx` 中 use-before-define 且使文件降至 200 行内）。
 - `toast-context` 废弃的 `String.prototype.substr` 改为 `slice`。
 - `comparison-context` 方法用 `useCallback` 包裹，避免每次渲染重建引用（符合 openspec 性能优化要求）。
 
 ### 规范对齐
+
 - 统一所有文件头部版本注释、`package.json`、`constants.ts`、`APP_VERSION` 至 `v0.13.2`。
 - `openspec/project.md` 目录结构与实际对齐（`app/` 前缀、移除不存在的 `use-mobile.ts`、补充 `i18n/`、`parse-price.ts`）。
 - 同步 `openspec/`、`prototype/` 文档版本号至 `v0.13.2`。
@@ -187,17 +244,20 @@
 ## [v0.13.1] - 2026-08-09
 
 ### 修复 (fix)
+
 - 统一项目目录所有代码文件头部的多行块注释（`/** */`）为单行 `//` 格式。
 
 ## [v0.13.0] - 2026-08-09
 
 ### 修复 (fix)
+
 - 修复分享按钮 `t('share')` 缺失翻译键导致渲染 undefined 的问题（改用 `share.label`）。
 - 修复对比页错误的 `transition-hover` 样式类名（改为 `transition-colors`）。
 - 修复 404 页 `window.history.back()` 三元表达式语句触发的 `no-unused-expressions` lint 错误（改为 if/else）。
 - 修复对比内容组件引用的模块路径别名 `@/compare/*`（改为相对路径 `./`）。
 
 ### 重构 (refactor)
+
 - 拆分超过 200 行的源码文件为合理模块：
   - `header.tsx` → 提取 `nav-links.tsx`、`mobile-menu.tsx`。
   - `search-filters.tsx` → 提取 `mobile-filter-panel.tsx`、`sort-controls.tsx`。
@@ -205,15 +265,18 @@
 - 移除 `search-filters` 冗余的 `brands`/`wifiStandards` props，统一使用 `ROUTER_BRANDS`/`WIFI_STANDARDS` 常量。
 
 ### 国际化 (i18n)
+
 - 消除 UI 硬编码中英文文本，主页 hero/stats/features/featured、语言切换器、错误边界、页脚统计与版本号、卡片 toast 全部改用 `t()` 翻译键。
 - 新增翻译键：`hero.badge`、`stats.*`、`whyChoose.*`、`lang.*`、`list.resultCount`、`list.showing`、`footer.stats.*`、`error.retry`、`toast.compare*`。
 - 补充 en/zh-CN 双语对称键，确保多语言切换全覆盖。
 
 ### 文档 (docs)
+
 - 统一所有文件头部版本注释、`package.json` 与 `constants.ts` 的 `APP_VERSION` 至 `v0.13.0`。
 - 新增本 CHANGELOG。
 
 ### 规范对齐
+
 - 代码对齐 `openspec/` 与 `prototype/` 规范（品牌色、圆角、触控目标、aria 标签、国际化禁止硬编码）。
 
 ---

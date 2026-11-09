@@ -33,7 +33,13 @@ const styleMap: Record<ToastType, { container: string; icon: string }> = {
   },
 };
 
-function ToastItem({ toast, onRemove }: { toast: { id: string; message: string; type: ToastType }; onRemove: () => void }) {
+function ToastItem({
+  toast,
+  onRemove,
+}: {
+  toast: { id: string; message: string; type: ToastType };
+  onRemove: () => void;
+}) {
   const { t } = useTranslation();
   const Icon = iconMap[toast.type];
   const styles = styleMap[toast.type];
@@ -44,9 +50,7 @@ function ToastItem({ toast, onRemove }: { toast: { id: string; message: string; 
       role="alert"
     >
       <Icon className={`h-5 w-5 flex-shrink-0 ${styles.icon}`} />
-      <p className="flex-1 text-sm font-medium text-zinc-900 dark:text-white">
-        {toast.message}
-      </p>
+      <p className="flex-1 text-sm font-medium text-zinc-900 dark:text-white">{toast.message}</p>
       <button
         onClick={onRemove}
         className="flex-shrink-0 rounded-lg p-1 text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50 transition-colors"
@@ -71,7 +75,7 @@ export function ToastContainer() {
       aria-label="Notifications"
     >
       {toasts.map((toast) => (
-        <div key={toast.id} id="toast-item-wrapper" className="pointer-events-auto">
+        <div key={toast.id} id={`toast-item-${toast.id}`} className="pointer-events-auto">
           <ToastItem toast={toast} onRemove={() => removeToast(toast.id)} />
         </div>
       ))}

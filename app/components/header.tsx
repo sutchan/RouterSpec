@@ -21,6 +21,7 @@ export function Header() {
 
   // 路由切换时关闭移动菜单
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 路由切换时关闭移动菜单属合法同步
     setMobileMenuOpen(false);
   }, [pathname]);
 
@@ -66,8 +67,18 @@ export function Header() {
             onClick={closeMobileMenu}
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 shadow-sm shadow-brand-500/25 sm:h-9 sm:w-9">
-              <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+              <svg
+                className="h-5 w-5 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
+                />
               </svg>
             </div>
             <span className="text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-xl">

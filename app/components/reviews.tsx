@@ -3,13 +3,14 @@
 
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Star, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { Review } from '@/lib/types/router';
 import { createReviewsStorage } from '@/lib/storage';
+import { useToast } from '@/context/toast-context';
 
 // Security: Input length limits to prevent storage pollution and UI overflow
 const MAX_USERNAME = 50;
@@ -17,7 +18,8 @@ const MAX_COMMENT = 1000;
 
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
-  const reviewsStorage = createReviewsStorage(routerId);
+  const reviewsStorage = useMemo(() => createReviewsStorage(routerId), [routerId]);
+  const { showToast } = useToast();
   const [reviews, setReviews] = useState<Review[]>(() => reviewsStorage.load());
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
@@ -37,27 +39,36 @@ export function Reviews({ routerId }: { routerId: string }) {
       rating,
       comment: trimmedComment,
       userName: trimmedUserName,
-      date: new Date().toLocaleDateString(),
+      date: new Date().toISOString().slice(0, 10),
     };
 
     const updatedReviews = [newReview, ...reviews];
     setReviews(updatedReviews);
-    reviewsStorage.save(updatedReviews);
+    if (!reviewsStorage.save(updatedReviews)) showToast(t('error.storage'), 'warning');
     setComment('');
     setUserName('');
     setRating(5);
   };
 
   return (
-    <div id="reviews-container" className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6">
+    <div
+      id="reviews-container"
+      className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6"
+    >
       <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">{t('detail.reviews')}</h3>
 
-      <form id="reviews-form" onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-4 border border-zinc-200 dark:border-zinc-800">
+      <form
+        id="reviews-form"
+        onSubmit={handleSubmit}
+        className="space-y-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-4 border border-zinc-200 dark:border-zinc-800"
+      >
         <h4 className="font-medium text-zinc-700 dark:text-zinc-200">{t('reviews.writeReview')}</h4>
 
         <div className="flex gap-4">
           <div className="flex-1 space-y-2">
-            <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.nickname')}</label>
+            <label className="text-xs text-zinc-500 dark:text-zinc-400">
+              {t('reviews.nickname')}
+            </label>
             <Input
               type="text"
               value={userName}
@@ -68,7 +79,9 @@ export function Reviews({ routerId }: { routerId: string }) {
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.rating')}</label>
+            <label className="text-xs text-zinc-500 dark:text-zinc-400">
+              {t('reviews.rating')}
+            </label>
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -79,7 +92,9 @@ export function Reviews({ routerId }: { routerId: string }) {
                 >
                   <Star
                     className={`h-6 w-6 ${
-                      star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-300 dark:text-zinc-600'
+                      star <= rating
+                        ? 'fill-yellow-400 text-yellow-400'
+                        : 'text-zinc-300 dark:text-zinc-600'
                     }`}
                   />
                 </button>
@@ -101,9 +116,7 @@ export function Reviews({ routerId }: { routerId: string }) {
           />
         </div>
 
-        <Button type="submit">
-          {t('reviews.submit')}
-        </Button>
+        <Button type="submit">{t('reviews.submit')}</Button>
       </form>
 
       <div id="reviews-list" className="space-y-4">
@@ -111,13 +124,19 @@ export function Reviews({ routerId }: { routerId: string }) {
           <p className="text-center text-zinc-500 dark:text-zinc-400">{t('reviews.noReviews')}</p>
         ) : (
           reviews.map((review) => (
-            <div id="review-card" key={review.id} className="border-b border-zinc-200 dark:border-zinc-800 pb-4 last:border-0">
+            <div
+              id={`review-card-${review.id}`}
+              key={review.id}
+              className="border-b border-zinc-200 dark:border-zinc-800 pb-4 last:border-0"
+            >
               <div className="mb-2 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
                     <User className="h-4 w-4" />
                   </div>
-                  <span className="font-medium text-zinc-700 dark:text-zinc-200">{review.userName}</span>
+                  <span className="font-medium text-zinc-700 dark:text-zinc-200">
+                    {review.userName}
+                  </span>
                 </div>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">{review.date}</span>
               </div>
@@ -126,7 +145,9 @@ export function Reviews({ routerId }: { routerId: string }) {
                   <Star
                     key={i}
                     className={`h-4 w-4 ${
-                      i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-200 dark:text-zinc-700'
+                      i < review.rating
+                        ? 'fill-yellow-400 text-yellow-400'
+                        : 'text-zinc-200 dark:text-zinc-700'
                     }`}
                   />
                 ))}

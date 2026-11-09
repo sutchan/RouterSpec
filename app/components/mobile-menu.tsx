@@ -5,16 +5,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, BarChart2, HelpCircle } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import { NAV_LINKS } from '@/components/nav-links';
-
-const NAV_ICONS: Record<string, typeof Home> = {
-  '/': Home,
-  '/routers': Search,
-  '/compare': BarChart2,
-  '/usage': HelpCircle,
-};
+import { NAV_ICONS, NAV_LINKS } from '@/components/nav-links';
 
 interface MobileMenuProps {
   open: boolean;
@@ -48,7 +40,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       >
         <div id="mobile-nav-list" className="mx-auto px-4 py-6 space-y-2 sm:px-6">
           {NAV_LINKS.map((link) => {
-            const Icon = NAV_ICONS[link.href] ?? Home;
+            const Icon = NAV_ICONS[link.href] ?? NAV_ICONS['/'];
             const active = pathname === link.href;
             return (
               <Link

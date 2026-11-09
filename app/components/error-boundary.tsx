@@ -40,14 +40,17 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   render() {
-    const { t } = this.context!;
+    const t = this.context?.t ?? ((key: string) => key);
     if (this.state.hasError) {
       if (this.props.fallback) {
         return this.props.fallback;
       }
 
       return (
-        <div id="error-fallback" className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center">
+        <div
+          id="error-fallback"
+          className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center"
+        >
           <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/20">
             <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />
           </div>
@@ -67,17 +70,4 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return this.props.children;
   }
-}
-
-export function withErrorBoundary<P extends object>(
-  Component: React.ComponentType<P>,
-  fallback?: ReactNode
-) {
-  return function WithErrorBoundary(props: P) {
-    return (
-      <ErrorBoundary fallback={fallback}>
-        <Component {...props} />
-      </ErrorBoundary>
-    );
-  };
 }

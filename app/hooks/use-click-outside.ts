@@ -1,18 +1,18 @@
-// Filename: hooks/use-click-outside.ts
-// Version: v0.13.23
+// Filename: app/hooks/use-click-outside.ts
+// Version: v0.13.24
 
-import { useEffect, useRef, RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 type Handler = (event: MouseEvent | TouchEvent) => void;
 
-// Hook to detect clicks outside a referenced element. Uses ref to store handler, avoiding re-registration on every render.
+// 检测目标元素外的点击；用 ref 保存回调，避免每次渲染重复注册监听
 export function useClickOutside<T extends HTMLElement = HTMLElement>(
   ref: RefObject<T | null>,
-  handler: Handler
+  handler: Handler,
 ): void {
   const handlerRef = useRef<Handler>(handler);
 
-  // Keep ref updated when handler changes
+  // 回调变化时同步 ref
   useEffect(() => {
     handlerRef.current = handler;
   }, [handler]);
@@ -20,16 +20,13 @@ export function useClickOutside<T extends HTMLElement = HTMLElement>(
   useEffect(() => {
     const listener = (event: MouseEvent | TouchEvent) => {
       const el = ref.current;
-      // Do nothing if clicking ref's element or descendent elements
-      if (!el || el.contains(event.target as Node)) {
-        return;
-      }
+      // 点击元素本身或其子元素时不触发
+      if (!el || el.contains(event.target as Node)) return;
       handlerRef.current(event);
     };
 
     document.addEventListener('mousedown', listener);
     document.addEventListener('touchstart', listener);
-
     return () => {
       document.removeEventListener('mousedown', listener);
       document.removeEventListener('touchstart', listener);

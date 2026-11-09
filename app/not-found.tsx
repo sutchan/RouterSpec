@@ -1,17 +1,22 @@
 // Filename: app/not-found.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Home, ArrowLeft, WifiOff } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 
 export default function NotFound() {
   const { t } = useTranslation();
+  const router = useRouter();
 
   return (
-    <div id="not-found-page" className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4">
+    <div
+      id="not-found-page"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4"
+    >
       {/* Background layers */}
       <div className="absolute inset-0 bg-gradient-to-br from-zinc-50 via-white to-zinc-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900" />
 
@@ -20,7 +25,13 @@ export default function NotFound() {
       <div className="absolute -bottom-16 -left-16 h-72 w-72 animate-pulse rounded-full bg-blue-200/20 dark:bg-blue-700/10 blur-2xl sm:h-96 sm:w-96" />
 
       {/* Dot pattern watermark */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+      <div
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-xl text-center">
@@ -55,12 +66,12 @@ export default function NotFound() {
           </Link>
           <button
             onClick={() => {
-            if (window.history.length > 1) {
-              window.history.back();
-            } else {
-              window.location.href = '/';
-            }
-          }}
+              if (window.history.length > 1) {
+                window.history.back();
+              } else {
+                router.push('/');
+              }
+            }}
             className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <ArrowLeft className="h-4 w-4" />

@@ -1,12 +1,16 @@
+// Filename: app/robots.ts
+// Version: v0.13.24
+
 import type { MetadataRoute } from 'next';
+import { absoluteUrl } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/_next/', '/private/'],
+      disallow: ['/api/', '/_next/'],
     },
-    sitemap: 'https://routerspec.example.com/sitemap.xml',
+    sitemap: absoluteUrl('/sitemap.xml'),
   };
 }

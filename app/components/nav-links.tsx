@@ -6,6 +6,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/context/translation-context';
+import { Home, Search, BarChart2, HelpCircle } from 'lucide-react';
 
 export interface NavLinkDef {
   href: string;
@@ -19,6 +20,14 @@ export const NAV_LINKS: NavLinkDef[] = [
   { href: '/compare', labelKey: 'nav.compare' },
   { href: '/usage', labelKey: 'nav.usage' },
 ];
+
+// 桌面、抽屉与底部导航共用同一套图标映射
+export const NAV_ICONS: Record<string, typeof Home> = {
+  '/': Home,
+  '/routers': Search,
+  '/compare': BarChart2,
+  '/usage': HelpCircle,
+};
 
 export function DesktopNavLinks() {
   const pathname = usePathname();

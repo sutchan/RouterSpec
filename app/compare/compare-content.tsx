@@ -4,34 +4,51 @@
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
-import { routers } from '@/lib/data';
+import type { RouterSpec } from '@/lib/types/router';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
 import { CompareRow } from './compare-row';
 import { PopularRouters } from './popular-routers';
 
-export function CompareContent() {
+// 完整数据由服务端以 props 下发，客户端不 import 全量 JSON
+export function CompareContent({ routers }: { routers: RouterSpec[] }) {
   const { selectedRouters, removeRouter, clearComparison } = useComparison();
   const { t } = useTranslation();
-  
+
   const comparisonData = routers.filter((r) => selectedRouters.includes(r.id));
 
   if (comparisonData.length === 0) {
     return (
-      <div id="compare-empty-state" className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center px-4">
-        <nav id="compare-breadcrumb" aria-label="Breadcrumb" className="mb-8 self-start">
+      <div
+        id="compare-empty-state"
+        className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center px-4"
+      >
+        <nav id="compare-empty-breadcrumb" aria-label="Breadcrumb" className="mb-8 self-start">
           <ol className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-            <li><Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link></li>
+            <li>
+              <Link
+                href="/"
+                className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+              >
+                {t('nav.home')}
+              </Link>
+            </li>
             <li aria-hidden="true">/</li>
-            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('compare.title')}</li>
+            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">
+              {t('compare.title')}
+            </li>
           </ol>
         </nav>
         <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-xl">
           <AlertCircle className="h-14 w-14 sm:h-16 sm:w-16 text-white" />
         </div>
-        <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">{t('compare.noSelection')}</h3>
-        <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">{t('compare.noSelectionHint')}</p>
+        <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">
+          {t('compare.noSelection')}
+        </h3>
+        <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
+          {t('compare.noSelectionHint')}
+        </p>
         <Link
           href="/routers"
           className="rounded-full bg-brand-600 px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-brand-500"
@@ -45,15 +62,28 @@ export function CompareContent() {
 
   return (
     <div id="compare-page" className="space-y-6 sm:space-y-8">
-      <nav id="compare-breadcrumb" aria-label="Breadcrumb" className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+      <nav
+        id="compare-breadcrumb"
+        aria-label="Breadcrumb"
+        className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400"
+      >
         <ol className="flex items-center gap-1.5 sm:gap-2">
-          <li><Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link></li>
+          <li>
+            <Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+              {t('nav.home')}
+            </Link>
+          </li>
           <li aria-hidden="true">/</li>
-          <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">{t('compare.title')}</li>
+          <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">
+            {t('compare.title')}
+          </li>
         </ol>
       </nav>
 
-      <div id="compare-header" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        id="compare-header"
+        className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div className="flex items-center gap-3 sm:gap-4">
           <Link
             href="/routers"
@@ -61,7 +91,9 @@ export function CompareContent() {
           >
             <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">{t('compare.title')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
+            {t('compare.title')}
+          </h1>
         </div>
         <button
           onClick={clearComparison}
@@ -89,11 +121,18 @@ export function CompareContent() {
                       <Wifi className="h-8 w-8 sm:h-10 sm:w-12 text-zinc-300 dark:text-zinc-700" />
                     </div>
                     <div className="text-center">
-                      <div className="text-xs text-zinc-500 dark:text-zinc-500">{router.brand_zh}</div>
-                      <Link href={`/routers/${router.id}`} className="font-bold text-zinc-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-sm sm:text-base">
+                      <div className="text-xs text-zinc-500 dark:text-zinc-500">
+                        {router.brand_zh}
+                      </div>
+                      <Link
+                        href={`/routers/${router.id}`}
+                        className="font-bold text-zinc-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-sm sm:text-base"
+                      >
                         {router.name}
                       </Link>
-                      <div className="mt-1 text-xs sm:text-sm text-brand-600 dark:text-brand-500">{router.price_range}</div>
+                      <div className="mt-1 text-xs sm:text-sm text-brand-600 dark:text-brand-500">
+                        {router.price_range}
+                      </div>
                     </div>
                   </div>
                 </th>
@@ -101,24 +140,55 @@ export function CompareContent() {
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800">
-            <CompareRow label={t('spec.wifiStandard')} data={comparisonData} field="wifi_standard" highlight index={0} />
-            <CompareRow label={t('spec.wirelessSpeed')} data={comparisonData} field="wireless_speed" index={1} />
+            <CompareRow
+              label={t('spec.wifiStandard')}
+              data={comparisonData}
+              field="wifi_standard"
+              highlight
+              index={0}
+            />
+            <CompareRow
+              label={t('spec.wirelessSpeed')}
+              data={comparisonData}
+              field="wireless_speed"
+              index={1}
+            />
             <CompareRow label={t('spec.cpu')} data={comparisonData} field="cpu" index={2} />
             <CompareRow label={t('spec.ram')} data={comparisonData} field="ram" index={3} />
             <CompareRow label={t('spec.flash')} data={comparisonData} field="flash" index={4} />
             <CompareRow label={t('spec.chipset')} data={comparisonData} field="chipset" index={5} />
             <CompareRow label={t('spec.ports')} data={comparisonData} field="ports" index={6} />
-            <CompareRow label={t('spec.antennas')} data={comparisonData} field="antennas" index={7} />
-            <CompareRow label={t('spec.dimensions')} data={comparisonData} field="dimensions" index={8} />
+            <CompareRow
+              label={t('spec.antennas')}
+              data={comparisonData}
+              field="antennas"
+              index={7}
+            />
+            <CompareRow
+              label={t('spec.dimensions')}
+              data={comparisonData}
+              field="dimensions"
+              index={8}
+            />
             <CompareRow label={t('spec.weight')} data={comparisonData} field="weight" index={9} />
-            <CompareRow label={t('spec.releaseYear')} data={comparisonData} field="release_date" index={10} />
+            <CompareRow
+              label={t('spec.releaseYear')}
+              data={comparisonData}
+              field="release_date"
+              index={10}
+            />
             <tr>
-              <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">{t('spec.protocols')}</th>
+              <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                {t('spec.protocols')}
+              </th>
               {comparisonData.map((router) => (
                 <td key={router.id} className="p-3 sm:p-4 align-top">
                   <div className="flex flex-wrap gap-1 sm:gap-2">
                     {router.protocols.map((p: string) => (
-                      <span key={p} className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300">
+                      <span
+                        key={p}
+                        className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
+                      >
                         {p}
                       </span>
                     ))}
@@ -127,12 +197,17 @@ export function CompareContent() {
               ))}
             </tr>
             <tr>
-              <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">{t('spec.features')}</th>
+              <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                {t('spec.features')}
+              </th>
               {comparisonData.map((router) => (
                 <td key={router.id} className="p-3 sm:p-4 align-top">
                   <div className="flex flex-wrap gap-1 sm:gap-2">
                     {router.features.map((f) => (
-                      <span key={f} className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300">
+                      <span
+                        key={f}
+                        className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
+                      >
                         {f}
                       </span>
                     ))}

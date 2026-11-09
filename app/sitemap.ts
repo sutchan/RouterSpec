@@ -1,45 +1,48 @@
+// Filename: app/sitemap.ts
+// Version: v0.13.24
+
 import type { MetadataRoute } from 'next';
-import { routers } from '@/lib/data';
+import { routers, DATA_UPDATED_AT } from '@/lib/data';
+import { absoluteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://routerspec.example.com';
-
+  // 使用数据中最新机型年份作为更新时间，避免每次构建都声称「刚刚更新」
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: absoluteUrl('/'),
+      lastModified: DATA_UPDATED_AT,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/routers`,
-      lastModified: new Date(),
+      url: absoluteUrl('/routers'),
+      lastModified: DATA_UPDATED_AT,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/compare`,
-      lastModified: new Date(),
+      url: absoluteUrl('/compare'),
+      lastModified: DATA_UPDATED_AT,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/usage`,
-      lastModified: new Date(),
+      url: absoluteUrl('/usage'),
+      lastModified: DATA_UPDATED_AT,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
-      url: `${baseUrl}/disclaimer`,
-      lastModified: new Date(),
+      url: absoluteUrl('/disclaimer'),
+      lastModified: DATA_UPDATED_AT,
       changeFrequency: 'monthly',
       priority: 0.3,
     },
   ];
 
   const routerPages: MetadataRoute.Sitemap = routers.map((router) => ({
-    url: `${baseUrl}/routers/${router.id}`,
-    lastModified: new Date(),
+    url: absoluteUrl(`/routers/${router.id}`),
+    lastModified: DATA_UPDATED_AT,
     changeFrequency: 'monthly',
     priority: 0.7,
   }));

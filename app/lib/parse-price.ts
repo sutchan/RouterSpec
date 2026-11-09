@@ -1,15 +1,13 @@
-// Filename: lib/parse-price.ts
+// Filename: app/lib/parse-price.ts
 // Version: v0.13.24
 
-// Parse the lower price from a router's price range string (e.g. "¥300-500" -> 300).
-// Returns 0 when no numeric value is found.
+// 解析价格区间下限，找不到数字时返回 0
 export function parsePrice(priceRange: string): number {
   const match = priceRange.match(/\d+/);
   return match ? parseInt(match[0], 10) : 0;
 }
 
-// Parse the upper price from a router's price range string (e.g. "¥300-500" -> 500).
-// Falls back to the lower price when no range separator is present.
+// 解析价格区间上限，无区间时回退为下限
 export function parsePriceHigh(priceRange: string): number {
   const numbers = priceRange.match(/\d+/g);
   if (!numbers || numbers.length === 0) return 0;

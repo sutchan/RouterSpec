@@ -10,8 +10,13 @@ import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { useTheme } from '@/context/theme-context';
 import type { DefaultSort, PageSize } from '@/lib/storage';
-import type { Locale } from '@/lib/types/router';
-import { SettingRow, SettingsSegmented, SettingsSelect, SettingsSwitch } from '@/components/settings/controls';
+import type { Locale } from '@/lib/translations';
+import {
+  SettingRow,
+  SettingsSegmented,
+  SettingsSelect,
+  SettingsSwitch,
+} from '@/components/settings/controls';
 
 export function SettingsDialog() {
   const { t, locale, setLocale } = useTranslation();
@@ -48,7 +53,8 @@ export function SettingsDialog() {
   ];
 
   const localeOptions = [
-    { value: 'zh-CN' as Locale, label: t('lang.zh') },
+    { value: 'zh' as Locale, label: t('lang.zh') },
+    { value: 'zh-Hant' as Locale, label: t('lang.zhHant') },
     { value: 'en' as Locale, label: t('lang.en') },
   ];
 
@@ -70,39 +76,83 @@ export function SettingsDialog() {
           <SettingRow
             title={t('settings.appearance')}
             desc={t('settings.appearanceDesc')}
-            control={<SettingsSegmented value={theme} onChange={setTheme} options={themeOptions} label={t('settings.appearance')} />}
+            control={
+              <SettingsSegmented
+                value={theme}
+                onChange={setTheme}
+                options={themeOptions}
+                label={t('settings.appearance')}
+              />
+            }
           />
           <SettingRow
             title={t('settings.language')}
             desc={t('settings.languageDesc')}
-            control={<SettingsSegmented value={locale} onChange={setLocale} options={localeOptions} label={t('settings.language')} />}
+            control={
+              <SettingsSegmented
+                value={locale}
+                onChange={setLocale}
+                options={localeOptions}
+                label={t('settings.language')}
+              />
+            }
           />
           <SettingRow
             title={t('settings.showModelImage')}
             desc={t('settings.showModelImageDesc')}
             control={
-              <SettingsSwitch checked={showModelImage} onChange={setShowModelImage} label={t('settings.showModelImage')} />
+              <SettingsSwitch
+                checked={showModelImage}
+                onChange={setShowModelImage}
+                label={t('settings.showModelImage')}
+              />
             }
           />
           <SettingRow
             title={t('settings.defaultSort')}
             desc={t('settings.defaultSortDesc')}
-            control={<SettingsSelect value={defaultSort} onChange={setDefaultSort} options={sortOptions} label={t('settings.defaultSort')} />}
+            control={
+              <SettingsSelect
+                value={defaultSort}
+                onChange={setDefaultSort}
+                options={sortOptions}
+                label={t('settings.defaultSort')}
+              />
+            }
           />
           <SettingRow
             title={t('settings.pageSize')}
             desc={t('settings.pageSizeDesc')}
-            control={<SettingsSelect value={pageSize} onChange={setPageSize} options={pageSizeOptions} label={t('settings.pageSize')} />}
+            control={
+              <SettingsSelect
+                value={pageSize}
+                onChange={setPageSize}
+                options={pageSizeOptions}
+                label={t('settings.pageSize')}
+              />
+            }
           />
           <SettingRow
             title={t('settings.compactDensity')}
             desc={t('settings.compactDensityDesc')}
-            control={<SettingsSwitch checked={compactDensity} onChange={setCompactDensity} label={t('settings.compactDensity')} />}
+            control={
+              <SettingsSwitch
+                checked={compactDensity}
+                onChange={setCompactDensity}
+                label={t('settings.compactDensity')}
+              />
+            }
           />
           <SettingRow
             title={t('settings.reduceMotion')}
             desc={t('settings.reduceMotionDesc')}
-            control={<SettingsSwitch checked={reduceMotion} onChange={setReduceMotion} label={t('settings.reduceMotion')} />}
+            control={
+              <SettingsSwitch
+                checked={reduceMotion}
+                onChange={setReduceMotion}
+                label={t('settings.reduceMotion')}
+              />
+            }
           />
         </div>
       </DialogContent>

@@ -1,88 +1,54 @@
-// Filename: hooks/use-share.ts
+// Filename: app/hooks/use-share.ts
 // Version: v0.13.24
 
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { shareTexts } from '@/lib/data';
+'use client';
 
-// 分享功能钩子：实现随机选择宣传文案、复制到剪贴板和反馈机制
+import { useState, useCallback, useRef, useEffect } from 'react';
+import { useTranslation } from '@/context/translation-context';
+import { useToast } from '@/context/toast-context';
+import { useComparison } from '@/context/comparison-context';
+import { MAX_COMPARE_COUNT } from '@/lib/constants';
+import { SITE_URL } from '@/lib/site';
+
+const SHARE_TEXT_COUNT = 3;
+const COPIED_RESET_MS = 2000;
+
+// 生成含当前对比选择的分享链接，并复制 i18n 文案到剪贴板
 export function useShare() {
   const [copied, setCopied] = useState(false);
-  const [currentText, setCurrentText] = useState<string | null>(null);
-  // 已使用过的文案索引，仅用 ref 维护即可（无渲染消费方，避免无意义 re-render）
-  const usedIndicesRef = useRef<Set<number>>(new Set());
+  const { t } = useTranslation();
+  const { showToast } = useToast();
+  const { selectedRouters } = useComparison();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // 打乱数组的 Fisher-Yates 洗牌算法
-  const shuffleArray = (array: number[]): number[] => {
-    const newArray = [...array];
-    for (let i = newArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-    }
-    return newArray;
-  };
+  useEffect(
+    () => () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    },
+    [],
+  );
 
-  // 随机选择一条未使用的文案
-  const getRandomText = useCallback(() => {
-    const availableIndices: number[] = [];
+  const copyToClipboard = useCallback(async (): Promise<boolean> => {
+    const index = Math.floor(Math.random() * SHARE_TEXT_COUNT) + 1;
+    const text = t(`share.text${index}`);
+    const origin = typeof window !== 'undefined' ? window.location.origin : SITE_URL;
+    const url = new URL('/compare', origin);
+    const ids = selectedRouters.slice(0, MAX_COMPARE_COUNT);
+    if (ids.length > 0) url.searchParams.set('ids', ids.join(','));
 
-    for (let i = 0; i < shareTexts.length; i++) {
-      if (!usedIndicesRef.current.has(i)) {
-        availableIndices.push(i);
-      }
-    }
-
-    let selectedIndex: number;
-
-    if (availableIndices.length === 0) {
-      usedIndicesRef.current = new Set();
-      selectedIndex = Math.floor(Math.random() * shareTexts.length);
-    } else {
-      const shuffled = shuffleArray(availableIndices);
-      selectedIndex = shuffled[0];
-    }
-
-    usedIndicesRef.current = new Set(usedIndicesRef.current).add(selectedIndex);
-    setCurrentText(shareTexts[selectedIndex]);
-    return shareTexts[selectedIndex];
-  }, []);
-
-  // Cleanup timeout on unmount
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
-
-  // 复制文案到剪贴板（附上应用链接，便于分享落地）
-  const copyToClipboard = useCallback(async () => {
     try {
-      const text = getRandomText();
-      // 动态获取当前站点地址，保证多环境（本地/生产）分享链接均可用
-      const origin = typeof window !== 'undefined' ? window.location.origin : '';
-      const shareText = origin ? `${text}\n${origin}` : text;
-      await navigator.clipboard.writeText(shareText);
+      await navigator.clipboard.writeText(`${text}\n${url.toString()}`);
       setCopied(true);
-
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-      timeoutRef.current = setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-
+      showToast(t('share.copied'), 'success');
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setCopied(false), COPIED_RESET_MS);
       return true;
     } catch (error) {
-      console.error('复制失败:', error);
+      console.error('复制分享链接失败:', error);
+      showToast(t('share.failed'), 'error');
       return false;
     }
-  }, [getRandomText]);
+  }, [t, showToast, selectedRouters]);
 
-  return {
-    copyToClipboard,
-    copied,
-    currentText
-  };
+  return { copyToClipboard, copied };
 }

@@ -6,7 +6,8 @@
 import { useState } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Search, X, Filter, ChevronDown, ChevronUp } from 'lucide-react';
-import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
+import { WIFI_STANDARDS } from '@/lib/constants';
+import { brands } from '@/lib/summaries';
 import { FilterDropdown } from '@/components/filter-dropdown';
 import { MobileFilterPanel } from '@/components/mobile-filter-panel';
 import { SortControls } from '@/components/sort-controls';
@@ -76,9 +77,7 @@ export function SearchFilters({
       >
         <div className="flex items-center gap-3">
           <Filter className="h-5 w-5 text-zinc-500" />
-          <span className="font-medium text-zinc-700 dark:text-zinc-300">
-            {t('list.filter')}
-          </span>
+          <span className="font-medium text-zinc-700 dark:text-zinc-300">{t('list.filter')}</span>
           {hasActiveFilters && (
             <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
               {(selectedBrand ? 1 : 0) + (selectedStandard ? 1 : 0)}
@@ -104,7 +103,10 @@ export function SearchFilters({
       >
         {/* Desktop Layout */}
         <div className="hidden md:flex md:flex-1 md:flex-wrap md:items-center md:gap-3">
-          <div id="filter-label" className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <div
+            id="filter-label"
+            className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400"
+          >
             <Filter className="h-4 w-4" />
             <span className="font-medium">{t('list.filter')}:</span>
           </div>
@@ -112,7 +114,7 @@ export function SearchFilters({
           <FilterDropdown
             label={t('list.brand')}
             value={selectedBrand}
-            options={['', ...ROUTER_BRANDS]}
+            options={['', ...brands]}
             onChange={onBrandChange}
           />
 

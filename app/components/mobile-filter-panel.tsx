@@ -5,7 +5,8 @@
 
 import { X } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import { WIFI_STANDARDS, ROUTER_BRANDS } from '@/lib/constants';
+import { WIFI_STANDARDS } from '@/lib/constants';
+import { brands } from '@/lib/summaries';
 
 interface MobileFilterPanelProps {
   selectedBrand: string | null;
@@ -69,8 +70,10 @@ export function MobileFilterPanel({
             className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
           >
             <option value="">{t('list.all')}</option>
-            {ROUTER_BRANDS.map((brand) => (
-              <option key={brand} value={brand}>{brand}</option>
+            {brands.map((brand) => (
+              <option key={brand} value={brand}>
+                {brand}
+              </option>
             ))}
           </select>
         </div>
@@ -86,7 +89,9 @@ export function MobileFilterPanel({
           >
             <option value="">{t('list.all')}</option>
             {WIFI_STANDARDS.map((standard) => (
-              <option key={standard} value={standard}>{standard}</option>
+              <option key={standard} value={standard}>
+                {standard}
+              </option>
             ))}
           </select>
         </div>
@@ -95,7 +100,7 @@ export function MobileFilterPanel({
       {/* 清除筛选 */}
       {hasActiveFilters && (
         <button
-          id="clear-filters-btn"
+          id="mobile-clear-filters-btn"
           onClick={onClearFilters}
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 py-3 text-sm font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 touch-target md:hidden"
         >

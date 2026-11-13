@@ -20,7 +20,8 @@ function collectKeys(source) {
   const stack = [];
   for (const line of source.split(/\r?\n/)) {
     const object = line.match(/^\s*([A-Za-z][A-Za-z0-9]*):\s*\{/);
-    const leaf = line.match(/^\s*([A-Za-z][A-Za-z0-9]*):\s*'/);
+    // 值允许折行（prettier 会把超长词条值折到下一行），键后无同行引号也视为词条
+    const leaf = line.match(/^\s*([A-Za-z][A-Za-z0-9]*):\s*(?:'|$)/);
     if (object) {
       stack.push(object[1]);
       continue;

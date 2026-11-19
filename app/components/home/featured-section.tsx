@@ -1,6 +1,8 @@
 // Filename: app/components/home/featured-section.tsx
 // Version: v0.13.24
 
+'use client';
+
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';

@@ -12,11 +12,11 @@
 //   2. package.json 的 version 字段
 //   3. app/lib/constants.ts 的 APP_VERSION
 //   4. README.md / README_EN.md 版本徽章与版本段
-//   5. openspec/project.md 版本字段与设计规范清单版本戳
+//   5. docs/project.md 版本字段与设计规范清单版本戳（原 openspec/ 已迁移至 docs/）
 //   6. prototype/ 三件套与 README 的版本戳
 //   7. CHANGELOG.md 顶部最新小节版本号 (仅同步徽章/段，不新增小节)
 //
-// 注意: 非注释中展示的 UI 文案版本 (如页面页脚文本) 不在此脚本覆盖，需手动同步。
+// 注意: 非注释中展示的 UI 文案版本 (如页面页脚文本) 与历史版本记录/历史审查报告不在此脚本覆盖，需手动同步。
 
 const fs = require('fs');
 const path = require('path');
@@ -64,14 +64,14 @@ if (fs.existsSync(appDir)) walk(appDir);
 
 // 2. package.json
 replaceInFile('package.json', (c) =>
-  c.replace(/"version":\s*"\d+\.\d+\.\d+"/, `"version": "${NEW}"`)
+  c.replace(/"version":\s*"\d+\.\d+\.\d+"/, `"version": "${NEW}"`),
 );
 
 // 3. constants.ts APP_VERSION
 replaceInFile('app/lib/constants.ts', (c) =>
   c
     .replace(/^(\/\/ Version: v)\d+\.\d+\.\d+$/m, `$1${NEW}`)
-    .replace(/APP_VERSION = '\d+\.\d+\.\d+'/, `APP_VERSION = '${NEW}'`)
+    .replace(/APP_VERSION = '\d+\.\d+\.\d+'/, `APP_VERSION = '${NEW}'`),
 );
 
 // 4. README 徽章 + 版本段
@@ -79,18 +79,24 @@ for (const f of ['README.md', 'README_EN.md']) {
   replaceInFile(f, (c) =>
     c
       .replace(/version-v\d+\.\d+\.\d+/g, `version-v${NEW}`)
-      .replace(/当前版本 \*\*v\d+\.\d+\.\d+\*\*/g, `当前版本 **v${NEW}**`)
+      .replace(/当前版本 \*\*v\d+\.\d+\.\d+\*\*/g, `当前版本 **v${NEW}**`),
   );
 }
 
-// 5. openspec/project.md
-replaceInFile('openspec/project.md', (c) =>
+// 5. docs/project.md（原 openspec/project.md，目录已迁移）
+replaceInFile('docs/project.md', (c) =>
   c
     .replace(/\*\*版本\*\*:\s*v\d+\.\d+\.\d+/, `**版本**: v${NEW}`)
-    .replace(/\| 设计系统规范 \| `prototype\/design-system.md` \| v\d+\.\d+\.\d+/, `| 设计系统规范 | \`prototype/design-system.md\` | v${NEW}`)
-    .replace(/\| 组件库规范 \| `prototype\/component-library.md` \| v\d+\.\d+\.\d+/, `| 组件库规范 | \`prototype/component-library.md\` | v${NEW}`)
-    .replace(/\| 交互标准 \| `prototype\/interaction-standards.md` \| v\d+\.\d+\.\d+/, `| 交互标准 | \`prototype/interaction-standards.md\` | v${NEW}`)
-    .replace(/\| 高保真原型（主） \| `prototype\/prototypes.html` \| v\d+\.\d+\.\d+/, `| 高保真原型（主） | \`prototype/prototypes.html\` | v${NEW}`)
+    .replace(/(\| 设计系统规范 \| `prototype\/design-system.md` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\| 组件库规范 \| `prototype\/component-library.md` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(
+      /(\| 交互标准 \| `prototype\/interaction-standards.md` \| )v\d+\.\d+\.\d+/,
+      `$1v${NEW}`,
+    )
+    .replace(/(\| 高保真原型（主） \| `prototype\/prototypes.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\| 详情页原型 \| `prototype\/router-detail.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\| 对比页原型 \| `prototype\/compare.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\| 组件库规范预览 \| `prototype\/wireframes.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`),
 );
 
 // 6. prototype 三件套 + README 版本戳
@@ -99,18 +105,14 @@ for (const f of [
   'prototype/component-library.md',
   'prototype/interaction-standards.md',
 ]) {
-  replaceInFile(f, (c) =>
-    c.replace(/> 版本: v\d+\.\d+\.\d+/, `> 版本: v${NEW}`)
-  );
+  replaceInFile(f, (c) => c.replace(/> 版本: v\d+\.\d+\.\d+/, `> 版本: v${NEW}`));
 }
 replaceInFile('prototype/README.md', (c) =>
-  c.replace(/> 原型版本: v\d+\.\d+\.\d+/, `> 原型版本: v${NEW}`)
+  c.replace(/> 原型版本: v\d+\.\d+\.\d+/, `> 原型版本: v${NEW}`),
 );
 
 // 7. CHANGELOG 顶部最新小节标题版本号 (仅替换首个 ## [vX.Y.Z])
-replaceInFile('CHANGELOG.md', (c) =>
-  c.replace(/^## \[v\d+\.\d+\.\d+\]/m, `## [v${NEW}]`)
-);
+replaceInFile('CHANGELOG.md', (c) => c.replace(/^## \[v\d+\.\d+\.\d+\]/m, `## [v${NEW}]`));
 
 // 8. prototype HTML 版本戳 (标题 / 页脚 / ver chip / design-system 引用)
 for (const f of [
@@ -119,18 +121,20 @@ for (const f of [
   'prototype/router-detail.html',
   'prototype/wireframes.html',
 ]) {
-  replaceInFile(f, (c) =>
-    c
-      .replace(/(\(v)\d+\.\d+\.\d+(\))/, `$1${NEW}$2`) // 标题 (v0.13.x)
-      .replace(/(Prototypes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 主原型标题 (无括号)
-      .replace(/(对比页原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 对比页标题
-      .replace(/(详情页原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 详情页标题
-      .replace(/(高保真原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚
-      .replace(/(原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚 (对比/详情页)
-      .replace(/(Wireframes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // wireframes 标题/页脚
-      .replace(/(version v)\d+\.\d+\.\d+/g, `$1${NEW}`) // chip
-      .replace(/(基于设计系统 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 正文引用
-      .replace(/(class="ver">v)\d+\.\d+\.\d+/g, `$1${NEW}`) // ver span
+  replaceInFile(
+    f,
+    (c) =>
+      c
+        .replace(/(\(v)\d+\.\d+\.\d+(\))/, `$1${NEW}$2`) // 标题 (v0.13.x)
+        .replace(/(Prototypes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 主原型标题 (无括号)
+        .replace(/(对比页原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 对比页标题
+        .replace(/(详情页原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 详情页标题
+        .replace(/(高保真原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚
+        .replace(/(原型 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 页脚 (对比/详情页)
+        .replace(/(Wireframes v)\d+\.\d+\.\d+/g, `$1${NEW}`) // wireframes 标题/页脚
+        .replace(/(version v)\d+\.\d+\.\d+/g, `$1${NEW}`) // chip
+        .replace(/(基于设计系统 v)\d+\.\d+\.\d+/g, `$1${NEW}`) // 正文引用
+        .replace(/(class="ver">v)\d+\.\d+\.\d+/g, `$1${NEW}`), // ver span
   );
 }
 

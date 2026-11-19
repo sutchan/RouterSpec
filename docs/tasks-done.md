@@ -18,7 +18,7 @@
 | BASE-04 | 类型与基础质量基线                                                   | `tsconfig.json` strict；`app/` 内无 `any`、无 TODO/FIXME、无 `console.log`、无空 catch                      | 审查报告全仓检索                   | 2026-11-09 00:20:04 +08:00 |
 | BASE-05 | 中英语言包键规模对齐                                                 | 拆分前 `i18n/{en,zh-CN}.ts` 各约 172 个叶子键                                                               | Node 统计脚本实测                  | 2026-11-09 00:20:04 +08:00 |
 | BASE-06 | v0.13.24 重构与修复                                                  | `CHANGELOG.md`：拆分设置面板、`router-card` cpu 空值保护、移除虚假 `aggregateRating`、新增 `parsePriceHigh` | CHANGELOG + 源码核对               | 2026-11-09 00:20:04 +08:00 |
-| BASE-07 | 语义化 DOM id 全量复核                                               | `CHANGELOG.md`（v0.13.23）：布局/页面/区块主容器 id 全覆盖                                                  | CHANGELOG 记录                     | 2026-11-09 00:20:04 +08:00 |
+| BASE-07 | 语义化 DOM id 全量复核                                               | `CHANGELOG.md`（v0.13.24）：布局/页面/区块主容器 id 全覆盖                                                  | CHANGELOG 记录                     | 2026-11-09 00:20:04 +08:00 |
 | BASE-08 | 应用设置面板 7 项偏好持久化                                          | `CHANGELOG.md`（v0.13.19/0.13.20）                                                                          | CHANGELOG + `settings-context.tsx` | 2026-11-09 00:20:04 +08:00 |
 
 ## 第二批：本轮推进完成项（2026-11-09 10:04:11 +08:00 归档）

@@ -1,5 +1,5 @@
 // Filename: components/ui/badge.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 // shadcn/ui Badge — themed to the RouterSpec brand system.
 // Core rule: badges / chips use `rounded-full`.
 
@@ -15,8 +15,7 @@ const badgeVariants = cva(
         default: 'border-transparent bg-brand-600 text-white',
         secondary:
           'border-transparent bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300',
-        outline:
-          'border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300',
+        outline: 'border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300',
         brand:
           'border-transparent bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300',
       },
@@ -24,17 +23,14 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: 'default',
     },
-  }
+  },
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
-  return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
-  );
+  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
 export { Badge, badgeVariants };

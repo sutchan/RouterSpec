@@ -1,9 +1,17 @@
 // Filename: context/toast-context.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 
 'use client';
 
-import { createContext, useContext, useState, useCallback, useRef, useMemo, ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useRef,
+  useMemo,
+  ReactNode,
+} from 'react';
 
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
 
@@ -41,9 +49,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const showToast = useCallback((message: string, type: ToastType = 'info') => {
     // Security: Truncate message if too long
-    const truncatedMessage = message.length > MAX_TOAST_MESSAGE
-      ? message.slice(0, MAX_TOAST_MESSAGE) + '...'
-      : message;
+    const truncatedMessage =
+      message.length > MAX_TOAST_MESSAGE ? message.slice(0, MAX_TOAST_MESSAGE) + '...' : message;
 
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     const newToast: Toast = { id, message: truncatedMessage, type };
@@ -66,17 +73,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Memoize context value to prevent unnecessary re-renders of consuming components
-  const value = useMemo(() => ({
-    toasts,
-    showToast,
-    removeToast,
-  }), [toasts, showToast, removeToast]);
-
-  return (
-    <ToastContext.Provider value={value}>
-      {children}
-    </ToastContext.Provider>
+  const value = useMemo(
+    () => ({
+      toasts,
+      showToast,
+      removeToast,
+    }),
+    [toasts, showToast, removeToast],
   );
+
+  return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>;
 }
 
 export function useToast(): ToastContextValue {

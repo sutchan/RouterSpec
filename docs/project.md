@@ -341,7 +341,7 @@
 
 ### 工程脚本
 
-- `scripts/update-version.js <new-version> [repo-root]`：参数化升级最小版本号，覆盖 app 源码头注释、`package.json`、`APP_VERSION`、README/README_EN 徽章与版本段、`openspec/project.md`、prototype 三件套。
+- `scripts/update-version.js <new-version> [repo-root]`：参数化升级最小版本号，覆盖 app 源码头注释、`package.json`、`APP_VERSION`、README/README_EN 徽章与版本段、`docs/project.md`、prototype 三件套。
 
 ## 设计风格（Apple 风格设计系统）
 
@@ -510,13 +510,13 @@ openspec/
 
 | 文档             | 路径                                 | 版本     |
 | ---------------- | ------------------------------------ | -------- |
-| 设计系统规范     | `prototype/design-system.md`         | v0.13.23 |
-| 组件库规范       | `prototype/component-library.md`     | v0.13.23 |
-| 交互标准         | `prototype/interaction-standards.md` | v0.13.23 |
-| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.23 |
-| 详情页原型       | `prototype/router-detail.html`       | v0.13.22 |
-| 对比页原型       | `prototype/compare.html`             | v0.13.22 |
-| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.22 |
+| 设计系统规范     | `prototype/design-system.md`         | v0.13.24 |
+| 组件库规范       | `prototype/component-library.md`     | v0.13.24 |
+| 交互标准         | `prototype/interaction-standards.md` | v0.13.24 |
+| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.24 |
+| 详情页原型       | `prototype/router-detail.html`       | v0.13.24 |
+| 对比页原型       | `prototype/compare.html`             | v0.13.24 |
+| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.24 |
 
 > **重要**: 当设计规范与 OpenSpec 规范出现不一致时，以设计规范（design-system.md）为准，并及时更新 OpenSpec 保持同步。
 

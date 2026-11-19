@@ -1,9 +1,9 @@
 // Filename: components/filter-dropdown.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useId } from 'react';
 import { Search, ChevronDown, Check } from 'lucide-react';
 import { useClickOutside } from '@/hooks/use-click-outside';
 
@@ -22,21 +22,22 @@ export function FilterDropdown({
   options,
   onChange,
   searchable = false,
-  allLabel
+  allLabel,
 }: FilterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const ref = useRef<HTMLDivElement>(null);
+  const uid = useId();
   useClickOutside(ref, () => setIsOpen(false));
 
-  const filteredOptions = options.filter(option =>
-    option.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredOptions = options.filter((option) =>
+    option.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
-    <div id="filter-dropdown" className="relative" ref={ref}>
+    <div id={`filter-dropdown-${uid}`} className="relative" ref={ref}>
       <button
-        id="filter-dropdown-trigger"
+        id={`filter-dropdown-trigger-${uid}`}
         onClick={() => {
           setIsOpen(!isOpen);
           setSearchTerm('');
@@ -52,9 +53,15 @@ export function FilterDropdown({
       </button>
 
       {isOpen && (
-        <div id="filter-dropdown-menu" className="absolute left-0 top-full z-20 mt-2 w-56 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-xl animate-in fade-in zoom-in-95 duration-100">
+        <div
+          id={`filter-dropdown-menu-${uid}`}
+          className="absolute left-0 top-full z-20 mt-2 w-56 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-xl animate-in fade-in zoom-in-95 duration-100"
+        >
           {searchable && (
-            <div id="filter-dropdown-search" className="border-b border-zinc-200 dark:border-zinc-800 p-2">
+            <div
+              id={`filter-dropdown-search-${uid}`}
+              className="border-b border-zinc-200 dark:border-zinc-800 p-2"
+            >
               <div className="relative">
                 <Search className="absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
                 <input
@@ -68,14 +75,16 @@ export function FilterDropdown({
               </div>
             </div>
           )}
-          <div id="filter-dropdown-options" className="max-h-60 overflow-y-auto p-1">
+          <div id={`filter-dropdown-options-${uid}`} className="max-h-60 overflow-y-auto p-1">
             <button
               onClick={() => {
                 onChange(null);
                 setIsOpen(false);
               }}
               className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                !value ? 'bg-brand-500/10 text-brand-600 dark:bg-zinc-800 dark:text-white' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
+                !value
+                  ? 'bg-brand-500/10 text-brand-600 dark:bg-zinc-800 dark:text-white'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
               }`}
             >
               <span>{allLabel || `All ${label}`}</span>
@@ -90,7 +99,9 @@ export function FilterDropdown({
                     setIsOpen(false);
                   }}
                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                    value === option ? 'bg-brand-500/10 text-brand-600 dark:bg-zinc-800 dark:text-white' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
+                    value === option
+                      ? 'bg-brand-500/10 text-brand-600 dark:bg-zinc-800 dark:text-white'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
                   }`}
                 >
                   <span>{option}</span>
@@ -98,9 +109,7 @@ export function FilterDropdown({
                 </button>
               ))
             ) : (
-              <div className="px-3 py-2 text-center text-xs text-zinc-500">
-                No results
-              </div>
+              <div className="px-3 py-2 text-center text-xs text-zinc-500">No results</div>
             )}
           </div>
         </div>

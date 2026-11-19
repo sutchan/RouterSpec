@@ -19,17 +19,17 @@ export const zhHantPartA: NestedTranslations = {
     zhHant: '繁體中文',
   },
   hero: {
-    badge: '支援 {count} 款路由器，涵盖 {brands} 個品牌',
-    title: '探索极致網路性能',
+    badge: '支援 {count} 款路由器，涵蓋 {brands} 個品牌',
+    title: '探索極致網路性能',
     subtitle:
-      '專業的路由器硬體參數資料庫。查看CPU、記憶體、無線晶片方案，全方位比較，助你選出最强路由器',
+      '專業的路由器硬體參數資料庫。查看CPU、記憶體、無線晶片方案，全方位比較，助你選出最強路由器',
     browse: '瀏覽資料',
     startCompare: '開始比較',
   },
   feature: {
     hardware: {
       title: '硬核參數',
-      desc: '深入了解處理器架构、核心頻率、記憶體大小及闪存類型',
+      desc: '深入了解處理器架構、核心頻率、記憶體大小及閃存類型',
     },
     wireless: {
       title: '無線規格',
@@ -37,17 +37,17 @@ export const zhHantPartA: NestedTranslations = {
     },
     compare: {
       title: '性能比較',
-      desc: '多款機型同屏比較，優劣势一目了然，拒绝選擇困难',
+      desc: '多款機型同屏比較，優劣势一目了然，拒絕選擇困難',
     },
   },
   featured: {
-    title: '热门機型',
+    title: '熱門機型',
     subtitle: '目前最受關注的高性能路由器',
     viewAll: '查看全部',
   },
   brandShowcase: {
     title: '品牌一覽',
-    subtitle: '覆盖主流路由器厂商，點擊直达對應品牌機型',
+    subtitle: '覆蓋主流路由器廠商，點擊直达對應品牌機型',
     viewAll: '查看全部品牌',
   },
   stats: {
@@ -67,7 +67,7 @@ export const zhHantPartA: NestedTranslations = {
     clearFilters: '清除篩選',
     sort: '排序',
     noResults: '未找到相關路由器',
-    noResultsHint: '嘗試调整搜尋词或篩選條件',
+    noResultsHint: '嘗試調整搜尋詞或篩選條件',
     clearAll: '清除所有篩選',
     brand: '品牌',
     allBrands: '全部品牌',
@@ -82,7 +82,7 @@ export const zhHantPartA: NestedTranslations = {
     showing: '顯示 {start} - {end} 共 {total} 個結果',
   },
   sort: {
-    date: '發布時间',
+    date: '發布時間',
     price: '價格',
     model: '型號',
     asc: '升序',

@@ -93,9 +93,11 @@ npm ci                 # 按锁文件安装依赖
 npm run dev            # 本地开发
 npm run lint           # ESLint
 npm run lint:css       # Stylelint
+npm run format:check   # Prettier 格式校验（生成物/原型/历史文档已在 .prettierignore 排除）
+npm run format         # Prettier 自动格式化源码
 npm run typecheck      # TypeScript 严格检查
 npm run test:coverage  # 单元测试与覆盖率
-npm run check:i18n     # 三语词条校验
+npm run check:i18n     # 三语 198 词条校验（含引号序号键，禁止繁中残留简体字形）
 npm run build:data     # 由 routers.json 生成客户端精简索引
 npm run build          # 生产构建
 ```
@@ -129,7 +131,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.24**：修复 hydration 不一致、SEO 占位域名、客户端数据体积与依赖安全；建立 ESLint / Stylelint / TypeScript / Vitest / 依赖审计与 CI 门禁；i18n 支持简中 / 繁中 / 英文三语。
+当前版本 **v0.13.24**：修复 hydration 不一致、SEO 占位域名、客户端数据体积与依赖安全；建立 ESLint / Stylelint / Prettier / TypeScript / Vitest / 依赖审计与 CI 门禁；i18n 支持简中 / 繁中 / 英文三语（198 词条全量覆盖，校验脚本补上引号序号键并拦截繁中简体字形残留）。本轮代码审查另修复：首页 5 个组件缺失 `'use client'` 导致的生产构建阻断、繁中词典简体字形、筛选下拉重复 DOM id、高保真原型 footer 畸形标签、`update-version.js` 的 `openspec/`→`docs/` 路径漂移，并将全项目版本戳统一至 v0.13.24。
 
 ---
 

@@ -25,21 +25,33 @@ interface SortDropdownProps {
   onSortOrderChange?: (order: SortOrder) => void;
 }
 
-export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, onSortOrderChange }: SortDropdownProps) {
+export function SortDropdown({
+  sortBy,
+  sortOrder,
+  onSortChange,
+  onSortByChange,
+  onSortOrderChange,
+}: SortDropdownProps) {
   const { t } = useTranslation();
 
   const getLabel = (option: SortOption) => {
     switch (option) {
-      case 'date': return t('sort.date');
-      case 'price': return t('sort.price');
-      case 'model': return t('sort.model');
+      case 'date':
+        return t('sort.date');
+      case 'price':
+        return t('sort.price');
+      case 'model':
+        return t('sort.model');
     }
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button id="sort-dropdown-trigger" className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400 dark:hover:text-white">
+        <button
+          id="sort-dropdown-trigger"
+          className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400 dark:hover:text-white"
+        >
           <span>{getLabel(sortBy)}</span>
           <ArrowUpDown className="h-3 w-3" />
         </button>
@@ -54,7 +66,8 @@ export function SortDropdown({ sortBy, sortOrder, onSortChange, onSortByChange, 
               onSortOrderChange?.(sortOrder === 'asc' ? 'desc' : 'asc');
             }}
             className={cn(
-              sortBy === option && 'bg-brand-500/10 text-brand-700 dark:bg-zinc-800 dark:text-white'
+              sortBy === option &&
+                'bg-brand-500/10 text-brand-700 dark:bg-zinc-800 dark:text-white',
             )}
           >
             <span>{getLabel(option)}</span>

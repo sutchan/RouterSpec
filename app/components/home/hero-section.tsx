@@ -1,17 +1,31 @@
 // Filename: components/home/hero-section.tsx
-// Version: v0.13.23
+// Version: v0.13.24
+
+'use client';
 
 import Link from 'next/link';
 import { ArrowRight, Zap } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { ShareButton } from '@/components/share-button';
 
-export function HeroSection({ routerCount, brandCount }: { routerCount: number; brandCount: number }) {
+export function HeroSection({
+  routerCount,
+  brandCount,
+}: {
+  routerCount: number;
+  brandCount: number;
+}) {
   const { t, interpolate } = useTranslation();
   return (
     <section id="hero-section" className="relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-brand-50/30 dark:from-zinc-900 dark:via-zinc-950 dark:to-brand-950/10" />
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+      <div
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #059669 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
       <div className="absolute right-12 top-12 hidden h-64 w-64 rounded-full border-[6px] border-brand-400/20 dark:border-brand-400/10 sm:block sm:h-80 sm:w-80" />
       <div className="absolute right-20 top-20 hidden h-48 w-48 rounded-full border-[4px] border-brand-500/15 dark:border-brand-500/8 sm:block sm:h-60 sm:w-60" />
       <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full border-[8px] border-brand-300/10 dark:border-brand-300/5" />

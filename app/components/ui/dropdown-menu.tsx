@@ -1,5 +1,5 @@
 // Filename: components/ui/dropdown-menu.tsx
-// Version: v0.13.23
+// Version: v0.13.24
 // shadcn/ui DropdownMenu — themed to the RouterSpec brand system.
 
 'use client';
@@ -27,7 +27,7 @@ const DropdownMenuContent = React.forwardRef<
       className={cn(
         'z-50 max-h-96 min-w-[10rem] overflow-hidden rounded-xl border border-zinc-200 bg-white p-1 text-zinc-900 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100',
         'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2',
-        className
+        className,
       )}
       {...props}
     />
@@ -46,7 +46,7 @@ const DropdownMenuItem = React.forwardRef<
     className={cn(
       'relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-3 py-2 text-sm outline-none transition-colors focus:bg-brand-500/10 focus:text-brand-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-zinc-800 dark:focus:text-white',
       inset && 'pl-8',
-      className
+      className,
     )}
     {...props}
   />
@@ -61,7 +61,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
     ref={ref}
     className={cn(
       'relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-3 text-sm outline-none transition-colors focus:bg-brand-500/10 focus:text-brand-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-zinc-800 dark:focus:text-white',
-      className
+      className,
     )}
     checked={checked}
     {...props}
@@ -74,8 +74,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
     {children}
   </DropdownMenuPrimitive.CheckboxItem>
 ));
-DropdownMenuCheckboxItem.displayName =
-  DropdownMenuPrimitive.CheckboxItem.displayName;
+DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
 
 const DropdownMenuRadioItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.RadioItem>,
@@ -85,7 +84,7 @@ const DropdownMenuRadioItem = React.forwardRef<
     ref={ref}
     className={cn(
       'relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-3 text-sm outline-none transition-colors focus:bg-brand-500/10 focus:text-brand-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-zinc-800 dark:focus:text-white',
-      className
+      className,
     )}
     {...props}
   >
@@ -110,7 +109,7 @@ const DropdownMenuLabel = React.forwardRef<
     className={cn(
       'px-3 py-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400',
       inset && 'pl-8',
-      className
+      className,
     )}
     {...props}
   />

@@ -1,5 +1,7 @@
 // Filename: components/home/brand-showcase-section.tsx
-// Version: v0.13.23
+// Version: v0.13.24
+
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -37,7 +39,10 @@ export function BrandShowcaseSection({ brands }: { brands: BrandShowcaseItem[] }
           </Link>
         </div>
 
-        <div id="brand-showcase-grid" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        <div
+          id="brand-showcase-grid"
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
+        >
           {brands.map((b) => (
             <Link
               key={b.brand}
@@ -55,7 +60,9 @@ export function BrandShowcaseSection({ brands }: { brands: BrandShowcaseItem[] }
                 />
               </div>
               <div>
-                <div className="text-sm font-bold text-zinc-900 dark:text-white sm:text-base">{b.brandZh}</div>
+                <div className="text-sm font-bold text-zinc-900 dark:text-white sm:text-base">
+                  {b.brandZh}
+                </div>
                 <div className="text-xs text-zinc-400">{b.brand}</div>
                 <div className="mt-1 text-xs font-medium text-brand-600 dark:text-brand-400">
                   {b.count} 款

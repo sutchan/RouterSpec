@@ -1,5 +1,7 @@
 // Filename: components/home/features-section.tsx
-// Version: v0.13.23
+// Version: v0.13.24
+
+'use client';
 
 import { Cpu, Zap, Shield } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
@@ -33,7 +35,9 @@ export function FeaturesSection() {
             description={t('feature.wireless.desc')}
           />
           <FeatureCard
-            icon={<Shield className="h-7 w-7 sm:h-10 sm:w-10 text-purple-600 dark:text-purple-400" />}
+            icon={
+              <Shield className="h-7 w-7 sm:h-10 sm:w-10 text-purple-600 dark:text-purple-400" />
+            }
             iconBg="bg-purple-100 dark:bg-purple-900/30"
             title={t('feature.compare.title')}
             description={t('feature.compare.desc')}

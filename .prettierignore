@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules
+.next
+out
+build
+
+# 自动生成 / 生成数据
+next-env.d.ts
+package-lock.json
+public/data/*.json
+
+# 手工排版的原型与规范文档（非工程源码，避免全量重排产生噪音 diff）
+prototype/
+
+# 编辑器工作区配置
+*.code-workspace
+
+# 冻结的历史快照（审查报告、变更记录）—— 保留原始排版
+CHANGELOG.md
+docs/code-review-*.md
+reports/
+
+# 会话记忆 / 工具数据（非源码）
+.workbuddy/
+.codebuddy/

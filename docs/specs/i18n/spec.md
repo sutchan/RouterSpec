@@ -30,8 +30,9 @@
 
 #### Scenario: 插值翻译
 
-- **WHEN** 调用 `t('router.count', { count: 103 })`
-- **THEN** 返回包含变量值的翻译文本，如"共 103 款路由器"
+- **WHEN** 调用 `t('router.count', { count: 155 })`
+- **THEN** 返回包含变量值的翻译文本，如"共 155 款路由器"
+- **AND** 数值由数据动态计算，禁止硬编码
 
 ### Requirement: 语言持久化
 

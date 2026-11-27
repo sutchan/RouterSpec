@@ -1,0 +1,230 @@
+# 03 功能模块说明
+
+> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
+
+## 目录
+
+1. [模块总览](#1-模块总览)
+2. [首页展示模块](#2-首页展示模块)
+3. [检索与列表模块](#3-检索与列表模块)
+4. [详情与规格模块](#4-详情与规格模块)
+5. [参数对比模块](#5-参数对比模块)
+6. [用户评价模块](#6-用户评价模块)
+7. [设置与偏好模块](#7-设置与偏好模块)
+8. [三语与主题模块](#8-三语与主题模块)
+9. [共享基础模块](#9-共享基础模块)
+10. [变更记录](#10-变更记录)
+
+---
+
+## 1. 模块总览
+
+```mermaid
+flowchart LR
+  USER[用户] --> HOME[首页]
+  USER --> LIST[列表 /routers]
+  LIST --> DETAIL[详情 /routers/:id]
+  LIST --> QUICK[快速预览]
+  LIST --> CMP[对比 /compare]
+  DETAIL --> CMP
+  CMP --> SHARE[分享链接]
+  DETAIL --> REVIEW[评价]
+  USER --> SETTINGS[设置面板]
+  SETTINGS --> CTX[Context + LocalStorage]
+  CTX --> HOME
+  CTX --> LIST
+  CTX --> DETAIL
+```
+
+| 模块       | 入口            | 关键文件                                                                                                          | 状态来源                                |
+| ---------- | --------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 首页       | `/`             | `app/page.tsx`、`components/home/*`                                                                               | 服务端数据 + 设置                       |
+| 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx` | 客户端精简索引 + 本地查询状态           |
+| 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                 | 服务端全量数据（RSC）                   |
+| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`quick-view-modal.tsx`                                              | `ComparisonContext` + URL `?ids=`       |
+| 用户评价   | 详情页内        | `components/reviews.tsx`                                                                                          | `routerspec_reviews_*` LocalStorage     |
+| 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                      | `routerspec_settings`                   |
+| 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                | `routerspec_locale`、`routerspec_theme` |
+| 共享基础   | 全局            | `lib/router-query.ts`、`lib/parse-price.ts`、`lib/storage.ts`、`lib/site.ts`、`hooks/*`                           | —                                       |
+
+## 2. 首页展示模块
+
+**功能**：Hero 区、特性介绍、品牌墙、精选与统计区块，向用户传达站点价值并引导进入列表页。
+
+**关键逻辑**：`app/page.tsx`（RSC）组合 `components/home/*` 各 section；首页统计数据由 `app/lib/data.ts` 的全量数据在服务端计算。首页 section 为客户端组件，遵守数据边界：需要动态数据时使用 `routerSummaries`（精简索引），不直接导入 `data.ts`。
+
+```mermaid
+flowchart TD
+  A[请求 /] --> B[app/page.tsx RSC]
+  B --> C[读取 data.ts 统计]
+  B --> D[渲染 home/ 各 section]
+  D --> E{Header 导航}
+  E -->|浏览全部| F[/routers]
+  E -->|直接对比| G[/compare]
+```
+
+## 3. 检索与列表模块
+
+**功能**：关键词搜索（命中名称/型号/中英文品牌）、品牌与 WiFi 标准筛选、三种排序（发布日期 / 价格 / 型号）、每页 12/24/48 条分页、快速预览弹窗。
+
+**业务流程图**：
+
+```mermaid
+flowchart TD
+  A[进入 /routers] --> B[加载 routers.index.json 精简索引]
+  B --> C[读取本地设置 defaultSort/pageSize]
+  C --> D[初始 query: search='', brand=null, standard=null]
+  D --> E[filterSummaries 过滤]
+  E --> F[sortSummaries 排序]
+  F --> G[paginate 分页]
+  G --> H[渲染 RouterCard 列表]
+  H --> I{用户操作}
+  I -->|输入/筛选/排序| D
+  I -->|快速预览| J[QuickViewModal]
+  I -->|加入对比| K[ComparisonContext.addRouter]
+  I -->|翻页| G
+```
+
+**关键逻辑**（`app/lib/router-query.ts`，纯函数、已单测）：
+
+| 函数              | 输入                             | 输出                 | 行为                                                                                 |
+| ----------------- | -------------------------------- | -------------------- | ------------------------------------------------------------------------------------ |
+| `filterSummaries` | `RouterSummary[]`, `RouterQuery` | 过滤后数组           | 关键词匹配 `name/model/brand_zh/brand`，大小写不敏感；品牌与标准精确匹配；空串不过滤 |
+| `sortSummaries`   | 数组, `SortOption`, `SortOrder`  | 新数组（不修改入参） | `date` 按 `release_date` 整数、`price` 按 `parsePrice`、`model` 按 `localeCompare`   |
+| `clampPage`       | 页码, 总页数                     | 安全页码             | 非数字/<1 归 1，超过总页数取上限                                                     |
+| `paginate`        | 数组, 页码, 每页条数             | 当前页切片           | 内部调用 `clampPage`，避免越界空页                                                   |
+
+> 已知边界：`parse-price.ts` 仅取首个数字，含型号数字的价格串可能误判；见 [07](./07-improvements.md) `OPT-12`。
+
+## 4. 详情与规格模块
+
+**功能**：展示单款路由器完整参数、结构化数据（JSON-LD Product）、分享、评价、加入对比。
+
+**业务流程图**：
+
+```mermaid
+flowchart TD
+  A[请求 /routers/:id] --> B[routers/[id]/page.tsx RSC]
+  B --> C{getRouterById id}
+  C -->|未找到| D[notFound → 真实 404]
+  C -->|找到| E[generateMetadata 生成机型 SEO]
+  E --> F[RouterDetailContent 服务端组件]
+  F --> G[ProductJsonLd]
+  F --> H[SpecTable 16 行规格]
+  F --> I[分享按钮 / 加入对比（客户端 island）]
+  F --> J[Reviews 用户评价]
+```
+
+**关键逻辑**：
+
+- `params` 为 `Promise<{ id: string }>`（Next 16 异步路由参数），`generateMetadata` 与页面组件均 `await`。
+- 规格表 `app/components/spec-table.tsx` 桌面表格与移动卡片各展示 **16 行**核心字段（品牌、型号、价格、年份、WiFi 标准、无线速率、CPU、芯片组、内存、闪存、网口、天线、协议、尺寸、重量、特性）；两处定义重复，见 [07](./07-improvements.md) `OPT-14`。
+- 产品链接经 `safeExternalUrl` 校验：解析 URL 且协议必须为 `https:`，否则返回 `null`，防止 `javascript:` 等危险协议。
+- `DATA_UPDATED_AT` 取数据中最新机型年份，`sitemap.ts` 用它作为 `lastModified`。
+
+## 5. 参数对比模块
+
+**功能**：最多 4 款路由器同屏对比，底部对比栏常驻，快速预览，分享链接落地。
+
+**业务流程图**：
+
+```mermaid
+flowchart TD
+  A[列表/详情点击加入对比] --> B{addRouter id}
+  B -->|已满/重复| C[返回 false → Toast 警告]
+  B -->|成功| D[ComparisonContext 更新]
+  D --> E[写入 routerspec_comparison_routers]
+  D --> F[底部 ComparisonBar 显示]
+  F --> G[进入 /compare]
+  G --> H{URL ?ids=}
+  H -->|有| I[mergeSharedIds 正则校验 + 存在性校验]
+  I --> J[与已存储集合合并去重，截取上限]
+  H -->|无| K[仅用已存储集合]
+  J --> L[渲染对比表]
+  K --> L
+  L --> M[useShare 生成 /compare?ids= 并复制]
+```
+
+**关键逻辑**（`app/context/comparison-context.tsx`）：
+
+- `addRouter` 在闭包与 updater 内**二次校验**数量上限与重复，防止快速连点越界。
+- 分享参数 `ids` 经 `/^[A-Za-z0-9_-]{1,64}$/` 正则与 `routerSummaries.some(...)` 存在性校验，非法 id 被过滤。
+- `useShare` 在浏览器端用 `window.location.origin` 构造 URL，SSR 回退到 `SITE_URL`；复制成功/失败均有 Toast。
+
+## 6. 用户评价模块
+
+**功能**：详情页用户对机型评分（1–5 星）、填写昵称与评论（最长 1000 字），本地保存与展示。
+
+**业务流程图**：
+
+```mermaid
+flowchart TD
+  A[打开详情页评价区] --> B[useMemo 创建 createReviewsStorage routerId]
+  B --> C[load 并校验 isValidReviewsArray]
+  C --> D[渲染已有评价]
+  D --> E[提交表单]
+  E --> F[trim + 长度校验]
+  F --> G{合法?}
+  G -->|否| H[静默返回]
+  G -->|是| I[构造 Review: id=Date.now, date=ISO]
+  I --> J[setState + storage.save]
+  J --> K{保存成功?}
+  K -->|否| L[Toast error.storage 警告]
+  K -->|是| M[清空表单]
+```
+
+**关键逻辑**：
+
+- 存储键前缀 `routerspec_reviews_`，`routerId` 经 `encodeURIComponent(...).slice(0, 64)` 净化，避免污染其他键。
+- 校验器限制 `rating ∈ [1,5]`、`comment ≤ 1000`、`userName ≤ 50`，防止存储污染与 UI 溢出。
+- **评价仅存于当前浏览器**，不上报服务端、不跨设备同步；见 [FAQ](./06-faq.md)。
+
+## 7. 设置与偏好模块
+
+**功能**：设置面板 7 项——外观（浅/深）、语言、商品型号主图、默认排序、每页数量（12/24/48）、紧凑密度、减少动画。
+
+**关键逻辑**：
+
+- 外观/语言分别由 `ThemeContext` / `TranslationContext` 管理；其余 5 项由 `SettingsContext` 管理。
+- 所有设置经 `useStoredState` 持久化；`compactDensity` 与 `reduceMotion` 写入 `<html data-density>` / `<html data-reduce-motion>`，由全局 CSS 生效。
+- 非法数据经 `isValidSettings` 校验失败后回退默认值并输出 `console.warn`；保存失败目前仅记录 `console.error`，无用户提示（见 [`tasks.md`](./tasks.md) `P2-15`）。
+
+## 8. 三语与主题模块
+
+**功能**：简体中文 `zh`（默认）、繁体中文 `zh-Hant`（台湾用语）、英文 `en`；缺失词条回退简中；深/浅主题。
+
+**流程**：
+
+```mermaid
+flowchart TD
+  A[SSR 首帧: locale=zh, theme=dark] --> B[挂载 useEffect]
+  B --> C{有存储偏好?}
+  C -->|是| D[load 并枚举校验]
+  C -->|否| E[navigator.language 归一化]
+  D --> F[setLocale / setTheme]
+  E --> F
+  F --> G[更新 document.documentElement.lang 与 class]
+  G --> H[t key 查找 → 缺失回退 zh → 再缺失返回 key]
+```
+
+**关键逻辑**：`t(key)` 先查当前语言，未命中查 `FALLBACK_LOCALE`（简中），再未命中返回 key 本身；`interpolate` 以 `\{(\w+)\}` 替换变量。`check:i18n` 门禁校验三语键集合一致、繁中不残留简体字形、所有语言含 `{count}` 占位符；词条数以命令输出为准。
+
+## 9. 共享基础模块
+
+| 模块                         | 职责                                              | 备注                                                             |
+| ---------------------------- | ------------------------------------------------- | ---------------------------------------------------------------- |
+| `lib/storage.ts`             | `createStorage<T>` 统一读写 + validator + `has()` | 所有 LocalStorage 访问必须经此模块                               |
+| `hooks/use-stored-state.ts`  | SSR 默认值 → 挂载后恢复 → 后续写回                | 避免 hydration 不一致                                            |
+| `hooks/use-click-outside.ts` | 下拉/弹窗点击外部关闭                             | —                                                                |
+| `lib/site.ts`                | `absoluteUrl()` / `SITE_URL`                      | SEO 与分享链接的域名来源                                         |
+| `lib/version.ts`             | `VERSION_LABEL = V<version>· build <id>`          | 页脚展示                                                         |
+| `lib/brand-config.ts`        | 品牌配色与 SVG 主图                               | `getRouterImage` 当前按品牌选图，`routerId`/`model` 为兼容死参数 |
+| `components/ui/*`            | Badge/Button/Card/Dialog/DropdownMenu/Input       | Radix + CVA + Tailwind 原子组件                                  |
+| `components/json-ld.tsx`     | WebSite/Organization/Product 结构化数据           | `<` 转义为 `\u003c`                                              |
+
+## 10. 变更记录
+
+| 文档版本 | 日期       | 变更摘要                                                        |
+| -------- | ---------- | --------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界 |

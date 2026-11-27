@@ -37,8 +37,15 @@
 
 - **WHEN** 使用 localeStorage
 - **THEN** 存储键为 'routerspec_locale'
-- **AND** 默认值为 'zh-CN'
-- **AND** 验证器确保值为 'en' 或 'zh-CN'
+- **AND** 默认值为 'zh'
+- **AND** 验证器确保值为 'zh'、'zh-Hant' 或 'en'
+
+#### Scenario: 应用设置存储
+
+- **WHEN** 使用 settingsStorage
+- **THEN** 存储键为 'routerspec_settings'
+- **AND** 默认值为主图开关关闭、排序 date、每页 12、紧凑密度与减少动画关闭
+- **AND** 验证器确保各字段类型与枚举合法（isValidSettings）
 
 #### Scenario: 主题设置存储
 
@@ -55,7 +62,7 @@
 
 - **WHEN** 调用 `createReviewsStorage(routerId)`
 - **THEN** 返回该路由器的评价存储实例
-- **AND** 存储键为 'reviews_{routerId}'
+- **AND** 存储键为 `routerspec_reviews_<encodeURIComponent(routerId)>`（routerId 编码净化并截断至 64 字符）
 
 ### Requirement: 服务端安全处理
 

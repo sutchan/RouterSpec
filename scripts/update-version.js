@@ -84,19 +84,28 @@ for (const f of ['README.md', 'README_EN.md']) {
 }
 
 // 5. docs/project.md（原 openspec/project.md，目录已迁移）
+// 表格单元格允许任意空白宽度（prettier 可能对齐加宽列），避免正则静默失配
 replaceInFile('docs/project.md', (c) =>
   c
+    // 兼容两种版本字段形态：`**版本**: vX.Y.Z`（段落式）与 `| 版本 | vX.Y.Z |`（概述表格行）
     .replace(/\*\*版本\*\*:\s*v\d+\.\d+\.\d+/, `**版本**: v${NEW}`)
-    .replace(/(\| 设计系统规范 \| `prototype\/design-system.md` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
-    .replace(/(\| 组件库规范 \| `prototype\/component-library.md` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\|\s*版本\s*\|\s*)v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\|\s*设计系统规范\s*\|\s*`prototype\/design-system.md`\s*\|\s*)v\d+\.\d+\.\d+/, `$1v${NEW}`)
     .replace(
-      /(\| 交互标准 \| `prototype\/interaction-standards.md` \| )v\d+\.\d+\.\d+/,
+      /(\|\s*组件库规范\s*\|\s*`prototype\/component-library.md`\s*\|\s*)v\d+\.\d+\.\d+/,
       `$1v${NEW}`,
     )
-    .replace(/(\| 高保真原型（主） \| `prototype\/prototypes.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
-    .replace(/(\| 详情页原型 \| `prototype\/router-detail.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
-    .replace(/(\| 对比页原型 \| `prototype\/compare.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`)
-    .replace(/(\| 组件库规范预览 \| `prototype\/wireframes.html` \| )v\d+\.\d+\.\d+/, `$1v${NEW}`),
+    .replace(
+      /(\|\s*交互标准\s*\|\s*`prototype\/interaction-standards.md`\s*\|\s*)v\d+\.\d+\.\d+/,
+      `$1v${NEW}`,
+    )
+    .replace(/(\|\s*高保真原型（主）\s*\|\s*`prototype\/prototypes.html`\s*\|\s*)v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\|\s*详情页原型\s*\|\s*`prototype\/router-detail.html`\s*\|\s*)v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(/(\|\s*对比页原型\s*\|\s*`prototype\/compare.html`\s*\|\s*)v\d+\.\d+\.\d+/, `$1v${NEW}`)
+    .replace(
+      /(\|\s*组件库规范预览\s*\|\s*`prototype\/wireframes.html`\s*\|\s*)v\d+\.\d+\.\d+/,
+      `$1v${NEW}`,
+    ),
 );
 
 // 6. prototype 三件套 + README 版本戳

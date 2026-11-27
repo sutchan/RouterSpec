@@ -1,0 +1,150 @@
+# 04 API 接口文档
+
+> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 规范源：[`openapi.yaml`](./openapi.yaml)（OpenAPI 3.1.0）。本文为人类可读版本。
+
+## 目录
+
+1. [接口总览](#1-接口总览)
+2. [重要声明：无写入 API](#2-重要声明无写入-api)
+3. [页面接口](#3-页面接口)
+4. [数据接口](#4-数据接口)
+5. [SEO 与资源接口](#5-seo-与资源接口)
+6. [数据契约](#6-数据契约)
+7. [错误码与错误处理](#7-错误码与错误处理)
+8. [调用示例](#8-调用示例)
+9. [变更记录](#9-变更记录)
+
+---
+
+## 1. 接口总览
+
+| 路径                       | 方法 | 分类 | 返回类型           | 说明                                |
+| -------------------------- | ---- | ---- | ------------------ | ----------------------------------- |
+| `/`                        | GET  | 页面 | `text/html`        | 首页                                |
+| `/routers`                 | GET  | 页面 | `text/html`        | 路由器列表（客户端筛选/排序/分页）  |
+| `/routers/{id}`            | GET  | 页面 | `text/html`        | 详情页；未知 id → 404               |
+| `/compare?ids=...`         | GET  | 页面 | `text/html`        | 对比页；`ids` 为逗号分隔 id         |
+| `/usage`                   | GET  | 页面 | `text/html`        | 使用说明                            |
+| `/disclaimer`              | GET  | 页面 | `text/html`        | 免责声明                            |
+| `/data/routers.index.json` | GET  | 数据 | `application/json` | 客户端精简索引（`RouterSummary[]`） |
+| `/data/routers.json`       | GET  | 数据 | `application/json` | 服务端全量数据（`RouterSpec[]`）    |
+| `/robots.txt`              | GET  | SEO  | `text/plain`       | robots 规则                         |
+| `/sitemap.xml`             | GET  | SEO  | `application/xml`  | 站点地图                            |
+| `/manifest.json`           | GET  | SEO  | `application/json` | Web App Manifest                    |
+| `/icon.svg`                | GET  | 资源 | `image/svg+xml`    | 站点图标                            |
+| `/images/{path}`           | GET  | 资源 | `image/svg+xml`    | 品牌主图 / 占位图                   |
+
+- 基础 URL：默认 `https://router.ewuse.com`（`NEXT_PUBLIC_SITE_URL`）；本地为 `http://localhost:3000`。
+- 请求方法：**全部为 GET**；本站没有 POST/PUT/PATCH/DELETE 接口。
+
+## 2. 重要声明：无写入 API
+
+- `app/` 下**没有 `route.ts` / `route.js` 文件**，不存在服务端业务接口。
+- 用户评价、对比集合、主题、语言、设置均写入浏览器 **LocalStorage**，键统一 `routerspec_` 前缀，详见 [03 模块说明](./03-modules.md) 与 `app/lib/storage.ts`。
+- `robots.txt` 中 `disallow: /api/` 是历史预留规则，当前无 `/api/` 路径；不属于可用接口。
+- 因此 OpenAPI 规范仅描述「可访问的只读资源」，不包含请求体、鉴权方案或写入端点。
+
+## 3. 页面接口
+
+### 3.1 `GET /routers/{id}`
+
+| 项       | 内容                                                                                         |
+| -------- | -------------------------------------------------------------------------------------------- |
+| 路径参数 | `id`（string，必填）：来自 `routers.json` 的 id，正则 `^[A-Za-z0-9_-]+$`                     |
+| 处理逻辑 | `app/routers/[id]/page.tsx`（RSC）`await params` → `getRouterById(id)` → 未命中 `notFound()` |
+| 成功响应 | `200` + HTML；含机型级 `<title>`/description/keywords 与 Product JSON-LD                     |
+| 失败响应 | `404` + NotFound 组件 HTML                                                                   |
+| 示例 id  | `tp-link-archer-be900`                                                                       |
+
+### 3.2 `GET /compare?ids=...`
+
+| 项       | 内容                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| 查询参数 | `ids`（string，可选）：逗号分隔的路由器 id；由 `useShare` 生成                                          |
+| 校验     | `ComparisonContext.mergeSharedIds` 用 `/^[A-Za-z0-9_-]{1,64}$/` 正则 + 索引存在性校验；非法 id 静默忽略 |
+| 上限     | 与 LocalStorage 集合合并去重后，按 `MAX_COMPARE_COUNT` 截断                                             |
+| 成功响应 | `200` + HTML（客户端渲染对比表）                                                                        |
+
+> `/routers` 的筛选条件（关键词、品牌、WiFi 标准、排序、页码）**不进入 URL**，不可通过 query 直接指定，详见 [03 §3](./03-modules.md)。
+
+## 4. 数据接口
+
+### 4.1 `GET /data/routers.index.json`
+
+- 供全部客户端组件使用的 16 字段精简索引（`RouterSummary[]`）。
+- 生成方式：`npm run build:data`；CI 通过 `git diff --exit-code` 校验一致性。
+- 成功响应 `200` + JSON 数组；示例见下文 [调用示例](#8-调用示例)。
+
+### 4.2 `GET /data/routers.json`
+
+- 30 字段全量数据（`RouterSpec[]`），服务端 `app/lib/data.ts` 直接 import。
+- **客户端组件禁止 import**（会进入 Bundle）；该文件虽位于 `public/` 可直接访问，但优化建议 `OPT-04` 建议移出 `public/`。
+- 成功响应 `200` + JSON 数组。
+
+## 5. SEO 与资源接口
+
+| 路径                          | 说明                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/robots.txt`                 | `user-agent: *`、`allow: /`、`disallow: /api/` 与 `/_next/`、`sitemap: <SITE_URL>/sitemap.xml` |
+| `/sitemap.xml`                | 静态页 + 全部详情页 URL，`lastModified` 取数据中最新机型年份                                   |
+| `/manifest.json`              | PWA manifest（名称、图标、主题色等）                                                           |
+| `/icon.svg` / `/logo.svg`     | 站点图标（SVG）                                                                                |
+| `/images/routers/<brand>.svg` | 品牌主图（离线 SVG），`getRouterImage` 按品牌选择                                              |
+
+## 6. 数据契约
+
+### 6.1 `RouterSummary`（精简索引，16 字段）
+
+`id, brand, brand_zh, model, name, price_range, release_date, wifi_standard, wireless_speed, cpu, ram, flash, ports, features, status`
+
+类型定义：`app/lib/types/router-summary.ts`。枚举：`wifi_standard ∈ {WiFi 7, WiFi 6E, WiFi 6, WiFi 5, 无}`；`status ∈ {active, discontinued}`。
+
+### 6.2 `RouterSpec`（全量数据，30 字段）
+
+包含 `RouterSummary` 全部字段，另含：`release_year, chipset, antennas, protocols, dimensions, weight, image, description, product_url` 及可选增强字段 `ram_mb, wireless_speed_mbps, port_specs, antennas_count, dimensions_mm, weight_g`。
+
+类型定义：`app/lib/types/router.ts`。`product_url` 在详情页仅允许 `https:` 协议（`safeExternalUrl` 校验）。
+
+> JSON Schema 见 [`openapi.yaml` → `components.schemas`](./openapi.yaml)；字段数量以运行时数据为准。
+
+## 7. 错误码与错误处理
+
+| 场景                  | HTTP 状态    | 表现                                            | 处理建议                                               |
+| --------------------- | ------------ | ----------------------------------------------- | ------------------------------------------------------ |
+| 未知路由              | `404`        | Next.js 默认 404 页面                           | 检查路径拼写                                           |
+| 未知路由器 id         | `404`        | 本站 `not-found.tsx` 渲染的中文 404 页面        | 从 `/routers` 选取有效 id                              |
+| 静态资源不存在        | `404`        | 默认 404                                        | 检查 `public/` 路径                                    |
+| 构建期数据不一致      | —            | CI `git diff --exit-code` 失败                  | 重跑 `npm run build:data` 并提交索引                   |
+| i18n 词条缺失         | —            | `npm run check:i18n` 失败                       | 同步三语词条                                           |
+| LocalStorage 写入失败 | 无 HTTP 状态 | 客户端 `console.error` + Toast 警告（评价模块） | 检查隐私模式/配额；见 [`tasks.md`](./tasks.md) `P2-15` |
+| 分享链接复制失败      | 无 HTTP 状态 | Toast `share.failed`                            | 检查剪贴板权限/HTTPS 环境                              |
+
+> 本站无自定义 JSON 错误体；所有错误通过 HTTP 状态码 + 页面渲染或 Toast 表达。
+
+## 8. 调用示例
+
+```bash
+# 1) 获取首页 HTML
+curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/
+
+# 2) 获取精简索引（客户端数据）
+curl -sS https://router.ewuse.com/data/routers.index.json \
+  | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);console.log('count:',a.length,'first:',a[0].id)})"
+
+# 3) 获取全量数据
+curl -sS https://router.ewuse.com/data/routers.json > routers.json
+
+# 4) 打开详情页（未知 id 观察 404）
+curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/tp-link-archer-be900
+curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/does-not-exist
+
+# 5) 分享链接（浏览器打开）
+# https://router.ewuse.com/compare?ids=tp-link-archer-be900,asus-rt-ax89x
+```
+
+## 9. 变更记录
+
+| 文档版本 | 日期       | 变更摘要                                                                         |
+| -------- | ---------- | -------------------------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：13 个 HTTP 接口清单、数据契约、错误码与调用示例；配套 OpenAPI 3.1 规范 |

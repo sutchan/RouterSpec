@@ -56,61 +56,28 @@
 ## Project Structure
 
 ```
-/workspace/
-├── app/                          # Next.js App Router pages
+/（repo root）
+├── app/                          # Next.js App Router application
+│   ├── layout.tsx                # Root layout (providers, header/footer, JSON-LD)
 │   ├── page.tsx                  # Homepage
-│   ├── layout.tsx                # Root layout
 │   ├── not-found.tsx             # 404 page
-│   ├── routers/                  # Router pages
-│   │   ├── page.tsx             # Router list
-│   │   └── [id]/page.tsx        # Router detail
-│   ├── compare/page.tsx          # Compare page
-│   ├── usage/page.tsx            # Usage guide
-│   └── disclaimer/page.tsx       # Disclaimer
-├── components/                   # React components
-│   ├── header.tsx                # Navigation header
-│   ├── footer.tsx                # Footer
-│   ├── router-card.tsx           # Router card
-│   ├── filter-dropdown.tsx       # Filter dropdown
-│   ├── sort-dropdown.tsx         # Sort dropdown
-│   ├── quick-view-modal.tsx       # Quick view modal
-│   ├── spec-table.tsx            # Spec table
-│   ├── reviews.tsx               # User reviews
-│   ├── comparison-bar.tsx         # Comparison bar
-│   ├── share-button.tsx           # Share button
-│   ├── language-switcher.tsx      # Language switcher
-│   ├── theme-switcher.tsx         # Theme switcher
-│   ├── pagination.tsx             # Pagination
-│   └── error-boundary.tsx        # Error boundary
-├── context/                      # React Context
-│   ├── comparison-context.tsx     # Comparison state
-│   ├── translation-context.tsx   # i18n state
-│   ├── theme-context.tsx          # Theme state
-│   └── toast-context.tsx          # Toast state
-├── hooks/                        # Custom hooks
-│   ├── use-click-outside.ts       # Click outside detection
-│   └── use-share.ts               # Share functionality
-├── lib/                          # Utilities
-│   ├── data.ts                    # Router data loader
-│   ├── translations.ts            # Translations
-│   ├── constants.ts               # App constants
-│   ├── storage.ts                 # LocalStorage abstraction
-│   ├── router-images.ts           # Image path mapping
-│   └── types/                     # TypeScript types
-│       └── router.ts              # Router types
-├── openspec/                      # OpenSpec documentation
-│   ├── project.md                 # Project conventions
-│   ├── AGENTS.md                  # AI agent notes
-│   └── specs/                    # Feature specs
-├── prototype/                    # Design assets
-│   ├── prototypes.html           # High-fidelity interactive prototype
-│   ├── README.md                 # Prototype guide
-│   ├── design-system.md           # Design system spec
-│   ├── component-library.md       # Component library spec
-│   └── interaction-standards.md   # Interaction standards
-└── public/                       # Static assets
-    ├── data/routers.json         # Router data
-    └── images/                   # Image assets
+│   ├── compare/                  # Compare page
+│   ├── routers/                  # Router list & detail pages
+│   ├── usage/  disclaimer/       # Usage guide / disclaimer pages
+│   ├── components/               # Feature components (incl. home/, settings/, ui/)
+│   ├── context/                  # 5 React contexts (theme/i18n/comparison/settings/toast)
+│   ├── hooks/                    # use-click-outside / use-share / use-stored-state
+│   └── lib/                      # Data layer & utilities (data.ts = server-only, summaries.ts = client index)
+├── docs/                         # Project docs (formerly openspec/)
+│   ├── project.md                # Project conventions
+│   ├── AGENTS.md                 # AI agent guide
+│   ├── specs/                    # 19 feature specs
+│   └── tasks.md / tasks-done.md  # Task tracking
+├── prototype/                    # Design specs & high-fidelity prototypes
+├── public/                       # Static assets (data/, images/, icons)
+├── scripts/                      # update-version.js / check-i18n.mjs / build-router-index.mjs
+├── tests/                        # Vitest unit tests
+└── .github/workflows/ci.yml      # CI quality gates
 ```
 
 ---

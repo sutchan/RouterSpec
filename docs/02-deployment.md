@@ -1,0 +1,168 @@
+# 02 安装部署指南
+
+> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 适用范围：本地开发、预发（staging）与生产（production）。所有命令在项目根目录执行。
+
+## 目录
+
+1. [环境依赖清单](#1-环境依赖清单)
+2. [快速开始（本地开发）](#2-快速开始本地开发)
+3. [配置说明](#3-配置说明)
+4. [多环境部署方案](#4-多环境部署方案)
+5. [部署验证方法](#5-部署验证方法)
+6. [回滚与升级](#6-回滚与升级)
+7. [变更记录](#7-变更记录)
+
+---
+
+## 1. 环境依赖清单
+
+| 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                            |
+| -------------- | ------------ | ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Node.js        | `>=24.15.0`  | `package.json` → `engines.node` | 本机 `.nvmdrc` 为 `26.13.1`，CI 使用 `24`，三者不一致（见 [07](./07-improvements.md) `OPT-02`） |
+| npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                      |
+| Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                              |
+| 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                               |
+| Docker（可选） | 任意现代版本 | —                               | 仓库**暂无 `Dockerfile`**，容器方案为未来项（见 [07](./07-improvements.md) `OPT-08`）           |
+
+**不需要**：数据库、Redis、对象存储、第三方密钥或后端服务。站点为纯静态数据 + Next.js 服务端渲染。
+
+## 2. 快速开始（本地开发）
+
+```bash
+# 1) 检出代码
+git clone <repository-url> RouterSpec && cd RouterSpec
+
+# 2) 按锁文件安装依赖（CI 同款）
+npm ci
+
+# 3) 本地开发服务器（默认 http://localhost:3000）
+npm run dev
+
+# 4) 另开终端执行门禁校验
+npm run lint
+npm run lint:css
+npm run typecheck
+npm test
+npm run check:i18n
+```
+
+> `npm ci` 触发 `prepare` 脚本初始化 husky 钩子；提交前会自动运行 `lint-staged`。
+
+## 3. 配置说明
+
+### 3.1 环境变量
+
+| 变量                      | 类型   | 默认值                              | 作用                                                              | 设置时机                                     |
+| ------------------------- | ------ | ----------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`    | 字符串 | `https://router.ewuse.com`          | 站点域名单一来源；用于 metadata、canonical、JSON-LD、分享链接兜底 | **构建期**（`next.config.ts` 的 `env` 注入） |
+| `NEXT_PUBLIC_BUILD_ID`    | 字符串 | 构建时刻 `yymmddhhmm`（本地时区）   | 页脚构建编号；CI 可显式覆盖                                       | **构建期**                                   |
+| `NEXT_PUBLIC_APP_VERSION` | 字符串 | 由 `package.json` 的 `version` 注入 | 页脚版本号                                                        | 构建期自动                                   |
+| `NODE_ENV`                | 枚举   | 由脚本设置                          | `development` / `production`                                      | 运行时                                       |
+
+> 这些是 `NEXT_PUBLIC_*` 变量，会被 Next.js 在构建期内联到客户端 Bundle。**修改后必须重新构建**；运行时修改无效。
+
+示例（生产构建）：
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://router.example.com \
+NEXT_PUBLIC_BUILD_ID=2511251000 \
+npm run build
+```
+
+### 3.2 数据准备
+
+```bash
+# 由 public/data/routers.json 生成 public/data/routers.index.json
+npm run build:data
+```
+
+- 生成脚本：`scripts/build-router-index.mjs`；输出 16 字段的 `RouterSummary[]`。
+- CI 校验：`git diff --exit-code -- public/data/routers.index.json`，确保提交前已重新生成。
+- 修改 `routers.json` 后**必须**重跑 `npm run build:data`，否则客户端索引与详情页数据不一致。
+
+### 3.3 Next 配置要点（`next.config.ts`）
+
+- `reactStrictMode: true`、`output: 'standalone'`。
+- `typescript.ignoreBuildErrors: false`（构建时强制类型检查）。
+- Next.js 16 已移除配置中的 `eslint` 项，Lint 由 CI 的 `npm run lint` 独立执行。
+
+## 4. 多环境部署方案
+
+| 环境            | 用途       | `NEXT_PUBLIC_SITE_URL`                      | 构建命令                                              | 验证重点                           |
+| --------------- | ---------- | ------------------------------------------- | ----------------------------------------------------- | ---------------------------------- |
+| 本地开发        | 功能开发   | `http://localhost:3000`（可省略，用默认值） | `npm run dev`                                         | HMR、Mock 数据、Lint               |
+| 预发 staging    | 上线前验收 | `https://staging.router.example.com`        | `NEXT_PUBLIC_SITE_URL=... npm run build && npm start` | 全套门禁 + 真实域名链接 + 404 页面 |
+| 生产 production | 对外服务   | 正式域名                                    | 同预发，CI 注入 `NEXT_PUBLIC_BUILD_ID`                | 监控、缓存头、SEO、性能            |
+
+### 4.1 Standalone 部署（当前推荐）
+
+`output: 'standalone'` 生成自包含运行目录：
+
+```bash
+npm ci
+NEXT_PUBLIC_SITE_URL=https://router.example.com npm run build
+
+# standalone 产物不含 public/ 与 .next/static，需手动复制
+cp -r public .next/standalone/
+cp -r .next/static .next/standalone/.next/
+
+# 启动（默认 3000 端口）
+PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
+```
+
+> 如使用反向代理（Nginx/Caddy），将 `/_next/static` 与 `/images`、`/data` 指向静态文件目录，其余请求代理到 Node 进程。
+
+### 4.2 容器部署（未来项）
+
+仓库当前无 `Dockerfile`（[07](./07-improvements.md) `OPT-08`）。临时方案可基于 `node:24-alpine` 编写多行 Dockerfile，复制 standalone 产物、`public/` 与 `.next/static`，暴露 `3000`，并在构建阶段传入 `NEXT_PUBLIC_*`。
+
+### 4.3 CI 流水线（GitHub Actions）
+
+`.github/workflows/ci.yml` 在 `push`/`pull_request` 到 `main`/`develop` 时依次执行：
+
+1. `npm ci`（Node `24`，缓存 npm）
+2. `npm audit --audit-level=high`
+3. `npm run build:data` + `git diff --exit-code -- public/data/routers.index.json`
+4. `npm run check:i18n`
+5. `npm run lint` / `npm run lint:css` / `npm run typecheck`
+6. `npm run test:coverage`（80% 门禁）
+7. `npm run build`
+
+> 首次推送后需在 Actions 页面确认全绿；本机无法模拟 Actions 环境（见 [`tasks.md`](./tasks.md) `VERIFY-01`）。
+
+## 5. 部署验证方法
+
+### 5.1 自动化门禁（本地或 CI）
+
+```bash
+npm run lint && npm run lint:css && npm run typecheck \
+  && npm test && npm run test:coverage \
+  && npm run check:i18n && npm run build:data && npm run build
+```
+
+### 5.2 人工冒烟检查（部署后）
+
+| 检查项     | 方法                                                              | 预期                               |
+| ---------- | ----------------------------------------------------------------- | ---------------------------------- |
+| 首页可访问 | `curl -I https://<domain>/`                                       | `200`，`content-type: text/html`   |
+| 列表页     | 浏览器打开 `/routers`                                             | 卡片渲染，筛选/排序/分页可用       |
+| 详情页     | 打开任一 `/routers/<id>`                                          | 参数表 16 行；未知 id 返回真实 404 |
+| 对比页     | 选 4 款后跳转 `/compare?ids=...`                                  | 参数被解析，表格显示；超额不加入   |
+| 静态数据   | `curl -s https://<domain>/data/routers.index.json \| head -c 200` | 合法 JSON 数组                     |
+| SEO        | `curl -s https://<domain>/sitemap.xml` / `/robots.txt`            | 包含正确域名                       |
+| 三语       | 切换语言后刷新                                                    | 偏好保持，`<html lang>` 正确       |
+| 主题       | 切换深/浅后刷新                                                   | 无闪烁（引导脚本生效）             |
+
+## 6. 回滚与升级
+
+- **回滚代码**：切换到上一个通过 CI 的提交（如 `git checkout <sha>`），重新执行 `npm ci && npm run build` 并部署。历史提交见 `git log`。
+- **回滚数据**：`public/data/routers.json` 与 `routers.index.json` 成对回退；回退 `routers.json` 后必须重跑 `npm run build:data`。
+- **版本升级**：使用 `node scripts/update-version.js <new-version>`（参数化最小版本号，不带 `v` 前缀），它会同步 app 头注释、`package.json`、`APP_VERSION`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；随后更新 `CHANGELOG.md` 并新增版本段。
+- **注意**：`CHANGELOG.md` 与 `docs/code-review-*.md` 为冻结历史快照，禁止改写旧记录。
+
+## 7. 变更记录
+
+| 文档版本 | 日期       | 变更摘要                                                                            |
+| -------- | ---------- | ----------------------------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：环境依赖、配置/环境变量、本地/预发/生产/CI 部署、验证清单、回滚与升级流程 |

@@ -1,0 +1,409 @@
+openapi: 3.1.0
+info:
+  title: RouterSpec HTTP 接口
+  version: 0.13.24
+  description: |
+    RouterSpec 是静态数据驱动的 Next.js 站点，**不提供写入 API、不提供鉴权接口**。
+    本规范描述实际对外可访问的只读 HTTP 资源：页面路由（text/html）、静态数据 JSON、SEO 文件与图标。
+    所有用户偏好与评价均保存在浏览器 LocalStorage，不经过服务端。
+    词条的「错误码」在页面场景下体现为 HTTP 状态码 + 页面内提示（Toast），无 JSON 错误体。
+  contact:
+    name: RouterSpec
+    url: https://github.com/Sut
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: https://router.ewuse.com
+    description: 默认生产域名（NEXT_PUBLIC_SITE_URL 默认值）
+  - url: http://localhost:3000
+    description: 本地开发
+  - url: https://{host}
+    description: 自定义部署域名
+    variables:
+      host:
+        default: router.example.com
+tags:
+  - name: Pages
+    description: App Router 页面，返回 HTML
+  - name: Data
+    description: public/data 下的静态 JSON 资源
+  - name: SEO
+    description: robots / sitemap / manifest 等元数据文件
+  - name: Assets
+    description: 图标与图片资源
+
+paths:
+  /:
+    get:
+      tags: [Pages]
+      summary: 首页
+      description: 服务端渲染首页，组合 Hero、品牌墙、精选、统计等 section。
+      responses:
+        '200':
+          description: 首页 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /routers:
+    get:
+      tags: [Pages]
+      summary: 路由器列表页
+      description: |
+        客户端基于 `routers.index.json` 完成筛选、排序、分页；筛选条件保存在组件状态，
+        **不通过 URL query 传递**。页面本身不接受查询参数。
+      responses:
+        '200':
+          description: 列表页 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /routers/{id}:
+    get:
+      tags: [Pages]
+      summary: 路由器详情页
+      description: 按 id 读取全量数据并生成机型级 Metadata 与 Product JSON-LD；未知 id 触发 notFound()。
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 路由器 id，来源于 routers.json 的 id 字段
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9_-]+$'
+          example: tp-link-archer-be900
+      responses:
+        '200':
+          description: 详情页 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /compare:
+    get:
+      tags: [Pages]
+      summary: 参数对比页
+      description: |
+        客户端读取 `ids` 查询参数并与 LocalStorage 中的对比集合合并。
+        id 经正则 `^[A-Za-z0-9_-]{1,64}$` 与存在性校验，非法 id 被静默忽略；集合上限由 MAX_COMPARE_COUNT 决定。
+      parameters:
+        - name: ids
+          in: query
+          required: false
+          description: 逗号分隔的路由器 id 列表（分享链接自动生成）
+          schema:
+            type: string
+          example: tp-link-archer-be900,asus-rt-ax89x
+      responses:
+        '200':
+          description: 对比页 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /usage:
+    get:
+      tags: [Pages]
+      summary: 使用说明页
+      responses:
+        '200':
+          description: 使用说明 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /disclaimer:
+    get:
+      tags: [Pages]
+      summary: 免责声明页
+      responses:
+        '200':
+          description: 免责声明 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /data/routers.index.json:
+    get:
+      tags: [Data]
+      summary: 客户端精简索引
+      description: |
+        由 `npm run build:data` 从 routers.json 生成的 16 字段索引，供所有客户端组件使用。
+        CI 校验其与源数据一致。
+      responses:
+        '200':
+          description: 精简索引数组
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RouterSummary'
+              example:
+                - id: tp-link-archer-be900
+                  brand: TP-Link
+                  brand_zh: 普联
+                  model: Archer BE900
+                  name: TP-Link Archer BE900
+                  price_range: ¥4500-¥5500
+                  release_date: '2023'
+                  wifi_standard: WiFi 7
+                  wireless_speed: BE22000 (1376+5760+14400 Mbps)
+                  cpu: Qualcomm IPQ9570 (4-core 2.2GHz)
+                  ram: 2GB DDR4
+                  flash: 1GB
+                  ports: 2x 10G WAN/LAN, 4x 2.5G LAN
+                  features: [Mesh, Security, 10G Port]
+                  status: active
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /data/routers.json:
+    get:
+      tags: [Data]
+      summary: 服务端全量数据
+      description: |
+        完整硬件数据（30 个字段，含 description/product_url 等）。
+        站点服务端通过 `app/lib/data.ts` 直接 import，**客户端组件禁止 import**。
+        该文件位于 public/，因此可直接通过 HTTP 访问；其公开暴露问题见 `docs/07-improvements.md` OPT-04。
+      responses:
+        '200':
+          description: 全量数据数组
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RouterSpec'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /robots.txt:
+    get:
+      tags: [SEO]
+      summary: robots 规则
+      responses:
+        '200':
+          description: 纯文本 robots 规则（allow /，disallow /api/ 与 /_next/，指向 sitemap.xml）
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /sitemap.xml:
+    get:
+      tags: [SEO]
+      summary: 站点地图
+      description: 包含静态页与全部详情页 URL，lastModified 取数据中最新机型年份。
+      responses:
+        '200':
+          description: XML 站点地图
+          content:
+            application/xml:
+              schema:
+                type: string
+
+  /manifest.json:
+    get:
+      tags: [SEO]
+      summary: Web App Manifest
+      responses:
+        '200':
+          description: PWA manifest
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+
+  /icon.svg:
+    get:
+      tags: [Assets]
+      summary: 站点图标
+      responses:
+        '200':
+          description: SVG 图标
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+
+  /images/{path}:
+    get:
+      tags: [Assets]
+      summary: 静态图片（品牌主图 / 占位图）
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: public/images 下的相对路径
+          schema:
+            type: string
+          example: routers/asus.svg
+      responses:
+        '200':
+          description: SVG 图片
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  responses:
+    NotFound:
+      description: 资源不存在。页面返回 NotFound 组件渲染的 HTML（HTTP 404），静态资源返回默认 404。
+      content:
+        text/html:
+          schema:
+            type: string
+
+  schemas:
+    WifiStandard:
+      type: string
+      enum: ['WiFi 7', 'WiFi 6E', 'WiFi 6', 'WiFi 5', '无']
+    RouterStatus:
+      type: string
+      enum: [active, discontinued]
+    PortType:
+      type: string
+      enum: [WAN, LAN, 'WAN/LAN', USB, SFP, Console]
+    PortSpec:
+      type: object
+      required: [count, speed, type]
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        speed:
+          type: string
+          description: 如 10G / 2.5G / 1G / 3.0(USB)，未知为空串
+        type:
+          $ref: '#/components/schemas/PortType'
+    RouterSummary:
+      type: object
+      description: 客户端精简索引条目（16 字段），由 scripts/build-router-index.mjs 生成
+      required:
+        [
+          id,
+          brand,
+          brand_zh,
+          model,
+          name,
+          price_range,
+          release_date,
+          wifi_standard,
+          wireless_speed,
+          cpu,
+          ram,
+          flash,
+          ports,
+          features,
+          status,
+        ]
+      properties:
+        id:
+          type: string
+        brand:
+          type: string
+        brand_zh:
+          type: string
+        model:
+          type: string
+        name:
+          type: string
+        price_range:
+          type: string
+          description: 人类可读价格区间，如 ¥4500-¥5500
+        release_date:
+          type: string
+          description: 发布年份，以字符串存储
+        wifi_standard:
+          $ref: '#/components/schemas/WifiStandard'
+        wireless_speed:
+          type: string
+        cpu:
+          type: string
+        ram:
+          type: string
+        flash:
+          type: string
+        ports:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        status:
+          $ref: '#/components/schemas/RouterStatus'
+    RouterSpec:
+      allOf:
+        - $ref: '#/components/schemas/RouterSummary'
+        - type: object
+          description: 服务端全量数据条目（30 个字段，可选字段为数据增强项）
+          required:
+            [
+              release_year,
+              chipset,
+              antennas,
+              protocols,
+              dimensions,
+              weight,
+              image,
+              description,
+              product_url,
+            ]
+          properties:
+            release_year:
+              type: integer
+            ram_mb:
+              type: integer
+            wireless_speed_mbps:
+              type: integer
+            port_specs:
+              type: array
+              items:
+                $ref: '#/components/schemas/PortSpec'
+            antennas_count:
+              type: integer
+            dimensions_mm:
+              type: array
+              prefixItems:
+                - type: number
+                - type: number
+                - type: number
+              maxItems: 3
+              minItems: 3
+            weight_g:
+              type: integer
+            chipset:
+              type: string
+            antennas:
+              type: string
+            protocols:
+              type: array
+              items:
+                type: string
+            dimensions:
+              type: string
+            weight:
+              type: string
+            image:
+              type: string
+            description:
+              type: string
+            product_url:
+              type: string
+              format: uri
+              description: 详情页仅允许 https 协议外链

@@ -15,7 +15,7 @@
 | 新功能    | `feature/spec-table-shared-rows`          |
 | 缺陷修复  | `fix/storage-toast`                       |
 | 紧急修复  | `hotfix/route-error-boundary`             |
-| 发布准备  | `release/0.13.25`                         |
+| 发布准备  | `release/0.13.28`                         |
 | 文档/配置 | `docs/task-sync` / `chore/ci-format-gate` |
 
 主分支为 `main`，集成分支为 `develop`；PR 目标分支按当前发布策略选择。

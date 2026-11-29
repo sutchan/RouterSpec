@@ -169,7 +169,7 @@ npm run lint:docs && npm run format:check \
 
 - **回滚代码**：切换到上一个通过 CI 的提交（如 `git checkout <sha>`），重新执行 `npm ci && npm run build` 并部署。历史提交见 `git log`。
 - **回滚数据**：`data/routers.json` 与 `public/data/routers.index.json` 成对回退；回退 `routers.json` 后必须重跑 `npm run build:data`。
-- **版本升级**：用 `node scripts/update-version.js <new-version>`（不带 `v` 前缀）同步 app 头注释、`package.json`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；锁文件由 npm 同步；随后**手动**在 `CHANGELOG.md` 顶部新增版本小节。
+- **版本升级**：用 `node scripts/update-version.js <new-version>`（不带 `v` 前缀）同步 app 头注释、`package.json`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；docs-only 升级只同步展示位，源码头注释按「仅改动文件更新」处理；`package-lock.json` 根条目须同步，依赖条目保持 npm 元数据；随后在 `CHANGELOG.md` 顶部新增版本小节（脚本不会自动新增）。
 - **注意**：`CHANGELOG.md` 与 `docs/code-review-*.md` 为冻结历史快照，禁止改写旧记录。
 
 ## 7. 变更记录

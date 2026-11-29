@@ -15,7 +15,7 @@
 - **AND** 显示项目描述文字（`text-sm text-zinc-500`）
 - **AND** 显示 GitHub 链接带 ExternalLink 图标
 - **AND** 四列布局：品牌信息、快速链接、关于、统计数据
-- **AND** 底部显示版权信息和版本号（`v0.13.2`）
+- **AND** 底部显示版权信息和版本号（`V{语义版本}· build {yymmddhhmm}`，由 `app/lib/version.ts` 生成）
 - **AND** 使用底部分割线（`border-t border-zinc-200 dark:border-zinc-800`）
 
 ### Requirement: 页脚链接
@@ -39,7 +39,7 @@
 
 ### 布局
 
-- 容器：`mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8`
+- 容器：`page-container py-10 sm:py-12`（`.page-container` 为全站宽度与水平内边距单一来源）
 - 网格：`grid-cols-2 md:grid-cols-4 gap-8`
 - 标题：`mb-4 text-sm font-bold text-zinc-900 dark:text-white`
 

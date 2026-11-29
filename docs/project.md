@@ -8,7 +8,7 @@
 | 项       | 值                                                                               |
 | -------- | -------------------------------------------------------------------------------- |
 | 项目名称 | RouterSpec                                                                       |
-| 版本     | v0.13.27                                                                         |
+| 版本     | v0.13.28                                                                         |
 | 描述     | 路由器硬件参数查询与对比网站，支持多品牌横向对比                                 |
 | 技术栈   | Next.js 16（App Router）+ React 19 + TypeScript strict + Tailwind CSS 4 + Vitest |
 | 国际化   | 三语：简体中文 `zh`（默认）→ 繁体中文 `zh-Hant` → 英文 `en`，缺失词条回退简中    |
@@ -54,8 +54,8 @@
 │   └── specs/<capability>/spec.md  # 19 个功能规范
 ├── prototype/                    # 设计规范三件套 + 4 个原型 HTML + README
 ├── public/                       # 静态资源
-│   ├── data/routers.json         # 数据源（155 款 / 15 品牌，动态计算）
-│   ├── data/routers.index.json   # 精简索引（scripts/build-router-index.mjs 生成）
+│   ├── data/routers.json         # 全量数据源（机型/品牌数量动态计算，仅服务端读取）
+│   ├── data/routers.index.json   # 精简索引（由 scripts/build-router-index.mjs 生成）
 │   ├── images/routers/*.svg      # 品牌主图（离线 SVG）
 │   └── icon.svg / logo.svg / manifest.json
 ├── data/                         # 全量数据源（仅服务端 import）
@@ -124,17 +124,18 @@
 
 ### 7.1 脚本
 
-| 脚本                              | 用途                                                                                        |
-| --------------------------------- | ------------------------------------------------------------------------------------------- |
-| `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/README/docs/project.md/prototype/CHANGELOG 顶部） |
-| `scripts/check-i18n.mjs`          | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁）                                            |
-| `scripts/build-router-index.mjs`  | 从 `routers.json` 生成精简索引（CI 校验一致性）                                             |
+| 脚本                              | 用途                                                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/README/docs/project.md/prototype/CHANGELOG 顶部）；docs-only 升级只同步展示位，源码头注释按「仅改动文件更新」处理       |
+| `scripts/check-i18n.mjs`          | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁）                                                                                                              |
+| `scripts/check-doc-links.mjs`     | Markdown 相对链接有效性校验（`npm run lint:docs`，CI 门禁）                                                                                                   |
+| `scripts/build-router-index.mjs`  | 从 `routers.json` 生成精简索引（CI 校验一致性）                                                                                                               |
 
 ### 7.2 质量门禁
 
-CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` → `build:data` + git diff 一致性 → `check:i18n` → `lint`（ESLint）→ `lint:css`（Stylelint）→ `typecheck`（tsc strict）→ `test:coverage`（≥80%）→ `build`（生产构建）。
+CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` → `build:data` + git diff 一致性 → `check:i18n` → `lint:docs` → `format:check` → `lint`（ESLint）→ `lint:css`（Stylelint）→ `typecheck`（tsc strict）→ `test:coverage`（四项阈值均为 85%）→ `build`（生产构建）。
 
-本地约定：提交前全量跑一遍上述门禁；`format:check` 不在 CI 中，由 husky + lint-staged 在提交时执行 prettier。**prototype/ HTML/MD 为手工排版，禁止全量 prettier**（`.prettierignore` 已排除）。
+本地约定：提交前按同一顺序全量跑一遍；husky + lint-staged 在提交时执行 prettier，CI 仍独立运行 `format:check`。**prototype/ HTML/MD 为手工排版，禁止全量 prettier**（`.prettierignore` 已排除）。
 
 ## 8. 功能规范清单
 
@@ -165,13 +166,13 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 | 文档             | 路径                                 | 版本     |
 | ---------------- | ------------------------------------ | -------- |
-| 设计系统规范     | `prototype/design-system.md`         | v0.13.24 |
-| 组件库规范       | `prototype/component-library.md`     | v0.13.24 |
-| 交互标准         | `prototype/interaction-standards.md` | v0.13.24 |
-| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.24 |
-| 详情页原型       | `prototype/router-detail.html`       | v0.13.24 |
-| 对比页原型       | `prototype/compare.html`             | v0.13.24 |
-| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.24 |
+| 设计系统规范     | `prototype/design-system.md`         | v0.13.28 |
+| 组件库规范       | `prototype/component-library.md`     | v0.13.28 |
+| 交互标准         | `prototype/interaction-standards.md` | v0.13.28 |
+| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.28 |
+| 详情页原型       | `prototype/router-detail.html`       | v0.13.28 |
+| 对比页原型       | `prototype/compare.html`             | v0.13.28 |
+| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.28 |
 
 > **重要**: 当设计规范与 specs 出现不一致时，以设计规范（design-system.md）为准，并及时回写 specs 保持同步。
 
@@ -179,7 +180,7 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 完整版本历史以 [`CHANGELOG.md`](../CHANGELOG.md) 为唯一权威来源，本文件不再重复维护。
 
-近期主线（详见 CHANGELOG）：v0.13.27 统一内容容器宽度与边距；v0.13.26 任务文档终态校准与格式修复；v0.13.25 错误边界/数据内移/hreflang/安全头/文档门禁；v0.13.24 全量审查整改（hydration/SEO/数据瘦身/三语/CI 门禁）；v0.13.22 容器语义化 id 整改；v0.13.20 设置面板整合外观/语言；v0.13.16 结构化数值字段与分享/主图开关。
+近期主线（详见 CHANGELOG）：v0.13.28 文档事实/版本口径全面校准与锁文件版本字段修复；v0.13.27 统一内容容器宽度与边距；v0.13.26 任务文档终态校准与格式修复；v0.13.25 错误边界/数据内移/hreflang/安全头/文档门禁；v0.13.24 全量审查整改（hydration/SEO/数据瘦身/三语/CI 门禁）；v0.13.22 容器语义化 id 整改；v0.13.20 设置面板整合外观/语言；v0.13.16 结构化数值字段与分享/主图开关。
 
 ## 11. 记忆与协作
 

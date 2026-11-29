@@ -169,7 +169,7 @@ npm run lint:docs && npm run format:check \
 
 - **回滚代码**：切换到上一个通过 CI 的提交（如 `git checkout <sha>`），重新执行 `npm ci && npm run build` 并部署。历史提交见 `git log`。
 - **回滚数据**：`data/routers.json` 与 `public/data/routers.index.json` 成对回退；回退 `routers.json` 后必须重跑 `npm run build:data`。
-- **版本升级**：使用 `node scripts/update-version.js <new-version>`（参数化最小版本号，不带 `v` 前缀），它会同步 app 头注释、`package.json`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；随后更新 `CHANGELOG.md` 并新增版本段。
+- **版本升级**：用 `node scripts/update-version.js <new-version>`（不带 `v` 前缀）同步 app 头注释、`package.json`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；锁文件由 npm 同步；随后**手动**在 `CHANGELOG.md` 顶部新增版本小节。
 - **注意**：`CHANGELOG.md` 与 `docs/code-review-*.md` 为冻结历史快照，禁止改写旧记录。
 
 ## 7. 变更记录
@@ -177,3 +177,4 @@ npm run lint:docs && npm run format:check \
 | 文档版本 | 日期       | 变更摘要                                                                            |
 | -------- | ---------- | ----------------------------------------------------------------------------------- |
 | 1.0      | 2026-11-25 | 首次建立：环境依赖、配置/环境变量、本地/预发/生产/CI 部署、验证清单、回滚与升级流程 |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：更正 Node 实测口径，补充 `distDir`/env/安全头配置与版本升级脚本的真实覆盖范围 |

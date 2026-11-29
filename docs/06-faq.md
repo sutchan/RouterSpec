@@ -1,6 +1,6 @@
 # 06 FAQ 与故障排除
 
-> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
 > 排障顺序建议：先确认环境与数据（§2），再看页面/功能症状（§3），最后看构建/CI（§4）。
 
 ## 目录
@@ -64,7 +64,7 @@ git status --short public/data/routers.index.json
 ### 2.3 主题/语言刷新后闪烁或回退
 
 - **现象**：首帧短暂闪白/闪黑，或语言回到简中。
-- **处理**：确认浏览器允许 LocalStorage；检查 `routerspec_theme` / `routerspec_locale` 是否存在；引导脚本依赖 `<head>` 内联脚本，若被 CSP/插件阻断会导致闪烁（见 [`tasks.md`](./tasks.md) `OPT-07`）。
+- **处理**：确认浏览器允许 LocalStorage；检查 `routerspec_theme` / `routerspec_locale` 是否存在；引导脚本依赖 `<head>` 内联脚本，若被浏览器插件阻断会导致闪烁。站点 CSP 当前为 Report-Only，不会拦截内联脚本。
 
 ### 2.4 分享链接打开后没有机型
 
@@ -86,13 +86,13 @@ git status --short public/data/routers.index.json
 
 ### 3.3 筛选/排序结果异常
 
-- 价格排序依赖 `parse-price.ts` 取首个数字；含型号数字的价格串可能误判（见 [`tasks.md`](./tasks.md) `OPT-12`）。
+- 价格排序优先识别 `¥` 等货币金额并按显式区间比较；无货币符号时回退末尾数字，含型号数字的历史价格串已由 `tests/lib/parse-price.test.ts` 覆盖。
 - 品牌/WiFi 标准筛选为精确匹配，需从下拉框选择有效值。
 
 ### 3.4 评价提交后刷新消失
 
-- 检查是否处于隐私/无痕模式；检查配额（`console.error` 会打印 `Failed to save ... to storage`）。
-- 保存失败时评价模块会显示 Toast `error.storage`；其他 Context 的保存失败目前无用户提示（见 `P2-15`）。
+- 检查是否处于隐私/无痕模式或配额已满；`console.error` 会打印 `Failed to save ... to storage`。
+- 所有 Context 的保存失败均由 `ToastProvider` 统一显示 `error.storage`，并非仅评价模块；见 `tests/hooks/use-stored-state.test.tsx`。
 
 ### 3.5 页面文案显示为中文 key（如 `settings.title`）
 
@@ -137,7 +137,7 @@ git add public/data/routers.index.json
 | ---------------- | -------------------------------------------------------------------------------------- |
 | 部署后全站异常   | 回滚到上一个通过 CI 的提交，重新构建部署（见 [02](./02-deployment.md) §6）             |
 | 数据错误         | 回退 `routers.json` 与 `routers.index.json`，重跑 `npm run build:data`                 |
-| CI 全红          | 依次本地执行 lint → typecheck → test → check:i18n → build:data → build，定位首个失败项 |
+| CI 全红          | 依次本地执行 lint:docs → format:check → lint → lint:css → typecheck → test → check:i18n → build:data → build，定位首个失败项 |
 | 用户反馈评价丢失 | 说明为本地存储设计；无需服务端修复，必要时改进提示文案                                 |
 
 ## 6. 变更记录
@@ -145,3 +145,4 @@ git add public/data/routers.index.json
 | 文档版本 | 日期       | 变更摘要                                                     |
 | -------- | ---------- | ------------------------------------------------------------ |
 | 1.0      | 2026-11-25 | 首次建立：8 条 FAQ、环境/功能/构建三类故障排除、紧急恢复清单 |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：修正存储提示/价格排序/CSP/CI 步骤的已落地事实，移除失效任务引用 |

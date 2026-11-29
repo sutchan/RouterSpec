@@ -55,12 +55,14 @@
 | ESLint                     | `npm run lint`                                         |
 | Stylelint                  | `npm run lint:css`                                     |
 | TypeScript strict          | `npm run typecheck`                                    |
-| 单测 + 覆盖率（≥80%）      | `npm run test:coverage`                                |
+| 单测 + 覆盖率（≥85%）      | `npm run test:coverage`                                |
 | 三语词条                   | `npm run check:i18n`                                   |
+| 文档链接                   | `npm run lint:docs`                                    |
+| Prettier 格式              | `npm run format:check`                                 |
 | 数据索引一致性             | `npm run build:data`（CI 校验 git diff）               |
 | 依赖审计                   | `npm audit --audit-level=high`                         |
 | 生产构建                   | `npm run build`                                        |
-| 格式（仅本地，husky 代跑） | prettier 经 lint-staged；**prototype/ 禁止全量格式化** |
+| 格式（husky + CI 双门禁）  | `npm run format:check`；**prototype/ 禁止全量格式化** |
 
 ## 5. 硬性约定速查
 
@@ -79,7 +81,7 @@
 | 文件            | 用途                                               |
 | --------------- | -------------------------------------------------- |
 | `MEMORY.md`     | 长期偏好与约定的**权威索引**，按主题归类、标注时效 |
-| `YYYY-MM-DD.md` | 当日会话日志：决策、根因、教训（简明、可检素）     |
+| `YYYY-MM-DD.md` | 当日会话日志：决策、根因、教训（简明、可检索）     |
 | `archive-*.md`  | 早期日志压缩归档，多数结论已失效，仅作历史查阅     |
 
 规则：新会话优先读 `MEMORY.md`；写入时**先核对仓库实际状态**（记忆可能过时）；已推翻的中间结论不留在索引中；跨会话硬性要求必须进 `MEMORY.md`。
@@ -99,7 +101,10 @@ npm run lint          # ESLint
 npm run lint:css      # Stylelint
 npm run typecheck     # tsc --noEmit
 npm test              # Vitest
+npm run test:coverage # 覆盖率（阈值 85%）
 npm run check:i18n    # 三语词条校验
+npm run lint:docs     # Markdown 相对链接校验
+npm run format:check  # Prettier 格式校验
 npm run build:data    # 生成精简索引
 node scripts/update-version.js 0.13.x   # 版本戳同步
 ```

@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -17,7 +17,7 @@ import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { routers, brands } from '@/lib/data';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, localizedAlternates } from '@/lib/site';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
-    locale: 'zh',
+    locale: 'zh_CN',
     url: absoluteUrl('/'),
     siteName: 'RouterSpec',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
@@ -53,9 +53,7 @@ export const metadata: Metadata = {
     title: 'RouterSpec - 路由器硬件参数查询与对比',
     description: SEO_DESC,
   },
-  alternates: {
-    canonical: absoluteUrl('/'),
-  },
+  alternates: localizedAlternates('/'),
   category: 'Technology',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
@@ -65,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 // 首屏同步应用主题与语言，避免闪烁；内容均为静态字符串，不注入用户输入
-const BOOTSTRAP_SCRIPT = `(function(){try{var e=document.documentElement;var s=localStorage.getItem('routerspec_theme');var t=s?JSON.parse(s):'dark';var d=t==='dark';e.classList.remove('dark','light');e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var l=localStorage.getItem('routerspec_locale');try{l=JSON.parse(l)}catch(_){l=null}e.lang=l==='zh-Hant'?'zh-Hant':l==='en'?'en':'zh';}catch(_){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
+const BOOTSTRAP_SCRIPT = `(function(){try{var e=document.documentElement;var s=localStorage.getItem('routerspec_theme');var t=s?JSON.parse(s):'dark';var d=t==='dark';e.classList.remove('dark','light');e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var l=localStorage.getItem('routerspec_locale');try{l=JSON.parse(l)}catch(_){l=null}var q=new URLSearchParams(location.search).get('lang');if(q==='zh-Hant'||q==='en'||q==='zh'){l=q;try{localStorage.setItem('routerspec_locale',JSON.stringify(q))}catch(_){}}e.lang=l==='zh-Hant'?'zh-Hant':l==='en'?'en':'zh';}catch(_){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

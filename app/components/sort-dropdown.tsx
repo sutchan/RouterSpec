@@ -1,5 +1,5 @@
 // Filename: components/sort-dropdown.tsx
-// Refactored to use shadcn/ui DropdownMenu primitive — v0.13.16
+// Version: v0.13.25
 
 'use client';
 
@@ -20,18 +20,11 @@ export type SortOrder = 'asc' | 'desc';
 interface SortDropdownProps {
   sortBy: SortOption;
   sortOrder: SortOrder;
+  // 单一回调：排序字段与升降序由调用方统一决策，避免一次选择触发三处状态更新
   onSortChange?: (option: SortOption) => void;
-  onSortByChange?: (option: SortOption) => void;
-  onSortOrderChange?: (order: SortOrder) => void;
 }
 
-export function SortDropdown({
-  sortBy,
-  sortOrder,
-  onSortChange,
-  onSortByChange,
-  onSortOrderChange,
-}: SortDropdownProps) {
+export function SortDropdown({ sortBy, sortOrder, onSortChange }: SortDropdownProps) {
   const { t } = useTranslation();
 
   const getLabel = (option: SortOption) => {
@@ -60,11 +53,7 @@ export function SortDropdown({
         {(['date', 'price', 'model'] as SortOption[]).map((option) => (
           <DropdownMenuItem
             key={option}
-            onSelect={() => {
-              onSortChange?.(option);
-              onSortByChange?.(option);
-              onSortOrderChange?.(sortOrder === 'asc' ? 'desc' : 'asc');
-            }}
+            onSelect={() => onSortChange?.(option)}
             className={cn(
               sortBy === option &&
                 'bg-brand-500/10 text-brand-700 dark:bg-zinc-800 dark:text-white',

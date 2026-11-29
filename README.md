@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.24-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.25-blue.svg" alt="版本">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -19,9 +19,11 @@
 
 **RouterSpec** 是一个专业的路由器硬件参数查询与对比平台，帮助您快速了解各类路由器的配置差异，做出明智的购买决策。
 
-平台收录了多款路由器（机型与品牌数量见 `public/data/routers.json`，由 `app/lib/data.ts` 动态计算），提供 50+ 项详细参数对比。
+平台收录了多款路由器（机型与品牌数量见 `data/routers.json`，由 `app/lib/data.ts` 动态计算），详情页提供 16 行核心规格对比。
 
 > 在线演示：[https://router.ewuse.com/](https://router.ewuse.com/)
+>
+> 完整文档：[docs/README.md](./docs/README.md)
 
 ---
 
@@ -36,7 +38,7 @@
 ### ⚖️ 参数对比
 
 - 最多选择 4 款路由器同屏对比
-- 50+ 项参数一目了然
+- 16 行核心规格一目了然
 - 底部对比栏随时查看已选产品
 
 ### 👁️ 快速预览
@@ -97,8 +99,9 @@ npm run format:check   # Prettier 格式校验（生成物/原型/历史文档�
 npm run format         # Prettier 自动格式化源码
 npm run typecheck      # TypeScript 严格检查
 npm run test:coverage  # 单元测试与覆盖率
-npm run check:i18n     # 三语 198 词条校验（含引号序号键，禁止繁中残留简体字形）
-npm run build:data     # 由 routers.json 生成客户端精简索引
+npm run check:i18n     # 三语词条一致性校验（词条数以命令输出为准）
+npm run lint:docs      # Markdown 相对链接有效性校验
+npm run build:data     # 由 data/routers.json 生成客户端精简索引
 npm run build          # 生产构建
 ```
 
@@ -123,7 +126,7 @@ open prototype/wireframes.html
 
 ## 贡献
 
-欢迎提交 Issue 和 Pull Request！
+欢迎提交 Issue 和 Pull Request！流程与门禁见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ---
 
@@ -131,7 +134,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.24**：修复 hydration 不一致、SEO 占位域名、客户端数据体积与依赖安全；建立 ESLint / Stylelint / Prettier / TypeScript / Vitest / 依赖审计与 CI 门禁；i18n 支持简中 / 繁中 / 英文三语（198 词条全量覆盖，校验脚本补上引号序号键并拦截繁中简体字形残留）。本轮代码审查另修复：首页 5 个组件缺失 `'use client'` 导致的生产构建阻断、繁中词典简体字形、筛选下拉重复 DOM id、高保真原型 footer 畸形标签、`update-version.js` 的 `openspec/`→`docs/` 路径漂移，并将全项目版本戳统一至 v0.13.24。
+当前版本 **v0.13.25**：在 v0.13.24 的 hydration / SEO / 数据瘦身 / 三语 / CI 门禁基线上，补齐 App Router 错误边界与路由级错误重置、统一存储写入失败 Toast、将全量数据移出 `public/`、补三语 `hreflang`、增加 CSP Report-Only 与安全响应头、收敛规格表与面包屑重复定义、WiFi 标准改为数据驱动，并新增文档链接与 Prettier CI 门禁。i18n 词条数始终以 `npm run check:i18n` 输出为准。
 
 ---
 

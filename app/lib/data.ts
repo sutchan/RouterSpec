@@ -1,10 +1,10 @@
 // Filename: app/lib/data.ts
-// Version: v0.13.24
+// Version: v0.13.25
 
 // 仅服务端模块：全量数据不得被任何 'use client' 组件 import，避免进入客户端 Bundle。
 // 客户端请改用 app/lib/summaries.ts 的精简索引。
 import type { RouterSpec } from '@/lib/types/router';
-import routersData from '../../public/data/routers.json';
+import routersData from '../../data/routers.json';
 
 export const routers: RouterSpec[] = routersData as unknown as RouterSpec[];
 

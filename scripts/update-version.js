@@ -9,12 +9,12 @@
 //
 // 覆盖位置:
 //   1. app 源码文件头部 `// Version: vX.Y.Z` 注释
-//   2. package.json 的 version 字段
-//   3. app/lib/constants.ts 的 APP_VERSION
-//   4. README.md / README_EN.md 版本徽章与版本段
-//   5. docs/project.md 版本字段与设计规范清单版本戳（原 openspec/ 已迁移至 docs/）
-//   6. prototype/ 三件套与 README 的版本戳
-//   7. CHANGELOG.md 顶部最新小节版本号 (仅同步徽章/段，不新增小节)
+//   2. package.json 的 version 字段（package-lock.json 由 npm 同步）
+//   3. README.md / README_EN.md 版本徽章与版本段
+//   4. docs/project.md 版本字段与设计规范清单版本戳（原 openspec/ 已迁移至 docs/）
+//   5. prototype/ 三件套与 README 的版本戳
+//   6. CHANGELOG.md 顶部最新小节版本号 (仅同步徽章/段，不新增小节)
+//   7. prototype HTML 标题/页脚/版本 chip
 //
 // 注意: 非注释中展示的 UI 文案版本 (如页面页脚文本) 与历史版本记录/历史审查报告不在此脚本覆盖，需手动同步。
 
@@ -67,14 +67,7 @@ replaceInFile('package.json', (c) =>
   c.replace(/"version":\s*"\d+\.\d+\.\d+"/, `"version": "${NEW}"`),
 );
 
-// 3. constants.ts APP_VERSION
-replaceInFile('app/lib/constants.ts', (c) =>
-  c
-    .replace(/^(\/\/ Version: v)\d+\.\d+\.\d+$/m, `$1${NEW}`)
-    .replace(/APP_VERSION = '\d+\.\d+\.\d+'/, `APP_VERSION = '${NEW}'`),
-);
-
-// 4. README 徽章 + 版本段
+// 3. README 徽章 + 版本段
 for (const f of ['README.md', 'README_EN.md']) {
   replaceInFile(f, (c) =>
     c
@@ -83,7 +76,7 @@ for (const f of ['README.md', 'README_EN.md']) {
   );
 }
 
-// 5. docs/project.md（原 openspec/project.md，目录已迁移）
+// 4. docs/project.md（原 openspec/project.md，目录已迁移）
 // 表格单元格允许任意空白宽度（prettier 可能对齐加宽列），避免正则静默失配
 replaceInFile('docs/project.md', (c) =>
   c
@@ -108,7 +101,7 @@ replaceInFile('docs/project.md', (c) =>
     ),
 );
 
-// 6. prototype 三件套 + README 版本戳
+// 5. prototype 三件套 + README 版本戳
 for (const f of [
   'prototype/design-system.md',
   'prototype/component-library.md',
@@ -120,10 +113,10 @@ replaceInFile('prototype/README.md', (c) =>
   c.replace(/> 原型版本: v\d+\.\d+\.\d+/, `> 原型版本: v${NEW}`),
 );
 
-// 7. CHANGELOG 顶部最新小节标题版本号 (仅替换首个 ## [vX.Y.Z])
+// 6. CHANGELOG 顶部最新小节标题版本号 (仅替换首个 ## [vX.Y.Z])
 replaceInFile('CHANGELOG.md', (c) => c.replace(/^## \[v\d+\.\d+\.\d+\]/m, `## [v${NEW}]`));
 
-// 8. prototype HTML 版本戳 (标题 / 页脚 / ver chip / design-system 引用)
+// 7. prototype HTML 版本戳 (标题 / 页脚 / ver chip / design-system 引用)
 for (const f of [
   'prototype/prototypes.html',
   'prototype/compare.html',

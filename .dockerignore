@@ -1,0 +1,8 @@
+node_modules
+.next
+coverage
+reports
+.tmp
+.git
+*.log
+tsconfig.tsbuildinfo

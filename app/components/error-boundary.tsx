@@ -1,9 +1,10 @@
 // Filename: components/error-boundary.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
 import React, { Component, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TranslationContext } from '@/context/translation-context';
@@ -18,7 +19,7 @@ interface State {
   error?: Error;
 }
 
-export class ErrorBoundary extends Component<Props, State> {
+class ErrorBoundaryBase extends Component<Props, State> {
   static contextType = TranslationContext;
   declare context: React.ContextType<typeof TranslationContext>;
 
@@ -70,4 +71,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return this.props.children;
   }
+}
+
+// 路由变化时通过 key 强制重挂载，避免 hasError 跨路由残留
+export function ErrorBoundary(props: Props) {
+  const pathname = usePathname();
+  return <ErrorBoundaryBase key={pathname} {...props} />;
 }

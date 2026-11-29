@@ -2,6 +2,27 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.25] - 2026-11-29
+
+### 可靠性 (fix)
+
+- 新增 `app/error.tsx` / `app/global-error.tsx`，并在 `ErrorBoundary` 外包裹路由 key，错误态不再跨路由残留。
+- 存储写入失败由 `use-stored-state.ts` 派发统一事件，`ToastProvider` 统一提示，消除偏好静默丢失。
+
+### 架构与安全 (refactor / chore)
+
+- 全量数据从 `public/data/routers.json` 迁至 `data/routers.json`，仅服务端 import，不再对外暴露整库端点。
+- Node 版本统一为 `24.15.0`（`.nvmdrc` / `package.json engines` / CI），新增多阶段 `Dockerfile`。
+- 增加 CSP Report-Only、`X-Content-Type-Options`、`Referrer-Policy`、`Permissions-Policy` 等安全响应头。
+- 删除 `APP_VERSION` 重复常量，版本号改为 `package.json` 单一来源；WiFi 标准筛选项改为从索引数据实算。
+- 规格表桌面/移动行定义与对比页面包屑收敛为单一来源；排序下拉收敛为单一回调；价格解析避免型号数字误判。
+
+### SEO 与工程门禁 (feat / ci)
+
+- 增加 `?lang=` 三语链接与 `hreflang` / `alternates.languages`，`openGraph.locale` 改为 `zh_CN`。
+- 新增 `scripts/check-doc-links.mjs`、`npm run lint:docs`，CI 增加文档链接与 `format:check` 门禁。
+- 补 `CONTRIBUTING.md` 与 `docs/DEPLOYMENT_RUNBOOK.md`，README 双语文案与 16 行规格、动态词条数口径对齐。
+
 ## [Unreleased] - 2026-11-09
 
 ### 安全与工程基线 (security / chore)

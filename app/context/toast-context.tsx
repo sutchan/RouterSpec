@@ -1,5 +1,5 @@
 // Filename: context/toast-context.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
@@ -10,8 +10,11 @@ import {
   useCallback,
   useRef,
   useMemo,
+  useEffect,
   ReactNode,
 } from 'react';
+import { useTranslation } from '@/context/translation-context';
+import { STORAGE_ERROR_EVENT } from '@/lib/storage';
 
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
 
@@ -34,8 +37,9 @@ const MAX_TOAST_MESSAGE = 200;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const { t } = useTranslation();
   // Store timeout IDs in ref for proper cleanup
-  const timeoutIdsRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
+  const timeoutIdsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -71,6 +75,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
     timeoutIdsRef.current.set(id, timeoutId);
   }, []);
+
+  // 卸载时清理尚未触发的 Toast 定时器
+  useEffect(() => {
+    const timeoutIds = timeoutIdsRef.current;
+    return () => {
+      timeoutIds.forEach((id) => clearTimeout(id));
+      timeoutIds.clear();
+    };
+  }, []);
+
+  // 存储写入失败由写入方派发事件，这里统一提示
+  useEffect(() => {
+    const handleStorageError = () => showToast(t('error.storage'), 'warning');
+    window.addEventListener(STORAGE_ERROR_EVENT, handleStorageError);
+    return () => window.removeEventListener(STORAGE_ERROR_EVENT, handleStorageError);
+  }, [showToast, t]);
 
   // Memoize context value to prevent unnecessary re-renders of consuming components
   const value = useMemo(

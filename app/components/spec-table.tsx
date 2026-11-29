@@ -1,13 +1,13 @@
 // Filename: components/spec-table.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { RouterSpec } from '@/lib/types/router';
 import { useTranslation } from '@/context/translation-context';
 import { Monitor, Smartphone } from 'lucide-react';
-import { useState } from 'react';
+import { getSpecRows } from '@/components/spec-rows';
 
 interface SpecTableProps {
   router: RouterSpec;
@@ -16,15 +16,16 @@ interface SpecTableProps {
 export function SpecTable({ router }: SpecTableProps) {
   const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<'table' | 'card'>('table');
+  const rows = getSpecRows(router, t);
 
   return (
     <div id="spec-table" className="space-y-3">
-      {/* View Mode Toggle - Mobile Only */}
+      {/* 视图切换：仅移动端显示 */}
       <div id="spec-view-toggle" className="flex items-center justify-between md:hidden">
         <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
           {t('spec.viewMode')}
         </span>
-        <div className="flex rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 p-0.5">
+        <div className="flex rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-700 dark:bg-zinc-800">
           <button
             onClick={() => setViewMode('table')}
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors touch-target ${
@@ -50,131 +51,43 @@ export function SpecTable({ router }: SpecTableProps) {
         </div>
       </div>
 
-      {/* Desktop Table View */}
+      {/* 桌面表格视图 */}
       <div
         id="spec-table-view"
-        className="hidden md:block overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50"
+        className={`overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 ${
+          viewMode === 'table' ? 'block' : 'hidden md:block'
+        }`}
       >
         <table className="w-full text-left text-sm">
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-            <Row label={t('spec.brand')} value={router.brand_zh} />
-            <Row label={t('spec.model')} value={router.name} />
-            <Row label={t('spec.priceRange')} value={router.price_range} />
-            <Row label={t('spec.releaseYear')} value={router.release_date} />
-            <Row label={t('spec.wifiStandard')} value={router.wifi_standard} highlight />
-            <Row label={t('spec.wirelessSpeed')} value={router.wireless_speed} />
-            <Row label={t('spec.cpu')} value={router.cpu} />
-            <Row label={t('spec.chipset')} value={router.chipset} />
-            <Row label={t('spec.ram')} value={router.ram} />
-            <Row label={t('spec.flash')} value={router.flash} />
-            <Row label={t('spec.ports')} value={router.ports} />
-            <Row label={t('spec.antennas')} value={router.antennas} />
-            <Row
-              label={t('spec.protocols')}
-              value={
-                <div className="flex flex-wrap gap-2">
-                  {router.protocols.map((p) => (
-                    <span
-                      key={p}
-                      className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-xs text-zinc-600 dark:text-zinc-300"
-                    >
-                      {p}
-                    </span>
-                  ))}
-                </div>
-              }
-            />
-            <Row label={t('spec.dimensions')} value={router.dimensions} />
-            <Row label={t('spec.weight')} value={router.weight} />
-            <Row
-              label={t('spec.features')}
-              value={
-                <div className="flex flex-wrap gap-2">
-                  {router.features.map((f) => (
-                    <span
-                      key={f}
-                      className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-xs text-zinc-600 dark:text-zinc-300"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              }
-            />
+            {rows.map((row) => (
+              <Row key={row.label} {...row} />
+            ))}
           </tbody>
         </table>
       </div>
 
-      {/* Mobile Card View */}
-      <div id="spec-card-view" className="md:hidden space-y-3">
-        <CardRow label={t('spec.brand')} value={router.brand_zh} />
-        <CardRow label={t('spec.model')} value={router.name} />
-        <CardRow label={t('spec.priceRange')} value={router.price_range} />
-        <CardRow label={t('spec.releaseYear')} value={router.release_date} />
-        <CardRow label={t('spec.wifiStandard')} value={router.wifi_standard} highlight />
-        <CardRow label={t('spec.wirelessSpeed')} value={router.wireless_speed} />
-        <CardRow label={t('spec.cpu')} value={router.cpu} />
-        <CardRow label={t('spec.chipset')} value={router.chipset} />
-        <CardRow label={t('spec.ram')} value={router.ram} />
-        <CardRow label={t('spec.flash')} value={router.flash} />
-        <CardRow label={t('spec.ports')} value={router.ports} />
-        <CardRow label={t('spec.antennas')} value={router.antennas} />
-        <CardRow
-          label={t('spec.protocols')}
-          value={
-            <div className="flex flex-wrap gap-1.5">
-              {router.protocols.map((p) => (
-                <span
-                  key={p}
-                  className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
-                >
-                  {p}
-                </span>
-              ))}
-            </div>
-          }
-        />
-        <CardRow label={t('spec.dimensions')} value={router.dimensions} />
-        <CardRow label={t('spec.weight')} value={router.weight} />
-        <CardRow
-          label={t('spec.features')}
-          value={
-            <div className="flex flex-wrap gap-1.5">
-              {router.features.map((f) => (
-                <span
-                  key={f}
-                  className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
-                >
-                  {f}
-                </span>
-              ))}
-            </div>
-          }
-        />
+      {/* 移动卡片视图 */}
+      <div
+        id="spec-card-view"
+        className={`space-y-3 md:hidden ${viewMode === 'card' ? 'block' : ''}`}
+      >
+        {rows.map((row) => (
+          <CardRow key={row.label} {...row} />
+        ))}
       </div>
     </div>
   );
 }
 
-function Row({
-  label,
-  value,
-  highlight = false,
-}: {
-  label: string;
-  value: ReactNode;
-  highlight?: boolean;
-}) {
+function Row({ label, value, highlight = false }: SpecRowProps) {
   return (
-    <tr
-      data-spec-row
-      className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
-    >
-      <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200">
+    <tr data-spec-row className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+      <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-200">
         {label}
       </th>
       <td
-        className={`px-6 py-4 font-mono ${highlight ? 'text-brand-600 dark:text-brand-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}
+        className={`px-6 py-4 font-mono ${highlight ? 'font-bold text-brand-600 dark:text-brand-400' : 'text-zinc-700 dark:text-zinc-200'}`}
       >
         {value}
       </td>
@@ -182,15 +95,7 @@ function Row({
   );
 }
 
-function CardRow({
-  label,
-  value,
-  highlight = false,
-}: {
-  label: string;
-  value: ReactNode;
-  highlight?: boolean;
-}) {
+function CardRow({ label, value, highlight = false }: SpecRowProps) {
   return (
     <div
       data-spec-card-row
@@ -200,10 +105,16 @@ function CardRow({
         {label}
       </div>
       <div
-        className={`text-sm font-mono ${highlight ? 'text-brand-600 dark:text-brand-400 font-bold' : 'text-zinc-700 dark:text-zinc-200'}`}
+        className={`text-sm font-mono ${highlight ? 'font-bold text-brand-600 dark:text-brand-400' : 'text-zinc-700 dark:text-zinc-200'}`}
       >
         {value}
       </div>
     </div>
   );
+}
+
+interface SpecRowProps {
+  label: string;
+  value: ReactNode;
+  highlight?: boolean;
 }

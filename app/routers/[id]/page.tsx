@@ -1,9 +1,10 @@
 // Filename: app/routers/[id]/page.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getRouterById, routers } from '@/lib/data';
+import { localizedAlternates } from '@/lib/site';
 import { RouterDetailContent } from './router-detail-content';
 
 interface PageProps {
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${router.brand} ${router.model} - RouterSpec`,
       description: `查看 ${router.brand} ${router.model} 的详细硬件参数，并与 ${routers.length} 款路由器进行对比。`,
+      locale: 'zh_CN',
     },
+    alternates: localizedAlternates(`/routers/${id}`),
   };
 }
 

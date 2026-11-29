@@ -1,10 +1,10 @@
 // Filename: app/hooks/use-stored-state.ts
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { Storage } from '@/lib/storage';
+import { STORAGE_ERROR_EVENT, type Storage, type StorageErrorDetail } from '@/lib/storage';
 
 // SSR 与客户端首帧使用确定性默认值，挂载后再恢复本地偏好，避免 hydration 不一致
 export function useStoredState<T>(
@@ -21,9 +21,14 @@ export function useStoredState<T>(
     setHydrated(true);
   }, [storage, hydrate]);
 
-  // 挂载阶段不回写，避免用默认值覆盖用户已有偏好
+  // 挂载阶段不回写，避免用默认值覆盖用户已有偏好；写入失败派发统一事件由 ToastProvider 提示
   useEffect(() => {
-    if (hydrated) storage.save(value);
+    if (!hydrated || storage.save(value)) return;
+    window.dispatchEvent(
+      new CustomEvent<StorageErrorDetail>(STORAGE_ERROR_EVENT, {
+        detail: { key: storage.key },
+      }),
+    );
   }, [hydrated, value, storage]);
 
   const update = useCallback((next: T | ((prev: T) => T)) => {

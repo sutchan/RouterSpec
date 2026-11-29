@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
@@ -8,6 +8,7 @@ import type { RouterSpec } from '@/lib/types/router';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
+import { CompareBreadcrumb } from './compare-breadcrumb';
 import { CompareRow } from './compare-row';
 import { PopularRouters } from './popular-routers';
 
@@ -24,22 +25,7 @@ export function CompareContent({ routers }: { routers: RouterSpec[] }) {
         id="compare-empty-state"
         className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center px-4"
       >
-        <nav id="compare-empty-breadcrumb" aria-label="Breadcrumb" className="mb-8 self-start">
-          <ol className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-            <li>
-              <Link
-                href="/"
-                className="hover:text-zinc-900 dark:hover:text-white transition-colors"
-              >
-                {t('nav.home')}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">
-              {t('compare.title')}
-            </li>
-          </ol>
-        </nav>
+        <CompareBreadcrumb id="compare-empty-breadcrumb" className="mb-8 self-start" />
         <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-xl">
           <AlertCircle className="h-14 w-14 sm:h-16 sm:w-16 text-white" />
         </div>
@@ -62,23 +48,7 @@ export function CompareContent({ routers }: { routers: RouterSpec[] }) {
 
   return (
     <div id="compare-page" className="space-y-6 sm:space-y-8">
-      <nav
-        id="compare-breadcrumb"
-        aria-label="Breadcrumb"
-        className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400"
-      >
-        <ol className="flex items-center gap-1.5 sm:gap-2">
-          <li>
-            <Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
-              {t('nav.home')}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">
-            {t('compare.title')}
-          </li>
-        </ol>
-      </nav>
+      <CompareBreadcrumb id="compare-breadcrumb" className="flex items-center" />
 
       <div
         id="compare-header"

@@ -73,7 +73,7 @@ npm run build
 ### 3.2 数据准备
 
 ```bash
-# 由 public/data/routers.json 生成 public/data/routers.index.json
+# 由 data/routers.json 生成 public/data/routers.index.json
 npm run build:data
 ```
 
@@ -113,9 +113,16 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 
 > 如使用反向代理（Nginx/Caddy），将 `/_next/static` 与 `/images`、`/data` 指向静态文件目录，其余请求代理到 Node 进程。
 
-### 4.2 容器部署（未来项）
+### 4.2 容器部署（当前可用）
 
-仓库当前无 `Dockerfile`（[07](./07-improvements.md) `OPT-08`）。临时方案可基于 `node:24-alpine` 编写多行 Dockerfile，复制 standalone 产物、`public/` 与 `.next/static`，暴露 `3000`，并在构建阶段传入 `NEXT_PUBLIC_*`。
+仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `24.15.0`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
+
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.25 .
+docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.25
+```
+
+生产环境注入值与回滚步骤见 [DEPLOYMENT_RUNBOOK.md](./DEPLOYMENT_RUNBOOK.md)。
 
 ### 4.3 CI 流水线（GitHub Actions）
 
@@ -157,8 +164,8 @@ npm run lint && npm run lint:css && npm run typecheck \
 ## 6. 回滚与升级
 
 - **回滚代码**：切换到上一个通过 CI 的提交（如 `git checkout <sha>`），重新执行 `npm ci && npm run build` 并部署。历史提交见 `git log`。
-- **回滚数据**：`public/data/routers.json` 与 `routers.index.json` 成对回退；回退 `routers.json` 后必须重跑 `npm run build:data`。
-- **版本升级**：使用 `node scripts/update-version.js <new-version>`（参数化最小版本号，不带 `v` 前缀），它会同步 app 头注释、`package.json`、`APP_VERSION`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；随后更新 `CHANGELOG.md` 并新增版本段。
+- **回滚数据**：`data/routers.json` 与 `public/data/routers.index.json` 成对回退；回退 `routers.json` 后必须重跑 `npm run build:data`。
+- **版本升级**：使用 `node scripts/update-version.js <new-version>`（参数化最小版本号，不带 `v` 前缀），它会同步 app 头注释、`package.json`、README 徽章、`docs/project.md` 与 `prototype/` 版本戳；随后更新 `CHANGELOG.md` 并新增版本段。
 - **注意**：`CHANGELOG.md` 与 `docs/code-review-*.md` 为冻结历史快照，禁止改写旧记录。
 
 ## 7. 变更记录

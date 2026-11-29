@@ -1,12 +1,12 @@
 // Filename: scripts/build-router-index.mjs
-// Version: v0.13.24
+// Version: v0.13.25
 
 // 生成客户端精简索引：只保留列表/卡片/快速预览/比较栏所需字段，全量数据留在服务端
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const sourcePath = resolve(root, 'public/data/routers.json');
+const sourcePath = resolve(root, 'data/routers.json');
 const targetPath = resolve(root, 'public/data/routers.index.json');
 
 export const INDEX_FIELDS = [

@@ -8,13 +8,13 @@
 | 项 | 值 |
 | --- | --- |
 | 项目名称 | RouterSpec |
-| 版本 | v0.13.24 |
+| 版本 | v0.13.25 |
 | 描述 | 路由器硬件参数查询与对比网站，支持多品牌横向对比 |
 | 技术栈 | Next.js 16（App Router）+ React 19 + TypeScript strict + Tailwind CSS 4 + Vitest |
 | 国际化 | 三语：简体中文 `zh`（默认）→ 繁体中文 `zh-Hant` → 英文 `en`，缺失词条回退简中 |
 | 演示地址 | https://router.ewuse.com/ |
 
-**机型与品牌数量动态计算**（`app/lib/data.ts` 读取 `public/data/routers.json`），所有文档**禁止硬编码数量**。
+**机型与品牌数量动态计算**（`app/lib/data.ts` 读取 `data/routers.json`），所有文档**禁止硬编码数量**。
 
 ## 2. 目录结构（唯一权威树）
 
@@ -58,8 +58,9 @@
 │   ├── data/routers.index.json   # 精简索引（scripts/build-router-index.mjs 生成）
 │   ├── images/routers/*.svg      # 品牌主图（离线 SVG）
 │   └── icon.svg / logo.svg / manifest.json
-├── scripts/                      # update-version.js / check-i18n.mjs / build-router-index.mjs
-├── tests/lib/                    # Vitest 单测（lib 纯函数）
+├── data/                         # 全量数据源（仅服务端 import）
+├── scripts/                      # update-version.js / check-i18n.mjs / check-doc-links.mjs / build-router-index.mjs
+├── tests/                        # Vitest 单测（lib / hooks / components）
 ├── .github/workflows/ci.yml      # CI 门禁
 └── package.json / tsconfig.json / next.config.ts / eslint|stylelint|prettier|lint-staged / vitest.config.ts
 ```
@@ -70,7 +71,7 @@
 
 | 层 | 模块 | 数据 | 使用方 |
 | --- | --- | --- | --- |
-| 服务端 | `app/lib/data.ts` | `public/data/routers.json` 全量（约 222 KB） | RSC（layout/sitemap/详情页） |
+| 服务端 | `app/lib/data.ts` | `data/routers.json` 全量（约 222 KB，不对外暴露） | RSC（layout/sitemap/详情页） |
 | 客户端 | `app/lib/summaries.ts` | `routers.index.json` 精简索引（约 81 KB） | `'use client'` 组件 |
 
 - **约束**：`'use client'` 组件禁止 import `data.ts`（会进入客户端 Bundle）；客户端一律走 `summaries.ts`。
@@ -97,7 +98,7 @@
 
 | # | 规范 | 适用范围 | 约束说明 | 优先级 |
 | --- | --- | --- | --- | --- |
-| 1 | 版本号单一来源 | 全项目 | `package.json` 为唯一权威源；升级用 `node scripts/update-version.js <ver>`；`APP_VERSION` 常量仅为构建期 env 缺失兜底 | P0 |
+| 1 | 版本号单一来源 | 全项目 | `package.json` 为唯一权威源；升级用 `node scripts/update-version.js <ver>`，页脚回退值直接读取该文件，不维护常量副本 | P0 |
 | 2 | 冻结历史快照 | `CHANGELOG.md`、`docs/code-review-*.md`、`reports/` | 永不改写其中的旧版本号与历史记录 | P0 |
 | 3 | 容器语义化 id | `app/**/*.tsx` 布局容器 | kebab-case 语义 id；多处实例化组件用 `useId()` 唯一后缀；ui 原子组件/Provider/纯交互元素不打 id | P0（硬性） |
 | 4 | i18n 全覆盖 | 所有用户可见文案 | 一律 `t()`/`interpolate()`，禁止硬编码 UI 文案；新增键三语对称（`check:i18n` 门禁） | P0 |
@@ -125,7 +126,7 @@
 
 | 脚本 | 用途 |
 | --- | --- |
-| `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/APP_VERSION/README/docs/project.md/prototype/CHANGELOG 顶部） |
+| `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/README/docs/project.md/prototype/CHANGELOG 顶部） |
 | `scripts/check-i18n.mjs` | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁） |
 | `scripts/build-router-index.mjs` | 从 `routers.json` 生成精简索引（CI 校验一致性） |
 
@@ -178,7 +179,7 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 完整版本历史以 [`CHANGELOG.md`](../CHANGELOG.md) 为唯一权威来源，本文件不再重复维护。
 
-近期主线（详见 CHANGELOG）：v0.13.24 全量审查整改（hydration/SEO/数据瘦身/三语/CI 门禁）；v0.13.22 容器语义化 id 整改；v0.13.20 设置面板整合外观/语言；v0.13.16 结构化数值字段与分享/主图开关。
+近期主线（详见 CHANGELOG）：v0.13.25 错误边界/数据内移/hreflang/安全头/文档门禁；v0.13.24 全量审查整改（hydration/SEO/数据瘦身/三语/CI 门禁）；v0.13.22 容器语义化 id 整改；v0.13.20 设置面板整合外观/语言；v0.13.16 结构化数值字段与分享/主图开关。
 
 ## 11. 记忆与协作
 

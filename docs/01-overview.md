@@ -27,7 +27,7 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 | 维度   | 目标                                                                                                                                  |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | 功能   | 参数查询、品牌/WiFi 标准筛选、关键词搜索、排序、分页、最多 4 款同屏对比、快速预览、详情页、用户评价（本地）                           |
-| 内容   | 机型与品牌数量以 `public/data/routers.json` 为准，`app/lib/data.ts` 计算；详情页展示 16 行核心规格（`app/components/spec-table.tsx`） |
+| 内容   | 机型与品牌数量以 `data/routers.json` 为准，`app/lib/data.ts` 计算；详情页展示 16 行核心规格（`app/components/spec-rows.tsx`） |
 | 体验   | 三语（简体中文 / 繁体中文 / 英文）、深浅主题、响应式、键盘可达、`prefers-reduced-motion` 支持                                         |
 | 工程   | CI 全链路门禁：依赖审计、数据一致性、i18n 对齐、ESLint、Stylelint、TypeScript、Vitest 与覆盖率、生产构建                              |
 | 非目标 | 用户账号体系、服务端 API、真实评论后端、在线付款、实时价格抓取；评价与偏好仅存于浏览器 LocalStorage                                   |
@@ -45,9 +45,9 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 | 测试     | Vitest + jsdom + `@vitest/coverage-v8`                      | `5.1.0` / `31.0.0` / `5.1.0`                | 纯函数与配置单测，V8 覆盖率，80% 门禁                                                           |
 | 代码质量 | ESLint 9 + `eslint-config-next`、Stylelint 18、Prettier 3.9 | `9.39.1` / `16.4.5` / `18.0.0` / `3.9.10`   | 统一规范，提交前由 husky + lint-staged 执行                                                     |
 | 自动化   | husky + lint-staged                                         | `9.1.7` / `17.6.0`                          | 提交前门禁，CI 复验                                                                             |
-| 运行时   | Node.js                                                     | `engines: >=24.15.0`                        | 与 Next 16 的运行时要求对齐；`.nvmdrc` 与 CI 的版本一致性见 [07 优化建议](./07-improvements.md) |
+| 运行时   | Node.js                                                     | `24.15.0`                                   | `.nvmdrc`、`package.json engines` 与 CI 统一为同一 LTS 版本                                     |
 
-**未引入的组件与原因**：无数据库（数据为静态 JSON）、无后端框架（无写入需求）、无状态管理库（5 个 Context 足够）、无组件测试库（当前仅覆盖纯逻辑，属于已知不足，见 [07](./07-improvements.md)）。
+**未引入的组件与原因**：无数据库（数据为静态 JSON）、无后端框架（无写入需求）、无状态管理库（5 个 Context 足够）、无独立组件测试库（组件与 Hook 测试使用 React 19 内置 `act` + jsdom）。
 
 ## 4. 架构设计
 
@@ -56,7 +56,7 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 ```mermaid
 flowchart TB
   subgraph 数据层
-    JSON["public/data/routers.json<br/>全量数据（服务端）"]
+    JSON["data/routers.json<br/>全量数据（服务端）"]
     IDX["public/data/routers.index.json<br/>精简索引（客户端）"]
     SCRIPT["scripts/build-router-index.mjs<br/>生成索引"]
   end

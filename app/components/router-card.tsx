@@ -1,11 +1,11 @@
 // Filename: app/components/router-card.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
-import type { MouseEvent } from 'react';
+import { memo, useCallback, type MouseEvent } from 'react';
 import type { RouterSummary } from '@/lib/types/router-summary';
 import { getBrandStyle } from '@/lib/brand-config';
 import { useComparison } from '@/context/comparison-context';
@@ -23,33 +23,38 @@ interface RouterCardProps {
   onQuickView?: (router: RouterSummary) => void;
 }
 
-export function RouterCard({ router, onQuickView }: RouterCardProps) {
+function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   const { isInComparison, addRouter, removeRouter } = useComparison();
   const { t } = useTranslation();
   const { showToast } = useToast();
   const isSelected = isInComparison(router.id);
 
-  const toggleCompare = (e: MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (isSelected) {
-      removeRouter(router.id);
-      showToast(t('toast.compareRemoved'), 'info');
-    } else {
-      const added = addRouter(router.id);
-      if (!added) {
-        showToast(t('toast.compareMax'), 'warning');
+  const toggleCompare = useCallback(
+    (e: MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isSelected) {
+        removeRouter(router.id);
+        showToast(t('toast.compareRemoved'), 'info');
       } else {
-        showToast(t('toast.compareAdded'), 'success');
+        const added = addRouter(router.id);
+        showToast(
+          added ? t('toast.compareAdded') : t('toast.compareMax'),
+          added ? 'success' : 'warning',
+        );
       }
-    }
-  };
+    },
+    [isSelected, router.id, addRouter, removeRouter, showToast, t],
+  );
 
-  const handleQuickView = (e: MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onQuickView?.(router);
-  };
+  const handleQuickView = useCallback(
+    (e: MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onQuickView?.(router);
+    },
+    [onQuickView, router],
+  );
 
   const brandStyle = getBrandStyle(router.brand);
 
@@ -178,3 +183,6 @@ export function RouterCard({ router, onQuickView }: RouterCardProps) {
     </Link>
   );
 }
+
+// 对比集合变化时只重渲染选中态变化的卡片
+export const RouterCard = memo(RouterCardComponent);

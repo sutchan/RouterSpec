@@ -1,12 +1,11 @@
 // Filename: components/mobile-filter-panel.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
 import { X } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
-import { WIFI_STANDARDS } from '@/lib/constants';
-import { brands } from '@/lib/summaries';
+import { brands, wifiStandards } from '@/lib/summaries';
 
 interface MobileFilterPanelProps {
   selectedBrand: string | null;
@@ -88,7 +87,7 @@ export function MobileFilterPanel({
             className="w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20 focus-visible:border-brand-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
           >
             <option value="">{t('list.all')}</option>
-            {WIFI_STANDARDS.map((standard) => (
+            {wifiStandards.map((standard) => (
               <option key={standard} value={standard}>
                 {standard}
               </option>

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.24-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.13.25-blue.svg" alt="Version">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
@@ -19,9 +19,11 @@
 
 ## About
 
-**RouterSpec** is a professional router hardware parameter query and comparison website, providing detailed router hardware specifications for multiple routers (count and brands from `public/data/routers.json`, computed dynamically in `app/lib/data.ts`), with side-by-side comparison, quick preview, filtering, sorting, and pagination features.
+**RouterSpec** is a professional router hardware parameter query and comparison website, providing 16 core specification rows per router (model and brand counts are computed from `data/routers.json` in `app/lib/data.ts`), with side-by-side comparison, quick preview, filtering, sorting, and pagination features.
 
 > Live demo: [https://router.ewuse.com/](https://router.ewuse.com/)
+>
+> Full documentation: [docs/README.md](./docs/README.md)
 
 ---
 
@@ -73,9 +75,10 @@
 │   ├── AGENTS.md                 # AI agent guide
 │   ├── specs/                    # 19 feature specs
 │   └── tasks.md / tasks-done.md  # Task tracking
+├── data/                         # Full router dataset (server-only source)
 ├── prototype/                    # Design specs & high-fidelity prototypes
-├── public/                       # Static assets (data/, images/, icons)
-├── scripts/                      # update-version.js / check-i18n.mjs / build-router-index.mjs
+├── public/                       # Static assets (client index, images, icons)
+├── scripts/                      # update-version.js / check-i18n.mjs / check-doc-links.mjs / build-router-index.mjs
 ├── tests/                        # Vitest unit tests
 └── .github/workflows/ci.yml      # CI quality gates
 ```
@@ -84,7 +87,7 @@
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for branches, commit messages and quality gates.
 
 ---
 

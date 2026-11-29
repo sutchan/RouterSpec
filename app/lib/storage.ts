@@ -1,5 +1,5 @@
 // Filename: app/lib/storage.ts
-// Version: v0.13.24
+// Version: v0.13.25
 
 import type { Review } from '@/lib/types/router';
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config';
@@ -13,6 +13,7 @@ export interface StorageOptions<T> {
 }
 
 export interface Storage<T> {
+  key: string;
   defaultValue: T;
   load(): T;
   save: (data: T) => boolean;
@@ -20,10 +21,17 @@ export interface Storage<T> {
   has(): boolean;
 }
 
+// 存储写入失败统一事件：写入方派发，ToastProvider 统一提示，避免偏好静默丢失
+export const STORAGE_ERROR_EVENT = 'routerspec:storage-error';
+export interface StorageErrorDetail {
+  key: string;
+}
+
 export function createStorage<T>(options: StorageOptions<T>): Storage<T> {
   const { key, defaultValue, validator } = options;
 
   return {
+    key,
     defaultValue,
 
     load(): T {

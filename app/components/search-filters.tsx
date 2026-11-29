@@ -1,13 +1,12 @@
 // Filename: components/search-filters.tsx
-// Version: v0.13.24
+// Version: v0.13.25
 
 'use client';
 
 import { useState } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { Search, X, Filter, ChevronDown, ChevronUp } from 'lucide-react';
-import { WIFI_STANDARDS } from '@/lib/constants';
-import { brands } from '@/lib/summaries';
+import { brands, wifiStandards } from '@/lib/summaries';
 import { FilterDropdown } from '@/components/filter-dropdown';
 import { MobileFilterPanel } from '@/components/mobile-filter-panel';
 import { SortControls } from '@/components/sort-controls';
@@ -121,7 +120,7 @@ export function SearchFilters({
           <FilterDropdown
             label={t('list.wifiStandard')}
             value={selectedStandard}
-            options={['', ...WIFI_STANDARDS]}
+            options={['', ...wifiStandards]}
             onChange={onStandardChange}
           />
 

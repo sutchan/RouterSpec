@@ -1,0 +1,41 @@
+/* 交互效果样式：从 globals.css 拆出，保持单一职责并满足单文件 ≤200 行约束 */
+
+/* Stat card hover */
+.stat-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+  border-color: rgba(5, 150, 105, 0.4);
+  box-shadow: 0 4px 20px rgba(5, 150, 105, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Compare chip hover */
+.compare-chip {
+  transition: all 0.2s ease;
+}
+
+.compare-chip:hover {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: white;
+}
+
+/* Modal styles */
+.modal-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}

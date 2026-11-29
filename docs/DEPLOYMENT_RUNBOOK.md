@@ -62,4 +62,29 @@ curl -sS -o /dev/null -w 'full-data:%{http_code}\n' https://router.ewuse.com/dat
 
 ### 5.1 本地 standalone 演练（2026-11-29）
 
-待本轮生产构建完成后回填实测命令与结果。
+> 本机默认 `.next/standalone` 被 IDE 文件锁占用，使用 `NEXT_DIST_DIR=.tmp/next-build` 输出到全新目录完成等价演练；该目录为临时产物，验证后清理。
+
+执行：
+
+```bash
+NODE_OPTIONS= NEXT_DIST_DIR=.tmp/next-build npm run build
+cp -r public .tmp/next-build/standalone/public
+mkdir -p .tmp/next-build/standalone/.next
+cp -r .tmp/next-build/static .tmp/next-build/standalone/.next/static
+PORT=3102 HOSTNAME=127.0.0.1 node .tmp/next-build/standalone/server.js
+```
+
+实测结果（本机 `http://127.0.0.1:3102`）：
+
+| 检查项       | 结果                                                                           |
+| ------------ | ------------------------------------------------------------------------------ |
+| 首页         | `200`                                                                          |
+| canonical    | `<link rel="canonical" href="https://router.ewuse.com"/>`                      |
+| 三语链接     | `hrefLang="zh"` / `zh-Hant` / `en` / `x-default` 四个 `<link rel="alternate">` |
+| 精简索引     | `200`                                                                          |
+| 全量数据端点 | `404`（已移出 `public/`）                                                      |
+| 未知详情页   | `404`                                                                          |
+| 安全响应头   | CSP Report-Only、nosniff、Referrer-Policy、Permissions-Policy、HSTS 均存在     |
+| 静态资源复制 | `public/` 与 `.next/static` 复制到 standalone 后可正常访问                     |
+
+该记录仅证明本地产物与配置口径一致；生产域名注入与 CI 首次全绿仍需按 `VERIFY-01` / `VERIFY-02` 在外部环境确认。

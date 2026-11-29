@@ -7,9 +7,9 @@ import { useComparison } from '@/context/comparison-context';
 import type { RouterSpec } from '@/lib/types/router';
 import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
-import { ArrowLeft, Trash2, AlertCircle, X, Wifi } from 'lucide-react';
+import { ArrowLeft, Trash2, AlertCircle } from 'lucide-react';
 import { CompareBreadcrumb } from './compare-breadcrumb';
-import { CompareRow } from './compare-row';
+import { CompareTable } from './compare-table';
 import { PopularRouters } from './popular-routers';
 
 // 完整数据由服务端以 props 下发，客户端不 import 全量 JSON
@@ -73,121 +73,7 @@ export function CompareContent({ routers }: { routers: RouterSpec[] }) {
         </button>
       </div>
 
-      <div id="compare-table-container" className="overflow-x-auto pb-4 sm:pb-6">
-        <table className="w-full min-w-[700px] sm:min-w-[800px] border-collapse text-left">
-          <thead>
-            <tr>
-              <th className="w-36 sm:w-48 bg-zinc-100 dark:bg-zinc-950 p-3 sm:p-4"></th>
-              {comparisonData.map((router) => (
-                <th key={router.id} className="min-w-[180px] sm:min-w-[240px] p-3 sm:p-4 align-top">
-                  <div className="relative space-y-2 sm:space-y-3">
-                    <button
-                      onClick={() => removeRouter(router.id)}
-                      className="absolute -right-1 -top-1 sm:-right-2 sm:-top-2 rounded-full bg-zinc-200 dark:bg-zinc-800 p-1 text-zinc-500 dark:text-zinc-400 hover:bg-red-500 hover:text-white"
-                    >
-                      <X className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
-                    </button>
-                    <div className="aspect-[4/3] overflow-hidden rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center">
-                      <Wifi className="h-8 w-8 sm:h-10 sm:w-12 text-zinc-300 dark:text-zinc-700" />
-                    </div>
-                    <div className="text-center">
-                      <div className="text-xs text-zinc-500 dark:text-zinc-500">
-                        {router.brand_zh}
-                      </div>
-                      <Link
-                        href={`/routers/${router.id}`}
-                        className="font-bold text-zinc-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-sm sm:text-base"
-                      >
-                        {router.name}
-                      </Link>
-                      <div className="mt-1 text-xs sm:text-sm text-brand-600 dark:text-brand-500">
-                        {router.price_range}
-                      </div>
-                    </div>
-                  </div>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800">
-            <CompareRow
-              label={t('spec.wifiStandard')}
-              data={comparisonData}
-              field="wifi_standard"
-              highlight
-              index={0}
-            />
-            <CompareRow
-              label={t('spec.wirelessSpeed')}
-              data={comparisonData}
-              field="wireless_speed"
-              index={1}
-            />
-            <CompareRow label={t('spec.cpu')} data={comparisonData} field="cpu" index={2} />
-            <CompareRow label={t('spec.ram')} data={comparisonData} field="ram" index={3} />
-            <CompareRow label={t('spec.flash')} data={comparisonData} field="flash" index={4} />
-            <CompareRow label={t('spec.chipset')} data={comparisonData} field="chipset" index={5} />
-            <CompareRow label={t('spec.ports')} data={comparisonData} field="ports" index={6} />
-            <CompareRow
-              label={t('spec.antennas')}
-              data={comparisonData}
-              field="antennas"
-              index={7}
-            />
-            <CompareRow
-              label={t('spec.dimensions')}
-              data={comparisonData}
-              field="dimensions"
-              index={8}
-            />
-            <CompareRow label={t('spec.weight')} data={comparisonData} field="weight" index={9} />
-            <CompareRow
-              label={t('spec.releaseYear')}
-              data={comparisonData}
-              field="release_date"
-              index={10}
-            />
-            <tr>
-              <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {t('spec.protocols')}
-              </th>
-              {comparisonData.map((router) => (
-                <td key={router.id} className="p-3 sm:p-4 align-top">
-                  <div className="flex flex-wrap gap-1 sm:gap-2">
-                    {router.protocols.map((p: string) => (
-                      <span
-                        key={p}
-                        className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
-                      >
-                        {p}
-                      </span>
-                    ))}
-                  </div>
-                </td>
-              ))}
-            </tr>
-            <tr>
-              <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {t('spec.features')}
-              </th>
-              {comparisonData.map((router) => (
-                <td key={router.id} className="p-3 sm:p-4 align-top">
-                  <div className="flex flex-wrap gap-1 sm:gap-2">
-                    {router.features.map((f) => (
-                      <span
-                        key={f}
-                        className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
-                      >
-                        {f}
-                      </span>
-                    ))}
-                  </div>
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <CompareTable routers={comparisonData} onRemove={removeRouter} />
 
       <div id="compare-cta" className="text-center pt-4 sm:pt-6">
         <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-4">{t('compare.wantMore')}</p>

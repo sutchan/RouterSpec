@@ -23,7 +23,7 @@ export function CompareContent({ routers }: { routers: RouterSpec[] }) {
     return (
       <div
         id="compare-empty-state"
-        className="flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center px-4"
+        className="page-container flex min-h-[50vh] sm:min-h-[60vh] flex-col items-center justify-center text-center"
       >
         <CompareBreadcrumb id="compare-empty-breadcrumb" className="mb-8 self-start" />
         <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-xl">

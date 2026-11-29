@@ -61,7 +61,7 @@
 | ESLint            | `npm run lint`                           | 0 error / 0 warning                                                                    |
 | Stylelint         | `npm run lint:css`                       | 通过                                                                                   |
 | TypeScript strict | `npm run typecheck`                      | 0 error                                                                                |
-| Prettier          | `npm run format:check`                   | 格式化 10 个文件后复验通过（全仓一致）                                                 |
+| Prettier          | `npm run format:check`                   | 格式化 13 个文件后复验通过（全仓一致）                                                 |
 | 文档链接          | `npm run lint:docs`                      | 98 条相对链接全部有效（37 个 Markdown 文件）                                           |
 | 单元测试与覆盖率  | `npm run test:coverage`                  | 16 套件 / 45 用例全过；语句 91.77% / 分支 88.72% / 函数 94.66% / 行 94.94%（阈值 85%） |
 | 三语词条          | `npm run check:i18n`                     | zh / zh-Hant / en 各 198 个词条，键集合一致                                            |

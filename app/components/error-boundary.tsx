@@ -50,7 +50,7 @@ class ErrorBoundaryBase extends Component<Props, State> {
       return (
         <div
           id="error-fallback"
-          className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center"
+          className="page-container flex min-h-[400px] flex-col items-center justify-center text-center"
         >
           <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/20">
             <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />

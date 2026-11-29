@@ -1,12 +1,13 @@
 openapi: 3.1.0
 info:
   title: RouterSpec HTTP 接口
-  version: 0.13.24
+  version: 0.13.28
   description: |
     RouterSpec 是静态数据驱动的 Next.js 站点，**不提供写入 API、不提供鉴权接口**。
     本规范描述实际对外可访问的只读 HTTP 资源：页面路由（text/html）、静态数据 JSON、SEO 文件与图标。
     所有用户偏好与评价均保存在浏览器 LocalStorage，不经过服务端。
     词条的「错误码」在页面场景下体现为 HTTP 状态码 + 页面内提示（Toast），无 JSON 错误体。
+    所有路径统一返回安全响应头（nosniff / X-Frame-Options: DENY / Referrer-Policy / Permissions-Policy / HSTS / CSP Report-Only），详见 docs/04-api.md §5.1。
   contact:
     name: RouterSpec
     url: https://github.com/Sut
@@ -71,10 +72,9 @@ paths:
         - name: id
           in: path
           required: true
-          description: 路由器 id，来源于 routers.json 的 id 字段
+          description: 路由器 id，来源于 data/routers.json；服务端按数据存在性查找，未命中即 404
           schema:
             type: string
-            pattern: '^[A-Za-z0-9_-]+$'
           example: tp-link-archer-be900
       responses:
         '200':
@@ -162,8 +162,8 @@ paths:
                   cpu: Qualcomm IPQ9570 (4-core 2.2GHz)
                   ram: 2GB DDR4
                   flash: 1GB
-                  ports: 2x 10G WAN/LAN, 4x 2.5G LAN
-                  features: [Mesh, Security, 10G Port]
+                  ports: 2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0
+                  features: [Mesh, Security, LED Display, 10G Port]
                   status: active
         '404':
           $ref: '#/components/responses/NotFound'
@@ -213,6 +213,18 @@ paths:
       responses:
         '200':
           description: SVG 图标
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+
+  /logo.svg:
+    get:
+      tags: [Assets]
+      summary: 站点 Logo
+      responses:
+        '200':
+          description: SVG Logo
           content:
             image/svg+xml:
               schema:

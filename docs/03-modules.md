@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -95,7 +95,7 @@ flowchart TD
 | `clampPage`       | 页码, 总页数                     | 安全页码             | 非数字/<1 归 1，超过总页数取上限                                                     |
 | `paginate`        | 数组, 页码, 每页条数             | 当前页切片           | 内部调用 `clampPage`，避免越界空页                                                   |
 
-> 已知边界：`parse-price.ts` 仅取首个数字，含型号数字的价格串可能误判；见 [07](./07-improvements.md) `OPT-12`。
+> 价格解析优先匹配带货币符号的金额，再按显式区间提取；无货币符号且含型号数字时可回退末尾数字，边界用例见 `tests/lib/parse-price.test.ts`。
 
 ## 4. 详情与规格模块
 
@@ -119,7 +119,7 @@ flowchart TD
 **关键逻辑**：
 
 - `params` 为 `Promise<{ id: string }>`（Next 16 异步路由参数），`generateMetadata` 与页面组件均 `await`。
-- 规格表 `app/components/spec-table.tsx` 桌面表格与移动卡片各展示 **16 行**核心字段（品牌、型号、价格、年份、WiFi 标准、无线速率、CPU、芯片组、内存、闪存、网口、天线、协议、尺寸、重量、特性）；两处定义重复，见 [07](./07-improvements.md) `OPT-14`。
+- 规格表 `app/components/spec-table.tsx` 的 16 行核心字段（品牌、型号、价格、年份、WiFi 标准、无线速率、CPU、芯片组、内存、闪存、网口、天线、协议、尺寸、重量、特性）由 `app/components/spec-rows.tsx` 的 `getSpecRows` 单点定义，桌面表格与移动卡片共用；字段改动只需改一处。
 - 产品链接经 `safeExternalUrl` 校验：解析 URL 且协议必须为 `https:`，否则返回 `null`，防止 `javascript:` 等危险协议。
 - `DATA_UPDATED_AT` 取数据中最新机型年份，`sitemap.ts` 用它作为 `lastModified`。
 
@@ -167,7 +167,7 @@ flowchart TD
   E --> F[trim + 长度校验]
   F --> G{合法?}
   G -->|否| H[静默返回]
-  G -->|是| I[构造 Review: id=Date.now, date=ISO]
+  G -->|是| I[构造 Review: id=Date.now, date=YYYY-MM-DD]
   I --> J[setState + storage.save]
   J --> K{保存成功?}
   K -->|否| L[Toast error.storage 警告]
@@ -188,7 +188,7 @@ flowchart TD
 
 - 外观/语言分别由 `ThemeContext` / `TranslationContext` 管理；其余 5 项由 `SettingsContext` 管理。
 - 所有设置经 `useStoredState` 持久化；`compactDensity` 与 `reduceMotion` 写入 `<html data-density>` / `<html data-reduce-motion>`，由全局 CSS 生效。
-- 非法数据经 `isValidSettings` 校验失败后回退默认值并输出 `console.warn`；保存失败目前仅记录 `console.error`，无用户提示（见 [`tasks.md`](./tasks.md) `P2-15`）。
+- 非法数据经 `isValidSettings` 校验失败后回退默认值并输出 `console.warn`；写回失败由 `useStoredState` 派发 `routerspec:storage-error`，`ToastProvider` 统一提示 `error.storage`（见 `tests/hooks/use-stored-state.test.tsx`）。
 
 ## 8. 三语与主题模块
 
@@ -217,10 +217,12 @@ flowchart TD
 | `lib/storage.ts`             | `createStorage<T>` 统一读写 + validator + `has()` | 所有 LocalStorage 访问必须经此模块                               |
 | `hooks/use-stored-state.ts`  | SSR 默认值 → 挂载后恢复 → 后续写回                | 避免 hydration 不一致                                            |
 | `hooks/use-click-outside.ts` | 下拉/弹窗点击外部关闭                             | —                                                                |
-| `lib/site.ts`                | `absoluteUrl()` / `SITE_URL`                      | SEO 与分享链接的域名来源                                         |
+| `lib/site.ts`                | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL` | SEO、hreflang 与分享链接的域名来源                   |
 | `lib/version.ts`             | `VERSION_LABEL = V<version>· build <id>`          | 页脚展示                                                         |
-| `lib/brand-config.ts`        | 品牌配色与 SVG 主图                               | `getRouterImage` 当前按品牌选图，`routerId`/`model` 为兼容死参数 |
+| `lib/router-images.ts`       | `getRouterImage()`：按品牌选择 SVG 主图           | `routerId`/`model` 为兼容死参数                                    |
+| `lib/brand-config.ts`        | 品牌配色与 `getBrandImage()`                      | 主图路径由 `router-images.ts` 统一出口                             |
 | `components/ui/*`            | Badge/Button/Card/Dialog/DropdownMenu/Input       | Radix + CVA + Tailwind 原子组件                                  |
+| `styles/utilities.css`       | `.page-container` 统一最大宽度/居中/边距          | 全站页面容器单一来源，替代各处 `container` 与重复 padding        |
 | `components/json-ld.tsx`     | WebSite/Organization/Product 结构化数据           | `<` 转义为 `\u003c`                                              |
 
 ## 10. 变更记录
@@ -228,3 +230,4 @@ flowchart TD
 | 文档版本 | 日期       | 变更摘要                                                        |
 | -------- | ---------- | --------------------------------------------------------------- |
 | 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界 |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：修正价格解析/规格表/存储提示/模块归属等已落地项，补充统一容器说明 |

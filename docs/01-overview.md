@@ -29,7 +29,7 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 | 功能   | 参数查询、品牌/WiFi 标准筛选、关键词搜索、排序、分页、最多 4 款同屏对比、快速预览、详情页、用户评价（本地）                   |
 | 内容   | 机型与品牌数量以 `data/routers.json` 为准，`app/lib/data.ts` 计算；详情页展示 16 行核心规格（`app/components/spec-rows.tsx`） |
 | 体验   | 三语（简体中文 / 繁体中文 / 英文）、深浅主题、响应式、键盘可达、`prefers-reduced-motion` 支持                                 |
-| 工程   | CI 全链路门禁：依赖审计、数据一致性、i18n 对齐、ESLint、Stylelint、TypeScript、Vitest 与覆盖率、生产构建                      |
+| 工程   | CI 全链路门禁：依赖审计、数据一致性、i18n 对齐、文档链接、格式、ESLint、Stylelint、TypeScript、Vitest 与覆盖率、生产构建               |
 | 非目标 | 用户账号体系、服务端 API、真实评论后端、在线付款、实时价格抓取；评价与偏好仅存于浏览器 LocalStorage                           |
 
 ## 3. 技术栈选型
@@ -87,7 +87,7 @@ flowchart TB
 | 层     | 模块                   | 数据                 | 使用方                                     | 约束                                                                 |
 | ------ | ---------------------- | -------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
 | 服务端 | `app/lib/data.ts`      | 全量 `routers.json`  | RSC（`layout.tsx`、详情页、`sitemap.ts`）  | **禁止被 `'use client'` 组件 import**，否则全量数据进入客户端 Bundle |
-| 客户端 | `app/lib/summaries.ts` | `routers.index.json` | 客户端组件（列表、卡片、对比栏、快速预览） | 仅含 `RouterSummary` 的 16 个字段；字段变更需同步类型与生成脚本      |
+| 客户端 | `app/lib/summaries.ts` | `routers.index.json` | 客户端组件（列表、卡片、对比栏、快速预览） | 仅含 `RouterSummary` 的 15 个字段；字段变更需同步类型与生成脚本      |
 
 索引由 `npm run build:data` 生成；CI 通过 `git diff --exit-code -- public/data/routers.index.json` 校验索引与源数据一致。
 
@@ -147,13 +147,14 @@ flowchart TB
 | 全量数据与精简索引分离 | 避免 211 KB 级全量 JSON 进入客户端 Bundle | 需生成脚本与 CI 一致性校验                                           |
 | 服务端 RSC 渲染详情页  | SEO 友好、首屏无需客户端数据请求      | 详情页组件需遵守 RSC/客户端边界                                      |
 | 本地持久化而非账号系统 | 无后端、部署简单、隐私友好            | 跨设备不同步、评论不共享；见 [FAQ](./06-faq.md)                      |
-| 筛选/排序/分页为纯函数 | 易测试（Vitest 覆盖）、与 UI 解耦     | 价格解析仅取首个数字，边界情况见 [07](./07-improvements.md) `OPT-12` |
+| 统一 `.page-container` 容器 | 全站宽度/居中/边距的单一来源      | 定义在 `app/styles/utilities.css`；与 Tailwind `max-w-7xl` 等价   |
+| 筛选/排序/分页为纯函数 | 易测试（Vitest 覆盖）、与 UI 解耦     | 价格解析优先识别货币金额，边界用例见 `tests/lib/parse-price.test.ts`  |
 | 三语键集合强校验       | 防止部分语言文案缺失                  | `check:i18n` 为 CI 门禁；词条数动态，以命令输出为准                  |
 | 无 API 层              | 只读静态站，无写入/鉴权需求           | OpenAPI 仅描述可访问的 HTTP 资源与错误语义，见 [04](./04-api.md)     |
 
 ## 7. 约束与规范
 
-- 版本号单一来源：`package.json`；升级用 `node scripts/update-version.js <ver>`（脚本覆盖点 5 的路径漂移已修复，见当前工作区改动）。
+- 版本号单一来源：`package.json`；升级用 `node scripts/update-version.js <ver>`（同步 app 头注释、README、原型版本戳；CHANGELOG 需手动新增小节）。
 - 单文件行数上限 200 行（代码文件）；容器语义化 id；用户可见文案一律走 `t()`；UI 组件禁止直接读全量数据。
 - 提交信息遵循 Conventional Commits；提交前 husky + lint-staged 自动格式化与 lint。
 - 文档禁止硬编码机型/品牌数量；历史快照（`CHANGELOG.md`、`code-review-*.md`）禁止改写。
@@ -163,3 +164,4 @@ flowchart TB
 | 文档版本 | 日期       | 变更摘要                                                                            |
 | -------- | ---------- | ----------------------------------------------------------------------------------- |
 | 1.0      | 2026-11-25 | 首次建立：背景、目标、技术栈选型、分层架构、数据边界、SEO、仓库结构、关键决策与约束 |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：修正三语 hreflang/价格解析/测试目录/数据体积等过时表述，补充安全头与统一容器说明 |

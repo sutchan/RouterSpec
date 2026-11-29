@@ -1,6 +1,6 @@
 # 04 API 接口文档
 
-> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
 > 规范源：[`openapi.yaml`](./openapi.yaml)（OpenAPI 3.1.0）。本文为人类可读版本。
 
 ## 目录
@@ -32,9 +32,10 @@
 | `/sitemap.xml`             | GET  | SEO  | `application/xml`  | 站点地图                            |
 | `/manifest.json`           | GET  | SEO  | `application/json` | Web App Manifest                    |
 | `/icon.svg`                | GET  | 资源 | `image/svg+xml`    | 站点图标                            |
+| `/logo.svg`                | GET  | 资源 | `image/svg+xml`    | README/页头展示用 Logo              |
 | `/images/{path}`           | GET  | 资源 | `image/svg+xml`    | 品牌主图 / 占位图                   |
 
-- 基础 URL：默认 `https://router.ewuse.com`（`NEXT_PUBLIC_SITE_URL`）；本地为 `http://localhost:3000`。
+- 共 13 个只读路径；基础 URL：默认 `https://router.ewuse.com`（`NEXT_PUBLIC_SITE_URL`）；本地为 `http://localhost:3000`。
 - 请求方法：**全部为 GET**；本站没有 POST/PUT/PATCH/DELETE 接口。
 
 ## 2. 重要声明：无写入 API
@@ -50,7 +51,7 @@
 
 | 项       | 内容                                                                                         |
 | -------- | -------------------------------------------------------------------------------------------- |
-| 路径参数 | `id`（string，必填）：来自 `routers.json` 的 id，正则 `^[A-Za-z0-9_-]+$`                     |
+| 路径参数 | `id`（string，必填）：来自 `data/routers.json` 的 id；代码按数据存在性判断，`getRouterById` 无正则校验，未命中即 404 |
 | 处理逻辑 | `app/routers/[id]/page.tsx`（RSC）`await params` → `getRouterById(id)` → 未命中 `notFound()` |
 | 成功响应 | `200` + HTML；含机型级 `<title>`/description/keywords 与 Product JSON-LD                     |
 | 失败响应 | `404` + NotFound 组件 HTML                                                                   |
@@ -90,6 +91,21 @@
 | `/icon.svg` / `/logo.svg`     | 站点图标（SVG）                                                                                |
 | `/images/routers/<brand>.svg` | 品牌主图（离线 SVG），`getRouterImage` 按品牌选择                                              |
 
+### 5.1 安全响应头（`next.config.ts` 单点维护）
+
+所有路径均返回：
+
+| 响应头                              | 值 / 策略                                                        |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| `X-Content-Type-Options`            | `nosniff`                                                        |
+| `X-Frame-Options`                   | `DENY`                                                           |
+| `Referrer-Policy`                   | `strict-origin-when-cross-origin`                                |
+| `Permissions-Policy`                | 禁用 `camera` / `microphone` / `geolocation` / `payment`          |
+| `Strict-Transport-Security`         | `max-age=31536000; includeSubDomains`                            |
+| `Content-Security-Policy-Report-Only` | `default-src 'self'`、`script-src 'self' 'unsafe-inline'` 等，灰度观察中不阻断请求 |
+
+> CSP 处于 Report-Only 阶段：主题引导脚本与 JSON-LD 为内联脚本，待收集违规报告后再切换为强制执行。平台级代理不得覆盖上述响应头。
+
 ## 6. 数据契约
 
 ### 6.1 `RouterSummary`（精简索引，15 字段）
@@ -115,7 +131,7 @@
 | 静态资源不存在        | `404`        | 默认 404                                        | 检查 `public/` 路径                                    |
 | 构建期数据不一致      | —            | CI `git diff --exit-code` 失败                  | 重跑 `npm run build:data` 并提交索引                   |
 | i18n 词条缺失         | —            | `npm run check:i18n` 失败                       | 同步三语词条                                           |
-| LocalStorage 写入失败 | 无 HTTP 状态 | 客户端 `console.error` + Toast 警告（评价模块） | 检查隐私模式/配额；见 [`tasks.md`](./tasks.md) `P2-15` |
+| LocalStorage 写入失败 | 无 HTTP 状态 | 全站统一 `routerspec:storage-error` → Toast `error.storage` | 检查隐私模式/配额；见 `tests/hooks/use-stored-state.test.tsx` |
 | 分享链接复制失败      | 无 HTTP 状态 | Toast `share.failed`                            | 检查剪贴板权限/HTTPS 环境                              |
 
 > 本站无自定义 JSON 错误体；所有错误通过 HTTP 状态码 + 页面渲染或 Toast 表达。
@@ -130,8 +146,8 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/
 curl -sS https://router.ewuse.com/data/routers.index.json \
   | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);console.log('count:',a.length,'first:',a[0].id)})"
 
-# 3) 全量数据仅存在于仓库内，不再提供 HTTP 端点
-cp data/routers.json /tmp/routers.json
+# 3) 全量数据仅存在于仓库内，从源码读取
+node -e "const d=require('./data/routers.json');console.log('count:',d.length,'first:',d[0].id)"
 
 # 4) 打开详情页（未知 id 观察 404）
 curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/tp-link-archer-be900
@@ -146,3 +162,4 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/does-
 | 文档版本 | 日期       | 变更摘要                                                                         |
 | -------- | ---------- | -------------------------------------------------------------------------------- |
 | 1.0      | 2026-11-25 | 首次建立：13 个 HTTP 接口清单、数据契约、错误码与调用示例；配套 OpenAPI 3.1 规范 |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：补齐 `/logo.svg`、安全响应头小节，修正 id 校验与存储失败提示表述，改跨平台的全量数据读取示例 |

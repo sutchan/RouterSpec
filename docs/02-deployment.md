@@ -1,6 +1,6 @@
 # 02 安装部署指南
 
-> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
+> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
 > 适用范围：本地开发、预发（staging）与生产（production）。所有命令在项目根目录执行。
 
 ## 目录
@@ -19,7 +19,7 @@
 
 | 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                                                            |
 | -------------- | ------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js        | `22.23.5`    | `package.json` → `engines.node` | `.nvmdrc`、CI `node-version` 与 `Dockerfile` 同版本，命令实测以本机 Node 26.13.0 完成（见 [07](./07-improvements.md) `OPT-02`） |
+| Node.js        | `22.23.5`    | `package.json` → `engines.node` | `.nvmdrc`、CI `node-version` 与 `Dockerfile` 同版本，本机实测亦为 `22.23.5`（见 [07](./07-improvements.md) `OPT-02`） |
 | npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                                                      |
 | Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                                                              |
 | 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                                                               |
@@ -83,8 +83,10 @@ npm run build:data
 
 ### 3.3 Next 配置要点（`next.config.ts`）
 
-- `reactStrictMode: true`、`output: 'standalone'`。
+- `reactStrictMode: true`、`output: 'standalone'`、`distDir: process.env.NEXT_DIST_DIR ?? '.next'`（本机可用 `NEXT_DIST_DIR` 指向全新目录，规避 IDE 文件锁）。
 - `typescript.ignoreBuildErrors: false`（构建时强制类型检查）。
+- `env` 注入 `NEXT_PUBLIC_APP_VERSION`（读 `package.json`）、`NEXT_PUBLIC_BUILD_ID`（默认当前 `yymmddhhmm`）与 `NEXT_PUBLIC_SITE_URL`。
+- `headers()` 集中配置安全响应头（详见 [04 API](./04-api.md) §5.1）。
 - Next.js 16 已移除配置中的 `eslint` 项，Lint 由 CI 的 `npm run lint` 独立执行。
 
 ## 4. 多环境部署方案

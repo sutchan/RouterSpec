@@ -19,11 +19,11 @@
 
 | 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                            |
 | -------------- | ------------ | ------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Node.js        | `>=24.15.0`  | `package.json` → `engines.node` | 本机 `.nvmdrc` 为 `26.13.1`，CI 使用 `24`，三者不一致（见 [07](./07-improvements.md) `OPT-02`） |
+| Node.js        | `22.23.5`    | `package.json` → `engines.node` | `.nvmdrc`、CI `node-version` 与 `Dockerfile` 同版本，命令实测以本机 Node 26.13.0 完成（见 [07](./07-improvements.md) `OPT-02`） |
 | npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                      |
 | Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                              |
 | 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                               |
-| Docker（可选） | 任意现代版本 | —                               | 仓库**暂无 `Dockerfile`**，容器方案为未来项（见 [07](./07-improvements.md) `OPT-08`）           |
+| Docker（可选） | 任意现代版本 | —                               | 仓库已提供多阶段 `Dockerfile`（见 [07](./07-improvements.md) `OPT-08`）                         |
 
 **不需要**：数据库、Redis、对象存储、第三方密钥或后端服务。站点为纯静态数据 + Next.js 服务端渲染。
 
@@ -115,7 +115,7 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 
 ### 4.2 容器部署（当前可用）
 
-仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `24.15.0`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
+仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `22.23.5`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
 
 ```bash
 docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.25 .
@@ -128,13 +128,14 @@ docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.25
 
 `.github/workflows/ci.yml` 在 `push`/`pull_request` 到 `main`/`develop` 时依次执行：
 
-1. `npm ci`（Node `24`，缓存 npm）
+1. `npm ci`（Node `22.23.5`，缓存 npm）
 2. `npm audit --audit-level=high`
 3. `npm run build:data` + `git diff --exit-code -- public/data/routers.index.json`
 4. `npm run check:i18n`
-5. `npm run lint` / `npm run lint:css` / `npm run typecheck`
-6. `npm run test:coverage`（80% 门禁）
-7. `npm run build`
+5. `npm run lint:docs` / `npm run format:check`
+6. `npm run lint` / `npm run lint:css` / `npm run typecheck`
+7. `npm run test:coverage`（85% 门禁）
+8. `npm run build`
 
 > 首次推送后需在 Actions 页面确认全绿；本机无法模拟 Actions 环境（见 [`tasks.md`](./tasks.md) `VERIFY-01`）。
 
@@ -143,7 +144,8 @@ docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.25
 ### 5.1 自动化门禁（本地或 CI）
 
 ```bash
-npm run lint && npm run lint:css && npm run typecheck \
+npm run lint:docs && npm run format:check \
+  && npm run lint && npm run lint:css && npm run typecheck \
   && npm test && npm run test:coverage \
   && npm run check:i18n && npm run build:data && npm run build
 ```

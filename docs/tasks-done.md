@@ -1,6 +1,6 @@
 # RouterSpec 已完成任务归档
 
-> **本次更新时间戳：2026-11-09 10:04:11 +08:00**（最终同步）
+> **本次更新时间戳：2026-11-29 20:35:30 +08:00**（第三、四批归档后最终同步）
 > 配套文档：`docs/tasks.md`（唯一任务来源，仅保留未完成/部分完成任务）。
 > 归档规则：任务完成并静态自检后，从 `tasks.md` 移入本文件，保留任务 ID、完成内容、改动文件、验证方式与归档时间；本文件只增不删，保持历史可追溯。
 
@@ -54,12 +54,70 @@
 | CR-P3-06 | sitemap 使用数据派生更新时间；删除未核实组织/地理元数据                 | `sitemap.ts`、`layout.tsx`、`json-ld.tsx`                                                                                                                                  | `tsc --noEmit`；生产构建                                          | 2026-11-09 10:04:11 +08:00 |
 | CR-P3-08 | 移除 `motion` 与两个未用 Radix 依赖，动画改 CSS 过渡                    | `package.json`、`components/share-button.tsx`、`next.config.ts`                                                                                                            | `npm install` 成功；`npm run lint`                                | 2026-11-09 10:04:11 +08:00 |
 
+## 第三批：原遗留任务归档（2026-11-29 20:35:30 +08:00）
+
+> 本批为 2026-11-09 重建时保留的 4 项「部分完成」任务，现已全部收口；其中 `P2-17` 的受阻子项因 `.workbuddy → .codebuddy` 符号链接已存在、记忆目录实际只有一份，不再需要用户决策。
+
+| 任务 ID | 标题 | 原优先级/状态 | 完成内容 | 主要改动文件 | 验证方式 | 归档时间 |
+| ------- | ---- | ------------- | -------- | ------------ | -------- | -------- |
+| P2-15 | 错误处理与边界收口（= OPT-07） | P2 / 部分完成 | 存储写入失败统一派发 `routerspec:storage-error`，`ToastProvider` 监听后用三语 `error.storage` 提示；同时清理未触发的 Toast 定时器；评论模块与 4 个 Context 行为一致 | `app/lib/storage.ts`、`app/hooks/use-stored-state.ts`、`app/context/toast-context.tsx`、`tests/hooks/use-stored-state.test.tsx`、`tests/context/toast-context.test.tsx` | 2 个新增用例 + `npm run test:coverage` 全绿 | 2026-11-29 20:35:30 +08:00 |
+| P2-17 | 仓库目录与产物规范（= VERIFY-06） | P2 / 部分完成（含受阻子项） | `.gitignore` 产物兜底、根目录临时文件清理、MIT LICENSE 与徽章链接均保留；`.workbuddy` 是指向 `.codebuddy` 的符号链接，物理目录只有一份，合并诉求已满足；保留 `RouterSpec.code-workspace` | `.gitignore`、`LICENSE`、`.workbuddy`（符号链接） | `ls -ld .codebuddy .workbuddy` 显示 `lrwxrwxrwx .workbuddy -> .codebuddy`；`npm run lint:docs` 通过 | 2026-11-29 20:35:30 +08:00 |
+| P3-04 | 重复代码收敛（第二批，= OPT-09） | P3 / 部分完成 | 规格表 16 行配置抽为 `getSpecRows`，桌面表格与移动卡片共用；对比页空态/有数据态共用 `CompareBreadcrumb`；`compare-content.tsx` 与 `spec-table.tsx` 均降至 200 行以内 | `app/components/spec-rows.tsx`、`app/components/spec-table.tsx`、`app/compare/compare-breadcrumb.tsx`、`app/compare/compare-content.tsx` | `tests/components/spec-rows.test.tsx`、`tests/components/compare-breadcrumb.test.tsx`；行数统计 | 2026-11-29 20:35:30 +08:00 |
+| P3-07 | 细节健壮性（第二批，= OPT-12） | P3 / 部分完成 | 排序下拉收敛为单一 `onSortChange` 回调，移除两个无调用方的可选回调；价格解析优先识别货币金额并补全省略符号的区间，避免型号数字误判 | `app/components/sort-dropdown.tsx`、`app/lib/parse-price.ts`、`tests/lib/parse-price.test.ts` | 价格边界用例（含 `¥300-500`、`AX6000` 型号串）与全量 45 用例通过 | 2026-11-29 20:35:30 +08:00 |
+
+## 第四批：2026-11-25 新增任务归档（2026-11-29 20:35:30 +08:00）
+
+> 原计划责任人均为角色占位（文档维护者 / 前端负责人 / 运维负责人，未指派具体姓名）；下表保留原优先级与计划完成时间，并附实际完成证据。`VERIFY-01` / `VERIFY-02` 需外部确认，仍留在 `tasks.md`。
+
+### A. 文档完善（DOC-01 ~ DOC-06，全部完成）
+
+| ID | 任务（原文） | 原优先级 / 计划 | 完成内容 | 验证方式 | 归档时间 |
+| -- | ------------ | --------------- | -------- | -------- | -------- |
+| DOC-01 | 将 README 的「50+ 项参数」修正为「16 行核心规格」并链接文档中心 | P2 / 2026-12-02 | 双语 README 改为「16 行核心规格」，新增 `docs/README.md` 链接 | `grep` 双语 README；`npm run lint:docs` | 2026-11-29 20:35:30 +08:00 |
+| DOC-02 | README 的 i18n 词条数改为以校验脚本输出为准 | P3 / 2026-12-02 | README 不再硬编码词条数，统一表述为「以 `npm run check:i18n` 输出为准」 | `npm run check:i18n` 输出 198 词三语一致 | 2026-11-29 20:35:30 +08:00 |
+| DOC-03 | 补 `CONTRIBUTING.md` | P3 / 2026-12-09 | 新增分支命名、Conventional Commits、提交前门禁、PR 清单 | 文件存在且与 CI 门禁一致 | 2026-11-29 20:35:30 +08:00 |
+| DOC-04 | 补 `docs/DEPLOYMENT_RUNBOOK.md` | P2 / 2026-12-09 | 新增环境变量口径、standalone/容器部署、上线验证 curl 清单、回滚步骤与 2026-11-29 本地演练记录 | `npm run lint:docs` 99 条链接全通过；§5.1 实测记录 | 2026-11-29 20:35:30 +08:00 |
+| DOC-05 | 校验 `docs/**/*.md` 相对链接并纳入 CI | P3 / 2026-12-16 | 新增 `scripts/check-doc-links.mjs` 与 `npm run lint:docs`，CI 增加对应步骤 | `npm run lint:docs` 通过（1 处失效链接已由 DOC-04 补齐） | 2026-11-29 20:35:30 +08:00 |
+| DOC-06 | 同步 `docs/project.md` 与文档中心术语表 | P3 / 2026-12-09 | 文档中心术语表与 `project.md` 统一为 `data/routers.json` / 16 行规格 / 动态词条数口径 | 全仓检索：活跃文档无 179/198 矛盾（历史冻结快照保留原文） | 2026-11-29 20:35:30 +08:00 |
+
+### B. 待验证技术细节（VERIFY-03 ~ VERIFY-06 完成，VERIFY-01/02 见 `tasks.md`）
+
+| ID | 任务（原文） | 原优先级 / 计划 | 完成内容 | 验证方式 | 归档时间 |
+| -- | ------------ | --------------- | -------- | -------- | -------- |
+| VERIFY-03 | standalone 产物中 `public/` 与 `.next/static` 是否完整复制 | P1 / 2026-12-02 | 按全新临时输出目录构建并复制静态资源，启动 `server.js` 冒烟；首页与索引 200、全量数据端点 404、安全头与 hreflang 输出正确 | `docs/DEPLOYMENT_RUNBOOK.md` §5.1 实测记录 | 2026-11-29 20:35:30 +08:00 |
+| VERIFY-04 | Node 版本三处不一致，选定唯一 LTS | P1 / 2026-11-27 | 统一为 Node `22.23.5`：`package.json engines`、`.nvmdrc`、CI `node-version`、`Dockerfile` 基础镜像四处一致 | 四处取值实读一致；本机 Node 26.13.0 构建通过并在 Runbook 注明差异 | 2026-11-29 20:35:30 +08:00 |
+| VERIFY-05 | 三语词条数实测 198，确认全仓表述统一 | P2 / 2026-12-02 | `check-i18n` 输出 198 词三语键集合一致，README 改为动态口径，文档中心术语表统一 | `npm run check:i18n` | 2026-11-29 20:35:30 +08:00 |
+| VERIFY-06 | `.codebuddy/` 与 `.workbuddy/` 合并策略 | P2 / 待定 | 符号链接已存在、无重复物理目录，风险解除；无需再执行删除/重建 | `ls -ld` 实查（见 P2-17） | 2026-11-29 20:35:30 +08:00 |
+
+### C. 优化项（OPT-01 ~ OPT-14，全部完成）
+
+| ID | 任务（原文） | 原优先级 / 计划 | 完成内容 | 验证方式 | 归档时间 |
+| -- | ------------ | --------------- | -------- | -------- | -------- |
+| OPT-01 | 补齐 `error.tsx` / `global-error.tsx` 并修复跨路由残留 | P1 / 2026-12-02 | 新增路由级与全局错误页；`ErrorBoundary` 以 `pathname` 为 key 重挂载，错误态不再残留 | `tests/components/error-boundary.test.tsx`；生产构建 | 2026-11-29 20:35:30 +08:00 |
+| OPT-02 | 统一 Node 版本规范（与 VERIFY-04 联动） | P1 / 2026-11-27 | 同 VERIFY-04，四处版本统一，Dockerfile 使用 `node:22.23.5-alpine` | 同 VERIFY-04 | 2026-11-29 20:35:30 +08:00 |
+| OPT-03 | 将 `routers.json` 移出 `public/` | P2 / 2026-12-09 | git 重命名至 `data/routers.json`，服务端 import 与索引生成脚本同步；API 文档/openapi 移除该公开端点，原型改为从仓库根静态服务读取 | `npm run build:data` + `git diff --exit-code`；standalone 冒烟该端点返回 404 | 2026-11-29 20:35:30 +08:00 |
+| OPT-04 | 三语 `hreflang` / `alternates.languages` | P2 / 2026-12-09 | `site.ts` 提供 `localizedAlternates`/`localizedUrl`，layout 与详情 `generateMetadata` 注入 zh/zh-Hant/en/x-default；`openGraph.locale` 改为 `zh_CN`，`?lang=` 与本地偏好联动 | `tests/lib/site.test.ts`；本地独立产物 HTML 输出四个 alternate 链接 | 2026-11-29 20:35:30 +08:00 |
+| OPT-05 | 扩展测试口径（组件/Context/Hook） | P2 / 2026-12-16 | 新增 11 个测试文件覆盖 lib/数据派生/Hook/Context/组件；`coverage.include` 扩至 16 个模块，阈值升至 85% | 16 套件 / 45 用例通过；语句 91.77% / 分支 88.72% / 函数 94.66% / 行 94.94% | 2026-11-29 20:35:30 +08:00 |
+| OPT-06 | 配置 CSP 与安全响应头（先 Report-Only） | P2 / 2026-12-16 | `next.config.ts` 增加 CSP Report-Only、nosniff、X-Frame-Options、Referrer-Policy、Permissions-Policy、HSTS | 本地独立产物响应头实查全部存在 | 2026-11-29 20:35:30 +08:00 |
+| OPT-07 | 存储写入失败统一 Toast | P2 / 2026-12-09 | 同 P2-15，通过 `CustomEvent` + `ToastProvider` 统一提示 | 同 P2-15 | 2026-11-29 20:35:30 +08:00 |
+| OPT-08 | 提供多阶段 Dockerfile 部署方案 | P2 / 2026-12-16 | 新增 `Dockerfile`（deps/builder/runner 三阶段、非 root 用户）与 `.dockerignore`，部署文档与 Runbook 同步 | `docs/02-deployment.md` §4.2、`docs/DEPLOYMENT_RUNBOOK.md` §2 | 2026-11-29 20:35:30 +08:00 |
+| OPT-09 | 规格表双份行定义收敛 | P3 / 2026-12-23 | 同 P3-04 的 `getSpecRows` 单一配置，字段改动点 2 → 1 | 同 P3-04 | 2026-11-29 20:35:30 +08:00 |
+| OPT-10 | 移除 `APP_VERSION` 重复常量、修复版本注释漂移 | P3 / 2026-12-23 | 删除 `constants.APP_VERSION`，`version.ts` 直接以 `package.json` 为权威源；改动文件头注释统一到 v0.13.25 | 无 `APP_VERSION` 残留；`tests/lib/version.test.ts` 通过 | 2026-11-29 20:35:30 +08:00 |
+| OPT-11 | WiFi 标准选项改为数据驱动 | P3 / 2026-12-23 | `summaries.ts` 从精简索引实算 `wifiStandards`，桌面/移动筛选均改用它；保留常见标准排序与「无」兜底 | `tests/lib/summaries.test.ts`；`npx tsc --noEmit` | 2026-11-29 20:35:30 +08:00 |
+| OPT-12 | 价格解析正则增强 | P3 / 2026-12-23 | 同 P3-07，显式识别货币与区间，补边界用例 | 同 P3-07 | 2026-11-29 20:35:30 +08:00 |
+| OPT-13 | `RouterCard` 组件级 memo 与回调稳定化 | P3 / 2026-12-23 | `RouterCard` 用 `memo` 包裹，事件处理用 `useCallback`；`ComparisonContext.isInComparison` 改为 `Set.has` O(1) 查询 | `npx tsc --noEmit`、全量 45 用例通过 | 2026-11-29 20:35:30 +08:00 |
+| OPT-14 | CI 增加 `format:check` 与文档链接检查 | P3 / 2026-12-23 | CI 新增 `npm run lint:docs` 与 `npm run format:check` 两步 | `npm run lint:docs`、`npm run format:check` 均通过 | 2026-11-29 20:35:30 +08:00 |
+
 ## 统计
 
-| 批次           | 条目数 |
-| -------------- | ------ |
-| 历史已完成基线 | 8      |
-| 本轮完成并归档 | 28     |
-| **合计**       | **36** |
+| 批次                                   | 条目数 |
+| -------------------------------------- | ------ |
+| 历史已完成基线                         | 8      |
+| 2026-11-09 完成并归档                  | 28     |
+| 2026-11-29 原遗留完成并归档            | 4      |
+| 2026-11-29 新增任务完成并归档          | 24     |
+| **归档条目合计**                       | **64** |
+| 其中同源编号重复（4 组）               | 4      |
+| **按唯一事项计**                       | **60** |
 
-> 本轮 32 项任务中，28 项已完成归档；剩余 4 项（P2-15、P2-17、P3-04、P3-07）为部分完成，仍保留在 `docs/tasks.md`，其中 P2-17 的「记忆目录合并」子项标记为受阻（需用户确认）。
+> 58 项任务中 56 项已完成归档；仅 `VERIFY-01`（Actions 首跑）与 `VERIFY-02`（生产域名注入）因需外部推送/生产权限保留在 [`tasks.md`](./tasks.md)，状态为受阻。两组历史统计口径保持不变：本文件只增不删；冻结快照（`CHANGELOG.md`、`docs/code-review-*.md`、`reports/`）中的旧表述属历史记录，不予改写。

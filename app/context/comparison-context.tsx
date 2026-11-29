@@ -59,10 +59,9 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
 
   const clearComparison = useCallback(() => setSelectedRouters([]), [setSelectedRouters]);
 
-  const isInComparison = useCallback(
-    (id: string) => selectedRouters.includes(id),
-    [selectedRouters],
-  );
+  // 选中集合以 Set 缓存，卡片高频查询保持 O(1)
+  const selectedIds = useMemo(() => new Set(selectedRouters), [selectedRouters]);
+  const isInComparison = useCallback((id: string) => selectedIds.has(id), [selectedIds]);
 
   const value = useMemo(
     () => ({ selectedRouters, addRouter, removeRouter, clearComparison, isInComparison }),

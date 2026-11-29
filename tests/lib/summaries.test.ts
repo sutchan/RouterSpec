@@ -1,7 +1,6 @@
 // Filename: tests/lib/summaries.test.ts
 // Version: v0.13.25
 
-import { describe, expect, it } from 'vitest';
 import { brands, routerSummaries, wifiStandards } from '@/lib/summaries';
 
 describe('路由索引派生', () => {

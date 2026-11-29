@@ -6,13 +6,9 @@
 function extractPrices(priceRange: string): number[] {
   if (!priceRange) return [];
 
-  const currencyMatches = Array.from(
-    priceRange.matchAll(/(?:¥|￥|RMB|人民币)\s*(\d+(?:\.\d+)?)/g),
-  );
+  const currencyMatches = Array.from(priceRange.matchAll(/(?:¥|￥|RMB|人民币)\s*(\d+(?:\.\d+)?)/g));
   if (currencyMatches.length > 0) {
-    const values = currencyMatches
-      .map((match) => Number(match[1]))
-      .filter(Number.isFinite);
+    const values = currencyMatches.map((match) => Number(match[1])).filter(Number.isFinite);
     // ¥300-500 这类省略后续货币符号的写法：补全区间内后续的金额
     const lastMatch = currencyMatches[currencyMatches.length - 1];
     const tail = priceRange.slice((lastMatch.index ?? 0) + lastMatch[0].length);
@@ -20,9 +16,7 @@ function extractPrices(priceRange: string): number[] {
       /^\s*(?:(?:[-–—~～]|至)\s*(?:¥|￥|RMB|人民币)?\s*\d+(?:\.\d+)?\s*)+/,
     )?.[0];
     if (rangeTail) {
-      values.push(
-        ...Array.from(rangeTail.matchAll(/\d+(?:\.\d+)?/g), (match) => Number(match[0])),
-      );
+      values.push(...Array.from(rangeTail.matchAll(/\d+(?:\.\d+)?/g), (match) => Number(match[0])));
     }
     return values;
   }

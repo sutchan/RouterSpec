@@ -13,7 +13,12 @@
     "ram": "2GB DDR4",
     "flash": "1GB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["Mesh", "Security", "LED Display", "10G Port"],
+    "features": [
+      "Mesh",
+      "Security",
+      "LED Display",
+      "10G Port"
+    ],
     "status": "active"
   },
   {
@@ -30,7 +35,11 @@
     "ram": "2GB",
     "flash": "512MB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Mesh", "Security", "LED Display"],
+    "features": [
+      "Mesh",
+      "Security",
+      "LED Display"
+    ],
     "status": "active"
   },
   {
@@ -47,7 +56,11 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
-    "features": ["Mesh", "Security", "LED Display"],
+    "features": [
+      "Mesh",
+      "Security",
+      "LED Display"
+    ],
     "status": "active"
   },
   {
@@ -64,7 +77,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -81,7 +98,11 @@
     "ram": "256MB DDR4",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -98,7 +119,12 @@
     "ram": "1GB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Mesh", "Security", "OFDMA", "Gaming Acceleration"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA",
+      "Gaming Acceleration"
+    ],
     "status": "active"
   },
   {
@@ -115,7 +141,12 @@
     "ram": "1GB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 3x 1G LAN, 1x USB 3.0",
-    "features": ["Mesh", "Security", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -132,7 +163,11 @@
     "ram": "512MB DDR4",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -149,7 +184,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -166,7 +205,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "Security",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -183,7 +226,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -200,7 +247,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -217,7 +268,10 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Mesh", "OFDMA"],
+    "features": [
+      "Mesh",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -234,7 +288,11 @@
     "ram": "256MB",
     "flash": "16MB",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming", "Parental Controls"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming",
+      "Parental Controls"
+    ],
     "status": "discontinued"
   },
   {
@@ -251,7 +309,11 @@
     "ram": "128MB",
     "flash": "8MB",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Dual-Band", "Beamforming", "USB 2.0"],
+    "features": [
+      "Dual-Band",
+      "Beamforming",
+      "USB 2.0"
+    ],
     "status": "discontinued"
   },
   {
@@ -268,7 +330,11 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming", "IPTV"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming",
+      "IPTV"
+    ],
     "status": "discontinued"
   },
   {
@@ -285,7 +351,12 @@
     "ram": "2GB DDR4",
     "flash": "1GB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
-    "features": ["Mesh", "Gaming Ports", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming Ports",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -302,7 +373,12 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
-    "features": ["Mesh", "Gaming Ports", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming Ports",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -319,7 +395,12 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
-    "features": ["Mesh", "Gaming Ports", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming Ports",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -336,7 +417,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Gaming", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -353,7 +438,11 @@
     "ram": "1GB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
-    "features": ["Mesh", "Gaming", "Mobile Game Mode"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "Mobile Game Mode"
+    ],
     "status": "active"
   },
   {
@@ -370,7 +459,11 @@
     "ram": "1GB DDR4",
     "flash": "256MB",
     "ports": "1x 10G WAN/LAN, 1x 1G WAN, 8x 1G LAN, 2x USB 3.1",
-    "features": ["Mesh", "Gaming Center", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming Center",
+      "AiProtection Pro"
+    ],
     "status": "discontinued"
   },
   {
@@ -387,7 +480,12 @@
     "ram": "1GB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 2x USB 3.2",
-    "features": ["Mesh", "Gaming", "VPN Fusion", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "VPN Fusion",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -404,7 +502,12 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.1",
-    "features": ["Mesh", "Gaming", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -421,7 +524,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.1",
-    "features": ["Mesh", "AiProtection Pro", "OFDMA"],
+    "features": [
+      "Mesh",
+      "AiProtection Pro",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -438,7 +545,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.2",
-    "features": ["Mesh", "Gaming", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -455,7 +566,12 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Mesh", "Gaming", "WTFast", "Security"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "WTFast",
+      "Security"
+    ],
     "status": "discontinued"
   },
   {
@@ -472,7 +588,12 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 8x 1G LAN, 4x USB",
-    "features": ["Mesh", "Gaming", "WTFast", "Security"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "WTFast",
+      "Security"
+    ],
     "status": "discontinued"
   },
   {
@@ -489,7 +610,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Mesh", "Mu-MIMO", "Security"],
+    "features": [
+      "Mesh",
+      "Mu-MIMO",
+      "Security"
+    ],
     "status": "discontinued"
   },
   {
@@ -506,7 +631,12 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.2",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls", "Multi-Gig Ports"],
+    "features": [
+      "Netgear Armor",
+      "Orbi Mesh",
+      "Smart Parental Controls",
+      "Multi-Gig Ports"
+    ],
     "status": "active"
   },
   {
@@ -523,7 +653,11 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Orbi Mesh",
+      "Smart Parental Controls"
+    ],
     "status": "active"
   },
   {
@@ -540,7 +674,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Orbi Mesh",
+      "Smart Parental Controls"
+    ],
     "status": "active"
   },
   {
@@ -557,7 +695,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "OFDMA"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -574,7 +716,11 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "VPN"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "VPN"
+    ],
     "status": "active"
   },
   {
@@ -591,7 +737,10 @@
     "ram": "1GB",
     "flash": "512MB",
     "ports": "1x 5G/2.5G/1G Multi-Gig, 1x 1G WAN, 4x 1G LAN",
-    "features": ["Netgear Armor", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls"
+    ],
     "status": "discontinued"
   },
   {
@@ -608,7 +757,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G/1G Multi-Gig, 1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "OFDMA"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "OFDMA"
+    ],
     "status": "discontinued"
   },
   {
@@ -625,7 +778,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls", "OFDMA"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -642,7 +799,10 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Netgear Armor", "Smart Parental Controls"],
+    "features": [
+      "Netgear Armor",
+      "Smart Parental Controls"
+    ],
     "status": "active"
   },
   {
@@ -659,7 +819,11 @@
     "ram": "1GB",
     "flash": "512MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Orbi Mesh", "Netgear Armor", "Smart Parental Controls"],
+    "features": [
+      "Orbi Mesh",
+      "Netgear Armor",
+      "Smart Parental Controls"
+    ],
     "status": "active"
   },
   {
@@ -676,7 +840,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 4x 1G LAN, 2x USB 3.0",
-    "features": ["Smart Connect", "Beamforming+", "OpenVPN"],
+    "features": [
+      "Smart Connect",
+      "Beamforming+",
+      "OpenVPN"
+    ],
     "status": "discontinued"
   },
   {
@@ -693,7 +861,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Smart Connect", "Beamforming+", "VPN"],
+    "features": [
+      "Smart Connect",
+      "Beamforming+",
+      "VPN"
+    ],
     "status": "discontinued"
   },
   {
@@ -710,7 +882,12 @@
     "ram": "2GB DDR4",
     "flash": "512MB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["Velop Mesh", "Linksys Shield", "HomeKit", "Thread"],
+    "features": [
+      "Velop Mesh",
+      "Linksys Shield",
+      "HomeKit",
+      "Thread"
+    ],
     "status": "active"
   },
   {
@@ -727,7 +904,11 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
-    "features": ["Linksys Shield", "HomeKit", "Thread"],
+    "features": [
+      "Linksys Shield",
+      "HomeKit",
+      "Thread"
+    ],
     "status": "active"
   },
   {
@@ -744,7 +925,11 @@
     "ram": "1GB",
     "flash": "512MB",
     "ports": "1x 5G WAN/LAN, 1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Linksys Shield", "Velop Mesh", "OFDMA"],
+    "features": [
+      "Linksys Shield",
+      "Velop Mesh",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -761,7 +946,11 @@
     "ram": "1GB",
     "flash": "512MB",
     "ports": "1x 5G WAN/LAN, 1x 1G WAN, 4x 1G LAN",
-    "features": ["Velop Mesh", "Linksys Shield", "OFDMA"],
+    "features": [
+      "Velop Mesh",
+      "Linksys Shield",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -778,7 +967,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Velop Mesh", "Tri-Band", "MU-MIMO"],
+    "features": [
+      "Velop Mesh",
+      "Tri-Band",
+      "MU-MIMO"
+    ],
     "status": "discontinued"
   },
   {
@@ -795,7 +988,11 @@
     "ram": "256MB DDR4",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -812,7 +1009,12 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel", "2.5G Port"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel",
+      "2.5G Port"
+    ],
     "status": "active"
   },
   {
@@ -829,7 +1031,12 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel", "2.5G Port"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel",
+      "2.5G Port"
+    ],
     "status": "active"
   },
   {
@@ -846,7 +1053,11 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 1x 1G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Gaming Band", "Active Cooling"],
+    "features": [
+      "Mesh",
+      "Gaming Band",
+      "Active Cooling"
+    ],
     "status": "active"
   },
   {
@@ -863,7 +1074,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -880,7 +1095,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -897,7 +1116,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "AIoT Antenna"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "AIoT Antenna"
+    ],
     "status": "active"
   },
   {
@@ -914,7 +1137,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -931,7 +1158,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -948,7 +1179,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -965,7 +1200,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -982,7 +1221,12 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap", "320MHz Channel"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap",
+      "320MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -999,7 +1243,12 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap", "320MHz Channel"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap",
+      "320MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -1016,7 +1265,12 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap", "Wi-Fi 6+"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap",
+      "Wi-Fi 6+"
+    ],
     "status": "active"
   },
   {
@@ -1033,7 +1287,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect", "NFC One-Tap"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect",
+      "NFC One-Tap"
+    ],
     "status": "active"
   },
   {
@@ -1050,7 +1308,10 @@
     "ram": "128MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh+", "HarmonyOS Connect"],
+    "features": [
+      "Mesh+",
+      "HarmonyOS Connect"
+    ],
     "status": "active"
   },
   {
@@ -1067,7 +1328,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 2x 1G LAN, 1x Powerline",
-    "features": ["PLC Turbo 2.0", "Mesh+", "HarmonyOS Connect"],
+    "features": [
+      "PLC Turbo 2.0",
+      "Mesh+",
+      "HarmonyOS Connect"
+    ],
     "status": "active"
   },
   {
@@ -1084,7 +1349,12 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Mesh", "H3C Cloud", "Gaming", "OFDMA"],
+    "features": [
+      "Mesh",
+      "H3C Cloud",
+      "Gaming",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1101,7 +1371,12 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Mesh", "H3C Cloud", "Gaming", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "H3C Cloud",
+      "Gaming",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -1118,7 +1393,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Gaming", "OFDMA"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1135,7 +1414,11 @@
     "ram": "256MB DDR4",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "320MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "320MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -1152,7 +1435,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "160MHz Channel"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "160MHz Channel"
+    ],
     "status": "active"
   },
   {
@@ -1169,7 +1456,10 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA"],
+    "features": [
+      "Mesh",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1186,7 +1476,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "HiLink", "OFDMA"],
+    "features": [
+      "Mesh",
+      "HiLink",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1203,7 +1497,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "HiLink", "OFDMA"],
+    "features": [
+      "Mesh",
+      "HiLink",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1220,7 +1518,10 @@
     "ram": "256MB",
     "flash": "16MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["OFDMA", "Beamforming"],
+    "features": [
+      "OFDMA",
+      "Beamforming"
+    ],
     "status": "active"
   },
   {
@@ -1237,7 +1538,10 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming"
+    ],
     "status": "active"
   },
   {
@@ -1254,7 +1558,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["OFDMA", "Beamforming", "BSS Coloring"],
+    "features": [
+      "OFDMA",
+      "Beamforming",
+      "BSS Coloring"
+    ],
     "status": "active"
   },
   {
@@ -1271,7 +1579,10 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["OFDMA", "Beamforming"],
+    "features": [
+      "OFDMA",
+      "Beamforming"
+    ],
     "status": "active"
   },
   {
@@ -1288,7 +1599,10 @@
     "ram": "64MB",
     "flash": "8MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mu-MIMO", "Beamforming"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming"
+    ],
     "status": "discontinued"
   },
   {
@@ -1305,7 +1619,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 1G WAN, 3x 1G LAN",
-    "features": ["Mesh", "OFDMA", "Ruijie Cloud"],
+    "features": [
+      "Mesh",
+      "OFDMA",
+      "Ruijie Cloud"
+    ],
     "status": "active"
   },
   {
@@ -1322,7 +1640,11 @@
     "ram": "4GB DDR4",
     "flash": "16GB eMMC",
     "ports": "1x 10G SFP+ WAN, 1x 1G WAN, 8x 1G LAN, 1x 10G SFP+ LAN",
-    "features": ["UniFi OS", "IPS/IDS", "NVR"],
+    "features": [
+      "UniFi OS",
+      "IPS/IDS",
+      "NVR"
+    ],
     "status": "active"
   },
   {
@@ -1339,7 +1661,11 @@
     "ram": "2GB DDR4",
     "flash": "16GB eMMC",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["UniFi OS", "WiFi 5 Wave 2", "MU-MIMO"],
+    "features": [
+      "UniFi OS",
+      "WiFi 5 Wave 2",
+      "MU-MIMO"
+    ],
     "status": "discontinued"
   },
   {
@@ -1356,7 +1682,11 @@
     "ram": "1GB DDR4",
     "flash": "1GB NAND",
     "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+",
-    "features": ["RouterOS", "Container Support", "USB 3.0"],
+    "features": [
+      "RouterOS",
+      "Container Support",
+      "USB 3.0"
+    ],
     "status": "active"
   },
   {
@@ -1373,7 +1703,11 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x 1G WAN, 4x 1G LAN",
-    "features": ["RouterOS", "PoE Out", "USB 2.0"],
+    "features": [
+      "RouterOS",
+      "PoE Out",
+      "USB 2.0"
+    ],
     "status": "discontinued"
   },
   {
@@ -1390,7 +1724,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "2x 2.5G WAN/LAN",
-    "features": ["Deco Mesh", "AI-Driven Mesh", "Security"],
+    "features": [
+      "Deco Mesh",
+      "AI-Driven Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1407,7 +1745,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 1G WAN/LAN, 1x 1G LAN",
-    "features": ["Deco Mesh", "Tri-Band", "ZigBee Hub"],
+    "features": [
+      "Deco Mesh",
+      "Tri-Band",
+      "ZigBee Hub"
+    ],
     "status": "discontinued"
   },
   {
@@ -1424,7 +1766,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN, 4x 2.5G LAN",
-    "features": ["MiMo Mesh", "NAS Support", "Gaming Acceleration"],
+    "features": [
+      "MiMo Mesh",
+      "NAS Support",
+      "Gaming Acceleration"
+    ],
     "status": "active"
   },
   {
@@ -1441,7 +1787,11 @@
     "ram": "256MB DDR4",
     "flash": "128MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["MiMo Mesh", "Security", "OFDMA"],
+    "features": [
+      "MiMo Mesh",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1458,7 +1808,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Game Accelerator", "Security"],
+    "features": [
+      "Mesh",
+      "Game Accelerator",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1475,7 +1829,11 @@
     "ram": "2GB DDR4",
     "flash": "1GB NAND",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Orbi Mesh", "Armor Security", "4.2Gbps Backhaul"],
+    "features": [
+      "Orbi Mesh",
+      "Armor Security",
+      "4.2Gbps Backhaul"
+    ],
     "status": "active"
   },
   {
@@ -1492,7 +1850,11 @@
     "ram": "1GB DDR4",
     "flash": "512MB NAND",
     "ports": "1x 10G WAN/LAN, 2x 2.5G LAN",
-    "features": ["Orbi Mesh", "Armor Security", "2.4Gbps Backhaul"],
+    "features": [
+      "Orbi Mesh",
+      "Armor Security",
+      "2.4Gbps Backhaul"
+    ],
     "status": "active"
   },
   {
@@ -1509,7 +1871,12 @@
     "ram": "2GB DDR4",
     "flash": "1GB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.2",
-    "features": ["Mesh", "Gaming", "Game Acceleration", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "Game Acceleration",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -1526,7 +1893,12 @@
     "ram": "1GB DDR4",
     "flash": "512MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN, 2x USB 3.2",
-    "features": ["Mesh", "Gaming", "Mobile Game Mode", "AiProtection Pro"],
+    "features": [
+      "Mesh",
+      "Gaming",
+      "Mobile Game Mode",
+      "AiProtection Pro"
+    ],
     "status": "active"
   },
   {
@@ -1543,7 +1915,12 @@
     "ram": "2GB DDR4",
     "flash": "1GB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["Mesh", "HomeShield Pro", "LED Display", "MLO"],
+    "features": [
+      "Mesh",
+      "HomeShield Pro",
+      "LED Display",
+      "MLO"
+    ],
     "status": "active"
   },
   {
@@ -1560,7 +1937,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "3x 2.5G WAN/LAN",
-    "features": ["Deco Mesh", "AI-Driven Mesh", "Security"],
+    "features": [
+      "Deco Mesh",
+      "AI-Driven Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1577,7 +1958,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["MiMo Mesh", "Smart Antenna", "Security"],
+    "features": [
+      "MiMo Mesh",
+      "Smart Antenna",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1594,7 +1979,10 @@
     "ram": "256MB DDR4",
     "flash": "128MB",
     "ports": "1x 1G WAN, 2x 1G LAN",
-    "features": ["MiMo Mesh", "Security"],
+    "features": [
+      "MiMo Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1611,7 +1999,11 @@
     "ram": "512MB DDR4",
     "flash": "256MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Ruijie Cloud", "Security", "OFDMA"],
+    "features": [
+      "Ruijie Cloud",
+      "Security",
+      "OFDMA"
+    ],
     "status": "active"
   },
   {
@@ -1628,7 +2020,11 @@
     "ram": "256MB DDR4",
     "flash": "128MB",
     "ports": "1x 1G WAN, 2x 1G LAN",
-    "features": ["Ruijie Cloud", "Security", "Mesh"],
+    "features": [
+      "Ruijie Cloud",
+      "Security",
+      "Mesh"
+    ],
     "status": "active"
   },
   {
@@ -1645,7 +2041,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "2x 2.5G LAN, 1x WAN",
-    "features": ["Mesh", "Security", "AI Roaming"],
+    "features": [
+      "Mesh",
+      "Security",
+      "AI Roaming"
+    ],
     "status": "active"
   },
   {
@@ -1662,7 +2062,10 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "2x GbE",
-    "features": ["Mesh", "Security"],
+    "features": [
+      "Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1679,7 +2082,10 @@
     "ram": "512MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0",
-    "features": ["OneMesh", "Security"],
+    "features": [
+      "OneMesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1696,7 +2102,9 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 4x GbE LAN",
-    "features": ["IPv6"],
+    "features": [
+      "IPv6"
+    ],
     "status": "discontinued"
   },
   {
@@ -1713,7 +2121,10 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0",
-    "features": ["Mesh", "Security"],
+    "features": [
+      "Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1730,7 +2141,10 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 4x GbE LAN",
-    "features": ["Mesh", "Security"],
+    "features": [
+      "Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -1747,7 +2161,11 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN, 3x GbE LAN",
-    "features": ["Mesh", "Security", "Tri-band"],
+    "features": [
+      "Mesh",
+      "Security",
+      "Tri-band"
+    ],
     "status": "active"
   },
   {
@@ -1764,7 +2182,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 4x GbE LAN, 2x USB",
-    "features": ["Mesh"],
+    "features": [
+      "Mesh"
+    ],
     "status": "discontinued"
   },
   {
@@ -1781,7 +2201,10 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN, 4x GbE LAN, 2x USB 3.0",
-    "features": ["Tri-band", "Armor"],
+    "features": [
+      "Tri-band",
+      "Armor"
+    ],
     "status": "active"
   },
   {
@@ -1798,7 +2221,11 @@
     "ram": "1GB",
     "flash": "512MB",
     "ports": "1x 2.5G WAN, 3x GbE LAN",
-    "features": ["Tri-band", "Backhaul", "Armor"],
+    "features": [
+      "Tri-band",
+      "Backhaul",
+      "Armor"
+    ],
     "status": "active"
   },
   {
@@ -1815,7 +2242,10 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x GbE WAN, 4x GbE LAN, 2x USB 3.0",
-    "features": ["DumaOS", "Gaming"],
+    "features": [
+      "DumaOS",
+      "Gaming"
+    ],
     "status": "discontinued"
   },
   {
@@ -1832,7 +2262,10 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["Tri-band", "Mesh"],
+    "features": [
+      "Tri-band",
+      "Mesh"
+    ],
     "status": "active"
   },
   {
@@ -1849,7 +2282,10 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 1x GbE LAN",
-    "features": ["Tri-band", "Mesh"],
+    "features": [
+      "Tri-band",
+      "Mesh"
+    ],
     "status": "discontinued"
   },
   {
@@ -1866,7 +2302,10 @@
     "ram": "512MB",
     "flash": "256MB",
     "ports": "1x GbE WAN, 4x GbE LAN, 1x USB 3.0, 1x eSATA",
-    "features": ["OpenSource", "MU-MIMO"],
+    "features": [
+      "OpenSource",
+      "MU-MIMO"
+    ],
     "status": "discontinued"
   },
   {
@@ -1883,7 +2322,9 @@
     "ram": "64MB",
     "flash": "16MB",
     "ports": "1x 2.5G... 4x GbE",
-    "features": ["MiWiFi"],
+    "features": [
+      "MiWiFi"
+    ],
     "status": "discontinued"
   },
   {
@@ -1900,7 +2341,9 @@
     "ram": "128MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["MiWiFi"],
+    "features": [
+      "MiWiFi"
+    ],
     "status": "active"
   },
   {
@@ -1917,7 +2360,10 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["MiWiFi", "IoT"],
+    "features": [
+      "MiWiFi",
+      "IoT"
+    ],
     "status": "active"
   },
   {
@@ -1934,7 +2380,9 @@
     "ram": "128MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["MiWiFi"],
+    "features": [
+      "MiWiFi"
+    ],
     "status": "active"
   },
   {
@@ -1951,7 +2399,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["MiWiFi"],
+    "features": [
+      "MiWiFi"
+    ],
     "status": "active"
   },
   {
@@ -1968,7 +2418,10 @@
     "ram": "128MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["HarmonyOS", "NFC"],
+    "features": [
+      "HarmonyOS",
+      "NFC"
+    ],
     "status": "active"
   },
   {
@@ -1985,7 +2438,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["HarmonyOS"],
+    "features": [
+      "HarmonyOS"
+    ],
     "status": "active"
   },
   {
@@ -2002,7 +2457,9 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["Magic"],
+    "features": [
+      "Magic"
+    ],
     "status": "active"
   },
   {
@@ -2019,7 +2476,9 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["Magic"],
+    "features": [
+      "Magic"
+    ],
     "status": "active"
   },
   {
@@ -2036,7 +2495,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["ZHINUO"],
+    "features": [
+      "ZHINUO"
+    ],
     "status": "active"
   },
   {
@@ -2053,7 +2514,9 @@
     "ram": "128MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["ZHINUO"],
+    "features": [
+      "ZHINUO"
+    ],
     "status": "active"
   },
   {
@@ -2070,7 +2533,9 @@
     "ram": "128MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["HarmonyOS"],
+    "features": [
+      "HarmonyOS"
+    ],
     "status": "active"
   },
   {
@@ -2087,7 +2552,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["HarmonyOS"],
+    "features": [
+      "HarmonyOS"
+    ],
     "status": "active"
   },
   {
@@ -2104,7 +2571,9 @@
     "ram": "64MB",
     "flash": "8MB",
     "ports": "1x 2.5G... 3x Fast",
-    "features": ["MiWiFi"],
+    "features": [
+      "MiWiFi"
+    ],
     "status": "discontinued"
   },
   {
@@ -2121,7 +2590,9 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "2x GbE",
-    "features": ["Mesh"],
+    "features": [
+      "Mesh"
+    ],
     "status": "active"
   },
   {
@@ -2138,7 +2609,11 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["Dual-band", "Beamforming", "Mu-MIMO"],
+    "features": [
+      "Dual-band",
+      "Beamforming",
+      "Mu-MIMO"
+    ],
     "status": "discontinued"
   },
   {
@@ -2155,7 +2630,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "2x GbE",
-    "features": ["Mesh"],
+    "features": [
+      "Mesh"
+    ],
     "status": "discontinued"
   },
   {
@@ -2172,7 +2649,11 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 3x GbE LAN",
-    "features": ["Dual-band", "Beamforming", "EasyMesh"],
+    "features": [
+      "Dual-band",
+      "Beamforming",
+      "EasyMesh"
+    ],
     "status": "discontinued"
   },
   {
@@ -2189,7 +2670,10 @@
     "ram": "256MB",
     "flash": "16MB",
     "ports": "1x GbE WAN, 8x GbE LAN",
-    "features": ["VLAN", "AC"],
+    "features": [
+      "VLAN",
+      "AC"
+    ],
     "status": "active"
   },
   {
@@ -2206,7 +2690,10 @@
     "ram": "2GB",
     "flash": "4GB eMMC",
     "ports": "1x 2.5G WAN, 4x GbE LAN",
-    "features": ["UniFi OS", "IDP/IPS"],
+    "features": [
+      "UniFi OS",
+      "IDP/IPS"
+    ],
     "status": "active"
   },
   {
@@ -2223,7 +2710,10 @@
     "ram": "256MB",
     "flash": "256MB",
     "ports": "5x GbE",
-    "features": ["RouterOS", "CLI"],
+    "features": [
+      "RouterOS",
+      "CLI"
+    ],
     "status": "discontinued"
   },
   {
@@ -2240,7 +2730,9 @@
     "ram": "1GB",
     "flash": "128MB",
     "ports": "1x GbE WAN, 4x GbE LAN, 1x USB",
-    "features": ["RouterOS"],
+    "features": [
+      "RouterOS"
+    ],
     "status": "active"
   },
   {
@@ -2257,7 +2749,10 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x GbE PoE, 1x GbE",
-    "features": ["RouterOS", "PoE"],
+    "features": [
+      "RouterOS",
+      "PoE"
+    ],
     "status": "discontinued"
   },
   {
@@ -2274,7 +2769,11 @@
     "ram": "2GB",
     "flash": "512MB",
     "ports": "2x 10G WAN/LAN, 2x 2.5G LAN",
-    "features": ["Mesh", "Security", "10G Port"],
+    "features": [
+      "Mesh",
+      "Security",
+      "10G Port"
+    ],
     "status": "active"
   },
   {
@@ -2291,7 +2790,10 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "2x 2.5G WAN/LAN",
-    "features": ["Mesh", "Security"],
+    "features": [
+      "Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -2308,7 +2810,10 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
-    "features": ["Mesh", "Security"],
+    "features": [
+      "Mesh",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -2325,7 +2830,11 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN, 1x USB 3.0",
-    "features": ["Mesh", "Security", "2.5G Port"],
+    "features": [
+      "Mesh",
+      "Security",
+      "2.5G Port"
+    ],
     "status": "active"
   },
   {
@@ -2342,7 +2851,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "Gaming"],
+    "features": [
+      "Mesh",
+      "Security",
+      "Gaming"
+    ],
     "status": "active"
   },
   {
@@ -2359,7 +2872,11 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh", "Security", "Tri-band"],
+    "features": [
+      "Mesh",
+      "Security",
+      "Tri-band"
+    ],
     "status": "active"
   },
   {
@@ -2376,7 +2893,10 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
-    "features": ["Nighthawk App", "Security"],
+    "features": [
+      "Nighthawk App",
+      "Security"
+    ],
     "status": "active"
   },
   {
@@ -2393,7 +2913,11 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
-    "features": ["Nighthawk App", "Security", "Tri-band"],
+    "features": [
+      "Nighthawk App",
+      "Security",
+      "Tri-band"
+    ],
     "status": "active"
   },
   {
@@ -2410,7 +2934,10 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh", "IoT"],
+    "features": [
+      "Mesh",
+      "IoT"
+    ],
     "status": "active"
   },
   {
@@ -2427,7 +2954,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh"],
+    "features": [
+      "Mesh"
+    ],
     "status": "active"
   },
   {
@@ -2444,7 +2973,10 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh", "Gaming"],
+    "features": [
+      "Mesh",
+      "Gaming"
+    ],
     "status": "active"
   },
   {
@@ -2461,7 +2993,10 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Mesh", "10G Port"],
+    "features": [
+      "Mesh",
+      "10G Port"
+    ],
     "status": "active"
   },
   {
@@ -2478,7 +3013,10 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh", "Gaming"],
+    "features": [
+      "Mesh",
+      "Gaming"
+    ],
     "status": "active"
   },
   {
@@ -2495,7 +3033,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
-    "features": ["Mesh"],
+    "features": [
+      "Mesh"
+    ],
     "status": "active"
   },
   {
@@ -2512,7 +3052,9 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "2x 2.5G WAN/LAN",
-    "features": ["Mesh"],
+    "features": [
+      "Mesh"
+    ],
     "status": "active"
   },
   {
@@ -2529,7 +3071,10 @@
     "ram": "512MB",
     "flash": "128MB",
     "ports": "1x 2.5G WAN, 4x 1G LAN",
-    "features": ["Mesh", "Starlink"],
+    "features": [
+      "Mesh",
+      "Starlink"
+    ],
     "status": "active"
   },
   {
@@ -2546,7 +3091,11 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "1x 2.5G LAN",
-    "features": ["UniFi", "PoE", "Tri-band"],
+    "features": [
+      "UniFi",
+      "PoE",
+      "Tri-band"
+    ],
     "status": "active"
   },
   {
@@ -2563,7 +3112,12 @@
     "ram": "1GB",
     "flash": "256MB",
     "ports": "1x 2.5G LAN",
-    "features": ["UniFi", "PoE", "Tri-band", "10G Port"],
+    "features": [
+      "UniFi",
+      "PoE",
+      "Tri-band",
+      "10G Port"
+    ],
     "status": "active"
   },
   {
@@ -2580,7 +3134,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x WAN, 3x LAN",
-    "features": ["OFDMA", "Beamforming", "Mu-MIMO"],
+    "features": [
+      "OFDMA",
+      "Beamforming",
+      "Mu-MIMO"
+    ],
     "status": "active"
   },
   {
@@ -2597,7 +3155,10 @@
     "ram": "128MB",
     "flash": "16MB",
     "ports": "1x WAN, 3x LAN",
-    "features": ["Mu-MIMO", "Beamforming"],
+    "features": [
+      "Mu-MIMO",
+      "Beamforming"
+    ],
     "status": "discontinued"
   },
   {
@@ -2614,7 +3175,11 @@
     "ram": "256MB",
     "flash": "16MB",
     "ports": "1x WAN, 2x LAN",
-    "features": ["RouterOS", "Mesh", "USB 2.0"],
+    "features": [
+      "RouterOS",
+      "Mesh",
+      "USB 2.0"
+    ],
     "status": "active"
   },
   {
@@ -2631,7 +3196,11 @@
     "ram": "256MB",
     "flash": "128MB",
     "ports": "1x 2.5G PoE-in, 1x LAN",
-    "features": ["RouterOS", "PoE", "CAPsMAN"],
+    "features": [
+      "RouterOS",
+      "PoE",
+      "CAPsMAN"
+    ],
     "status": "active"
   }
 ]

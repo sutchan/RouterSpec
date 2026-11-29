@@ -18,7 +18,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
 
   return (
     <html lang="zh">
-      <body style={{ margin: 0, fontFamily: 'sans-serif', background: '#09090b', color: '#fafafa' }}>
+      <body
+        style={{ margin: 0, fontFamily: 'sans-serif', background: '#09090b', color: '#fafafa' }}
+      >
         <main
           id="global-error-page"
           style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: '24px' }}

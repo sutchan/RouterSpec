@@ -4,7 +4,6 @@
 
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const route = vi.hoisted(() => ({ path: '/' }));
 
@@ -67,6 +66,34 @@ describe('ErrorBoundary', () => {
       ),
     );
     expect(container?.querySelector('#healthy')?.textContent).toBe('ok');
+    consoleError.mockRestore();
+  });
+
+  it('支持重置按钮与自定义 fallback', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() =>
+      root?.render(
+        <ErrorBoundary fallback={<div id="custom-fallback">custom</div>}>
+          <Broken />
+        </ErrorBoundary>,
+      ),
+    );
+    expect(container?.querySelector('#custom-fallback')?.textContent).toBe('custom');
+
+    act(() =>
+      root?.render(
+        <ErrorBoundary>
+          <Broken />
+        </ErrorBoundary>,
+      ),
+    );
+    const retry = container?.querySelector<HTMLButtonElement>('#error-fallback button');
+    act(() => retry?.click());
+    expect(container?.querySelector('#error-fallback')).not.toBeNull();
     consoleError.mockRestore();
   });
 });

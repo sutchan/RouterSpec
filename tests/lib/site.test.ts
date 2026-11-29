@@ -1,7 +1,6 @@
 // Filename: tests/lib/site.test.ts
 // Version: v0.13.25
 
-import { describe, expect, it } from 'vitest';
 import { absoluteUrl, localizedAlternates, localizedUrl } from '@/lib/site';
 
 describe('site URLs', () => {

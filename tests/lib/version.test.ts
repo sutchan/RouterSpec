@@ -1,7 +1,6 @@
 // Filename: tests/lib/version.test.ts
-// Version: v0.13.24
+// Version: v0.13.25
 
-import { describe, expect, it } from 'vitest';
 import { BUILD_ID, VERSION_LABEL, formatBuildId } from '@/lib/version';
 
 describe('formatBuildId', () => {

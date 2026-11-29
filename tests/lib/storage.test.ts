@@ -1,8 +1,7 @@
 // Filename: tests/lib/storage.test.ts
-// Version: v0.13.24
+// Version: v0.13.25
 // @vitest-environment jsdom
 
-import { beforeEach, describe, expect, it } from 'vitest';
 import {
   createStorage,
   createReviewsStorage,

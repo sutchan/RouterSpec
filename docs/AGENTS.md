@@ -5,16 +5,16 @@
 
 ## 1. 文档体系地图
 
-| 路径 | 角色 | 维护规则 |
-| --- | --- | --- |
-| `docs/project.md` | 项目约定主文件（目录/架构/开发约定/门禁） | 随结构性变化更新 |
-| `docs/specs/<capability>/spec.md` | 功能规范 = 当前事实（19 个） | 功能变更时同步更新 |
-| `docs/coverage-analysis.md` | 规范覆盖分析 | 新增/删除 spec 时复核 |
-| `docs/tasks.md` / `tasks-done.md` | 任务清单与归档（唯一任务来源） | 完成即归档，留时间戳 |
-| `docs/code-review-*.md`、`reports/` | 审查报告快照 | **冻结，禁止改写** |
-| `CHANGELOG.md` | 版本历史唯一权威来源 | 每次版本变更新增小节 |
-| `prototype/` 三件套 + 4 个 HTML | 设计规范与原型 | 与代码保持一致 |
-| `.codebuddy/memory/` | 项目记忆（见 §6） | 会话结束沉淀 |
+| 路径                                | 角色                                      | 维护规则              |
+| ----------------------------------- | ----------------------------------------- | --------------------- |
+| `docs/project.md`                   | 项目约定主文件（目录/架构/开发约定/门禁） | 随结构性变化更新      |
+| `docs/specs/<capability>/spec.md`   | 功能规范 = 当前事实（19 个）              | 功能变更时同步更新    |
+| `docs/coverage-analysis.md`         | 规范覆盖分析                              | 新增/删除 spec 时复核 |
+| `docs/tasks.md` / `tasks-done.md`   | 任务清单与归档（唯一任务来源）            | 完成即归档，留时间戳  |
+| `docs/code-review-*.md`、`reports/` | 审查报告快照                              | **冻结，禁止改写**    |
+| `CHANGELOG.md`                      | 版本历史唯一权威来源                      | 每次版本变更新增小节  |
+| `prototype/` 三件套 + 4 个 HTML     | 设计规范与原型                            | 与代码保持一致        |
+| `.codebuddy/memory/`                | 项目记忆（见 §6）                         | 会话结束沉淀          |
 
 ## 2. 任务前检查清单
 
@@ -50,16 +50,16 @@
 
 ## 4. 质量门禁（提交前必须全绿）
 
-| 门禁 | 命令 |
-| --- | --- |
-| ESLint | `npm run lint` |
-| Stylelint | `npm run lint:css` |
-| TypeScript strict | `npm run typecheck` |
-| 单测 + 覆盖率（≥80%） | `npm run test:coverage` |
-| 三语词条 | `npm run check:i18n` |
-| 数据索引一致性 | `npm run build:data`（CI 校验 git diff） |
-| 依赖审计 | `npm audit --audit-level=high` |
-| 生产构建 | `npm run build` |
+| 门禁                       | 命令                                                   |
+| -------------------------- | ------------------------------------------------------ |
+| ESLint                     | `npm run lint`                                         |
+| Stylelint                  | `npm run lint:css`                                     |
+| TypeScript strict          | `npm run typecheck`                                    |
+| 单测 + 覆盖率（≥80%）      | `npm run test:coverage`                                |
+| 三语词条                   | `npm run check:i18n`                                   |
+| 数据索引一致性             | `npm run build:data`（CI 校验 git diff）               |
+| 依赖审计                   | `npm audit --audit-level=high`                         |
+| 生产构建                   | `npm run build`                                        |
 | 格式（仅本地，husky 代跑） | prettier 经 lint-staged；**prototype/ 禁止全量格式化** |
 
 ## 5. 硬性约定速查
@@ -76,11 +76,11 @@
 
 位置：`.codebuddy/memory/`（已入 git，`.prettierignore` 排除其格式化）。
 
-| 文件 | 用途 |
-| --- | --- |
-| `MEMORY.md` | 长期偏好与约定的**权威索引**，按主题归类、标注时效 |
-| `YYYY-MM-DD.md` | 当日会话日志：决策、根因、教训（简明、可检素） |
-| `archive-*.md` | 早期日志压缩归档，多数结论已失效，仅作历史查阅 |
+| 文件            | 用途                                               |
+| --------------- | -------------------------------------------------- |
+| `MEMORY.md`     | 长期偏好与约定的**权威索引**，按主题归类、标注时效 |
+| `YYYY-MM-DD.md` | 当日会话日志：决策、根因、教训（简明、可检素）     |
+| `archive-*.md`  | 早期日志压缩归档，多数结论已失效，仅作历史查阅     |
 
 规则：新会话优先读 `MEMORY.md`；写入时**先核对仓库实际状态**（记忆可能过时）；已推翻的中间结论不留在索引中；跨会话硬性要求必须进 `MEMORY.md`。
 

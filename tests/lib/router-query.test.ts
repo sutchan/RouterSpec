@@ -1,7 +1,6 @@
 // Filename: tests/lib/router-query.test.ts
-// Version: v0.13.24
+// Version: v0.13.25
 
-import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_QUERY,
   clampPage,

@@ -82,7 +82,10 @@ export function SpecTable({ router }: SpecTableProps) {
 
 function Row({ label, value, highlight = false }: SpecRowProps) {
   return (
-    <tr data-spec-row className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+    <tr
+      data-spec-row
+      className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+    >
       <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-200">
         {label}
       </th>

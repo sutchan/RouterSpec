@@ -12,7 +12,13 @@ export const routerSummaries: RouterSummary[] = indexData as unknown as RouterSu
 export const brands: string[] = Array.from(new Set(routerSummaries.map((r) => r.brand)));
 
 // WiFi 标准筛选项：常见新标准置前，其余按中文排序，避免数据新增后仍需改代码
-const WIFI_STANDARD_ORDER: readonly WifiStandard[] = ['WiFi 7', 'WiFi 6E', 'WiFi 6', 'WiFi 5', '无'];
+const WIFI_STANDARD_ORDER: readonly WifiStandard[] = [
+  'WiFi 7',
+  'WiFi 6E',
+  'WiFi 6',
+  'WiFi 5',
+  '无',
+];
 const observedStandards = Array.from(
   new Set(routerSummaries.map((r) => r.wifi_standard).filter((value) => Boolean(value))),
 );

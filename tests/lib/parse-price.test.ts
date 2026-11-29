@@ -1,7 +1,6 @@
 // Filename: tests/lib/parse-price.test.ts
 // Version: v0.13.25
 
-import { describe, expect, it } from 'vitest';
 import { parsePrice, parsePriceHigh } from '@/lib/parse-price';
 
 describe('parsePrice', () => {

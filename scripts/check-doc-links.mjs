@@ -30,7 +30,10 @@ let total = 0;
 
 for (const file of files) {
   const content = readFileSync(file, 'utf8');
-  const relativeFile = file.slice(root.length + 1).split(sep).join('/');
+  const relativeFile = file
+    .slice(root.length + 1)
+    .split(sep)
+    .join('/');
   for (const match of content.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
     const rawTarget = match[1].trim().replace(/^<|>$/g, '');
     if (!rawTarget || /^(https?:|mailto:|#|data:)/i.test(rawTarget)) continue;

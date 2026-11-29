@@ -1,4 +1,4 @@
-// Filename: vitest.config.ts
+// Filename: vitest.config.mts
 // Version: v0.13.25
 
 import { defineConfig } from 'vitest/config';
@@ -9,6 +9,11 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./app', import.meta.url)) },
   },
   test: {
+    // 与 vitest.config.ts 保持一致；本机具名导入上下文不稳定，统一使用全局 API
+    globals: true,
+    pool: 'threads',
+    fileParallelism: false,
+    isolate: false,
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     coverage: {

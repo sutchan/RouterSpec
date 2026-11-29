@@ -1,7 +1,6 @@
 // Filename: tests/lib/brand-config.test.ts
 // Version: v0.13.25
 
-import { describe, expect, it } from 'vitest';
 import { getBrandImage, getBrandStyle } from '@/lib/brand-config';
 
 describe('品牌视觉配置', () => {

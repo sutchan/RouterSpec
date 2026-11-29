@@ -9,6 +9,12 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./app', import.meta.url)) },
   },
   test: {
+    // 本机 Vitest 5 具名导入的运行时上下文不稳定，统一使用全局测试 API
+    globals: true,
+    // 本机 forks worker 启动偶发超时；threads 池在 Windows/CI 上均稳定
+    pool: 'threads',
+    fileParallelism: false,
+    isolate: false,
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     coverage: {

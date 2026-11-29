@@ -5,14 +5,14 @@
 
 ## 1. 项目概述
 
-| 项 | 值 |
-| --- | --- |
-| 项目名称 | RouterSpec |
-| 版本 | v0.13.25 |
-| 描述 | 路由器硬件参数查询与对比网站，支持多品牌横向对比 |
-| 技术栈 | Next.js 16（App Router）+ React 19 + TypeScript strict + Tailwind CSS 4 + Vitest |
-| 国际化 | 三语：简体中文 `zh`（默认）→ 繁体中文 `zh-Hant` → 英文 `en`，缺失词条回退简中 |
-| 演示地址 | https://router.ewuse.com/ |
+| 项       | 值                                                                               |
+| -------- | -------------------------------------------------------------------------------- |
+| 项目名称 | RouterSpec                                                                       |
+| 版本     | v0.13.25                                                                         |
+| 描述     | 路由器硬件参数查询与对比网站，支持多品牌横向对比                                 |
+| 技术栈   | Next.js 16（App Router）+ React 19 + TypeScript strict + Tailwind CSS 4 + Vitest |
+| 国际化   | 三语：简体中文 `zh`（默认）→ 繁体中文 `zh-Hant` → 英文 `en`，缺失词条回退简中    |
+| 演示地址 | https://router.ewuse.com/                                                        |
 
 **机型与品牌数量动态计算**（`app/lib/data.ts` 读取 `data/routers.json`），所有文档**禁止硬编码数量**。
 
@@ -69,10 +69,10 @@
 
 ### 3.1 数据分层（关键约束）
 
-| 层 | 模块 | 数据 | 使用方 |
-| --- | --- | --- | --- |
-| 服务端 | `app/lib/data.ts` | `data/routers.json` 全量（约 222 KB，不对外暴露） | RSC（layout/sitemap/详情页） |
-| 客户端 | `app/lib/summaries.ts` | `routers.index.json` 精简索引（约 81 KB） | `'use client'` 组件 |
+| 层     | 模块                   | 数据                                              | 使用方                       |
+| ------ | ---------------------- | ------------------------------------------------- | ---------------------------- |
+| 服务端 | `app/lib/data.ts`      | `data/routers.json` 全量（约 222 KB，不对外暴露） | RSC（layout/sitemap/详情页） |
+| 客户端 | `app/lib/summaries.ts` | `routers.index.json` 精简索引（约 81 KB）         | `'use client'` 组件          |
 
 - **约束**：`'use client'` 组件禁止 import `data.ts`（会进入客户端 Bundle）；客户端一律走 `summaries.ts`。
 - 索引由 `npm run build:data` 生成，CI 校验与源数据一致。
@@ -84,30 +84,30 @@
 
 ## 4. 状态管理（5 个 Context）
 
-| Context | 职责 | API 要点 | 持久化键 |
-| --- | --- | --- | --- |
-| `ComparisonContext` | 对比列表（上限 4） | `addRouter/removeRouter/clearComparison/isInComparison`；支持 `/compare?ids=` 落地合并 | `routerspec_comparison_routers` |
-| `TranslationContext` | 三语切换 | `t(key)`（缺失回退简中）、`interpolate`、`setLocale` | `routerspec_locale` |
-| `ThemeContext` | 深/浅主题 | `theme/setTheme/toggleTheme` | `routerspec_theme` |
-| `SettingsContext` | 应用设置（7 项，见 §8 settings 规范） | `showModelImage/defaultSort/pageSize/compactDensity/reduceMotion` 及对应 setter | `routerspec_settings` |
-| `ToastContext` | 消息提示 | `showToast(message, type)` | 不持久化 |
+| Context              | 职责                                  | API 要点                                                                               | 持久化键                        |
+| -------------------- | ------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------- |
+| `ComparisonContext`  | 对比列表（上限 4）                    | `addRouter/removeRouter/clearComparison/isInComparison`；支持 `/compare?ids=` 落地合并 | `routerspec_comparison_routers` |
+| `TranslationContext` | 三语切换                              | `t(key)`（缺失回退简中）、`interpolate`、`setLocale`                                   | `routerspec_locale`             |
+| `ThemeContext`       | 深/浅主题                             | `theme/setTheme/toggleTheme`                                                           | `routerspec_theme`              |
+| `SettingsContext`    | 应用设置（7 项，见 §8 settings 规范） | `showModelImage/defaultSort/pageSize/compactDensity/reduceMotion` 及对应 setter        | `routerspec_settings`           |
+| `ToastContext`       | 消息提示                              | `showToast(message, type)`                                                             | 不持久化                        |
 
 所有存储读写必须经 `app/lib/storage.ts` 的 `createStorage` + 类型校验器，禁止裸 `localStorage` 调用。
 
 ## 5. 开发约定（规范条目）
 
-| # | 规范 | 适用范围 | 约束说明 | 优先级 |
-| --- | --- | --- | --- | --- |
-| 1 | 版本号单一来源 | 全项目 | `package.json` 为唯一权威源；升级用 `node scripts/update-version.js <ver>`，页脚回退值直接读取该文件，不维护常量副本 | P0 |
-| 2 | 冻结历史快照 | `CHANGELOG.md`、`docs/code-review-*.md`、`reports/` | 永不改写其中的旧版本号与历史记录 | P0 |
-| 3 | 容器语义化 id | `app/**/*.tsx` 布局容器 | kebab-case 语义 id；多处实例化组件用 `useId()` 唯一后缀；ui 原子组件/Provider/纯交互元素不打 id | P0（硬性） |
-| 4 | i18n 全覆盖 | 所有用户可见文案 | 一律 `t()`/`interpolate()`，禁止硬编码 UI 文案；新增键三语对称（`check:i18n` 门禁） | P0 |
-| 5 | 服务端/客户端数据边界 | `app/lib/data.ts` | 见 §3.1 | P0 |
-| 6 | LocalStorage 类型安全 | 全部本地持久化 | `createStorage` + validator；键统一 `LOCAL_STORAGE_KEYS` 前缀 `routerspec_` | P1 |
-| 7 | 文件行数上限 | `app/**/*.{ts,tsx,css}` | ≤200 行（i18n 语言包等数据型文件豁免）；拆分按职责 | P1 |
-| 8 | 注释语言与头注释 | `app/`、`scripts/` | 中文注释；文件头 `// Filename: <path>` + `// Version: v<semver>`（CSS 用块注释） | P2 |
-| 9 | 样式规范 | 组件样式 | Tailwind 工具类 + Apple 风格；权威细节见 `prototype/design-system.md` | P2 |
-| 10 | 提交信息 | git | Conventional Commits（`feat/fix/refactor/chore/docs(scope): …`），中文描述 | P2 |
+| #   | 规范                  | 适用范围                                            | 约束说明                                                                                                             | 优先级     |
+| --- | --------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1   | 版本号单一来源        | 全项目                                              | `package.json` 为唯一权威源；升级用 `node scripts/update-version.js <ver>`，页脚回退值直接读取该文件，不维护常量副本 | P0         |
+| 2   | 冻结历史快照          | `CHANGELOG.md`、`docs/code-review-*.md`、`reports/` | 永不改写其中的旧版本号与历史记录                                                                                     | P0         |
+| 3   | 容器语义化 id         | `app/**/*.tsx` 布局容器                             | kebab-case 语义 id；多处实例化组件用 `useId()` 唯一后缀；ui 原子组件/Provider/纯交互元素不打 id                      | P0（硬性） |
+| 4   | i18n 全覆盖           | 所有用户可见文案                                    | 一律 `t()`/`interpolate()`，禁止硬编码 UI 文案；新增键三语对称（`check:i18n` 门禁）                                  | P0         |
+| 5   | 服务端/客户端数据边界 | `app/lib/data.ts`                                   | 见 §3.1                                                                                                              | P0         |
+| 6   | LocalStorage 类型安全 | 全部本地持久化                                      | `createStorage` + validator；键统一 `LOCAL_STORAGE_KEYS` 前缀 `routerspec_`                                          | P1         |
+| 7   | 文件行数上限          | `app/**/*.{ts,tsx,css}`                             | ≤200 行（i18n 语言包等数据型文件豁免）；拆分按职责                                                                   | P1         |
+| 8   | 注释语言与头注释      | `app/`、`scripts/`                                  | 中文注释；文件头 `// Filename: <path>` + `// Version: v<semver>`（CSS 用块注释）                                     | P2         |
+| 9   | 样式规范              | 组件样式                                            | Tailwind 工具类 + Apple 风格；权威细节见 `prototype/design-system.md`                                                | P2         |
+| 10  | 提交信息              | git                                                 | Conventional Commits（`feat/fix/refactor/chore/docs(scope): …`），中文描述                                           | P2         |
 
 > 冲突裁决：用户指令 > 本文件 > `prototype/` 设计规范 > 历史记忆。设计规范与 specs 不一致时，以设计规范为准并回写同步 specs。
 
@@ -124,11 +124,11 @@
 
 ### 7.1 脚本
 
-| 脚本 | 用途 |
-| --- | --- |
+| 脚本                              | 用途                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
 | `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/README/docs/project.md/prototype/CHANGELOG 顶部） |
-| `scripts/check-i18n.mjs` | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁） |
-| `scripts/build-router-index.mjs` | 从 `routers.json` 生成精简索引（CI 校验一致性） |
+| `scripts/check-i18n.mjs`          | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁）                                            |
+| `scripts/build-router-index.mjs`  | 从 `routers.json` 生成精简索引（CI 校验一致性）                                             |
 
 ### 7.2 质量门禁
 
@@ -138,24 +138,24 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 ## 8. 功能规范清单
 
-| 功能 ID | 描述 | 状态 |
-| --- | --- | --- |
-| router-list | 列表展示、品牌/标准筛选、排序、搜索、分页 | 已实现 |
-| router-detail | 详情展示、用户评价、添加对比、分享 | 已实现 |
-| comparison | 对比管理、差异高亮、分享链接落地 | 已实现 |
-| home-page | 首页 Hero/统计/特性/品牌展示/热门推荐 | 已实现 |
-| settings | 应用设置面板（7 项：外观/语言/主图/排序/每页数/紧凑/减少动画） | 已实现 |
-| reviews | 评价系统（1-5 星，LocalStorage） | 已实现 |
-| i18n | 三语支持与回退链 | 已实现 |
-| navigation | 顶部导航、对比栏、移动端适配 | 已实现 |
-| footer | 页脚、统计、版本标识 | 已实现 |
-| search | 下拉搜索、防抖、空结果处理 | 已实现 |
-| theme | 深色/浅色主题 | 已实现 |
-| toast | 消息提示 | 已实现 |
-| error-boundary | 错误边界 | 已实现 |
-| usage-page / disclaimer-page / not-found | 辅助页面 | 已实现 |
-| seo | Sitemap、Robots、JSON-LD、元数据 | 已实现 |
-| storage / constants | 基础设施 | 已实现 |
+| 功能 ID                                  | 描述                                                           | 状态   |
+| ---------------------------------------- | -------------------------------------------------------------- | ------ |
+| router-list                              | 列表展示、品牌/标准筛选、排序、搜索、分页                      | 已实现 |
+| router-detail                            | 详情展示、用户评价、添加对比、分享                             | 已实现 |
+| comparison                               | 对比管理、差异高亮、分享链接落地                               | 已实现 |
+| home-page                                | 首页 Hero/统计/特性/品牌展示/热门推荐                          | 已实现 |
+| settings                                 | 应用设置面板（7 项：外观/语言/主图/排序/每页数/紧凑/减少动画） | 已实现 |
+| reviews                                  | 评价系统（1-5 星，LocalStorage）                               | 已实现 |
+| i18n                                     | 三语支持与回退链                                               | 已实现 |
+| navigation                               | 顶部导航、对比栏、移动端适配                                   | 已实现 |
+| footer                                   | 页脚、统计、版本标识                                           | 已实现 |
+| search                                   | 下拉搜索、防抖、空结果处理                                     | 已实现 |
+| theme                                    | 深色/浅色主题                                                  | 已实现 |
+| toast                                    | 消息提示                                                       | 已实现 |
+| error-boundary                           | 错误边界                                                       | 已实现 |
+| usage-page / disclaimer-page / not-found | 辅助页面                                                       | 已实现 |
+| seo                                      | Sitemap、Robots、JSON-LD、元数据                               | 已实现 |
+| storage / constants                      | 基础设施                                                       | 已实现 |
 
 各功能详细需求与场景见 `docs/specs/<功能 ID>/spec.md`；规范格式统一为 `### Requirement:` + 至少一个 `#### Scenario:`（WHEN/THEN/AND）。
 
@@ -163,15 +163,15 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 以下设计文档与 specs 共同构成项目设计标准，代码实现必须与两者保持一致：
 
-| 文档 | 路径 | 版本 |
-| --- | --- | --- |
-| 设计系统规范 | `prototype/design-system.md` | v0.13.24 |
-| 组件库规范 | `prototype/component-library.md` | v0.13.24 |
-| 交互标准 | `prototype/interaction-standards.md` | v0.13.24 |
-| 高保真原型（主） | `prototype/prototypes.html` | v0.13.24 |
-| 详情页原型 | `prototype/router-detail.html` | v0.13.24 |
-| 对比页原型 | `prototype/compare.html` | v0.13.24 |
-| 组件库规范预览 | `prototype/wireframes.html` | v0.13.24 |
+| 文档             | 路径                                 | 版本     |
+| ---------------- | ------------------------------------ | -------- |
+| 设计系统规范     | `prototype/design-system.md`         | v0.13.24 |
+| 组件库规范       | `prototype/component-library.md`     | v0.13.24 |
+| 交互标准         | `prototype/interaction-standards.md` | v0.13.24 |
+| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.24 |
+| 详情页原型       | `prototype/router-detail.html`       | v0.13.24 |
+| 对比页原型       | `prototype/compare.html`             | v0.13.24 |
+| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.24 |
 
 > **重要**: 当设计规范与 specs 出现不一致时，以设计规范（design-system.md）为准，并及时回写 specs 保持同步。
 

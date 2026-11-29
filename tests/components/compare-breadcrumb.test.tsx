@@ -4,7 +4,6 @@
 
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/context/translation-context', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -36,9 +35,7 @@ describe('CompareBreadcrumb', () => {
     document.body.appendChild(container);
     root = createRoot(container);
 
-    act(() =>
-      root?.render(<CompareBreadcrumb id="compare-empty-breadcrumb" className="mb-8" />),
-    );
+    act(() => root?.render(<CompareBreadcrumb id="compare-empty-breadcrumb" className="mb-8" />));
 
     const nav = container?.querySelector('#compare-empty-breadcrumb');
     expect(nav?.getAttribute('aria-label')).toBe('Breadcrumb');

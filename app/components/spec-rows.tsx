@@ -11,10 +11,7 @@ export interface SpecRowData {
 }
 
 // 桌面表格与移动卡片共用同一份行定义，新增规格字段只需改这里
-export function getSpecRows(
-  router: RouterSpec,
-  t: (key: string) => string,
-): SpecRowData[] {
+export function getSpecRows(router: RouterSpec, t: (key: string) => string): SpecRowData[] {
   return [
     { label: t('spec.brand'), value: router.brand_zh },
     { label: t('spec.model'), value: router.name },

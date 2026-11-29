@@ -21,6 +21,8 @@ const localBuildId = `${String(now.getFullYear()).slice(-2)}${pad(now.getMonth()
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://router.ewuse.com';
 
 const nextConfig: NextConfig = {
+  // 默认仍输出 .next；本机验证可通过 NEXT_DIST_DIR 指向全新目录，规避 IDE 文件锁
+  distDir: process.env.NEXT_DIST_DIR ?? '.next',
   reactStrictMode: true,
   // Next.js 16 已移除 config 中的 eslint 项，Lint 由 CI 的 npm run lint 独立执行
   typescript: {

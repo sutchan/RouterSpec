@@ -4,8 +4,8 @@
 
 ## 环境准备
 
-- Node.js **24.15.0**（与 `.nvmdrc`、`package.json engines`、CI 一致）
-- npm 随 Node 24.15.0 配套版本
+- Node.js **22.23.5**（与 `.nvmdrc`、`package.json engines`、CI 一致）
+- npm 随 Node 22.23.5 配套版本
 - 安装依赖：`npm ci`
 
 ## 分支命名

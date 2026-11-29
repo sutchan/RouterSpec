@@ -1,5 +1,5 @@
 // Filename: vitest.config.ts
-// Version: v0.13.24
+// Version: v0.13.25
 
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
@@ -10,12 +10,12 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     coverage: {
       provider: 'v8',
-      // Vitest 5 默认仅统计被测试加载的文件（等效旧版 all:false），避免未测模块拉低覆盖率
       reporter: ['text', 'json-summary'],
-      // 仅统计已建立单测契约的核心纯逻辑模块；未测模块不按 0% 计入，随测试补齐逐步纳入
+      // 只统计已建立测试契约的模块（lib / 数据派生 / Hook / Context / 关键组件），
+      // 避免纯入口文件拉低门禁；新增受测模块时同步追加到本清单。
       include: [
         'app/lib/router-query.ts',
         'app/lib/parse-price.ts',
@@ -23,12 +23,22 @@ export default defineConfig({
         'app/lib/version.ts',
         'app/lib/site.ts',
         'app/lib/i18n/config.ts',
+        'app/lib/summaries.ts',
+        'app/lib/brand-config.ts',
+        'app/lib/router-images.ts',
+        'app/lib/utils.ts',
+        'app/lib/translations.ts',
+        'app/hooks/use-stored-state.ts',
+        'app/context/toast-context.tsx',
+        'app/components/error-boundary.tsx',
+        'app/components/spec-rows.tsx',
+        'app/compare/compare-breadcrumb.tsx',
       ],
       thresholds: {
-        lines: 80,
-        functions: 80,
-        branches: 80,
-        statements: 80,
+        lines: 85,
+        functions: 85,
+        branches: 85,
+        statements: 85,
       },
     },
   },

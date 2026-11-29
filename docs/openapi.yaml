@@ -138,7 +138,7 @@ paths:
       tags: [Data]
       summary: 客户端精简索引
       description: |
-        由 `npm run build:data` 从 routers.json 生成的 16 字段索引，供所有客户端组件使用。
+        由 `npm run build:data` 从 routers.json 生成的 15 字段索引，供所有客户端组件使用。
         CI 校验其与源数据一致。
       responses:
         '200':
@@ -165,26 +165,6 @@ paths:
                   ports: 2x 10G WAN/LAN, 4x 2.5G LAN
                   features: [Mesh, Security, 10G Port]
                   status: active
-        '404':
-          $ref: '#/components/responses/NotFound'
-
-  /data/routers.json:
-    get:
-      tags: [Data]
-      summary: 服务端全量数据
-      description: |
-        完整硬件数据（30 个字段，含 description/product_url 等）。
-        站点服务端通过 `app/lib/data.ts` 直接 import，**客户端组件禁止 import**。
-        该文件位于 public/，因此可直接通过 HTTP 访问；其公开暴露问题见 `docs/07-improvements.md` OPT-04。
-      responses:
-        '200':
-          description: 全量数据数组
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/RouterSpec'
         '404':
           $ref: '#/components/responses/NotFound'
 
@@ -293,7 +273,7 @@ components:
           $ref: '#/components/schemas/PortType'
     RouterSummary:
       type: object
-      description: 客户端精简索引条目（16 字段），由 scripts/build-router-index.mjs 生成
+      description: 客户端精简索引条目（15 字段），由 scripts/build-router-index.mjs 生成
       required:
         [
           id,

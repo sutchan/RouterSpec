@@ -410,7 +410,7 @@
 </footer>
 
 <script>
-/* ============ 真实数据（动态加载 public/data/routers.json，降级内置 8 款） ============ */
+/* ============ 真实数据（动态加载仓库内 data/routers.json，降级内置 8 款） ============ */
 const FALLBACK = [
   {id:"tp-link-archer-be900",brand:"TP-Link",brand_zh:"普联",model:"Archer BE900",name:"TP-Link Archer BE900",price_range:"¥4500-¥5500",release_year:2023,wifi_standard:"WiFi 7 BE",cpu:"Qualcomm IPQ9570 (4-core 2.2GHz)",ram:"2GB DDR4",ram_mb:2048,wireless_speed:"BE22000",wireless_speed_mbps:22000,ports:"2x 10G, 4x 2.5G",port_specs:[{count:2,type:"10G"},{count:4,type:"2.5G"}],antennas:"8x High Gain",antennas_count:8,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["EasyMesh","HomeShield","LED Display","10G Ports"]},
   {id:"tp-link-archer-be800",brand:"TP-Link",brand_zh:"普联",model:"Archer BE800",price_range:"¥3000-¥4000",release_year:2023,wifi_standard:"WiFi 7",cpu:"Qualcomm (4-core 2.2GHz)",ram:"2GB",ram_mb:2048,wireless_speed:"BE19000",wireless_speed_mbps:19000,ports:"2x 10G, 4x 2.5G",port_specs:[{count:2,type:"10G"},{count:4,type:"2.5G"}],antennas:"8x High Gain",antennas_count:8,dimensions_mm:"未公开",weight_g:0,protocols:["IPv6","WPA3","EasyMesh"],features:["EasyMesh","HomeShield","LED Display"]},
@@ -614,7 +614,7 @@ async function loadData(){
   state='loading';
   renderHome();renderList();
   try{
-    const res=await fetch('/data/routers.json');
+    const res=await fetch('../data/routers.json');
     if(!res.ok)throw new Error('HTTP '+res.status);
     DATA=await res.json();
     state='ready';

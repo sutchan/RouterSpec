@@ -77,7 +77,7 @@ npm run build
 npm run build:data
 ```
 
-- 生成脚本：`scripts/build-router-index.mjs`；输出 16 字段的 `RouterSummary[]`。
+- 生成脚本：`scripts/build-router-index.mjs`；输出 15 字段的 `RouterSummary[]`。
 - CI 校验：`git diff --exit-code -- public/data/routers.index.json`，确保提交前已重新生成。
 - 修改 `routers.json` 后**必须**重跑 `npm run build:data`，否则客户端索引与详情页数据不一致。
 

@@ -12,7 +12,7 @@
 ### 架构与安全 (refactor / chore)
 
 - 全量数据从 `public/data/routers.json` 迁至 `data/routers.json`，仅服务端 import，不再对外暴露整库端点。
-- Node 版本统一为 `24.15.0`（`.nvmdrc` / `package.json engines` / CI），新增多阶段 `Dockerfile`。
+- Node 版本统一为 `22.23.5` LTS（`.nvmdrc` / `package.json engines` / CI），新增多阶段 `Dockerfile`。
 - 增加 CSP Report-Only、`X-Content-Type-Options`、`Referrer-Policy`、`Permissions-Policy` 等安全响应头。
 - 删除 `APP_VERSION` 重复常量，版本号改为 `package.json` 单一来源；WiFi 标准筛选项改为从索引数据实算。
 - 规格表桌面/移动行定义与对比页面包屑收敛为单一来源；排序下拉收敛为单一回调；价格解析避免型号数字误判。

@@ -38,14 +38,14 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 | -------- | ----------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 框架     | Next.js（App Router）                                       | `16.4.5`                                    | RSC 默认服务端、路由约定、Metadata/SEO 内建、`output: 'standalone'` 便于部署                    |
 | UI 库    | React                                                       | `19.3.1`                                    | 与 Next 16 配套，支持 RSC 与最新 hooks 语义                                                     |
-| 语言     | TypeScript（strict）                                        | `5.9.3`                                     | 数据契约（30 字段全量 / 16 字段索引）需编译期校验                                               |
+| 语言     | TypeScript（strict）                                        | `5.9.3`                                     | 数据契约（30 字段全量 / 15 字段索引）需编译期校验                                               |
 | 样式     | Tailwind CSS + `@tailwindcss/postcss`                       | `4.1.11`                                    | 工具类驱动，配合 `tw-animate-css`；设计规范见 `prototype/design-system.md`                      |
 | 原子组件 | Radix UI（`dialog`/`dropdown-menu`/`slot`）+ CVA            | `^1.1.20` / `^2.1.21` / `^1.3.0` / `^0.7.1` | 无障碍基础（焦点管理、ARIA）由 Radix 保证，样式由 CVA + Tailwind 控制                           |
 | 图标     | lucide-react                                                | `^0.553.0`                                  | 轻量 SVG 图标，tree-shaking 友好                                                                |
-| 测试     | Vitest + jsdom + `@vitest/coverage-v8`                      | `5.1.0` / `31.0.0` / `5.1.0`                | 纯函数与配置单测，V8 覆盖率，80% 门禁                                                           |
+| 测试     | Vitest + jsdom + `@vitest/coverage-v8`                      | `5.1.0` / `31.0.0` / `5.1.0`                | lib / Hook / Context / 组件单测，V8 覆盖率，85% 门禁                                                           |
 | 代码质量 | ESLint 9 + `eslint-config-next`、Stylelint 18、Prettier 3.9 | `9.39.1` / `16.4.5` / `18.0.0` / `3.9.10`   | 统一规范，提交前由 husky + lint-staged 执行                                                     |
 | 自动化   | husky + lint-staged                                         | `9.1.7` / `17.6.0`                          | 提交前门禁，CI 复验                                                                             |
-| 运行时   | Node.js                                                     | `24.15.0`                                   | `.nvmdrc`、`package.json engines` 与 CI 统一为同一 LTS 版本                                     |
+| 运行时   | Node.js                                                     | `22.23.5`                                   | `.nvmdrc`、`package.json engines` 与 CI 统一为同一 LTS 版本                                     |
 
 **未引入的组件与原因**：无数据库（数据为静态 JSON）、无后端框架（无写入需求）、无状态管理库（5 个 Context 足够）、无独立组件测试库（组件与 Hook 测试使用 React 19 内置 `act` + jsdom）。
 

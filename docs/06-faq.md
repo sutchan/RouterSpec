@@ -32,7 +32,7 @@
 简体中文（默认）、繁体中文（台湾用语）、英文；缺失词条回退简中。
 
 **Q6：详情页的「50+ 项参数」在哪里？**
-README 中的「50+ 项」为历史营销表述；详情页规格表实际展示 **16 行**核心参数（见 `app/components/spec-table.tsx`）。全量数据字段更多，见 [`openapi.yaml`](./openapi.yaml)。该表述漂移已登记至 [`tasks.md`](./tasks.md) `DOC-06`。
+README 已统一为「16 行核心规格」；行定义集中在 `app/components/spec-rows.tsx`，表格与卡片共用。全量数据字段更多，见 [`openapi.yaml`](./openapi.yaml)。
 
 **Q7：评价会公开给其他用户吗？**
 不会。评价仅存于写入时的浏览器，其他访客看不到；无服务端存储。
@@ -45,13 +45,13 @@ README 中的「50+ 项」为历史营销表述；详情页规格表实际展示
 ### 2.1 `npm ci` 失败 / Node 版本告警
 
 - **现象**：引擎不满足或锁文件不一致。
-- **原因**：`package.json` 要求 `node >=24.15.0`，但 `.nvmdrc` 为 `26.13.1`、CI 为 `24`（见 [`tasks.md`](./tasks.md) `OPT-02`）。
-- **处理**：使用 Node 24.15+；按 `package-lock.json` 安装，勿混用 `npm install` 与 `yarn`。
+- **原因**：未使用项目固定的 Node 版本。
+- **处理**：使用 Node **22.23.5**（`.nvmdrc`、`package.json engines` 与 CI 已统一）；按 `package-lock.json` 安装，勿混用 `npm install` 与 `yarn`。
 
 ### 2.2 列表页与详情页数据不一致
 
 - **现象**：客户端卡片显示旧数据，详情页显示新数据。
-- **原因**：修改 `public/data/routers.json` 后未重新生成索引。
+- **原因**：修改 `data/routers.json` 后未重新生成索引。
 - **处理**：
 
 ```bash

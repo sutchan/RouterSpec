@@ -28,7 +28,6 @@
 | `/usage`                   | GET  | 页面 | `text/html`        | 使用说明                            |
 | `/disclaimer`              | GET  | 页面 | `text/html`        | 免责声明                            |
 | `/data/routers.index.json` | GET  | 数据 | `application/json` | 客户端精简索引（`RouterSummary[]`） |
-| `/data/routers.json`       | GET  | 数据 | `application/json` | 服务端全量数据（`RouterSpec[]`）    |
 | `/robots.txt`              | GET  | SEO  | `text/plain`       | robots 规则                         |
 | `/sitemap.xml`             | GET  | SEO  | `application/xml`  | 站点地图                            |
 | `/manifest.json`           | GET  | SEO  | `application/json` | Web App Manifest                    |
@@ -72,15 +71,14 @@
 
 ### 4.1 `GET /data/routers.index.json`
 
-- 供全部客户端组件使用的 16 字段精简索引（`RouterSummary[]`）。
+- 供全部客户端组件使用的 15 字段精简索引（`RouterSummary[]`）。
 - 生成方式：`npm run build:data`；CI 通过 `git diff --exit-code` 校验一致性。
 - 成功响应 `200` + JSON 数组；示例见下文 [调用示例](#8-调用示例)。
 
-### 4.2 `GET /data/routers.json`
+### 4.2 全量数据（非 HTTP 接口）
 
-- 30 字段全量数据（`RouterSpec[]`），服务端 `app/lib/data.ts` 直接 import。
-- **客户端组件禁止 import**（会进入 Bundle）；该文件虽位于 `public/` 可直接访问，但优化建议 `OPT-04` 建议移出 `public/`。
-- 成功响应 `200` + JSON 数组。
+- 30 字段全量数据（`RouterSpec[]`）存放于 `data/routers.json`，由服务端 `app/lib/data.ts` 直接 import。
+- 该文件不在 `public/`，**没有对应的 HTTP 端点**；客户端组件禁止 import，以免进入 Bundle。
 
 ## 5. SEO 与资源接口
 
@@ -94,7 +92,7 @@
 
 ## 6. 数据契约
 
-### 6.1 `RouterSummary`（精简索引，16 字段）
+### 6.1 `RouterSummary`（精简索引，15 字段）
 
 `id, brand, brand_zh, model, name, price_range, release_date, wifi_standard, wireless_speed, cpu, ram, flash, ports, features, status`
 
@@ -132,8 +130,8 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/
 curl -sS https://router.ewuse.com/data/routers.index.json \
   | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);console.log('count:',a.length,'first:',a[0].id)})"
 
-# 3) 获取全量数据
-curl -sS https://router.ewuse.com/data/routers.json > routers.json
+# 3) 全量数据仅存在于仓库内，不再提供 HTTP 端点
+cp data/routers.json /tmp/routers.json
 
 # 4) 打开详情页（未知 id 观察 404）
 curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/tp-link-archer-be900

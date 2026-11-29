@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.13.25
+// Version: v0.13.27
 
 'use client';
 
@@ -47,7 +47,7 @@ export function CompareContent({ routers }: { routers: RouterSpec[] }) {
   }
 
   return (
-    <div id="compare-page" className="space-y-6 sm:space-y-8">
+    <div id="compare-page" className="page-container space-y-6 sm:space-y-8">
       <CompareBreadcrumb id="compare-breadcrumb" className="flex items-center" />
 
       <div

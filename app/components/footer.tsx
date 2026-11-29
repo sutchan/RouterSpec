@@ -1,5 +1,5 @@
 // Filename: components/footer.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -17,7 +17,7 @@ export function Footer() {
       id="site-footer"
       className="border-t border-zinc-200/60 bg-white dark:border-zinc-800/60 dark:bg-zinc-950"
     >
-      <div id="footer-container" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div id="footer-container" className="page-container py-10 sm:py-12">
         <div id="footer-grid" className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div id="footer-brand" className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">

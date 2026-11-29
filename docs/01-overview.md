@@ -1,7 +1,7 @@
 # 01 项目概述
 
-> 文档版本：`1.0`　|　对应代码版本：`v0.13.24`　|　最后同步：`2026-11-25`
-> 事实来源：`package.json`、`app/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
+> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
+> 事实来源：`package.json`、`app/`、`data/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
 
 ## 目录
 
@@ -109,11 +109,11 @@ flowchart TB
 
 ### 4.5 SEO 设计
 
-- `app/layout.tsx` 定义 `metadataBase`、`alternates.canonical`、OpenGraph 与 Twitter 卡片；域名由 `NEXT_PUBLIC_SITE_URL` 注入（默认 `https://router.ewuse.com`）。
-- `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords；未知 id 触发真实 404。
+- `app/layout.tsx` 定义 `metadataBase`、canonical、三语 `alternates.languages`（`zh` / `zh-Hant` / `en` / `x-default`）、OpenGraph 与 Twitter 卡片；域名由 `NEXT_PUBLIC_SITE_URL` 注入（默认 `https://router.ewuse.com`），语言 URL 用 `?lang=` 表达。
+- `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords 与同语言集合的 alternates；未知 id 触发真实 404。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
 - `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
-- 三语 `hreflang` 尚未实现（见 [07 优化建议](./07-improvements.md) 的 `OPT-05`）。
+- `next.config.ts` 统一注入安全响应头：`nosniff`、`DENY` 帧、`Referrer-Policy`、`Permissions-Policy`、HSTS 与 CSP Report-Only（详见 [04 API](./04-api.md) §5.1）。
 
 ## 5. 仓库结构
 
@@ -129,10 +129,11 @@ flowchart TB
 │   ├── components/           # 业务组件（home/、settings/、ui/ 子目录）
 │   ├── context/ hooks/ lib/  # 状态、Hook、数据与纯函数
 ├── docs/                     # 本目录（规范、文档、任务）
+├── data/                     # 全量数据源 routers.json（仅服务端 import，不对外暴露）
 ├── prototype/                # 设计规范与高保真原型（HTML）
-├── public/                   # 静态资源（data/、images/、icon/logo/manifest）
-├── scripts/                  # 版本同步、i18n 校验、索引生成
-├── tests/lib/                # Vitest 单测（纯逻辑）
+├── public/                   # 静态资源（data/routers.index.json、images/、icon/logo/manifest）
+├── scripts/                  # 版本同步、i18n 校验、索引生成、文档链接校验
+├── tests/{lib,hooks,context,components}/  # Vitest 单测（纯逻辑 + Hook/Context/组件）
 ├── .github/workflows/ci.yml  # CI 门禁
 └── package.json / tsconfig.json / next.config.ts / eslint|stylelint|prettier|lint-staged / vitest.config.ts
 ```
@@ -143,7 +144,7 @@ flowchart TB
 
 | 决策                   | 理由                                  | 代价 / 备注                                                          |
 | ---------------------- | ------------------------------------- | -------------------------------------------------------------------- |
-| 全量数据与精简索引分离 | 避免 222 KB 级 JSON 进入客户端 Bundle | 需生成脚本与 CI 一致性校验                                           |
+| 全量数据与精简索引分离 | 避免 211 KB 级全量 JSON 进入客户端 Bundle | 需生成脚本与 CI 一致性校验                                           |
 | 服务端 RSC 渲染详情页  | SEO 友好、首屏无需客户端数据请求      | 详情页组件需遵守 RSC/客户端边界                                      |
 | 本地持久化而非账号系统 | 无后端、部署简单、隐私友好            | 跨设备不同步、评论不共享；见 [FAQ](./06-faq.md)                      |
 | 筛选/排序/分页为纯函数 | 易测试（Vitest 覆盖）、与 UI 解耦     | 价格解析仅取首个数字，边界情况见 [07](./07-improvements.md) `OPT-12` |

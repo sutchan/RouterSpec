@@ -1,5 +1,5 @@
 // Filename: components/home/features-section.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -11,7 +11,7 @@ export function FeaturesSection() {
   const { t } = useTranslation();
   return (
     <section id="features-section" className="bg-zinc-50 py-16 dark:bg-zinc-950/50 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div className="mb-12 text-center sm:mb-16">
           <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
             {t('whyChoose.title')}

@@ -1,5 +1,5 @@
 // Filename: components/mobile-menu.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -38,7 +38,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         role="navigation"
         aria-label="Mobile navigation"
       >
-        <div id="mobile-nav-list" className="mx-auto px-4 py-6 space-y-2 sm:px-6">
+        <div id="mobile-nav-list" className="page-container py-6 space-y-2">
           {NAV_LINKS.map((link) => {
             const Icon = NAV_ICONS[link.href] ?? NAV_ICONS['/'];
             const active = pathname === link.href;

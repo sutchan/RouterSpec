@@ -1,5 +1,5 @@
 // Filename: app/not-found.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <div
       id="not-found-page"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden"
     >
       {/* Background layers */}
       <div className="absolute inset-0 bg-gradient-to-br from-zinc-50 via-white to-zinc-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900" />
@@ -34,7 +34,8 @@ export default function NotFound() {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-xl text-center">
+      <div className="page-container relative z-10 text-center">
+        <div className="mx-auto max-w-xl">
         {/* Icon */}
         <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/20 sm:h-28 sm:w-28">
           <WifiOff className="h-12 w-12 text-brand-600 dark:text-brand-400 sm:h-14 sm:w-14" />
@@ -77,6 +78,7 @@ export default function NotFound() {
             <ArrowLeft className="h-4 w-4" />
             {t('notFound.backToList')}
           </button>
+        </div>
         </div>
       </div>
     </div>

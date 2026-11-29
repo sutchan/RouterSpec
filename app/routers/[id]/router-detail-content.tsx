@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.25
+// Version: v0.13.27
 
 'use client';
 
@@ -21,7 +21,7 @@ export function RouterDetailContent({ router }: RouterDetailContentProps) {
   return (
     <>
       <ProductJsonLd router={router} />
-      <div id="router-detail-page" className="mx-auto max-w-5xl space-y-6 px-4 sm:space-y-8">
+      <div id="router-detail-page" className="page-container space-y-6 sm:space-y-8">
         <nav
           id="breadcrumb-nav"
           aria-label="Breadcrumb"

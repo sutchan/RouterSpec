@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.26-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.27-blue.svg" alt="版本">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -134,7 +134,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.26**：在 v0.13.25 的任务收口基线上，校准 Node 版本与文档链接数量、修复 Prettier 未通过文件并完成两份任务文档的终态同步。i18n 词条数始终以 `npm run check:i18n` 输出为准。
+当前版本 **v0.13.27**：新增 `.page-container` 统一全站内容容器，消除各页面宽度与边距不一致。i18n 词条数始终以 `npm run check:i18n` 输出为准。
 
 ---
 

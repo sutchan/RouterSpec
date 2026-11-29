@@ -1,5 +1,5 @@
 // Filename: app/error.tsx
-// Version: v0.13.25
+// Version: v0.13.27
 
 'use client';
 
@@ -24,7 +24,7 @@ export default function RouteError({ error, reset }: RouteErrorProps) {
   return (
     <main
       id="route-error-page"
-      className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center"
+      className="page-container flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center"
     >
       <AlertTriangle className="h-12 w-12 text-red-500" aria-hidden="true" />
       <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">{t('error.title')}</h1>

@@ -1,5 +1,5 @@
 // Filename: components/home/stats-section.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -18,7 +18,7 @@ export function StatsSection({
   const { t, interpolate } = useTranslation();
   return (
     <section id="stats-section" className="bg-white py-12 dark:bg-zinc-950 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div id="stats-grid" className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 md:grid-cols-4">
           <StatCard
             value={String(routerCount)}

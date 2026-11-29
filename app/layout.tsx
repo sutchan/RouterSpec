@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.25
+// Version: v0.13.27
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -88,11 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <ComparisonProvider>
                   <ErrorBoundary>
                     <Header />
-                    <main
-                      id="main-content"
-                      className="container mx-auto px-4 py-8 flex-1"
-                      role="main"
-                    >
+                    <main id="main-content" className="flex-1 py-8" role="main">
                       <div id="page-transition" className="page-slide-up-fade">
                         {children}
                       </div>

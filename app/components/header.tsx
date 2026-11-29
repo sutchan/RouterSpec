@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -58,7 +58,7 @@ export function Header() {
             : 'bg-white/60 dark:bg-zinc-950/60'
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">
+        <div className="page-container flex h-14 items-center justify-between sm:h-16">
           {/* Logo */}
           <Link
             href="/"

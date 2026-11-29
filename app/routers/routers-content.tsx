@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -114,7 +114,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
   const hasActiveFilters = Boolean(selectedBrand || selectedStandard || searchQuery);
 
   return (
-    <div id="routers-list-page" className="page-slide-up-fade">
+    <div id="routers-list-page" className="page-container page-slide-up-fade">
       <nav
         id="routers-breadcrumb"
         aria-label="Breadcrumb"

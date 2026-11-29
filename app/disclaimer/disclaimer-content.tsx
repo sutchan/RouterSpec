@@ -1,5 +1,5 @@
 // Filename: app/disclaimer/disclaimer-content.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -11,7 +11,7 @@ export function DisclaimerContent() {
   const { t } = useTranslation();
 
   return (
-    <div id="disclaimer-page" className="max-w-3xl mx-auto px-4">
+    <div id="disclaimer-page" className="page-container">
       <Link
         href="/"
         className="flex items-center gap-2 text-sm sm:text-base text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 sm:mb-8 transition-colors"

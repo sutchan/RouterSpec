@@ -1,5 +1,5 @@
 // Filename: app/components/home/featured-section.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -13,7 +13,7 @@ export function FeaturedSection({ routers }: { routers: RouterSummary[] }) {
   const { t } = useTranslation();
   return (
     <section id="featured-routers-section" className="bg-white py-16 dark:bg-zinc-950 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">

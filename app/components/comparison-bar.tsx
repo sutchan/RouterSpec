@@ -1,5 +1,5 @@
 // Filename: app/components/comparison-bar.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -24,7 +24,7 @@ export function ComparisonBar() {
       id="comparison-bar"
       className="fixed bottom-16 left-0 right-0 z-50 border-t border-zinc-200/60 bg-white/95 backdrop-blur-xl shadow-2xl dark:border-zinc-800/60 dark:bg-zinc-950/95 md:bottom-0"
     >
-      <div className="max-w-7xl mx-auto px-4 py-2.5 sm:py-3">
+      <div className="page-container py-2.5 sm:py-3">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap">

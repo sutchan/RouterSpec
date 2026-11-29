@@ -1,5 +1,5 @@
 // Filename: components/home/brand-showcase-section.tsx
-// Version: v0.13.24
+// Version: v0.13.27
 
 'use client';
 
@@ -20,7 +20,7 @@ export function BrandShowcaseSection({ brands }: { brands: BrandShowcaseItem[] }
   const { t } = useTranslation();
   return (
     <section id="brand-showcase-section" className="bg-zinc-50 py-16 dark:bg-zinc-950/50 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="page-container">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">

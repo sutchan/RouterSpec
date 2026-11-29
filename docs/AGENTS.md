@@ -50,19 +50,19 @@
 
 ## 4. 质量门禁（提交前必须全绿）
 
-| 门禁                       | 命令                                                   |
-| -------------------------- | ------------------------------------------------------ |
-| ESLint                     | `npm run lint`                                         |
-| Stylelint                  | `npm run lint:css`                                     |
-| TypeScript strict          | `npm run typecheck`                                    |
-| 单测 + 覆盖率（≥85%）      | `npm run test:coverage`                                |
-| 三语词条                   | `npm run check:i18n`                                   |
-| 文档链接                   | `npm run lint:docs`                                    |
-| Prettier 格式              | `npm run format:check`                                 |
-| 数据索引一致性             | `npm run build:data`（CI 校验 git diff）               |
-| 依赖审计                   | `npm audit --audit-level=high`                         |
-| 生产构建                   | `npm run build`                                        |
-| 格式（husky + CI 双门禁）  | `npm run format:check`；**prototype/ 禁止全量格式化** |
+| 门禁                      | 命令                                                  |
+| ------------------------- | ----------------------------------------------------- |
+| ESLint                    | `npm run lint`                                        |
+| Stylelint                 | `npm run lint:css`                                    |
+| TypeScript strict         | `npm run typecheck`                                   |
+| 单测 + 覆盖率（≥85%）     | `npm run test:coverage`                               |
+| 三语词条                  | `npm run check:i18n`                                  |
+| 文档链接                  | `npm run lint:docs`                                   |
+| Prettier 格式             | `npm run format:check`                                |
+| 数据索引一致性            | `npm run build:data`（CI 校验 git diff）              |
+| 依赖审计                  | `npm audit --audit-level=high`                        |
+| 生产构建                  | `npm run build`                                       |
+| 格式（husky + CI 双门禁） | `npm run format:check`；**prototype/ 禁止全量格式化** |
 
 ## 5. 硬性约定速查
 

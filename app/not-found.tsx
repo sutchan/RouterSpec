@@ -36,49 +36,49 @@ export default function NotFound() {
       {/* Content */}
       <div className="page-container relative z-10 text-center">
         <div className="mx-auto max-w-xl">
-        {/* Icon */}
-        <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/20 sm:h-28 sm:w-28">
-          <WifiOff className="h-12 w-12 text-brand-600 dark:text-brand-400 sm:h-14 sm:w-14" />
-        </div>
+          {/* Icon */}
+          <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/20 sm:h-28 sm:w-28">
+            <WifiOff className="h-12 w-12 text-brand-600 dark:text-brand-400 sm:h-14 sm:w-14" />
+          </div>
 
-        {/* Error code */}
-        <div className="mb-4 text-8xl font-black tracking-tighter text-zinc-900/10 dark:text-white/10">
-          404
-        </div>
+          {/* Error code */}
+          <div className="mb-4 text-8xl font-black tracking-tighter text-zinc-900/10 dark:text-white/10">
+            404
+          </div>
 
-        {/* Title */}
-        <h1 className="mb-4 text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl">
-          {t('notFound.title')}
-        </h1>
+          {/* Title */}
+          <h1 className="mb-4 text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl">
+            {t('notFound.title')}
+          </h1>
 
-        {/* Description */}
-        <p className="mb-8 text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
-          {t('notFound.message')}
-        </p>
+          {/* Description */}
+          <p className="mb-8 text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
+            {t('notFound.message')}
+          </p>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            href="/"
-            className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 sm:w-auto"
-          >
-            <Home className="h-4 w-4" />
-            {t('notFound.backHome')}
-          </Link>
-          <button
-            onClick={() => {
-              if (window.history.length > 1) {
-                window.history.back();
-              } else {
-                router.push('/');
-              }
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t('notFound.backToList')}
-          </button>
-        </div>
+          {/* Action Buttons */}
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              href="/"
+              className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 sm:w-auto"
+            >
+              <Home className="h-4 w-4" />
+              {t('notFound.backHome')}
+            </Link>
+            <button
+              onClick={() => {
+                if (window.history.length > 1) {
+                  window.history.back();
+                } else {
+                  router.push('/');
+                }
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {t('notFound.backToList')}
+            </button>
+          </div>
         </div>
       </div>
     </div>

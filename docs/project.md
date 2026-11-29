@@ -124,12 +124,12 @@
 
 ### 7.1 脚本
 
-| 脚本                              | 用途                                                                                                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/README/docs/project.md/prototype/CHANGELOG 顶部）；docs-only 升级只同步展示位，源码头注释按「仅改动文件更新」处理       |
-| `scripts/check-i18n.mjs`          | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁）                                                                                                              |
-| `scripts/check-doc-links.mjs`     | Markdown 相对链接有效性校验（`npm run lint:docs`，CI 门禁）                                                                                                   |
-| `scripts/build-router-index.mjs`  | 从 `routers.json` 生成精简索引（CI 校验一致性）                                                                                                               |
+| 脚本                              | 用途                                                                                                                                                        |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/update-version.js <ver>` | 参数化升级版本戳（app 头注释/package.json/README/docs/project.md/prototype/CHANGELOG 顶部）；docs-only 升级只同步展示位，源码头注释按「仅改动文件更新」处理 |
+| `scripts/check-i18n.mjs`          | 三语词条键集合一致 + 繁中简体字形拦截（CI 门禁）                                                                                                            |
+| `scripts/check-doc-links.mjs`     | Markdown 相对链接有效性校验（`npm run lint:docs`，CI 门禁）                                                                                                 |
+| `scripts/build-router-index.mjs`  | 从 `routers.json` 生成精简索引（CI 校验一致性）                                                                                                             |
 
 ### 7.2 质量门禁
 

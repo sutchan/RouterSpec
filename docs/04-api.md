@@ -49,13 +49,13 @@
 
 ### 3.1 `GET /routers/{id}`
 
-| 项       | 内容                                                                                         |
-| -------- | -------------------------------------------------------------------------------------------- |
+| 项       | 内容                                                                                                                 |
+| -------- | -------------------------------------------------------------------------------------------------------------------- |
 | 路径参数 | `id`（string，必填）：来自 `data/routers.json` 的 id；代码按数据存在性判断，`getRouterById` 无正则校验，未命中即 404 |
-| 处理逻辑 | `app/routers/[id]/page.tsx`（RSC）`await params` → `getRouterById(id)` → 未命中 `notFound()` |
-| 成功响应 | `200` + HTML；含机型级 `<title>`/description/keywords 与 Product JSON-LD                     |
-| 失败响应 | `404` + NotFound 组件 HTML                                                                   |
-| 示例 id  | `tp-link-archer-be900`                                                                       |
+| 处理逻辑 | `app/routers/[id]/page.tsx`（RSC）`await params` → `getRouterById(id)` → 未命中 `notFound()`                         |
+| 成功响应 | `200` + HTML；含机型级 `<title>`/description/keywords 与 Product JSON-LD                                             |
+| 失败响应 | `404` + NotFound 组件 HTML                                                                                           |
+| 示例 id  | `tp-link-archer-be900`                                                                                               |
 
 ### 3.2 `GET /compare?ids=...`
 
@@ -95,13 +95,13 @@
 
 所有路径均返回：
 
-| 响应头                              | 值 / 策略                                                        |
-| ----------------------------------- | ---------------------------------------------------------------- |
-| `X-Content-Type-Options`            | `nosniff`                                                        |
-| `X-Frame-Options`                   | `DENY`                                                           |
-| `Referrer-Policy`                   | `strict-origin-when-cross-origin`                                |
-| `Permissions-Policy`                | 禁用 `camera` / `microphone` / `geolocation` / `payment`          |
-| `Strict-Transport-Security`         | `max-age=31536000; includeSubDomains`                            |
+| 响应头                                | 值 / 策略                                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------------------- |
+| `X-Content-Type-Options`              | `nosniff`                                                                          |
+| `X-Frame-Options`                     | `DENY`                                                                             |
+| `Referrer-Policy`                     | `strict-origin-when-cross-origin`                                                  |
+| `Permissions-Policy`                  | 禁用 `camera` / `microphone` / `geolocation` / `payment`                           |
+| `Strict-Transport-Security`           | `max-age=31536000; includeSubDomains`                                              |
 | `Content-Security-Policy-Report-Only` | `default-src 'self'`、`script-src 'self' 'unsafe-inline'` 等，灰度观察中不阻断请求 |
 
 > CSP 处于 Report-Only 阶段：主题引导脚本与 JSON-LD 为内联脚本，待收集违规报告后再切换为强制执行。平台级代理不得覆盖上述响应头。
@@ -124,15 +124,15 @@
 
 ## 7. 错误码与错误处理
 
-| 场景                  | HTTP 状态    | 表现                                            | 处理建议                                               |
-| --------------------- | ------------ | ----------------------------------------------- | ------------------------------------------------------ |
-| 未知路由              | `404`        | Next.js 默认 404 页面                           | 检查路径拼写                                           |
-| 未知路由器 id         | `404`        | 本站 `not-found.tsx` 渲染的中文 404 页面        | 从 `/routers` 选取有效 id                              |
-| 静态资源不存在        | `404`        | 默认 404                                        | 检查 `public/` 路径                                    |
-| 构建期数据不一致      | —            | CI `git diff --exit-code` 失败                  | 重跑 `npm run build:data` 并提交索引                   |
-| i18n 词条缺失         | —            | `npm run check:i18n` 失败                       | 同步三语词条                                           |
+| 场景                  | HTTP 状态    | 表现                                                        | 处理建议                                                      |
+| --------------------- | ------------ | ----------------------------------------------------------- | ------------------------------------------------------------- |
+| 未知路由              | `404`        | Next.js 默认 404 页面                                       | 检查路径拼写                                                  |
+| 未知路由器 id         | `404`        | 本站 `not-found.tsx` 渲染的中文 404 页面                    | 从 `/routers` 选取有效 id                                     |
+| 静态资源不存在        | `404`        | 默认 404                                                    | 检查 `public/` 路径                                           |
+| 构建期数据不一致      | —            | CI `git diff --exit-code` 失败                              | 重跑 `npm run build:data` 并提交索引                          |
+| i18n 词条缺失         | —            | `npm run check:i18n` 失败                                   | 同步三语词条                                                  |
 | LocalStorage 写入失败 | 无 HTTP 状态 | 全站统一 `routerspec:storage-error` → Toast `error.storage` | 检查隐私模式/配额；见 `tests/hooks/use-stored-state.test.tsx` |
-| 分享链接复制失败      | 无 HTTP 状态 | Toast `share.failed`                            | 检查剪贴板权限/HTTPS 环境                              |
+| 分享链接复制失败      | 无 HTTP 状态 | Toast `share.failed`                                        | 检查剪贴板权限/HTTPS 环境                                     |
 
 > 本站无自定义 JSON 错误体；所有错误通过 HTTP 状态码 + 页面渲染或 Toast 表达。
 
@@ -159,7 +159,7 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/does-
 
 ## 9. 变更记录
 
-| 文档版本 | 日期       | 变更摘要                                                                         |
-| -------- | ---------- | -------------------------------------------------------------------------------- |
-| 1.0      | 2026-11-25 | 首次建立：13 个 HTTP 接口清单、数据契约、错误码与调用示例；配套 OpenAPI 3.1 规范 |
+| 文档版本 | 日期       | 变更摘要                                                                                                    |
+| -------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：13 个 HTTP 接口清单、数据契约、错误码与调用示例；配套 OpenAPI 3.1 规范                            |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：补齐 `/logo.svg`、安全响应头小节，修正 id 校验与存储失败提示表述，改跨平台的全量数据读取示例 |

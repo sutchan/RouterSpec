@@ -212,22 +212,22 @@ flowchart TD
 
 ## 9. 共享基础模块
 
-| 模块                         | 职责                                              | 备注                                                             |
-| ---------------------------- | ------------------------------------------------- | ---------------------------------------------------------------- |
-| `lib/storage.ts`             | `createStorage<T>` 统一读写 + validator + `has()` | 所有 LocalStorage 访问必须经此模块                               |
-| `hooks/use-stored-state.ts`  | SSR 默认值 → 挂载后恢复 → 后续写回                | 避免 hydration 不一致                                            |
-| `hooks/use-click-outside.ts` | 下拉/弹窗点击外部关闭                             | —                                                                |
-| `lib/site.ts`                | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL` | SEO、hreflang 与分享链接的域名来源                   |
-| `lib/version.ts`             | `VERSION_LABEL = V<version>· build <id>`          | 页脚展示                                                         |
-| `lib/router-images.ts`       | `getRouterImage()`：按品牌选择 SVG 主图           | `routerId`/`model` 为兼容死参数                                    |
-| `lib/brand-config.ts`        | 品牌配色与 `getBrandImage()`                      | 主图路径由 `router-images.ts` 统一出口                             |
-| `components/ui/*`            | Badge/Button/Card/Dialog/DropdownMenu/Input       | Radix + CVA + Tailwind 原子组件                                  |
-| `styles/utilities.css`       | `.page-container` 统一最大宽度/居中/边距          | 全站页面容器单一来源，替代各处 `container` 与重复 padding        |
-| `components/json-ld.tsx`     | WebSite/Organization/Product 结构化数据           | `<` 转义为 `\u003c`                                              |
+| 模块                         | 职责                                                   | 备注                                                      |
+| ---------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| `lib/storage.ts`             | `createStorage<T>` 统一读写 + validator + `has()`      | 所有 LocalStorage 访问必须经此模块                        |
+| `hooks/use-stored-state.ts`  | SSR 默认值 → 挂载后恢复 → 后续写回                     | 避免 hydration 不一致                                     |
+| `hooks/use-click-outside.ts` | 下拉/弹窗点击外部关闭                                  | —                                                         |
+| `lib/site.ts`                | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL` | SEO、hreflang 与分享链接的域名来源                        |
+| `lib/version.ts`             | `VERSION_LABEL = V<version>· build <id>`               | 页脚展示                                                  |
+| `lib/router-images.ts`       | `getRouterImage()`：按品牌选择 SVG 主图                | `routerId`/`model` 为兼容死参数                           |
+| `lib/brand-config.ts`        | 品牌配色与 `getBrandImage()`                           | 主图路径由 `router-images.ts` 统一出口                    |
+| `components/ui/*`            | Badge/Button/Card/Dialog/DropdownMenu/Input            | Radix + CVA + Tailwind 原子组件                           |
+| `styles/utilities.css`       | `.page-container` 统一最大宽度/居中/边距               | 全站页面容器单一来源，替代各处 `container` 与重复 padding |
+| `components/json-ld.tsx`     | WebSite/Organization/Product 结构化数据                | `<` 转义为 `\u003c`                                       |
 
 ## 10. 变更记录
 
-| 文档版本 | 日期       | 变更摘要                                                        |
-| -------- | ---------- | --------------------------------------------------------------- |
-| 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界 |
+| 文档版本 | 日期       | 变更摘要                                                                         |
+| -------- | ---------- | -------------------------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界                  |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：修正价格解析/规格表/存储提示/模块归属等已落地项，补充统一容器说明 |

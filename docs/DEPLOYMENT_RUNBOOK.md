@@ -1,6 +1,6 @@
 # RouterSpec 部署 Runbook
 
-> 适用版本：`v0.13.25`　|　配套文档：[02 安装部署指南](./02-deployment.md)　|　最后更新：`2026-11-29`
+> 适用版本：`v0.13.26`　|　配套文档：[02 安装部署指南](./02-deployment.md)　|　最后更新：`2026-11-29`
 > 本文只记录可复现的部署口径与已实测记录；生产域名实际注入值仍由运维负责人在部署环境核验（任务 `VERIFY-02`）。
 
 ## 1. 环境与变量
@@ -35,8 +35,8 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 容器部署：
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.ewuse.com -t routerspec:0.13.25 .
-docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.25
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.ewuse.com -t routerspec:0.13.26 .
+docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.26
 ```
 
 ## 3. 上线验证

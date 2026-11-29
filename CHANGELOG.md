@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.26] - 2026-11-29
+
+### 文档与工程门禁 (chore / ci)
+
+- 校准任务文档中的 Node 版本、文档链接数量与终态时间；两份任务清单完成最终同步。
+- 修复 `docs/02-deployment.md`、`docs/tasks.md`、`docs/tasks-done.md` 与 `tsconfig.json` 的 Prettier 格式问题，恢复 `format:check` 全绿。
+- 版本号同步至 v0.13.26；运行时代码未变更。
+
 ## [v0.13.25] - 2026-11-29
 
 ### 可靠性 (fix)

@@ -118,8 +118,8 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `22.23.5`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.25 .
-docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.25
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.26 .
+docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.26
 ```
 
 生产环境注入值与回滚步骤见 [DEPLOYMENT_RUNBOOK.md](./DEPLOYMENT_RUNBOOK.md)。

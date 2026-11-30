@@ -1,21 +1,18 @@
-// Filename: app/components/router-card.tsx
-// Version: v0.13.25
+// Filename: components/router-card.tsx
+// Version: v0.13.28
 
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { memo, useCallback, type MouseEvent } from 'react';
 import type { RouterSummary } from '@/lib/types/router-summary';
 import { getBrandStyle } from '@/lib/brand-config';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { useToast } from '@/context/toast-context';
-import { Plus, Check, ArrowRight, Eye, Cpu, MemoryStick } from 'lucide-react';
-import { getRouterImage } from '@/lib/router-images';
+import { Plus, Check, ArrowRight, Eye, Router as RouterIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface RouterCardProps {
@@ -57,126 +54,133 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   );
 
   const brandStyle = getBrandStyle(router.brand);
+  const cpuShort = router.cpu?.split('(')[0]?.trim() || '—';
+  const speedShort = router.wireless_speed?.split('(')[0]?.trim() || '—';
 
   return (
     <Link href={`/routers/${router.id}`} className="group relative block h-full">
       <Card
         id={`router-card-${router.id}`}
-        className="card-hover group/card h-full overflow-hidden"
+        className="card-hover group/card flex h-full flex-col overflow-hidden"
       >
-        {/* Image Container */}
+        {/* 品牌色顶部细条：保留品牌识别，不占用内容空间 */}
         <div
-          id={`router-card-media-${router.id}`}
-          className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${brandStyle.gradient}`}
-        >
-          <Image
-            src={getRouterImage(router.id, router.brand, router.model)}
-            alt={router.name}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          />
+          aria-hidden="true"
+          className={`h-1 w-full flex-shrink-0 bg-gradient-to-r ${brandStyle.gradient}`}
+        />
 
-          {/* WiFi Standard Badge */}
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3">
-            <Badge className="bg-brand-600/90 text-white shadow-sm shadow-brand-500/30 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[11px]">
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
+          {/* Brand + WiFi Standard */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span
+                className={cn(
+                  'flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg',
+                  brandStyle.bg,
+                  brandStyle.darkBg,
+                )}
+              >
+                <RouterIcon className={cn('h-4 w-4', brandStyle.text)} aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
+                  {router.brand}
+                </p>
+                <p className="truncate text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  {router.brand_zh}
+                </p>
+              </div>
+            </div>
+            <Badge className="shrink-0 bg-brand-600/90 px-2 py-0.5 text-[10px] text-white shadow-sm shadow-brand-500/20 backdrop-blur-sm">
               {router.wifi_standard}
             </Badge>
           </div>
 
-          {/* Action Buttons - Only visible on hover (desktop) */}
-          <div
-            className="absolute top-2 right-2 flex flex-col gap-1.5 sm:top-3 sm:right-3 sm:gap-2 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100"
-            role="group"
-            aria-label="操作按钮"
-          >
-            <button
-              onClick={toggleCompare}
-              className={cn(
-                buttonVariants({ size: 'icon', variant: isSelected ? 'default' : 'secondary' }),
-                'rounded-full backdrop-blur-sm touch-target h-8 w-8 sm:h-10 sm:w-10',
-                !isSelected &&
-                  'border-transparent bg-white/90 text-zinc-600 shadow-none hover:bg-brand-600 hover:text-white dark:bg-zinc-800/90 dark:text-zinc-400 dark:hover:bg-brand-600 dark:hover:text-white',
-                isSelected && 'shadow-lg shadow-brand-500/30',
-              )}
-              aria-label={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
-              title={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
-              aria-pressed={isSelected}
-            >
-              {isSelected ? (
-                <Check className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Plus className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-
-            {onQuickView && (
-              <button
-                onClick={handleQuickView}
-                className={cn(
-                  buttonVariants({ size: 'icon', variant: 'secondary' }),
-                  'rounded-full bg-white/90 text-zinc-600 backdrop-blur-sm shadow-none hover:bg-blue-600 hover:text-white touch-target h-8 w-8 sm:h-10 sm:w-10 dark:bg-zinc-800/90 dark:text-zinc-400 dark:hover:bg-blue-600 dark:hover:text-white',
-                )}
-                aria-label={t('card.quickView')}
-                title={t('card.quickView')}
-              >
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Content Container */}
-        <div id={`router-card-body-${router.id}`} className="flex flex-col p-4 sm:p-5">
-          {/* Brand Badge & Model */}
-          <div id={`router-card-brand-${router.id}`} className="mb-2 flex items-center gap-2">
-            <Badge
-              variant="secondary"
-              className={cn(
-                'rounded-md font-semibold',
-                brandStyle.text,
-                brandStyle.bg,
-                brandStyle.darkBg,
-              )}
-            >
-              {router.brand_zh}
-            </Badge>
-          </div>
-
-          <h3 className="mb-3 text-base font-bold text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg">
+          {/* Model */}
+          <h3 className="mt-3 line-clamp-1 text-base font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg">
             {router.model}
           </h3>
 
-          {/* Quick Specs */}
-          <div
-            id={`router-card-specs-${router.id}`}
-            className="mb-3 space-y-1 text-xs text-zinc-500 sm:text-sm"
-          >
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5 flex-shrink-0 text-zinc-400" />
-                <span>{t('spec.cpu')}</span>
-              </span>
-              <span className="font-mono text-zinc-700 dark:text-zinc-300">
-                {router.cpu?.split('(')[0] ?? '—'}
-              </span>
+          {/* Key Specs */}
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+            <div>
+              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                {t('spec.cpu')}
+              </dt>
+              <dd
+                className="mt-0.5 truncate font-mono text-xs text-zinc-700 dark:text-zinc-300"
+                title={router.cpu}
+              >
+                {cpuShort}
+              </dd>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <MemoryStick className="h-3.5 w-3.5 flex-shrink-0 text-zinc-400" />
-                <span>{t('spec.ram')}</span>
-              </span>
-              <span className="font-mono text-zinc-700 dark:text-zinc-300">{router.ram}</span>
+            <div>
+              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                {t('spec.ram')}
+              </dt>
+              <dd className="mt-0.5 truncate font-mono text-xs text-zinc-700 dark:text-zinc-300">
+                {router.ram}
+              </dd>
             </div>
-          </div>
+            <div>
+              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                {t('spec.wirelessSpeed')}
+              </dt>
+              <dd
+                className="mt-0.5 truncate font-mono text-xs text-zinc-700 dark:text-zinc-300"
+                title={router.wireless_speed}
+              >
+                {speedShort}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                {t('spec.priceRange')}
+              </dt>
+              <dd className="mt-0.5 truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                {router.price_range || '—'}
+              </dd>
+            </div>
+          </dl>
 
-          {/* View Details Link */}
-          <div
-            id={`router-card-cta-${router.id}`}
-            className="mt-auto flex items-center text-sm font-medium text-brand-600 dark:text-brand-400 opacity-0 transition-opacity group-hover:opacity-100"
-          >
-            {t('card.viewDetails')}
-            <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          {/* Actions */}
+          <div className="mt-auto flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={toggleCompare}
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors touch-target',
+                  isSelected
+                    ? 'border-brand-600 bg-brand-600 text-white shadow-sm shadow-brand-500/20'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-700 dark:hover:text-brand-300',
+                )}
+                aria-label={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
+                aria-pressed={isSelected}
+              >
+                {isSelected ? (
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {isSelected ? t('compare.selected') : t('nav.compare')}
+              </button>
+
+              {onQuickView && (
+                <button
+                  onClick={handleQuickView}
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition-colors hover:border-blue-300 hover:text-blue-600 touch-target dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-blue-700 dark:hover:text-blue-400"
+                  aria-label={t('card.quickView')}
+                  title={t('card.quickView')}
+                >
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <span className="flex items-center gap-0.5 text-xs font-semibold text-brand-600 dark:text-brand-400">
+              {t('card.viewDetails')}
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </span>
           </div>
         </div>
       </Card>

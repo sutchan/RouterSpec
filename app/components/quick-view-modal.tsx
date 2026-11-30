@@ -1,5 +1,5 @@
 // Filename: app/components/quick-view-modal.tsx
-// Version: v0.13.24
+// Version: v0.13.28
 
 'use client';
 
@@ -34,7 +34,10 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
         {router && (
           <div id="quick-view-body" className="flex flex-col md:flex-row">
             {/* Image Section */}
-            <div id="quick-view-media" className="relative aspect-[4/3] w-full md:w-2/5">
+            <div
+              id="quick-view-media"
+              className="relative aspect-square w-full overflow-hidden bg-white p-4 md:w-2/5"
+            >
               <Image
                 src={
                   showModelImage
@@ -43,7 +46,8 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
                 }
                 alt={`${router.brand} ${router.model}`}
                 fill
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="object-contain"
                 priority
               />
 

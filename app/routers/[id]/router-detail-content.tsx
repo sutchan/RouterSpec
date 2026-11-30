@@ -1,13 +1,13 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
-import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { SpecTable } from '@/components/spec-table';
 import { Reviews } from '@/components/reviews';
 import { ProductJsonLd } from '@/components/json-ld';
+import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import type { RouterSpec } from '@/lib/types/router';
 import { RouterHero } from './router-hero';
 
@@ -22,35 +22,14 @@ export function RouterDetailContent({ router }: RouterDetailContentProps) {
     <>
       <ProductJsonLd router={router} />
       <div id="router-detail-page" className="page-container space-y-6 sm:space-y-8">
-        <nav
+        <PageBreadcrumb
           id="breadcrumb-nav"
-          aria-label="Breadcrumb"
-          className="flex items-center text-xs text-zinc-500 sm:text-sm dark:text-zinc-400"
-        >
-          <ol className="flex items-center gap-1.5 sm:gap-2">
-            <li>
-              <Link
-                href="/"
-                className="transition-colors hover:text-zinc-900 dark:hover:text-white"
-              >
-                {t('nav.home')}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link
-                href="/routers"
-                className="transition-colors hover:text-zinc-900 dark:hover:text-white"
-              >
-                {t('nav.allRouters')}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">
-              {router.name}
-            </li>
-          </ol>
-        </nav>
+          items={[
+            { label: t('nav.home'), href: '/' },
+            { label: t('nav.allRouters'), href: '/routers' },
+            { label: router.name },
+          ]}
+        />
 
         <RouterHero router={router} />
 

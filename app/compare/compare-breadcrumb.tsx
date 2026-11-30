@@ -1,10 +1,10 @@
 // Filename: app/compare/compare-breadcrumb.tsx
-// Version: v0.13.25
+// Version: v0.13.28
 
 'use client';
 
-import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
+import { PageBreadcrumb } from '@/components/page-breadcrumb';
 
 interface CompareBreadcrumbProps {
   id: string;
@@ -16,18 +16,10 @@ export function CompareBreadcrumb({ id, className = '' }: CompareBreadcrumbProps
   const { t } = useTranslation();
 
   return (
-    <nav id={id} aria-label="Breadcrumb" className={className}>
-      <ol className="flex items-center gap-1.5 text-xs sm:gap-2 sm:text-sm text-zinc-500 dark:text-zinc-400">
-        <li>
-          <Link href="/" className="transition-colors hover:text-zinc-900 dark:hover:text-white">
-            {t('nav.home')}
-          </Link>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li className="text-zinc-600 dark:text-zinc-300" aria-current="page">
-          {t('compare.title')}
-        </li>
-      </ol>
-    </nav>
+    <PageBreadcrumb
+      id={id}
+      className={className}
+      items={[{ label: t('nav.home'), href: '/' }, { label: t('compare.title') }]}
+    />
   );
 }

@@ -1,24 +1,21 @@
 // Filename: app/disclaimer/disclaimer-content.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
-import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
-import { ArrowLeft, AlertTriangle, Info, ShieldCheck, ExternalLink } from 'lucide-react';
+import { AlertTriangle, Info, ShieldCheck, ExternalLink } from 'lucide-react';
+import { PageBreadcrumb } from '@/components/page-breadcrumb';
 
 export function DisclaimerContent() {
   const { t } = useTranslation();
 
   return (
     <div id="disclaimer-page" className="page-container">
-      <Link
-        href="/"
-        className="flex items-center gap-2 text-sm sm:text-base text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 sm:mb-8 transition-colors"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        {t('nav.disclaimer')}
-      </Link>
+      <PageBreadcrumb
+        id="disclaimer-breadcrumb"
+        items={[{ label: t('nav.home'), href: '/' }, { label: t('nav.disclaimer') }]}
+      />
 
       <h1
         id="disclaimer-title"
@@ -46,7 +43,7 @@ export function DisclaimerContent() {
               <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">
                 {t('disclaimer.accuracy.title')}
               </h2>
-              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+              <div className="max-w-3xl text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm leading-relaxed">
                 <p>{t('disclaimer.accuracy.1')}</p>
                 <p>{t('disclaimer.accuracy.2')}</p>
               </div>
@@ -66,7 +63,7 @@ export function DisclaimerContent() {
               <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">
                 {t('disclaimer.thirdParty.title')}
               </h2>
-              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+              <div className="max-w-3xl text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm leading-relaxed">
                 <p>{t('disclaimer.thirdParty.1')}</p>
                 <p>{t('disclaimer.thirdParty.2')}</p>
               </div>
@@ -86,7 +83,7 @@ export function DisclaimerContent() {
               <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">
                 {t('disclaimer.usage.title')}
               </h2>
-              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+              <div className="max-w-3xl text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm leading-relaxed">
                 <p>{t('disclaimer.usage.1')}</p>
                 <p>{t('disclaimer.usage.2')}</p>
                 <p>{t('disclaimer.usage.3')}</p>
@@ -107,7 +104,7 @@ export function DisclaimerContent() {
               <h2 className="text-base sm:text-xl font-semibold mb-2 sm:mb-3 text-zinc-900 dark:text-white">
                 {t('disclaimer.links.title')}
               </h2>
-              <div className="text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm">
+              <div className="max-w-3xl text-zinc-500 dark:text-zinc-400 space-y-2 sm:space-y-3 text-xs sm:text-sm leading-relaxed">
                 <p>{t('disclaimer.links.1')}</p>
               </div>
             </div>

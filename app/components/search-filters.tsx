@@ -1,5 +1,5 @@
 // Filename: components/search-filters.tsx
-// Version: v0.13.25
+// Version: v0.13.28
 
 'use client';
 
@@ -9,7 +9,7 @@ import { Search, X, Filter, ChevronDown, ChevronUp } from 'lucide-react';
 import { brands, wifiStandards } from '@/lib/summaries';
 import { FilterDropdown } from '@/components/filter-dropdown';
 import { MobileFilterPanel } from '@/components/mobile-filter-panel';
-import { SortControls } from '@/components/sort-controls';
+import { MobileSortControl, SortControls } from '@/components/sort-controls';
 import type { SortOption, SortOrder } from '@/lib/types/router';
 import { Input } from '@/components/ui/input';
 
@@ -68,36 +68,46 @@ export function SearchFilters({
         )}
       </div>
 
-      {/* Mobile Filter Toggle */}
-      <button
-        id="mobile-filter-toggle"
-        onClick={() => setFiltersExpanded(!filtersExpanded)}
-        className="flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 text-left dark:border-zinc-700 dark:bg-zinc-900/30 md:hidden touch-target"
-      >
-        <div className="flex items-center gap-3">
-          <Filter className="h-5 w-5 text-zinc-500" />
-          <span className="font-medium text-zinc-700 dark:text-zinc-300">{t('list.filter')}</span>
-          {hasActiveFilters && (
-            <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
-              {(selectedBrand ? 1 : 0) + (selectedStandard ? 1 : 0)}
+      {/* Mobile：筛选开关与排序常驻同一行，避免排序被折叠面板隐藏 */}
+      <div className="grid grid-cols-2 gap-3 md:hidden">
+        <button
+          id="mobile-filter-toggle"
+          onClick={() => setFiltersExpanded(!filtersExpanded)}
+          className="flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 text-left dark:border-zinc-700 dark:bg-zinc-900/30 touch-target"
+          aria-expanded={filtersExpanded}
+          aria-controls="filter-controls"
+        >
+          <div className="flex items-center gap-2.5">
+            <Filter className="h-4 w-4 text-zinc-500" />
+            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              {t('list.filter')}
             </span>
+            {hasActiveFilters && (
+              <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-400">
+                {(selectedBrand ? 1 : 0) + (selectedStandard ? 1 : 0)}
+              </span>
+            )}
+          </div>
+          {filtersExpanded ? (
+            <ChevronUp className="h-4 w-4 text-zinc-400" />
+          ) : (
+            <ChevronDown className="h-4 w-4 text-zinc-400" />
           )}
-        </div>
-        {filtersExpanded ? (
-          <ChevronUp className="h-5 w-5 text-zinc-400" />
-        ) : (
-          <ChevronDown className="h-5 w-5 text-zinc-400" />
-        )}
-      </button>
+        </button>
 
-      {/* Filter Controls */}
+        <MobileSortControl sortBy={sortBy} sortOrder={sortOrder} onSortChange={onSortChange} />
+      </div>
+
+      {/* Filter Controls：移动端折叠面板，桌面端常驻筛选行 */}
       <div
         id="filter-controls"
         className={`
-          overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/30 p-4
-          transition-all duration-300 ease-in-out
-          md:flex md:items-center md:gap-4 md:p-4 md:border-0 md:bg-transparent md:dark:bg-transparent md:overflow-visible
-          ${filtersExpanded ? 'max-h-[500px] opacity-100' : 'max-h-0 border-0 p-0 md:max-h-none md:opacity-100 md:overflow-visible'}
+          md:flex md:items-center md:gap-4 md:border-0 md:bg-transparent md:p-0 md:dark:bg-transparent md:overflow-visible
+          ${
+            filtersExpanded
+              ? 'block rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/30'
+              : 'hidden md:flex'
+          }
         `}
       >
         {/* Desktop Layout */}

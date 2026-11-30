@@ -1,5 +1,5 @@
 // Filename: components/footer.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
@@ -40,7 +40,10 @@ export function Footer() {
                 Router<span className="gradient-text">Spec</span>
               </span>
             </div>
-            <p id="footer-description" className="mb-4 max-w-md text-sm text-zinc-500">
+            <p
+              id="footer-description"
+              className="mb-4 max-w-md text-sm text-zinc-500 dark:text-zinc-400"
+            >
               {t('footer.description')}
             </p>
             <div id="footer-social" className="flex items-center gap-3 sm:gap-4">
@@ -68,7 +71,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/"
-                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 >
                   <Home className="h-3.5 w-3.5" />
                   {t('nav.home')}
@@ -77,7 +80,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/routers"
-                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 >
                   <Search className="h-3.5 w-3.5" />
                   {t('footer.allRouters')}
@@ -86,7 +89,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/compare"
-                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 >
                   <BarChart2 className="h-3.5 w-3.5" />
                   {t('footer.compareTool')}
@@ -95,7 +98,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/usage"
-                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   {t('nav.usage')}
@@ -115,7 +118,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/disclaimer"
-                  className="flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                  className="flex items-center gap-2 text-sm text-zinc-500 transition-colors dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 >
                   <Shield className="h-4 w-4" />
                   <span>{t('nav.disclaimer')}</span>
@@ -131,7 +134,10 @@ export function Footer() {
             >
               RouterSpec
             </h4>
-            <ul id="footer-links-stats-list" className="space-y-2 text-sm text-zinc-500">
+            <ul
+              id="footer-links-stats-list"
+              className="space-y-2 text-sm text-zinc-500 dark:text-zinc-400"
+            >
               <li id="footer-stat-routers">
                 {interpolate(t('footer.stats.routers'), { count: routerSummaries.length })}
               </li>

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-b.ts
-// Version: v0.13.24
+// Version: v0.13.28
 
 import type { NestedTranslations } from '../types';
 
@@ -54,7 +54,7 @@ export const enPartB: NestedTranslations = {
     subtitle: 'Learn how to use RouterSpec for router queries and comparison',
     browse: {
       title: 'Browse Router List',
-      '1': 'Click "All Routers" in the top navigation to view the complete list',
+      '1': 'Click "All Routers" in the navigation to view the complete list',
       '2': 'Use filters to narrow down by brand, series, price and other conditions',
       '3': 'Click on a router card to view detailed parameters',
     },

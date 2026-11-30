@@ -72,6 +72,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* 预留滚动条槽位，避免有/无滚动条的页面内容左右偏移 15px */
+    scrollbar-gutter: stable;
   }
 
   body {

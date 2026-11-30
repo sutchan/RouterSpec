@@ -1,5 +1,5 @@
 // Filename: components/home/hero-section.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
@@ -31,7 +31,7 @@ export function HeroSection({
       <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full border-[8px] border-brand-300/10 dark:border-brand-300/5" />
 
       <div className="page-container relative z-10 py-16 sm:py-24 lg:py-32">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto w-full text-center">
           <div className="animate-slide-up stagger-1 mb-8 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">
             <Zap className="h-4 w-4" />
             {interpolate(t('hero.badge'), { count: routerCount, brands: brandCount })}
@@ -41,7 +41,7 @@ export function HeroSection({
             {t('hero.title')}
           </h1>
 
-          <p className="animate-slide-up stagger-3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-500 sm:text-lg lg:text-xl">
+          <p className="animate-slide-up stagger-3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg lg:text-xl dark:text-zinc-400">
             {t('hero.subtitle')}
           </p>
 

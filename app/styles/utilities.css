@@ -1,11 +1,15 @@
 /* Filename: app/styles/utilities.css */
-/* Version: v0.13.27 */
+/* Version: v0.13.28 */
 
 /* 统一内容容器：全站最大宽度 / 居中方式 / 左右边距的单一来源
-   与 Tailwind max-w-7xl（80rem）及 px-4 / sm:px-6 / lg:px-8 保持一致 */
+   --content-max-width 为唯一宽度令牌（80rem = 1280px），页面内禁止另设主容器宽度 */
+:root {
+  --content-max-width: 80rem;
+}
+
 .page-container {
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--content-max-width);
   margin-inline: auto;
   padding-inline: 1rem;
 }

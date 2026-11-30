@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
@@ -15,7 +15,7 @@ import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 import { filterSummaries, sortSummaries, paginate, clampPage } from '@/lib/router-query';
-import Link from 'next/link';
+import { PageBreadcrumb } from '@/components/page-breadcrumb';
 
 export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
   const { t, interpolate } = useTranslation();
@@ -115,31 +115,16 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
 
   return (
     <div id="routers-list-page" className="page-container page-slide-up-fade">
-      <nav
+      <PageBreadcrumb
         id="routers-breadcrumb"
-        aria-label="Breadcrumb"
-        className="mb-6 flex items-center text-sm text-zinc-500 sm:mb-8"
-      >
-        <ol className="flex items-center gap-2">
-          <li>
-            <Link href="/" className="transition-colors hover:text-zinc-900 dark:hover:text-white">
-              {t('nav.home')}
-            </Link>
-          </li>
-          <li aria-hidden="true" className="text-zinc-400">
-            /
-          </li>
-          <li className="font-medium text-zinc-700 dark:text-zinc-300" aria-current="page">
-            {t('list.title')}
-          </li>
-        </ol>
-      </nav>
+        items={[{ label: t('nav.home'), href: '/' }, { label: t('list.title') }]}
+      />
 
       <div id="routers-page-header" className="mb-8">
         <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
           {t('list.title')}
         </h1>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {interpolate(t('list.resultCount'), { count: sortedRouters.length })}
         </p>
       </div>
@@ -160,7 +145,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
 
       <div
         id="routers-result-meta"
-        className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 sm:mt-8"
+        className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 dark:text-zinc-400 sm:mt-8"
       >
         <p>
           {interpolate(t('list.showing'), {

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-b.ts
-// Version: v0.13.24
+// Version: v0.13.28
 
 import type { NestedTranslations } from '../types';
 
@@ -54,7 +54,7 @@ export const zhHantPartB: NestedTranslations = {
     subtitle: '了解如何使用 RouterSpec 進行路由器查詢和比較',
     browse: {
       title: '瀏覽路由器清單',
-      '1': '點擊頂部導航欄的"所有路由器"查看完整清單',
+      '1': '在導航欄點擊「所有路由器」查看完整清單',
       '2': '使用篩選器按品牌、系列、價格等條件過濾',
       '3': '點擊路由器卡片查看詳細參數',
     },

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-b.ts
-// Version: v0.13.24
+// Version: v0.13.28
 
 import type { NestedTranslations } from '../types';
 
@@ -54,7 +54,7 @@ export const zhPartB: NestedTranslations = {
     subtitle: '了解如何使用 RouterSpec 进行路由器查询和对比',
     browse: {
       title: '浏览路由器列表',
-      '1': '点击顶部导航栏的"所有路由器"查看完整列表',
+      '1': '在导航栏点击“所有路由器”查看完整列表',
       '2': '使用筛选器按品牌、系列、价格等条件过滤',
       '3': '点击路由器卡片查看详细参数',
     },

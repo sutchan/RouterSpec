@@ -1,5 +1,5 @@
 // Filename: components/home/features-section.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
@@ -16,7 +16,7 @@ export function FeaturesSection() {
           <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl lg:text-4xl">
             {t('whyChoose.title')}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500 sm:text-base dark:text-zinc-400">
             {t('whyChoose.subtitle')}
           </p>
         </div>

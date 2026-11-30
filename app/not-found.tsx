@@ -1,5 +1,5 @@
 // Filename: app/not-found.tsx
-// Version: v0.13.27
+// Version: v0.13.28
 
 'use client';
 
@@ -35,7 +35,7 @@ export default function NotFound() {
 
       {/* Content */}
       <div className="page-container relative z-10 text-center">
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto w-full">
           {/* Icon */}
           <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/20 sm:h-28 sm:w-28">
             <WifiOff className="h-12 w-12 text-brand-600 dark:text-brand-400 sm:h-14 sm:w-14" />
@@ -52,7 +52,7 @@ export default function NotFound() {
           </h1>
 
           {/* Description */}
-          <p className="mb-8 text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
+          <p className="mx-auto mb-8 max-w-xl text-base text-zinc-500 dark:text-zinc-400 sm:text-lg">
             {t('notFound.message')}
           </p>
 

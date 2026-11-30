@@ -1,5 +1,5 @@
 // Filename: components/reviews.tsx
-// Version: v0.13.24
+// Version: v0.13.28
 
 'use client';
 
@@ -53,19 +53,17 @@ export function Reviews({ routerId }: { routerId: string }) {
   return (
     <div
       id="reviews-container"
-      className="space-y-8 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-6"
+      className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/50 sm:p-6"
     >
-      <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">{t('detail.reviews')}</h3>
-
       <form
         id="reviews-form"
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-4 border border-zinc-200 dark:border-zinc-800"
+        className="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900"
       >
         <h4 className="font-medium text-zinc-700 dark:text-zinc-200">{t('reviews.writeReview')}</h4>
 
-        <div className="flex gap-4">
-          <div className="flex-1 space-y-2">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="w-full space-y-2 sm:flex-1">
             <label className="text-xs text-zinc-500 dark:text-zinc-400">
               {t('reviews.nickname')}
             </label>

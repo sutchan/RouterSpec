@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
+> 文档版本：`1.2`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-30`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -212,18 +212,19 @@ flowchart TD
 
 ## 9. 共享基础模块
 
-| 模块                         | 职责                                                   | 备注                                                      |
-| ---------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
-| `lib/storage.ts`             | `createStorage<T>` 统一读写 + validator + `has()`      | 所有 LocalStorage 访问必须经此模块                        |
-| `hooks/use-stored-state.ts`  | SSR 默认值 → 挂载后恢复 → 后续写回                     | 避免 hydration 不一致                                     |
-| `hooks/use-click-outside.ts` | 下拉/弹窗点击外部关闭                                  | —                                                         |
-| `lib/site.ts`                | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL` | SEO、hreflang 与分享链接的域名来源                        |
-| `lib/version.ts`             | `VERSION_LABEL = V<version>· build <id>`               | 页脚展示                                                  |
-| `lib/router-images.ts`       | `getRouterImage()`：按品牌选择 SVG 主图                | `routerId`/`model` 为兼容死参数                           |
-| `lib/brand-config.ts`        | 品牌配色与 `getBrandImage()`                           | 主图路径由 `router-images.ts` 统一出口                    |
-| `components/ui/*`            | Badge/Button/Card/Dialog/DropdownMenu/Input            | Radix + CVA + Tailwind 原子组件                           |
-| `styles/utilities.css`       | `.page-container` 统一最大宽度/居中/边距               | 全站页面容器单一来源，替代各处 `container` 与重复 padding |
-| `components/json-ld.tsx`     | WebSite/Organization/Product 结构化数据                | `<` 转义为 `\u003c`                                       |
+| 模块                             | 职责                                                             | 备注                                                      |
+| -------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
+| `lib/storage.ts`                 | `createStorage<T>` 统一读写 + validator + `has()`                | 所有 LocalStorage 访问必须经此模块                        |
+| `hooks/use-stored-state.ts`      | SSR 默认值 → 挂载后恢复 → 后续写回                               | 避免 hydration 不一致                                     |
+| `hooks/use-click-outside.ts`     | 下拉/弹窗点击外部关闭                                            | —                                                         |
+| `lib/site.ts`                    | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL`           | SEO、hreflang 与分享链接的域名来源                        |
+| `lib/version.ts`                 | `VERSION_LABEL = V<version>· build <id>`                         | 页脚展示                                                  |
+| `lib/router-images.ts`           | `getRouterImage()`：按品牌选择 SVG 主图                          | `routerId`/`model` 为兼容死参数                           |
+| `lib/brand-config.ts`            | 品牌配色与 `getBrandImage()`                                     | 主图路径由 `router-images.ts` 统一出口                    |
+| `components/ui/*`                | Badge/Button/Card/Dialog/DropdownMenu/Input                      | Radix + CVA + Tailwind 原子组件                           |
+| `styles/utilities.css`           | `--content-max-width` + `.page-container` 统一最大宽度/居中/边距 | 全站页面容器单一来源，替代各处 `container` 与重复 padding |
+| `components/page-breadcrumb.tsx` | 共享面包屑（首页 / 列表 / 详情 / 对比 / 使用说明 / 免责声明）    | 统一结构与间距，最后一项自动标记 `aria-current="page"`    |
+| `components/json-ld.tsx`         | WebSite/Organization/Product 结构化数据                          | `<` 转义为 `\u003c`                                       |
 
 ## 10. 变更记录
 
@@ -231,3 +232,4 @@ flowchart TD
 | -------- | ---------- | -------------------------------------------------------------------------------- |
 | 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界                  |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：修正价格解析/规格表/存储提示/模块归属等已落地项，补充统一容器说明 |
+| 1.2      | 2026-11-30 | 融合未发版批次：容器宽度令牌化、新增共享面包屑、移动端筛选/排序结构调整          |

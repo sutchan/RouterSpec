@@ -4,11 +4,14 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { memo, useCallback, type MouseEvent } from 'react';
 import type { RouterSummary } from '@/lib/types/router-summary';
 import { getBrandStyle } from '@/lib/brand-config';
+import { getRouterImage, hasRouterImage } from '@/lib/router-images';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
+import { useSettings } from '@/context/settings-context';
 import { useToast } from '@/context/toast-context';
 import { Plus, Check, ArrowRight, Eye, Router as RouterIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
@@ -23,6 +26,7 @@ interface RouterCardProps {
 function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   const { isInComparison, addRouter, removeRouter } = useComparison();
   const { t } = useTranslation();
+  const { showModelImage } = useSettings();
   const { showToast } = useToast();
   const isSelected = isInComparison(router.id);
 
@@ -54,6 +58,10 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   );
 
   const brandStyle = getBrandStyle(router.brand);
+  const modelImage =
+    showModelImage && hasRouterImage(router.id)
+      ? getRouterImage(router.id, router.brand, router.model)
+      : null;
   const cpuShort = router.cpu?.split('(')[0]?.trim() || '—';
   const speedShort = router.wireless_speed?.split('(')[0]?.trim() || '—';
 
@@ -70,7 +78,7 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
         />
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          {/* Brand + WiFi Standard */}
+          {/* Brand + 紧凑机型缩略图 */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <span
@@ -91,15 +99,29 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
                 </p>
               </div>
             </div>
+
+            {modelImage && (
+              <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-zinc-100 bg-white">
+                <Image
+                  src={modelImage}
+                  alt={`${router.brand} ${router.model}`}
+                  fill
+                  sizes="56px"
+                  className="object-contain p-1"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Model + WiFi Standard */}
+          <div className="mt-3 flex items-center gap-2">
+            <h3 className="min-w-0 flex-1 truncate text-base font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg">
+              {router.model}
+            </h3>
             <Badge className="shrink-0 bg-brand-600/90 px-2 py-0.5 text-[10px] text-white shadow-sm shadow-brand-500/20 backdrop-blur-sm">
               {router.wifi_standard}
             </Badge>
           </div>
-
-          {/* Model */}
-          <h3 className="mt-3 line-clamp-1 text-base font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg">
-            {router.model}
-          </h3>
 
           {/* Key Specs */}
           <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">

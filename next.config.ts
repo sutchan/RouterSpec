@@ -1,5 +1,5 @@
 // Filename: next.config.ts
-// Version: v0.13.25
+// Version: v0.13.28
 
 import type { NextConfig } from 'next';
 import { readFileSync } from 'node:fs';
@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   output: 'standalone',
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '5go8qhoqypowgmzx.public.blob.vercel-storage.com',
+        pathname: '/routers/**',
+      },
+    ],
+  },
   // CSP 先以 Report-Only 上线，避免内联主题引导脚本/JSON-LD 造成功能回归；其余安全头直接生效
   async headers() {
     return [
@@ -50,7 +59,7 @@ const nextConfig: NextConfig = {
           {
             key: 'Content-Security-Policy-Report-Only',
             value:
-              "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'",
+              "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://5go8qhoqypowgmzx.public.blob.vercel-storage.com; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'",
           },
         ],
       },

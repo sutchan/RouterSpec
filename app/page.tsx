@@ -1,8 +1,7 @@
 // Filename: app/page.tsx
-// Version: v0.13.24
+// Version: v0.13.28
 
 import { routerSummaries, brands } from '@/lib/summaries';
-import { getBrandImage } from '@/lib/brand-config';
 import { routers } from '@/lib/data';
 import { HeroSection } from '@/components/home/hero-section';
 import { StatsSection } from '@/components/home/stats-section';
@@ -26,7 +25,6 @@ export default function Home() {
 
   const brandShowcase = Array.from(brandMap.values()).map((item) => ({
     ...item,
-    image: getBrandImage(item.brand),
     href: `/routers?brand=${encodeURIComponent(item.brand)}`,
   }));
 

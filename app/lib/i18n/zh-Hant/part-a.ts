@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-a.ts
-// Version: v0.13.24
+// Version: v0.13.28
 
 import type { NestedTranslations } from '../types';
 
@@ -47,8 +47,10 @@ export const zhHantPartA: NestedTranslations = {
   },
   brandShowcase: {
     title: '品牌一覽',
-    subtitle: '覆蓋主流路由器廠商，點擊直达對應品牌機型',
+    subtitle: '覆蓋主流路由器廠商，點擊直達對應品牌機型',
     viewAll: '查看全部品牌',
+    brandCount: '{count} 個品牌',
+    count: '{count} 款機型',
   },
   stats: {
     routers: '款路由器',

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-a.ts
-// Version: v0.13.24
+// Version: v0.13.28
 
 import type { NestedTranslations } from '../types';
 
@@ -49,6 +49,8 @@ export const zhPartA: NestedTranslations = {
     title: '品牌一览',
     subtitle: '覆盖主流路由器厂商，点击直达对应品牌机型',
     viewAll: '查看全部品牌',
+    brandCount: '{count} 个品牌',
+    count: '{count} 款机型',
   },
   stats: {
     routers: '款路由器',

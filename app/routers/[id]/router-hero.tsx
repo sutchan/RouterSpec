@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-hero.tsx
-// Version: v0.13.25
+// Version: v0.13.28
 
 'use client';
 
@@ -50,7 +50,7 @@ export function RouterHero({ router }: { router: RouterSpec }) {
       <div id="router-hero-section" className="grid gap-6 sm:gap-8 lg:grid-cols-2">
         <div
           id="router-image-container"
-          className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900"
+          className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-white"
         >
           <Image
             src={
@@ -60,7 +60,8 @@ export function RouterHero({ router }: { router: RouterSpec }) {
             }
             alt={`${router.brand} ${router.model}`}
             fill
-            className="object-cover"
+            className="object-contain"
+            sizes="(max-width: 1024px) 100vw, 50vw"
             priority
           />
         </div>

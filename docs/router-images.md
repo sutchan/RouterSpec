@@ -13,6 +13,7 @@
 - 覆盖率为 **65 / 155（41.9%）**，其余 90 个型号暂不展示机型图，回退品牌图或通用占位图。
 - 图片统一为 **900 × 900 白底 WebP（quality 84）**；透明底官方图在导出时铺白，不做外观重绘。
 - 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为紧凑缩略图，详情/预览为大方图。
+- 机型图默认开启，用户仍可在设置中关闭 `showModelImage`。
 
 ## 存储与访问
 
@@ -47,6 +48,7 @@ BLOB_READ_WRITE_TOKEN=***
 | `app/components/router-card.tsx` | 列表卡片 56px 白底缩略图，仅映射命中时显示 |
 | `app/routers/[id]/router-hero.tsx` | 详情页 1:1 白底画布，`object-contain` |
 | `app/components/quick-view-modal.tsx` | 快速预览 1:1 白底画布，`object-contain` |
+| `app/lib/storage.ts` | `showModelImage` 默认开启 |
 | `next.config.ts` | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步 |
 
 `getRouterImage` 只接受 `https://` 地址；非 https 或未登记型号回退 `/images/routers/{brand}.svg`，再回退 `/images/placeholder-router.svg`。
@@ -87,3 +89,4 @@ BLOB_READ_WRITE_TOKEN=***
 - 不为凑覆盖率伪造、拼接或拿相近型号替代官网图。
 - Blob 是公开只读资源；写入 token 只存在本地，不进入仓库与构建产物。
 - 若后续补充图片，按同一路径命名覆盖对象即可，无需改代码；新增型号需同步 `router-image-map.ts`。
+- 当前提交已进入 `main`；线上 `https://router.appti.cn/` 仍为旧构建（build `2611301054`），需在 Vercel 重新部署后复验。

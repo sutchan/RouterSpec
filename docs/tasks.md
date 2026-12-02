@@ -64,7 +64,7 @@
 
 > 优先级复核结论：`VERIFY-01` 维持 P1——决定发布门禁是否可信。`VERIFY-02` 已于 2026-12-02 通过生产部署确认：`https://router.appti.cn` canonical、sitemap、OG 全部指向 appti，详情页已输出 Blob 机型图，CSP 为强制执行。
 >
-> 终态说明：2026-12-02 已推送 `main` 并由 Vercel 完成构建 `2612020632`；`VERIFY-01` 仍保持受阻，未作完成迁移。
+> 终态说明：2026-12-02 已推送 `main` 并由 Vercel 完成 v0.13.29 部署；`VERIFY-01` 仍保持受阻，未作完成迁移。
 
 > 2026-11-30 页面优化批次复验：`typecheck` / `lint` / `lint:css` / `format:check` / `lint:docs` / `check:i18n` / `test` / `build` 全部通过；覆盖率、依赖审计与 standalone 冒烟沿用 2026-11-29 记录（本轮未改运行逻辑）。
 

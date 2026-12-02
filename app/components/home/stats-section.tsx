@@ -1,5 +1,5 @@
 // Filename: components/home/stats-section.tsx
-// Version: v0.13.27
+// Version: v0.13.29
 
 'use client';
 

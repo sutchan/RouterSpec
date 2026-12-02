@@ -1,5 +1,5 @@
 // Filename: app/context/comparison-context.tsx
-// Version: v0.13.24
+// Version: v0.13.29
 
 'use client';
 
@@ -19,6 +19,9 @@ interface ComparisonContextType {
 
 const ComparisonContext = createContext<ComparisonContextType | undefined>(undefined);
 
+// 数据下架机型后，本地残留 id 不应继续占用对比名额
+const VALID_ROUTER_IDS = new Set(routerSummaries.map((router) => router.id));
+
 // 分享链接 /compare?ids=... 落地：合并已存储选择与 URL 中经过校验的 id
 function mergeSharedIds(stored: string[]): string[] {
   let shared: string[] = [];
@@ -28,10 +31,13 @@ function mergeSharedIds(stored: string[]): string[] {
       shared = raw
         .split(',')
         .filter((id) => /^[A-Za-z0-9_-]{1,64}$/.test(id))
-        .filter((id) => routerSummaries.some((router) => router.id === id));
+        .filter((id) => VALID_ROUTER_IDS.has(id));
     }
   }
-  return Array.from(new Set([...stored, ...shared])).slice(0, MAX_COMPARE_COUNT);
+  return Array.from(new Set([...stored.filter((id) => VALID_ROUTER_IDS.has(id)), ...shared])).slice(
+    0,
+    MAX_COMPARE_COUNT,
+  );
 }
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
@@ -42,6 +48,7 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
 
   const addRouter = useCallback(
     (id: string) => {
+      if (!VALID_ROUTER_IDS.has(id)) return false;
       if (selectedRouters.includes(id) || selectedRouters.length >= MAX_COMPARE_COUNT) return false;
       // 函数式更新 + updater 内二次校验，避免快速连点越界
       setSelectedRouters((prev) =>

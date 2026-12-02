@@ -1,5 +1,5 @@
 // Filename: app/components/spec-rows.tsx
-// Version: v0.13.25
+// Version: v0.13.29
 
 import type { ReactNode } from 'react';
 import type { RouterSpec } from '@/lib/types/router';

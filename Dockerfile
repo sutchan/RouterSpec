@@ -8,7 +8,7 @@ FROM node:22.23.5-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ARG NEXT_PUBLIC_SITE_URL=https://router.ewuse.com
+ARG NEXT_PUBLIC_SITE_URL=https://router.appti.cn
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 RUN npm run build
 

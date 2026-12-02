@@ -1,5 +1,5 @@
 // Filename: app/lib/storage.ts
-// Version: v0.13.28
+// Version: v0.13.29
 
 import type { Review } from '@/lib/types/router';
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config';
@@ -95,7 +95,11 @@ export function isValidReview(value: unknown): value is Review {
   const review = value as Record<string, unknown>;
   return (
     typeof review.id === 'string' &&
+    review.id.length > 0 &&
+    review.id.length <= 64 &&
     typeof review.routerId === 'string' &&
+    review.routerId.length > 0 &&
+    review.routerId.length <= 64 &&
     typeof review.rating === 'number' &&
     review.rating >= 1 &&
     review.rating <= 5 &&
@@ -103,7 +107,8 @@ export function isValidReview(value: unknown): value is Review {
     review.comment.length <= 1000 &&
     typeof review.userName === 'string' &&
     review.userName.length <= 50 &&
-    typeof review.date === 'string'
+    typeof review.date === 'string' &&
+    review.date.length <= 10
   );
 }
 

@@ -1,12 +1,11 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
 import { useTranslation } from '@/context/translation-context';
 import { SpecTable } from '@/components/spec-table';
 import { Reviews } from '@/components/reviews';
-import { ProductJsonLd } from '@/components/json-ld';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import type { RouterSpec } from '@/lib/types/router';
 import { RouterHero } from './router-hero';
@@ -20,7 +19,6 @@ export function RouterDetailContent({ router }: RouterDetailContentProps) {
 
   return (
     <>
-      <ProductJsonLd router={router} />
       <div id="router-detail-page" className="page-container space-y-6 sm:space-y-8">
         <PageBreadcrumb
           id="breadcrumb-nav"
@@ -58,7 +56,7 @@ export function RouterDetailContent({ router }: RouterDetailContentProps) {
           >
             {t('detail.reviews')}
           </h2>
-          <Reviews routerId={router.id} />
+          <Reviews key={router.id} routerId={router.id} />
         </section>
       </div>
     </>

@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.27
+// Version: v0.13.29
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -16,6 +16,7 @@ import { MobileNav } from '@/components/mobile-nav';
 import { ToastContainer } from '@/components/toast';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { SkipLink } from '@/components/skip-link';
 import { routers, brands } from '@/lib/data';
 import { absoluteUrl, localizedAlternates } from '@/lib/site';
 
@@ -72,13 +73,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-brand-200 flex flex-col pb-16 md:pb-0">
-        {/* 跳转到主内容链接：WCAG A11y */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-lg focus:font-semibold"
-        >
-          跳到内容
-        </a>
         <WebsiteJsonLd routerCount={ROUTER_COUNT} brandCount={BRAND_COUNT} />
         <OrganizationJsonLd />
         <ThemeProvider>
@@ -87,6 +81,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <ToastProvider>
                 <ComparisonProvider>
                   <ErrorBoundary>
+                    <SkipLink />
                     <Header />
                     <main id="main-content" className="flex-1 py-8" role="main">
                       <div id="page-transition" className="page-slide-up-fade">

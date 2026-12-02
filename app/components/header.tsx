@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.27
+// Version: v0.13.29
 
 'use client';
 
@@ -99,7 +99,7 @@ export function Header() {
               href="/routers"
               id="mobile-search-btn"
               className="flex p-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white md:hidden touch-target"
-              aria-label="Search routers"
+              aria-label={t('a11y.searchRouters')}
             >
               <Search className="h-5 w-5" />
             </Link>
@@ -110,7 +110,8 @@ export function Header() {
               className="flex p-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white md:hidden touch-target"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
-              aria-label="Toggle menu"
+              aria-controls="mobile-nav"
+              aria-label={t('a11y.toggleMenu')}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

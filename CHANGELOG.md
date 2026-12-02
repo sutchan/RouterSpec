@@ -2,7 +2,38 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
-## [Unreleased] - 2026-11-30
+## [v0.13.29] - 2026-12-02
+
+### 官网机型图 (feat)
+
+- 通过 Vercel Blob Public Store `router-spec-blob` 托管官网机型白底图，统一 900×900 WebP；已上传 66 张、命中 65 个机型，未命中型号继续回退品牌图，不用第三方图冒充官网图。
+- 列表卡片新增 56px 紧凑缩略图，详情页与快速预览改为 1:1 白底 `object-contain`；机型图默认开启，可在设置中关闭。
+- `next.config.ts` 增加 Blob 域名 `remotePatterns` 与 CSP `img-src` 白名单；机型详情 OpenGraph / Twitter / Product JSON-LD 同步使用官方图。
+- 新增 `docs/router-images.md`，记录存储、覆盖率、官网匹配流程与未覆盖型号原因。
+
+### 修复 (fix)
+
+- 修复全站 canonical / hreflang / sitemap / JSON-LD / 分享链接默认域名指向已失效的 `router.ewuse.com`，统一为真实生产域名 `https://router.appti.cn`。
+- 修复用户评价在渲染期读取 LocalStorage 导致的 hydration 不一致；改用 `useStoredState` 挂载后恢复，并限制单机型最多保留 50 条评价。
+- 修复本地存储切换 key 时可能把旧值写入新 key 的问题；`useStoredState` 仅在当前 key 完成恢复后回写。
+- 修复对比集合中已下架机型 id 继续占用名额、与对比栏数量不一致的问题。
+- 修复列表空结果时仍显示「显示 1-0 共 0 个结果」的计数错误。
+- 修复路由卡片按钮嵌套在 `<a>` 内造成的无效交互结构，拆为独立链接与按钮。
+- 修复移动端菜单收起后仍可键盘聚焦的问题，增加 `invisible` / `aria-hidden`。
+- 生产环境 CSP 由 Report-Only 切换为强制执行（开发环境保留报告模式），并保留内联主题脚本所需的 `unsafe-inline`。
+
+### 性能 (perf)
+
+- 机型详情页增加 `generateStaticParams`，构建期预渲染全部机型页面（164 个静态页），未登记 id 直接 404。
+- 快速预览移除隐藏弹窗图片的 `priority` 预加载；排序改为方向因子比较，保持稳定排序且不修改原数组。
+- 升级 Tailwind CSS / `@tailwindcss/postcss` 至 4.3.5，修复 `cross-spawn`、`tar`、`minimatch` 供应链告警，`npm audit` 归零。
+- 将 277 行机型图映射压缩为 84 行工厂式映射；拆分 214 行列表卡片为 `router-card` + `router-card-specs`，源码文件全部 ≤200 行。
+
+### 无障碍与规范 (a11y / refactor)
+
+- 补齐 Search / Menu / Breadcrumb / Router list / Notifications / Skip link 等无障碍标签的三语词条，移除硬编码英文。
+- 列表卡片、筛选区、结果计数、机型图片等补充语义化 kebab-case ID，容器与动态实例保持唯一。
+- 规格表与对比表补 `scope="row"`，对比移除按钮补语义化 label，Toast 容器保留 `aria-live`。
 
 ### 布局与体验 (feat / fix)
 

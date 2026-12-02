@@ -1,13 +1,13 @@
 openapi: 3.1.0
 info:
   title: RouterSpec HTTP 接口
-  version: 0.13.28
+  version: 0.13.29
   description: |
     RouterSpec 是静态数据驱动的 Next.js 站点，**不提供写入 API、不提供鉴权接口**。
     本规范描述实际对外可访问的只读 HTTP 资源：页面路由（text/html）、静态数据 JSON、SEO 文件与图标。
     所有用户偏好与评价均保存在浏览器 LocalStorage，不经过服务端。
     词条的「错误码」在页面场景下体现为 HTTP 状态码 + 页面内提示（Toast），无 JSON 错误体。
-    所有路径统一返回安全响应头（nosniff / X-Frame-Options: DENY / Referrer-Policy / Permissions-Policy / HSTS / CSP Report-Only），详见 docs/04-api.md §5.1。
+    所有路径统一返回安全响应头（nosniff / X-Frame-Options: DENY / Referrer-Policy / Permissions-Policy / HSTS / CSP），详见 docs/04-api.md §5.1。
   contact:
     name: RouterSpec
     url: https://github.com/Sut
@@ -15,7 +15,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
 servers:
-  - url: https://router.ewuse.com
+  - url: https://router.appti.cn
     description: 默认生产域名（NEXT_PUBLIC_SITE_URL 默认值）
   - url: http://localhost:3000
     description: 本地开发
@@ -53,8 +53,15 @@ paths:
       tags: [Pages]
       summary: 路由器列表页
       description: |
-        客户端基于 `routers.index.json` 完成筛选、排序、分页；筛选条件保存在组件状态，
-        **不通过 URL query 传递**。页面本身不接受查询参数。
+        服务端接受可选的 `brand` 初始筛选（按索引品牌白名单校验），其余筛选、排序、分页
+        由客户端基于 `routers.index.json` 完成并保存在组件状态。
+      parameters:
+        - name: brand
+          in: query
+          required: false
+          description: 品牌英文名（如 `TP-Link`）；非法值回退为全部品牌
+          schema:
+            type: string
       responses:
         '200':
           description: 列表页 HTML

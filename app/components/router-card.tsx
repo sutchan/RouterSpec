@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -16,6 +16,7 @@ import { useToast } from '@/context/toast-context';
 import { Plus, Check, ArrowRight, Eye, Router as RouterIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { RouterCardSpecs } from '@/components/router-card-specs';
 import { cn } from '@/lib/utils';
 
 interface RouterCardProps {
@@ -59,18 +60,15 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
 
   const brandStyle = getBrandStyle(router.brand);
   const modelImage =
-    showModelImage && hasRouterImage(router.id)
-      ? getRouterImage(router.id, router.brand, router.model)
-      : null;
-  const cpuShort = router.cpu?.split('(')[0]?.trim() || '—';
-  const speedShort = router.wireless_speed?.split('(')[0]?.trim() || '—';
+    showModelImage && hasRouterImage(router.id) ? getRouterImage(router.id, router.brand) : null;
 
   return (
-    <Link href={`/routers/${router.id}`} className="group relative block h-full">
-      <Card
-        id={`router-card-${router.id}`}
-        className="card-hover group/card flex h-full flex-col overflow-hidden"
-      >
+    <article
+      id={`router-card-${router.id}`}
+      className="group relative block h-full"
+      aria-labelledby={`router-card-title-${router.id}`}
+    >
+      <Card className="card-hover group/card flex h-full flex-col overflow-hidden">
         {/* 品牌色顶部细条：保留品牌识别，不占用内容空间 */}
         <div
           aria-hidden="true"
@@ -103,6 +101,7 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
             {modelImage && (
               <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-zinc-100 bg-white">
                 <Image
+                  id={`router-card-image-${router.id}`}
                   src={modelImage}
                   alt={`${router.brand} ${router.model}`}
                   fill
@@ -115,60 +114,34 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
 
           {/* Model + WiFi Standard */}
           <div className="mt-3 flex items-center gap-2">
-            <h3 className="min-w-0 flex-1 truncate text-base font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg">
-              {router.model}
+            <h3
+              id={`router-card-title-${router.id}`}
+              className="min-w-0 flex-1 truncate text-base font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg"
+            >
+              <Link
+                href={`/routers/${router.id}`}
+                className="block truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+              >
+                {router.model}
+              </Link>
             </h3>
             <Badge className="shrink-0 bg-brand-600/90 px-2 py-0.5 text-[10px] text-white shadow-sm shadow-brand-500/20 backdrop-blur-sm">
               {router.wifi_standard}
             </Badge>
           </div>
 
-          {/* Key Specs */}
-          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
-            <div>
-              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-                {t('spec.cpu')}
-              </dt>
-              <dd
-                className="mt-0.5 truncate font-mono text-xs text-zinc-700 dark:text-zinc-300"
-                title={router.cpu}
-              >
-                {cpuShort}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-                {t('spec.ram')}
-              </dt>
-              <dd className="mt-0.5 truncate font-mono text-xs text-zinc-700 dark:text-zinc-300">
-                {router.ram}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-                {t('spec.wirelessSpeed')}
-              </dt>
-              <dd
-                className="mt-0.5 truncate font-mono text-xs text-zinc-700 dark:text-zinc-300"
-                title={router.wireless_speed}
-              >
-                {speedShort}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-                {t('spec.priceRange')}
-              </dt>
-              <dd className="mt-0.5 truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                {router.price_range || '—'}
-              </dd>
-            </div>
-          </dl>
+          <RouterCardSpecs
+            cpu={router.cpu}
+            ram={router.ram}
+            wirelessSpeed={router.wireless_speed}
+            priceRange={router.price_range}
+          />
 
           {/* Actions */}
-          <div className="mt-auto flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
+          <div className="relative z-10 mt-auto flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
             <div className="flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={toggleCompare}
                 className={cn(
                   'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors touch-target',
@@ -189,6 +162,7 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
 
               {onQuickView && (
                 <button
+                  type="button"
                   onClick={handleQuickView}
                   className="flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition-colors hover:border-blue-300 hover:text-blue-600 touch-target dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-blue-700 dark:hover:text-blue-400"
                   aria-label={t('card.quickView')}
@@ -199,14 +173,18 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
               )}
             </div>
 
-            <span className="flex items-center gap-0.5 text-xs font-semibold text-brand-600 dark:text-brand-400">
+            <Link
+              id={`router-card-detail-${router.id}`}
+              href={`/routers/${router.id}`}
+              className="flex items-center gap-0.5 text-xs font-semibold text-brand-600 dark:text-brand-400"
+            >
               {t('card.viewDetails')}
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
+            </Link>
           </div>
         </div>
       </Card>
-    </Link>
+    </article>
   );
 }
 

@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -143,18 +143,20 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
         hasActiveFilters={hasActiveFilters}
       />
 
-      <div
-        id="routers-result-meta"
-        className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 dark:text-zinc-400 sm:mt-8"
-      >
-        <p>
-          {interpolate(t('list.showing'), {
-            start: (safePage - 1) * effectivePageSize + 1,
-            end: Math.min(safePage * effectivePageSize, sortedRouters.length),
-            total: sortedRouters.length,
-          })}
-        </p>
-      </div>
+      {sortedRouters.length > 0 && (
+        <div
+          id="routers-result-meta"
+          className="mt-6 mb-4 flex items-center justify-between text-sm text-zinc-500 dark:text-zinc-400 sm:mt-8"
+        >
+          <p id="routers-result-range">
+            {interpolate(t('list.showing'), {
+              start: (safePage - 1) * effectivePageSize + 1,
+              end: Math.min(safePage * effectivePageSize, sortedRouters.length),
+              total: sortedRouters.length,
+            })}
+          </p>
+        </div>
+      )}
 
       <RouterGrid
         routers={paginatedRouters}

@@ -1,6 +1,6 @@
 # RouterSpec 已完成任务归档
 
-> **本次更新时间戳：2026-11-30 16:20:00 +08:00**（全站页面宽度统一与移动端交互优化）
+> **本次更新时间戳：2026-12-02 14:30:00 +08:00**（代码审查、规范对齐与 v0.13.29 收口）
 > 配套文档：`docs/tasks.md`（唯一任务来源，仅保留未完成/部分完成任务）。
 > 归档规则：任务完成并静态自检后，从 `tasks.md` 移入本文件，保留任务 ID、完成内容、改动文件、验证方式与归档时间；本文件只增不删，保持历史可追溯。
 
@@ -144,6 +144,21 @@
 | 文档事实校准 | 01~07 / 根 README / 贡献指南 / 部署 runbook / specs / 原型版本戳统一至 v0.13.28；冻结快照未改写      | 全文 grep + `npm run lint:docs`          |
 | 版本与锁文件 | `package.json` 与锁文件根版本为 v0.13.28；593 个依赖按 `resolved` 恢复、6 个捆绑依赖按历史锁文件恢复 | Node 校验脚本 + `git diff`               |
 | 门禁复验     | 格式 / 链接 / i18n / Lint / 类型 / 数据一致性 / 覆盖率 / 构建 / 离线审计全通过；98 条文档链接有效    | 本轮工具输出，详见 `tasks.md` 验证结果表 |
+
+## 第八批：代码审查与 v0.13.29 收口（2026-12-02 14:30:00 +08:00）
+
+> 本批归档用户直接委托的全仓审查、规范对齐、文件拆分、门禁复验与版本 bump；剩余线上部署/CI 首跑仍由 `tasks.md` 的受阻项跟踪。
+
+| 任务 ID | 完成内容                                                                                      | 主要改动文件                                                                                                                                   | 验证方式                                         |
+| ------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| REV-01  | 修复生产域名硬错误：canonical/hreflang/sitemap/OG/分享统一为 `router.appti.cn`                | `site.ts`、`next.config.ts`、`tests/lib/site.test.ts`、README/部署/API 文档                                                                    | 本地 standalone 冒烟核对 canonical / og:url      |
+| REV-02  | 修复评价 hydration 不一致、跨 key 回写、重复 key 与无限增长；限制单机型 50 条、字段长度复核   | `reviews.tsx`、`hooks/use-stored-state.ts`、`storage.ts`、`router-detail-content.tsx`                                                          | typecheck、lint、48 项单测                       |
+| REV-03  | 修复筛选空结果计数、稳定排序、对比失效 id 占位、移动菜单隐藏焦点、卡片按钮嵌套                | `routers-content.tsx`、`router-query.ts`、`comparison-context.tsx`、`mobile-menu.tsx`、`router-card.tsx`                                       | 新增排序稳定性用例；桌面/移动冒烟                |
+| REV-04  | 详情页改构建期 SSG（155 页），未知 id 404；Product JSON-LD 与官方图元数据回到服务端           | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`json-ld.tsx`                                                                            | `npm run build` 输出 164 个静态页                |
+| REV-05  | 补齐三语无障碍词条与语义化 ID，修正表格 `scope` / 分享失败提示 / 预览图预加载                 | i18n 三语 `part-b.ts`、`header/mobile-menu/nav-links/page-breadcrumb/search-filters/sort-controls/toast/spec-table/compare-*`、`skip-link.tsx` | `check:i18n` 210 词条一致；HTML 冒烟核对 ID      |
+| REV-06  | 拆分超 200 行源码：`router-card` 214→192 行 + `router-card-specs` 63 行；机型图映射 277→84 行 | `router-card.tsx`、新增 `router-card-specs.tsx`、`router-image-map.ts`                                                                         | 全仓行数扫描无 >200 行源码文件                   |
+| REV-07  | 依赖审计归零：升级 Tailwind 4.3.5，移除 `tar` / `cross-spawn` / `minimatch` 高危链路          | `package.json`、`package-lock.json`                                                                                                            | `npm audit --audit-level=high` 0 vulnerabilities |
+| REV-08  | 文档与版本同步：CHANGELOG、域名、`?brand=` API、SSG、机型图、任务双文档；版本升至 v0.13.29    | `CHANGELOG.md`、`docs/*`、`README*`、`prototype/*`、`package.json`                                                                             | `format:check`、`lint:docs`、`check:i18n`        |
 
 ## 第七批：页面宽度与全站 UI 优化（2026-11-30 16:20:00 +08:00）
 

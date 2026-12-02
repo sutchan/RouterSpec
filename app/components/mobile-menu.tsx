@@ -1,5 +1,5 @@
 // Filename: components/mobile-menu.tsx
-// Version: v0.13.27
+// Version: v0.13.29
 
 'use client';
 
@@ -33,10 +33,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       <nav
         id="mobile-nav"
         className={`fixed left-0 right-0 top-14 z-50 w-full overflow-hidden bg-white/95 backdrop-blur-xl dark:bg-zinc-950/95 md:hidden ${
-          open ? 'max-h-screen' : 'max-h-0'
+          open ? 'max-h-screen' : 'invisible max-h-0'
         }`}
         role="navigation"
-        aria-label="Mobile navigation"
+        aria-label={t('a11y.mobileNavigation')}
+        aria-hidden={!open}
       >
         <div id="mobile-nav-list" className="page-container py-6 space-y-2">
           {NAV_LINKS.map((link) => {

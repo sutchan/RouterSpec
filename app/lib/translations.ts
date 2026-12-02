@@ -1,5 +1,5 @@
 // Filename: app/lib/translations.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { NestedTranslations } from './i18n/types';
 import type { Locale } from './i18n/config';

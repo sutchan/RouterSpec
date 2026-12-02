@@ -1,9 +1,10 @@
 // Filename: app/components/json-ld.tsx
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { RouterSpec } from '@/lib/types/router';
 import { parsePrice, parsePriceHigh } from '@/lib/parse-price';
 import { absoluteUrl } from '@/lib/site';
+import { getRouterImage, hasRouterImage } from '@/lib/router-images';
 
 // JSON-LD 中所有 `<` 统一转义，避免任意字符串提前闭合 script 标签
 function sanitizeForJsonLd(json: string): string {
@@ -82,7 +83,9 @@ export function ProductJsonLd({ router }: { router: RouterSpec }) {
         '@type': 'Product',
         name: `${router.brand} ${router.model}`,
         description: `${router.brand} ${router.model} 路由器，${router.wifi_standard} WiFi，无线速率 ${router.wireless_speed}，CPU: ${router.cpu}，内存: ${router.ram}。`,
-        image: absoluteUrl('/icon.svg'),
+        // 只有确认过的官网图才写入结构化数据，不用站点图标冒充商品图
+        ...(hasRouterImage(router.id) ? { image: getRouterImage(router.id, router.brand) } : {}),
+        url: absoluteUrl(`/routers/${router.id}`),
         brand: { '@type': 'Brand', name: router.brand },
         category: `WiFi Router - ${router.wifi_standard}`,
         offers: {

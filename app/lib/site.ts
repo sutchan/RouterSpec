@@ -1,10 +1,10 @@
 // Filename: app/lib/site.ts
-// Version: v0.13.25
+// Version: v0.13.29
 
 import type { Locale } from '@/lib/i18n/config';
 
-// 站点域名单一来源：由 next.config.ts 注入，默认指向真实演示站点
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://router.ewuse.com').replace(
+// 站点域名单一来源：由 next.config.ts 注入，默认指向真实生产域名
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://router.appti.cn').replace(
   /\/$/,
   '',
 );

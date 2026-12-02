@@ -1,5 +1,5 @@
 // Filename: app/components/router-grid.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -51,10 +51,10 @@ export function RouterGrid({ routers, onQuickView, onClearFilters }: RouterGridP
       id="router-grid"
       className="router-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
       role="list"
-      aria-label="Router list"
+      aria-label={t('a11y.routerList')}
     >
       {routers.map((router) => (
-        <div key={router.id} role="listitem">
+        <div key={router.id} id={`router-grid-item-${router.id}`} role="listitem">
           <RouterCard router={router} onQuickView={onQuickView} />
         </div>
       ))}

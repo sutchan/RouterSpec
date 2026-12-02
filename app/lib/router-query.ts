@@ -1,5 +1,5 @@
 // Filename: app/lib/router-query.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { RouterSummary } from '@/lib/types/router-summary';
 import type { SortOption, SortOrder } from '@/lib/types/router';
@@ -41,19 +41,27 @@ export function sortSummaries(
   sortBy: SortOption,
   order: SortOrder,
 ): RouterSummary[] {
-  const sorted = [...items].sort((a, b) => {
+  const direction = order === 'asc' ? 1 : -1;
+
+  return [...items].sort((a, b) => {
+    let result = 0;
     switch (sortBy) {
-      case 'date':
-        return parseInt(a.release_date, 10) - parseInt(b.release_date, 10);
+      case 'date': {
+        const yearA = Number.parseInt(a.release_date, 10) || 0;
+        const yearB = Number.parseInt(b.release_date, 10) || 0;
+        result = yearA - yearB;
+        break;
+      }
       case 'price':
-        return parsePrice(a.price_range) - parsePrice(b.price_range);
+        result = parsePrice(a.price_range) - parsePrice(b.price_range);
+        break;
       case 'model':
-        return a.model.localeCompare(b.model);
-      default:
-        return 0;
+        result = a.model.localeCompare(b.model, 'zh-CN', { numeric: true });
+        break;
     }
+    // 反向时只翻转比较结果，相等项保持原顺序，避免 reverse() 破坏稳定排序
+    return result * direction;
   });
-  return order === 'asc' ? sorted : sorted.reverse();
 }
 
 export function clampPage(page: number, totalPages: number): number {

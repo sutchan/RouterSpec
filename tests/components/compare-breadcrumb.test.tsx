@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Filename: tests/components/compare-breadcrumb.test.tsx
-// Version: v0.13.25
+// Version: v0.13.29
 
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -38,7 +38,7 @@ describe('CompareBreadcrumb', () => {
     act(() => root?.render(<CompareBreadcrumb id="compare-empty-breadcrumb" className="mb-8" />));
 
     const nav = container?.querySelector('#compare-empty-breadcrumb');
-    expect(nav?.getAttribute('aria-label')).toBe('Breadcrumb');
+    expect(nav?.getAttribute('aria-label')).toBe('a11y.breadcrumb');
     expect(nav?.textContent).toContain('nav.home');
     expect(nav?.textContent).toContain('compare.title');
     expect(nav?.querySelector('a')?.getAttribute('href')).toBe('/');

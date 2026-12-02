@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-row.tsx
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { RouterSpec } from '@/lib/types/router';
 
@@ -18,7 +18,10 @@ export function CompareRow({ label, data, field, highlight = false, index = 0 }:
     <tr
       className={`hover:bg-zinc-50 dark:hover:bg-zinc-900/30 ${isEven ? 'bg-zinc-50/50 dark:bg-zinc-900/20' : ''}`}
     >
-      <th className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+      <th
+        scope="row"
+        className="bg-zinc-100/50 dark:bg-zinc-900/30 p-3 sm:p-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400"
+      >
         {label}
       </th>
       {data.map((router) => (

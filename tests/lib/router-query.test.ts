@@ -1,5 +1,5 @@
 // Filename: tests/lib/router-query.test.ts
-// Version: v0.13.25
+// Version: v0.13.29
 
 import {
   DEFAULT_QUERY,
@@ -75,6 +75,15 @@ describe('sortSummaries', () => {
     const snapshot = items.map((r) => r.id);
     sortSummaries(items, 'price', 'desc');
     expect(items.map((r) => r.id)).toEqual(snapshot);
+  });
+
+  it('相同排序键保持原顺序，非法日期按 0 处理', () => {
+    const tied = [
+      item({ id: 'a', release_date: '' }),
+      item({ id: 'b', release_date: '' }),
+      item({ id: 'c', release_date: '2024-01' }),
+    ];
+    expect(sortSummaries(tied, 'date', 'desc').map((r) => r.id)).toEqual(['c', 'a', 'b']);
   });
 });
 

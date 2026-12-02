@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/config.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 // 语言优先级：简体中文（默认）→ 繁体中文 → 英文；繁中/英文缺失词条回退简中
 export const LOCALES = ['zh', 'zh-Hant', 'en'] as const;

@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-breadcrumb.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 

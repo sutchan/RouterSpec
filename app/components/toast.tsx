@@ -1,5 +1,5 @@
 // Filename: components/toast.tsx
-// Version: v0.13.24
+// Version: v0.13.29
 
 'use client';
 
@@ -64,6 +64,7 @@ function ToastItem({
 
 export function ToastContainer() {
   const { toasts, removeToast } = useToast();
+  const { t } = useTranslation();
 
   if (toasts.length === 0) return null;
 
@@ -72,7 +73,7 @@ export function ToastContainer() {
       id="toast-container"
       className="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"
       aria-live="polite"
-      aria-label="Notifications"
+      aria-label={t('a11y.notifications')}
     >
       {toasts.map((toast) => (
         <div key={toast.id} id={`toast-item-${toast.id}`} className="pointer-events-auto">

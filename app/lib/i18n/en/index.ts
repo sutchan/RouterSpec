@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/index.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { NestedTranslations } from '../types';
 import { enPartA } from './part-a';

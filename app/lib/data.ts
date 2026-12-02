@@ -1,5 +1,5 @@
 // Filename: app/lib/data.ts
-// Version: v0.13.25
+// Version: v0.13.29
 
 // 仅服务端模块：全量数据不得被任何 'use client' 组件 import，避免进入客户端 Bundle。
 // 客户端请改用 app/lib/summaries.ts 的精简索引。

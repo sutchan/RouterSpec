@@ -1,5 +1,5 @@
 // Filename: components/nav-links.tsx
-// Version: v0.13.24
+// Version: v0.13.29
 
 'use client';
 
@@ -38,7 +38,7 @@ export function DesktopNavLinks() {
       id="desktop-nav"
       className="hidden items-center gap-1 md:flex"
       role="navigation"
-      aria-label="Main navigation"
+      aria-label={t('a11y.mainNavigation')}
     >
       {NAV_LINKS.map((link) => (
         <Link

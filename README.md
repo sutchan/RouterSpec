@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.28-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.29-blue.svg" alt="版本">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -21,7 +21,7 @@
 
 平台收录了多款路由器（机型与品牌数量见 `data/routers.json`，由 `app/lib/data.ts` 动态计算），详情页提供 16 行核心规格对比。
 
-> 在线演示：[https://router.ewuse.com/](https://router.ewuse.com/)
+> 在线演示：[https://router.appti.cn/](https://router.appti.cn/)
 >
 > 完整文档：[docs/README.md](./docs/README.md)
 
@@ -34,6 +34,7 @@
 - 按品牌、WiFi 标准等条件筛选
 - 搜索框快速定位目标型号
 - 支持多种排序方式
+- 列表、详情与快速预览展示官网机型白底图（未匹配型号回退品牌图）
 
 ### ⚖️ 参数对比
 
@@ -105,7 +106,7 @@ npm run build:data     # 由 data/routers.json 生成客户端精简索引
 npm run build          # 生产构建
 ```
 
-> 站点域名由 `NEXT_PUBLIC_SITE_URL` 注入，默认 `https://router.ewuse.com`；版本号取自 `package.json`，页脚 build 编号由构建期生成。
+> 站点域名由 `NEXT_PUBLIC_SITE_URL` 注入，默认 `https://router.appti.cn`；版本号取自 `package.json`，页脚 build 编号由构建期生成。
 
 ### 查看原型图
 
@@ -134,7 +135,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.28**：全面校准文档事实与版本口径，修复锁文件依赖版本字段；上一版 v0.13.27 新增 `.page-container` 统一全站内容容器。i18n 词条数始终以 `npm run check:i18n` 输出为准。
+当前版本 **v0.13.29**：全面校准文档事实与版本口径，修复锁文件依赖版本字段；上一版 v0.13.27 新增 `.page-container` 统一全站内容容器。i18n 词条数始终以 `npm run check:i18n` 输出为准。
 
 ---
 

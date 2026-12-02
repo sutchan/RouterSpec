@@ -1,5 +1,5 @@
 // Filename: next.config.ts
-// Version: v0.13.28
+// Version: v0.13.29
 
 import type { NextConfig } from 'next';
 import { readFileSync } from 'node:fs';
@@ -18,7 +18,14 @@ const localBuildId = `${String(now.getFullYear()).slice(-2)}${pad(now.getMonth()
 )}${pad(now.getHours())}${pad(now.getMinutes())}`;
 
 // 站点域名单一来源；部署环境用 NEXT_PUBLIC_SITE_URL 覆盖
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://router.ewuse.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://router.appti.cn';
+
+// 生产环境强制执行 CSP；开发环境用 Report-Only，避免 Next dev 的 eval 与热更新被阻断
+const cspHeader = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://5go8qhoqypowgmzx.public.blob.vercel-storage.com; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'`;
+const cspHeaderKey =
+  process.env.NODE_ENV === 'production'
+    ? 'Content-Security-Policy'
+    : 'Content-Security-Policy-Report-Only';
 
 const nextConfig: NextConfig = {
   // 默认仍输出 .next；本机验证可通过 NEXT_DIST_DIR 指向全新目录，规避 IDE 文件锁
@@ -39,7 +46,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // CSP 先以 Report-Only 上线，避免内联主题引导脚本/JSON-LD 造成功能回归；其余安全头直接生效
+  // 生产强制 CSP，开发仅报告；其余安全头始终生效
   async headers() {
     return [
       {
@@ -57,9 +64,8 @@ const nextConfig: NextConfig = {
             value: 'max-age=31536000; includeSubDomains',
           },
           {
-            key: 'Content-Security-Policy-Report-Only',
-            value:
-              "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://5go8qhoqypowgmzx.public.blob.vercel-storage.com; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'",
+            key: cspHeaderKey,
+            value: cspHeader,
           },
         ],
       },

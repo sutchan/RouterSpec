@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-b.ts
-// Version: v0.13.28
+// Version: v0.13.29
 
 import type { NestedTranslations } from '../types';
 
@@ -173,6 +173,18 @@ export const enPartB: NestedTranslations = {
     light: 'Light Mode',
     switchToDark: 'Switch to Dark Mode',
     switchToLight: 'Switch to Light Mode',
+  },
+  a11y: {
+    skipToContent: 'Skip to content',
+    searchRouters: 'Search routers',
+    toggleMenu: 'Toggle menu',
+    mobileNavigation: 'Mobile navigation',
+    mainNavigation: 'Main navigation',
+    breadcrumb: 'Breadcrumb',
+    routerList: 'Router list',
+    clearSearch: 'Clear search',
+    toggleSortOrder: 'Toggle sort order',
+    notifications: 'Notifications',
   },
   error: {
     title: 'Something went wrong',

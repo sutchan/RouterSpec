@@ -1,5 +1,5 @@
 // Filename: components/spec-table.tsx
-// Version: v0.13.25
+// Version: v0.13.29
 
 'use client';
 
@@ -86,7 +86,10 @@ function Row({ label, value, highlight = false }: SpecRowProps) {
       data-spec-row
       className="group transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
     >
-      <th className="w-1/3 px-6 py-4 font-medium text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-200">
+      <th
+        scope="row"
+        className="w-1/3 px-6 py-4 font-medium text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-200"
+      >
         {label}
       </th>
       <td

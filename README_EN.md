@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.28-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.13.29-blue.svg" alt="Version">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
@@ -21,7 +21,7 @@
 
 **RouterSpec** is a professional router hardware parameter query and comparison website, providing 16 core specification rows per router (model and brand counts are computed from `data/routers.json` in `app/lib/data.ts`), with side-by-side comparison, quick preview, filtering, sorting, and pagination features.
 
-> Live demo: [https://router.ewuse.com/](https://router.ewuse.com/)
+> Live demo: [https://router.appti.cn/](https://router.appti.cn/)
 >
 > Full documentation: [docs/README.md](./docs/README.md)
 
@@ -32,6 +32,7 @@
 | Feature                     | Description                                                                                          |
 | --------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 📋 **Router List**          | Browse all routers with brand and WiFi standard filtering                                            |
+| 🖼️ **Official Images**      | White-background model images from vendor sites, with brand-image fallback                           |
 | 🔍 **Detailed Specs**       | View CPU, RAM, flash, wireless chips, port configuration, antennas, protocols, dimensions and weight |
 | ⚖️ **Comparison**           | Compare up to 4 routers side-by-side                                                                 |
 | ⭐ **User Reviews**         | Rate and review routers                                                                              |

@@ -1,5 +1,5 @@
 // Filename: components/reviews.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -10,17 +10,26 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { Review } from '@/lib/types/router';
 import { createReviewsStorage } from '@/lib/storage';
-import { useToast } from '@/context/toast-context';
+import { useStoredState } from '@/hooks/use-stored-state';
 
 // Security: Input length limits to prevent storage pollution and UI overflow
 const MAX_USERNAME = 50;
 const MAX_COMMENT = 1000;
+const MAX_REVIEWS = 50;
+
+// 单机评价 ID：优先 UUID，旧浏览器回退时间戳 + 随机后缀，避免同一毫秒重复 key
+function createReviewId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
 
 export function Reviews({ routerId }: { routerId: string }) {
   const { t } = useTranslation();
   const reviewsStorage = useMemo(() => createReviewsStorage(routerId), [routerId]);
-  const { showToast } = useToast();
-  const [reviews, setReviews] = useState<Review[]>(() => reviewsStorage.load());
+  // 挂载后再读取本地评价，避免 SSR 空数组与客户端已有数据造成 hydration 不一致
+  const { value: reviews, update: updateReviews } = useStoredState(reviewsStorage);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [userName, setUserName] = useState('');
@@ -34,7 +43,7 @@ export function Reviews({ routerId }: { routerId: string }) {
     if (trimmedComment.length > MAX_COMMENT || trimmedUserName.length > MAX_USERNAME) return;
 
     const newReview: Review = {
-      id: Date.now().toString(),
+      id: createReviewId(),
       routerId,
       rating,
       comment: trimmedComment,
@@ -42,9 +51,8 @@ export function Reviews({ routerId }: { routerId: string }) {
       date: new Date().toISOString().slice(0, 10),
     };
 
-    const updatedReviews = [newReview, ...reviews];
-    setReviews(updatedReviews);
-    if (!reviewsStorage.save(updatedReviews)) showToast(t('error.storage'), 'warning');
+    const updatedReviews = [newReview, ...reviews].slice(0, MAX_REVIEWS);
+    updateReviews(updatedReviews);
     setComment('');
     setUserName('');
     setRating(5);

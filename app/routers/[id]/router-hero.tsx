@@ -1,14 +1,14 @@
 // Filename: app/routers/[id]/router-hero.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import type { MouseEvent } from 'react';
 import { ArrowLeft, ExternalLink, Share2 } from 'lucide-react';
 import { useSettings } from '@/context/settings-context';
 import { useTranslation } from '@/context/translation-context';
+import { useToast } from '@/context/toast-context';
 import { getRouterImage } from '@/lib/router-images';
 import type { RouterSpec } from '@/lib/types/router';
 
@@ -24,17 +24,29 @@ function safeExternalUrl(url: string): string | null {
 
 export function RouterHero({ router }: { router: RouterSpec }) {
   const { t } = useTranslation();
+  const { showToast } = useToast();
   const { showModelImage } = useSettings();
   const productUrl = safeExternalUrl(router.product_url);
 
-  const handleShare = (_event: MouseEvent<HTMLButtonElement>) => {
+  const handleShare = async () => {
     const url = window.location.href;
+    const shareData = { title: `${router.brand} ${router.model}`, url };
+
     if (typeof navigator.share === 'function') {
-      void navigator
-        .share({ title: `${router.brand} ${router.model}`, url })
-        .catch(() => undefined);
-    } else if (navigator.clipboard) {
-      void navigator.clipboard.writeText(url).catch(() => undefined);
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        // 用户主动取消分享时保持静默，其余失败继续回退到剪贴板
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(t('share.copied'), 'success');
+    } catch {
+      showToast(t('share.failed'), 'error');
     }
   };
 
@@ -53,9 +65,10 @@ export function RouterHero({ router }: { router: RouterSpec }) {
           className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-white"
         >
           <Image
+            id="router-hero-image"
             src={
               showModelImage
-                ? getRouterImage(router.id, router.brand, router.model)
+                ? getRouterImage(router.id, router.brand)
                 : '/images/placeholder-router.svg'
             }
             alt={`${router.brand} ${router.model}`}
@@ -130,7 +143,7 @@ export function RouterHero({ router }: { router: RouterSpec }) {
             <button
               id="detail-share-btn"
               type="button"
-              onClick={handleShare}
+              onClick={() => void handleShare()}
               className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
             >
               <Share2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

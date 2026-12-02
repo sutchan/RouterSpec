@@ -1,6 +1,6 @@
 # 04 API 接口文档
 
-> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
+> 文档版本：`1.2`　|　对应代码版本：`v0.13.29`　|　最后同步：`2026-12-02`
 > 规范源：[`openapi.yaml`](./openapi.yaml)（OpenAPI 3.1.0）。本文为人类可读版本。
 
 ## 目录
@@ -22,7 +22,7 @@
 | 路径                       | 方法 | 分类 | 返回类型           | 说明                                |
 | -------------------------- | ---- | ---- | ------------------ | ----------------------------------- |
 | `/`                        | GET  | 页面 | `text/html`        | 首页                                |
-| `/routers`                 | GET  | 页面 | `text/html`        | 路由器列表（客户端筛选/排序/分页）  |
+| `/routers`                 | GET  | 页面 | `text/html`        | 路由器列表；支持 `?brand=` 初始筛选 |
 | `/routers/{id}`            | GET  | 页面 | `text/html`        | 详情页；未知 id → 404               |
 | `/compare?ids=...`         | GET  | 页面 | `text/html`        | 对比页；`ids` 为逗号分隔 id         |
 | `/usage`                   | GET  | 页面 | `text/html`        | 使用说明                            |
@@ -35,7 +35,7 @@
 | `/logo.svg`                | GET  | 资源 | `image/svg+xml`    | README/页头展示用 Logo              |
 | `/images/{path}`           | GET  | 资源 | `image/svg+xml`    | 品牌主图 / 占位图                   |
 
-- 共 13 个只读路径；基础 URL：默认 `https://router.ewuse.com`（`NEXT_PUBLIC_SITE_URL`）；本地为 `http://localhost:3000`。
+- 共 13 个只读路径；基础 URL：默认 `https://router.appti.cn`（`NEXT_PUBLIC_SITE_URL`）；本地为 `http://localhost:3000`。
 - 请求方法：**全部为 GET**；本站没有 POST/PUT/PATCH/DELETE 接口。
 
 ## 2. 重要声明：无写入 API
@@ -47,17 +47,26 @@
 
 ## 3. 页面接口
 
-### 3.1 `GET /routers/{id}`
+### 3.1 `GET /routers?brand=...`
 
-| 项       | 内容                                                                                                                 |
-| -------- | -------------------------------------------------------------------------------------------------------------------- |
-| 路径参数 | `id`（string，必填）：来自 `data/routers.json` 的 id；代码按数据存在性判断，`getRouterById` 无正则校验，未命中即 404 |
-| 处理逻辑 | `app/routers/[id]/page.tsx`（RSC）`await params` → `getRouterById(id)` → 未命中 `notFound()`                         |
-| 成功响应 | `200` + HTML；含机型级 `<title>`/description/keywords 与 Product JSON-LD                                             |
-| 失败响应 | `404` + NotFound 组件 HTML                                                                                           |
-| 示例 id  | `tp-link-archer-be900`                                                                                               |
+| 项       | 内容                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| 查询参数 | `brand`（string，可选）：品牌英文名，如 `TP-Link`；服务端用索引品牌白名单校验，非法值回退为全部         |
+| 处理逻辑 | `app/routers/page.tsx`（动态 RSC）读取 `searchParams.brand`，校验后作为 `initialBrand` 下发给客户端列表 |
+| 其余条件 | 关键词、WiFi 标准、排序、页码仍保存在客户端状态，不进入 URL                                             |
+| 成功响应 | `200` + HTML（SSR 首屏 + 客户端筛选/排序/分页）                                                         |
 
-### 3.2 `GET /compare?ids=...`
+### 3.2 `GET /routers/{id}`
+
+| 项       | 内容                                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------------------- |
+| 路径参数 | `id`（string，必填）：来自 `data/routers.json` 的 id；代码按数据存在性判断，`getRouterById` 无正则校验，未命中即 404  |
+| 处理逻辑 | `app/routers/[id]/page.tsx` 用 `generateStaticParams` 构建期预渲染全部机型；`dynamicParams = false`，未知 id 直接 404 |
+| 成功响应 | `200` 静态 HTML；含机型级 `<title>`/description/keywords、官方机型图 OpenGraph 与 Product JSON-LD                     |
+| 失败响应 | `404` + NotFound 组件 HTML                                                                                            |
+| 示例 id  | `tp-link-archer-be900`                                                                                                |
+
+### 3.3 `GET /compare?ids=...`
 
 | 项       | 内容                                                                                                    |
 | -------- | ------------------------------------------------------------------------------------------------------- |
@@ -66,7 +75,7 @@
 | 上限     | 与 LocalStorage 集合合并去重后，按 `MAX_COMPARE_COUNT` 截断                                             |
 | 成功响应 | `200` + HTML（客户端渲染对比表）                                                                        |
 
-> `/routers` 的筛选条件（关键词、品牌、WiFi 标准、排序、页码）**不进入 URL**，不可通过 query 直接指定，详见 [03 §3](./03-modules.md)。
+> `/routers` 仅接受 `?brand=` 作为服务端初始筛选；关键词、WiFi 标准、排序、页码保存在客户端状态，详见 [03 §3](./03-modules.md)。
 
 ## 4. 数据接口
 
@@ -95,16 +104,16 @@
 
 所有路径均返回：
 
-| 响应头                                | 值 / 策略                                                                          |
-| ------------------------------------- | ---------------------------------------------------------------------------------- |
-| `X-Content-Type-Options`              | `nosniff`                                                                          |
-| `X-Frame-Options`                     | `DENY`                                                                             |
-| `Referrer-Policy`                     | `strict-origin-when-cross-origin`                                                  |
-| `Permissions-Policy`                  | 禁用 `camera` / `microphone` / `geolocation` / `payment`                           |
-| `Strict-Transport-Security`           | `max-age=31536000; includeSubDomains`                                              |
-| `Content-Security-Policy-Report-Only` | `default-src 'self'`、`script-src 'self' 'unsafe-inline'` 等，灰度观察中不阻断请求 |
+| 响应头                                                            | 值 / 策略                                                                                 |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `X-Content-Type-Options`                                          | `nosniff`                                                                                 |
+| `X-Frame-Options`                                                 | `DENY`                                                                                    |
+| `Referrer-Policy`                                                 | `strict-origin-when-cross-origin`                                                         |
+| `Permissions-Policy`                                              | 禁用 `camera` / `microphone` / `geolocation` / `payment`                                  |
+| `Strict-Transport-Security`                                       | `max-age=31536000; includeSubDomains`                                                     |
+| `Content-Security-Policy` / `Content-Security-Policy-Report-Only` | 生产强制 CSP；开发仅报告。含 `default-src 'self'`、`script-src 'self' 'unsafe-inline'` 等 |
 
-> CSP 处于 Report-Only 阶段：主题引导脚本与 JSON-LD 为内联脚本，待收集违规报告后再切换为强制执行。平台级代理不得覆盖上述响应头。
+> CSP 口径：`NODE_ENV=production` 时下发强制执行头；开发环境保留 Report-Only 以便 Next dev 热更新。主题引导脚本与 JSON-LD 均为内联脚本，因此保留 `'unsafe-inline'`；平台级代理不得覆盖上述响应头。
 
 ## 6. 数据契约
 
@@ -140,21 +149,21 @@
 
 ```bash
 # 1) 获取首页 HTML
-curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/
+curl -sS -o /dev/null -w '%{http_code}\n' https://router.appti.cn/
 
 # 2) 获取精简索引（客户端数据）
-curl -sS https://router.ewuse.com/data/routers.index.json \
+curl -sS https://router.appti.cn/data/routers.index.json \
   | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);console.log('count:',a.length,'first:',a[0].id)})"
 
 # 3) 全量数据仅存在于仓库内，从源码读取
 node -e "const d=require('./data/routers.json');console.log('count:',d.length,'first:',d[0].id)"
 
 # 4) 打开详情页（未知 id 观察 404）
-curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/tp-link-archer-be900
-curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/does-not-exist
+curl -sS -o /dev/null -w '%{http_code}\n' https://router.appti.cn/routers/tp-link-archer-be900
+curl -sS -o /dev/null -w '%{http_code}\n' https://router.appti.cn/routers/does-not-exist
 
 # 5) 分享链接（浏览器打开）
-# https://router.ewuse.com/compare?ids=tp-link-archer-be900,asus-rt-ax89x
+# https://router.appti.cn/compare?ids=tp-link-archer-be900,asus-rt-ax89x
 ```
 
 ## 9. 变更记录
@@ -163,3 +172,4 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://router.ewuse.com/routers/does-
 | -------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
 | 1.0      | 2026-11-25 | 首次建立：13 个 HTTP 接口清单、数据契约、错误码与调用示例；配套 OpenAPI 3.1 规范                            |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：补齐 `/logo.svg`、安全响应头小节，修正 id 校验与存储失败提示表述，改跨平台的全量数据读取示例 |
+| 1.2      | 2026-12-02 | 同步 v0.13.29：新增 `/routers?brand=`；详情页改 SSG 与 `dynamicParams=false`；补官方机型图元数据            |

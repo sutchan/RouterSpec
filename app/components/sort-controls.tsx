@@ -1,5 +1,5 @@
 // Filename: components/sort-controls.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -54,7 +54,7 @@ export function MobileSortControl({ sortBy, sortOrder, onSortChange }: MobileSor
         <button
           onClick={() => onSortChange(sortBy)}
           className="rounded p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 touch-target"
-          aria-label="Toggle sort order"
+          aria-label={t('a11y.toggleSortOrder')}
         >
           {sortOrder === 'asc' ? (
             <ChevronUp className="h-5 w-5 text-zinc-400" />

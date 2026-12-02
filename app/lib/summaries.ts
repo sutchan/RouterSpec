@@ -1,5 +1,5 @@
 // Filename: app/lib/summaries.ts
-// Version: v0.13.25
+// Version: v0.13.29
 
 import type { RouterSummary } from '@/lib/types/router-summary';
 import type { WifiStandard } from '@/lib/types/router';

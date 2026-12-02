@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-b.ts
-// Version: v0.13.28
+// Version: v0.13.29
 
 import type { NestedTranslations } from '../types';
 
@@ -170,6 +170,18 @@ export const zhPartB: NestedTranslations = {
     light: '浅色模式',
     switchToDark: '切换到深色模式',
     switchToLight: '切换到浅色模式',
+  },
+  a11y: {
+    skipToContent: '跳到内容',
+    searchRouters: '搜索路由器',
+    toggleMenu: '切换菜单',
+    mobileNavigation: '移动端导航',
+    mainNavigation: '主导航',
+    breadcrumb: '面包屑导航',
+    routerList: '路由器列表',
+    clearSearch: '清除搜索',
+    toggleSortOrder: '切换排序方向',
+    notifications: '通知',
   },
   error: {
     title: '出了点问题',

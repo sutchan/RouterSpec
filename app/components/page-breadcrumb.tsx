@@ -1,10 +1,11 @@
 // Filename: app/components/page-breadcrumb.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
 import Link from 'next/link';
 import { Fragment } from 'react';
+import { useTranslation } from '@/context/translation-context';
 
 export interface PageBreadcrumbItem {
   label: string;
@@ -19,8 +20,10 @@ interface PageBreadcrumbProps {
 
 // 全站统一面包屑：列表 / 详情 / 对比 / 使用说明 / 免责声明共用同一结构与间距
 export function PageBreadcrumb({ id, items, className = 'mb-6 sm:mb-8' }: PageBreadcrumbProps) {
+  const { t } = useTranslation();
+
   return (
-    <nav id={id} aria-label="Breadcrumb" className={className}>
+    <nav id={id} aria-label={t('a11y.breadcrumb')} className={className}>
       <ol className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500 sm:gap-2 sm:text-sm dark:text-zinc-400">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

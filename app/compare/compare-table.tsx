@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-table.tsx
-// Version: v0.13.25
+// Version: v0.13.29
 
 'use client';
 
@@ -28,10 +28,13 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
               <th key={router.id} className="min-w-[180px] p-3 align-top sm:min-w-[240px] sm:p-4">
                 <div className="relative space-y-2 sm:space-y-3">
                   <button
+                    type="button"
+                    id={`compare-remove-${router.id}`}
                     onClick={() => onRemove(router.id)}
+                    aria-label={`${t('card.removeFromCompare')}: ${router.name}`}
                     className="absolute -top-1 -right-1 rounded-full bg-zinc-200 p-1 text-zinc-500 hover:bg-red-500 hover:text-white sm:-right-2 sm:-top-2 dark:bg-zinc-800 dark:text-zinc-400"
                   >
-                    <X className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                    <X className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                   </button>
                   <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 sm:rounded-xl dark:border-zinc-800 dark:bg-zinc-900">
                     <Wifi className="h-8 w-8 text-zinc-300 sm:h-10 sm:w-10 dark:text-zinc-700" />
@@ -110,15 +113,18 @@ function TagRow({
 }) {
   return (
     <tr>
-      <th className="bg-zinc-100/50 p-3 text-xs font-medium text-zinc-600 sm:p-4 sm:text-sm dark:bg-zinc-900/30 dark:text-zinc-400">
+      <th
+        scope="row"
+        className="bg-zinc-100/50 p-3 text-xs font-medium text-zinc-600 sm:p-4 sm:text-sm dark:bg-zinc-900/30 dark:text-zinc-400"
+      >
         {label}
       </th>
       {routers.map((router) => (
         <td key={router.id} className="p-3 align-top sm:p-4">
           <div className="flex flex-wrap gap-1 sm:gap-2">
-            {items(router).map((item) => (
+            {items(router).map((item, itemIndex) => (
               <span
-                key={item}
+                key={`${item}-${itemIndex}`}
                 className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
               >
                 {item}

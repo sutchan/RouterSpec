@@ -1,5 +1,5 @@
 // Filename: app/lib/brand-config.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 // 品牌视觉配置单一来源：配色、渐变与主图路径集中维护，新增品牌只需改这里
 export interface BrandStyle {

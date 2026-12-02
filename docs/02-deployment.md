@@ -1,6 +1,6 @@
 # 02 安装部署指南
 
-> 文档版本：`1.1`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-29`
+> 文档版本：`1.2`　|　对应代码版本：`v0.13.29`　|　最后同步：`2026-12-02`
 > 适用范围：本地开发、预发（staging）与生产（production）。所有命令在项目根目录执行。
 
 ## 目录
@@ -55,7 +55,7 @@ npm run check:i18n
 
 | 变量                      | 类型   | 默认值                              | 作用                                                              | 设置时机                                     |
 | ------------------------- | ------ | ----------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`    | 字符串 | `https://router.ewuse.com`          | 站点域名单一来源；用于 metadata、canonical、JSON-LD、分享链接兜底 | **构建期**（`next.config.ts` 的 `env` 注入） |
+| `NEXT_PUBLIC_SITE_URL`    | 字符串 | `https://router.appti.cn`           | 站点域名单一来源；用于 metadata、canonical、JSON-LD、分享链接兜底 | **构建期**（`next.config.ts` 的 `env` 注入） |
 | `NEXT_PUBLIC_BUILD_ID`    | 字符串 | 构建时刻 `yymmddhhmm`（本地时区）   | 页脚构建编号；CI 可显式覆盖                                       | **构建期**                                   |
 | `NEXT_PUBLIC_APP_VERSION` | 字符串 | 由 `package.json` 的 `version` 注入 | 页脚版本号                                                        | 构建期自动                                   |
 | `NODE_ENV`                | 枚举   | 由脚本设置                          | `development` / `production`                                      | 运行时                                       |
@@ -120,8 +120,8 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `22.23.5`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.28 .
-docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.28
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.29 .
+docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.29
 ```
 
 生产环境注入值与回滚步骤见 [DEPLOYMENT_RUNBOOK.md](./DEPLOYMENT_RUNBOOK.md)。
@@ -174,7 +174,8 @@ npm run lint:docs && npm run format:check \
 
 ## 7. 变更记录
 
-| 文档版本 | 日期       | 变更摘要                                                                                     |
-| -------- | ---------- | -------------------------------------------------------------------------------------------- |
-| 1.0      | 2026-11-25 | 首次建立：环境依赖、配置/环境变量、本地/预发/生产/CI 部署、验证清单、回滚与升级流程          |
-| 1.1      | 2026-11-29 | 同步 v0.13.28：更正 Node 实测口径，补充 `distDir`/env/安全头配置与版本升级脚本的真实覆盖范围 |
+| 文档版本 | 日期       | 变更摘要                                                                                      |
+| -------- | ---------- | --------------------------------------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：环境依赖、配置/环境变量、本地/预发/生产/CI 部署、验证清单、回滚与升级流程           |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：更正 Node 实测口径，补充 `distDir`/env/安全头配置与版本升级脚本的真实覆盖范围  |
+| 1.2      | 2026-12-02 | 同步 v0.13.29：生产域名改为 `router.appti.cn`；Docker 示例版本更新；补充 Blob 域名与 SSG 复验 |

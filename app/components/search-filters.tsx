@@ -1,5 +1,5 @@
 // Filename: components/search-filters.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -44,7 +44,7 @@ export function SearchFilters({
   const [filtersExpanded, setFiltersExpanded] = useState(false);
 
   return (
-    <div className="space-y-3">
+    <div id="search-filters" className="space-y-3">
       {/* Search Bar - Always Visible */}
       <div className="relative">
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
@@ -61,7 +61,7 @@ export function SearchFilters({
           <button
             onClick={() => onSearchChange('')}
             className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-white touch-target"
-            aria-label="Clear search"
+            aria-label={t('a11y.clearSearch')}
           >
             <X className="h-5 w-5" />
           </button>

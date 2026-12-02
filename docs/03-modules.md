@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`1.2`　|　对应代码版本：`v0.13.28`　|　最后同步：`2026-11-30`
+> 文档版本：`1.3`　|　对应代码版本：`v0.13.29`　|　最后同步：`2026-12-02`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -74,7 +74,7 @@ flowchart TD
 flowchart TD
   A[进入 /routers] --> B[加载 routers.index.json 精简索引]
   B --> C[读取本地设置 defaultSort/pageSize]
-  C --> D[初始 query: search='', brand=null, standard=null]
+  C --> D[初始 query: search='', brand=URL 白名单品牌或 null, standard=null]
   D --> E[filterSummaries 过滤]
   E --> F[sortSummaries 排序]
   F --> G[paginate 分页]
@@ -96,6 +96,10 @@ flowchart TD
 | `paginate`        | 数组, 页码, 每页条数             | 当前页切片           | 内部调用 `clampPage`，避免越界空页                                                   |
 
 > 价格解析优先匹配带货币符号的金额，再按显式区间提取；无货币符号且含型号数字时可回退末尾数字，边界用例见 `tests/lib/parse-price.test.ts`。
+>
+> 机型图由 `getRouterImage(routerId, brand)` 读取受控映射表：命中官网白底图（Vercel Blob），未命中回退品牌图；列表卡片仅在 `hasRouterImage` 为真时显示缩略图。详见 [机型图文档](./router-images.md)。
+>
+> 列表容器、筛选区、单卡与计数均带语义化 ID（如 `router-grid`、`search-filters`、`router-card-${id}`），便于调试与端到端定位；动态实例后缀使用数据 id，天然唯一。
 
 ## 4. 详情与规格模块
 
@@ -105,15 +109,15 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A[请求 /routers/:id] --> B[routers/[id]/page.tsx RSC]
+  A[构建期 /routers/:id] --> B[page.tsx generateStaticParams / generateMetadata]
   B --> C{getRouterById id}
-  C -->|未找到| D[notFound → 真实 404]
-  C -->|找到| E[generateMetadata 生成机型 SEO]
-  E --> F[RouterDetailContent 服务端组件]
-  F --> G[ProductJsonLd]
-  F --> H[SpecTable 16 行规格]
-  F --> I[分享按钮 / 加入对比（客户端 island）]
-  F --> J[Reviews 用户评价]
+  C -->|未找到| D[dynamicParams=false → 真实 404]
+  C -->|找到| E[生成机型 SEO 与 OpenGraph 官方图]
+  E --> F[ProductJsonLd（服务端）]
+  F --> G[RouterDetailContent]
+  G --> H[SpecTable 16 行规格]
+  G --> I[分享按钮 / 加入对比（客户端 island）]
+  G --> J[Reviews 用户评价]
 ```
 
 **关键逻辑**：
@@ -233,3 +237,4 @@ flowchart TD
 | 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界                  |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：修正价格解析/规格表/存储提示/模块归属等已落地项，补充统一容器说明 |
 | 1.2      | 2026-11-30 | 融合未发版批次：容器宽度令牌化、新增共享面包屑、移动端筛选/排序结构调整          |
+| 1.3      | 2026-12-02 | 同步 v0.13.29：`?brand=` 初始筛选、详情页 SSG、机型图回退与语义化 ID 约定        |

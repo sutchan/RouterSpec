@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-content.tsx
-// Version: v0.13.27
+// Version: v0.13.29
 
 'use client';
 

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-b.ts
-// Version: v0.13.28
+// Version: v0.13.29
 
 import type { NestedTranslations } from '../types';
 
@@ -170,6 +170,18 @@ export const zhHantPartB: NestedTranslations = {
     light: '淺色模式',
     switchToDark: '切換到深色模式',
     switchToLight: '切換到淺色模式',
+  },
+  a11y: {
+    skipToContent: '跳到內容',
+    searchRouters: '搜尋路由器',
+    toggleMenu: '切換選單',
+    mobileNavigation: '行動版導覽',
+    mainNavigation: '主導覽',
+    breadcrumb: '麵包屑導覽',
+    routerList: '路由器清單',
+    clearSearch: '清除搜尋',
+    toggleSortOrder: '切換排序方向',
+    notifications: '通知',
   },
   error: {
     title: '出了點問題',

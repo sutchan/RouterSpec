@@ -1,5 +1,5 @@
 // Filename: app/sitemap.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { MetadataRoute } from 'next';
 import { routers, DATA_UPDATED_AT } from '@/lib/data';

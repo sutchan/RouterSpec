@@ -1,5 +1,5 @@
 // Filename: app/robots.ts
-// Version: v0.13.24
+// Version: v0.13.29
 
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/site';

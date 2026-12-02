@@ -1,5 +1,5 @@
 // Filename: app/components/quick-view-modal.tsx
-// Version: v0.13.28
+// Version: v0.13.29
 
 'use client';
 
@@ -39,16 +39,16 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               className="relative aspect-square w-full overflow-hidden bg-white p-4 md:w-2/5"
             >
               <Image
+                id="quick-view-image"
                 src={
                   showModelImage
-                    ? getRouterImage(router.id, router.brand, router.model)
+                    ? getRouterImage(router.id, router.brand)
                     : '/images/placeholder-router.svg'
                 }
                 alt={`${router.brand} ${router.model}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
                 className="object-contain"
-                priority
               />
 
               {/* WiFi Badge */}

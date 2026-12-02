@@ -1,30 +1,31 @@
 # Filename: docs/router-images.md
-# Version: v0.13.28
+
+# Version: v0.13.29
 
 # 路由器机型图：Vercel Blob 存储与官网匹配
 
-> 更新时间：2026-11-30
+> 更新时间：2026-12-02
 > 图片来源：各品牌官网产品页的官方产品图（白底或透明底），按机型逐一匹配。
 > 存储：Vercel Blob 公共存储，路径 `routers/{router.id}.webp`。
 
 ## 结论
 
 - 已上传 **66 张**机型图到 Vercel Blob；其中 **65 张**能对应 `data/routers.json` 的 155 个型号。
-- 覆盖率为 **65 / 155（41.9%）**，其余 90 个型号暂不展示机型图，回退品牌图或通用占位图。
+- 覆盖率为 **65 / 155（41.9%）**；其余 90 个型号不伪造机型图：列表隐藏缩略图，详情/快速预览回退品牌图。
 - 图片统一为 **900 × 900 白底 WebP（quality 84）**；透明底官方图在导出时铺白，不做外观重绘。
 - 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为紧凑缩略图，详情/预览为大方图。
 - 机型图默认开启，用户仍可在设置中关闭 `showModelImage`。
 
 ## 存储与访问
 
-| 项 | 值 |
-| --- | --- |
-| Blob Store | `router-spec-blob` |
-| Store ID | `store_5go8QHoqyPOWGMzx` |
-| 访问级别 | Public |
-| 区域 | IAD1 |
-| 公共域名 | `https://5go8qhoqypowgmzx.public.blob.vercel-storage.com` |
-| 对象路径 | `/routers/{router.id}.webp` |
+| 项         | 值                                                        |
+| ---------- | --------------------------------------------------------- |
+| Blob Store | `router-spec-blob`                                        |
+| Store ID   | `store_5go8QHoqyPOWGMzx`                                  |
+| 访问级别   | Public                                                    |
+| 区域       | IAD1                                                      |
+| 公共域名   | `https://5go8qhoqypowgmzx.public.blob.vercel-storage.com` |
+| 对象路径   | `/routers/{router.id}.webp`                               |
 
 示例：
 
@@ -41,38 +42,38 @@ BLOB_READ_WRITE_TOKEN=***
 
 ## 代码接入
 
-| 文件 | 作用 |
-| --- | --- |
-| `app/lib/router-image-map.ts` | 图片来源唯一映射：`router.id` → `{ url, site }` |
-| `app/lib/router-images.ts` | `getRouterImage(id, brand, model, imageUrl?)`；映射优先，未命中回退品牌图 |
-| `app/components/router-card.tsx` | 列表卡片 56px 白底缩略图，仅映射命中时显示 |
-| `app/routers/[id]/router-hero.tsx` | 详情页 1:1 白底画布，`object-contain` |
-| `app/components/quick-view-modal.tsx` | 快速预览 1:1 白底画布，`object-contain` |
-| `app/lib/storage.ts` | `showModelImage` 默认开启 |
-| `next.config.ts` | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步 |
+| 文件                                  | 作用                                                        |
+| ------------------------------------- | ----------------------------------------------------------- |
+| `app/lib/router-image-map.ts`         | 图片来源唯一映射：`router.id` → `{ url, site }`             |
+| `app/lib/router-images.ts`            | `getRouterImage(id, brand)`；只读受控映射，未命中回退品牌图 |
+| `app/components/router-card.tsx`      | 列表卡片 56px 白底缩略图，仅映射命中时显示                  |
+| `app/routers/[id]/router-hero.tsx`    | 详情页 1:1 白底画布，`object-contain`                       |
+| `app/components/quick-view-modal.tsx` | 快速预览 1:1 白底画布，`object-contain`                     |
+| `app/lib/storage.ts`                  | `showModelImage` 默认开启                                   |
+| `next.config.ts`                      | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步  |
 
-`getRouterImage` 只接受 `https://` 地址；非 https 或未登记型号回退 `/images/routers/{brand}.svg`，再回退 `/images/placeholder-router.svg`。
+`getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/routers/{brand}.svg`，品牌未知再回退 `/images/placeholder-router.svg`。
 
 ## 覆盖明细
 
-| 品牌 | 已匹配 / 总数 | 说明 |
-| --- | --- | --- |
-| TP-Link | 21 / 27 | 6 个型号美国站无对应页或型号可疑 |
-| ASUS | 12 / 22 | 部分型号（RT-BE68U、RT-BE36U、TUF-BE3600 等）官网无独立页 |
-| Netgear | 5 / 19 | RS300 无独立产品资产；其余多为页面下架 |
-| Huawei | 8 / 10 | AX3 Pro、WS7200 无独立机型图 |
-| H3C | 3 / 5 | 部分页面只有营销 banner |
-| Mercusys | 4 / 5 | — |
-| MikroTik | 6 / 6 | 官网 CDN 产品图 |
-| Ubiquiti | 6 / 6 | 官网 CDN 产品图 |
-| Linksys | 0 / 8 | 官网产品页路径未确认/已调整 |
-| Xiaomi | 0 / 14 | 中国站产品页未稳定定位 |
-| Redmi | 0 / 8 | 同上 |
-| ZTE | 0 / 7 | 同上 |
-| Honor | 0 / 5 | 同上 |
-| Tenda | 0 / 7 | 同上 |
-| Ruijie | 0 / 6 | 同上 |
-| **合计** | **65 / 155** | 另有 1 张 `h3c-magic-nx15000` 无对应数据 id |
+| 品牌     | 已匹配 / 总数 | 说明                                                      |
+| -------- | ------------- | --------------------------------------------------------- |
+| TP-Link  | 21 / 27       | 6 个型号美国站无对应页或型号可疑                          |
+| ASUS     | 12 / 22       | 部分型号（RT-BE68U、RT-BE36U、TUF-BE3600 等）官网无独立页 |
+| Netgear  | 5 / 19        | RS300 无独立产品资产；其余多为页面下架                    |
+| Huawei   | 8 / 10        | AX3 Pro、WS7200 无独立机型图                              |
+| H3C      | 3 / 5         | 部分页面只有营销 banner                                   |
+| Mercusys | 4 / 5         | —                                                         |
+| MikroTik | 6 / 6         | 官网 CDN 产品图                                           |
+| Ubiquiti | 6 / 6         | 官网 CDN 产品图                                           |
+| Linksys  | 0 / 8         | 官网产品页路径未确认/已调整                               |
+| Xiaomi   | 0 / 14        | 中国站产品页未稳定定位                                    |
+| Redmi    | 0 / 8         | 同上                                                      |
+| ZTE      | 0 / 7         | 同上                                                      |
+| Honor    | 0 / 5         | 同上                                                      |
+| Tenda    | 0 / 7         | 同上                                                      |
+| Ruijie   | 0 / 6         | 同上                                                      |
+| **合计** | **65 / 155**  | 另有 1 张 `h3c-magic-nx15000` 曾上传但无对应数据 id       |
 
 ## 取图与验收流程
 

@@ -90,4 +90,4 @@ BLOB_READ_WRITE_TOKEN=***
 - 不为凑覆盖率伪造、拼接或拿相近型号替代官网图。
 - Blob 是公开只读资源；写入 token 只存在本地，不进入仓库与构建产物。
 - 若后续补充图片，按同一路径命名覆盖对象即可，无需改代码；新增型号需同步 `router-image-map.ts`。
-- 当前提交已进入 `main`；线上 `https://router.appti.cn/` 仍为旧构建（build `2611301054`），需在 Vercel 重新部署后复验。
+- 已于 2026-12-02 随 `main` 部署到 `https://router.appti.cn/`（build `2612020632`）；线上详情/列表/快速预览已使用 Blob 机型图，CSP 已切换为强制执行。

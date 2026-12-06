@@ -1,5 +1,5 @@
 /* Filename: app/styles/utilities.css */
-/* Version: v0.13.28 */
+/* Version: v0.13.31 */
 
 /* 统一内容容器：全站最大宽度 / 居中方式 / 左右边距的单一来源
    --content-max-width 为唯一宽度令牌（80rem = 1280px），页面内禁止另设主容器宽度 */
@@ -173,7 +173,17 @@ html[data-density='compact'] .router-grid {
   gap: 0.5rem;
 }
 
-html[data-density='compact'] .router-grid .aspect-\[4\/3\] {
+html[data-density='compact'] #router-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 64rem) {
+  html[data-density='compact'] #router-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+html[data-density='compact'] .router-card-media {
   aspect-ratio: 16 / 9;
 }
 

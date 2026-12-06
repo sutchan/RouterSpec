@@ -1,0 +1,38 @@
+/* Filename: app/styles/router-card.css */
+/* Version: v0.13.31 */
+
+/* 路由器卡片图台：白底商品摄影 + 细网格，让产品本体成为第一视觉 */
+.router-card-media {
+  background-image: radial-gradient(circle at 50% 40%, #fff 0%, #f7f8f6 58%, #edf0ec 100%);
+}
+
+.router-card-media__grid {
+  background-image:
+    linear-gradient(to right, rgb(24 24 27 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
+.router-card-media__image {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.router-card-media:hover .router-card-media__image {
+  transform: translateY(-2px) scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .router-card-media:hover .router-card-media__image {
+    transform: none;
+  }
+}
+
+html[data-reduce-motion='true'] .router-card-media:hover .router-card-media__image {
+  transform: none;
+}
+
+html[data-density='compact'] .router-card-media__image {
+  padding: 0.75rem;
+}

@@ -1,22 +1,21 @@
 // Filename: components/router-card.tsx
-// Version: v0.13.29
+// Version: v0.13.31
 
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { memo, useCallback, type MouseEvent } from 'react';
 import type { RouterSummary } from '@/lib/types/router-summary';
 import { getBrandStyle } from '@/lib/brand-config';
-import { getRouterImage, hasRouterImage } from '@/lib/router-images';
+import { getRouterImage } from '@/lib/router-images';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { useToast } from '@/context/toast-context';
-import { Plus, Check, ArrowRight, Eye, Router as RouterIcon } from 'lucide-react';
+import { Plus, Check, ArrowRight, Eye } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { RouterCardSpecs } from '@/components/router-card-specs';
+import { RouterCardMedia } from '@/components/router-card-media';
 import { cn } from '@/lib/utils';
 
 interface RouterCardProps {
@@ -59,8 +58,10 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   );
 
   const brandStyle = getBrandStyle(router.brand);
-  const modelImage =
-    showModelImage && hasRouterImage(router.id) ? getRouterImage(router.id, router.brand) : null;
+  // 关闭机型图偏好时继续显示中性占位图，保持图台尺寸稳定
+  const imageSrc = showModelImage
+    ? getRouterImage(router.id, router.brand)
+    : '/images/placeholder-router.svg';
 
   return (
     <article
@@ -69,72 +70,30 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
       aria-labelledby={`router-card-title-${router.id}`}
     >
       <Card className="card-hover group/card flex h-full flex-col overflow-hidden">
-        {/* 品牌色顶部细条：保留品牌识别，不占用内容空间 */}
-        <div
-          aria-hidden="true"
-          className={`h-1 w-full flex-shrink-0 bg-gradient-to-r ${brandStyle.gradient}`}
-        />
+        <RouterCardMedia router={router} imageSrc={imageSrc} gradient={brandStyle.gradient} />
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          {/* Brand + 紧凑机型缩略图 */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span
-                className={cn(
-                  'flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg',
-                  brandStyle.bg,
-                  brandStyle.darkBg,
-                )}
-              >
-                <RouterIcon className={cn('h-4 w-4', brandStyle.text)} aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
-                  {router.brand}
-                </p>
-                <p className="truncate text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                  {router.brand_zh}
-                </p>
-              </div>
-            </div>
-
-            {modelImage && (
-              <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-zinc-100 bg-white">
-                <Image
-                  id={`router-card-image-${router.id}`}
-                  src={modelImage}
-                  alt={`${router.brand} ${router.model}`}
-                  fill
-                  sizes="56px"
-                  className="object-contain p-1"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Model + WiFi Standard */}
-          <div className="mt-3 flex items-center gap-2">
-            <h3
-              id={`router-card-title-${router.id}`}
-              className="min-w-0 flex-1 truncate text-base font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-lg"
+          {/* 品牌作为眉标，型号作为主标题，让产品图之后再读参数 */}
+          <p className="mb-1 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
+            {router.brand_zh}
+          </p>
+          <h3
+            id={`router-card-title-${router.id}`}
+            className="min-w-0 truncate text-lg font-bold tracking-tight text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-xl"
+          >
+            <Link
+              href={`/routers/${router.id}`}
+              className="block truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
             >
-              <Link
-                href={`/routers/${router.id}`}
-                className="block truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-              >
-                {router.model}
-              </Link>
-            </h3>
-            <Badge className="shrink-0 bg-brand-600/90 px-2 py-0.5 text-[10px] text-white shadow-sm shadow-brand-500/20 backdrop-blur-sm">
-              {router.wifi_standard}
-            </Badge>
-          </div>
+              {router.model}
+            </Link>
+          </h3>
 
           <RouterCardSpecs
             cpu={router.cpu}
             ram={router.ram}
             wirelessSpeed={router.wireless_speed}
-            priceRange={router.price_range}
+            flash={router.flash}
           />
 
           {/* Actions */}

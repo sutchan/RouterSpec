@@ -11,6 +11,7 @@ test-results/
 *.log
 *.out
 *.txt
+!public/llms.txt
 audit-*.json
 *-result.json
 .env*

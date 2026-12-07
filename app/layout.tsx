@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.29
+// Version: v0.13.32
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -48,11 +48,20 @@ export const metadata: Metadata = {
     siteName: 'RouterSpec',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
     description: SEO_DESC,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1280,
+        height: 640,
+        alt: 'RouterSpec 路由器规格大全：155 款机型参数查询与对比',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'RouterSpec - 路由器硬件参数查询与对比',
     description: SEO_DESC,
+    images: ['/og-image.png'],
   },
   alternates: localizedAlternates('/'),
   category: 'Technology',
@@ -71,6 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="zh" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }} />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="RouterSpec AI summary" />
       </head>
       <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-brand-200 flex flex-col pb-16 md:pb-0">
         <WebsiteJsonLd routerCount={ROUTER_COUNT} brandCount={BRAND_COUNT} />

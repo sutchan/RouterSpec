@@ -1,6 +1,6 @@
 # RouterSpec 已完成任务归档
 
-> **本次更新时间戳：2026-12-07 09:20:04 +08:00**（全量文档校准与 v0.13.32 收口）
+> **本次更新时间戳：2026-12-07 23:57:32 +08:00**（GitHub 仓库 SEO/GEO 与社区健康文件收口）
 > 配套文档：`docs/tasks.md`（唯一任务来源，仅保留未完成/部分完成任务）。
 > 归档规则：任务完成并静态自检后，从 `tasks.md` 移入本文件，保留任务 ID、完成内容、改动文件、验证方式与归档时间；本文件只增不删，保持历史可追溯。
 
@@ -190,3 +190,16 @@
 | UI-04   | 移除详情页重复「用户评价」标题；评价表单移动端堆叠；免责声明正文限宽增行高；暗色次要文字对比度提升                  | `reviews.tsx`、`disclaimer-content.tsx`、Hero/特色/品牌/列表/页脚          | 截图核对 + `npm run lint` / `lint:css` / `check:i18n`    | 2026-11-30 16:20:00 +08:00 |
 | UI-05   | 首页「品牌一览」改为品牌色卡网格：移除重复占位图，突出中英文品牌名与机型数量，新增品牌数量眉标与胶囊入口            | `brand-showcase-section.tsx`、`page.tsx`、三语 `part-a.ts`                 | CDP 桌面 1291 / 移动 390 截图；无横向滚动；i18n 200 词条 | 2026-11-30 17:05:00 +08:00 |
 | UI-06   | 列表卡片改为数据优先：去 4:3 占位图，补速率/价格，对比与预览常驻，详情入口常显；桌面 4 列；修复空态浅色模式配色     | `router-card.tsx`、`router-grid.tsx`                                       | CDP 1275 四列 / 390 单列截图；typecheck、lint、45 项单测 | 2026-11-30 17:30:00 +08:00 |
+
+## 第十一批：GitHub 仓库 SEO/GEO（2026-12-07 23:57:32 +08:00）
+
+> 本批归档用户直接委托的仓库页面 SEO/GEO 方案：README、社区健康文件、Release 模板、Wiki 源文件、社交预览、站点 OG/llms.txt 与仓库元数据。
+
+| 任务 ID | 完成内容                                                                                           | 主要改动文件                                                                                        | 验证方式                                              |
+| ------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| SEO-01  | 重写中英文 README：定位、数据概览、功能、截图、安装、数据更新、结构、技术栈、6 条 FAQ、AI 引用事实 | `README.md`、`README_EN.md`、`docs/assets/screenshot-home.png`                                      | 相对链接、锚点、版本口径人工复核；`lint:docs`         |
+| SEO-02  | 新增社区健康与引用文件                                                                             | `CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`                                                 | YAML 结构、支持版本与私密报告入口人工复核             |
+| SEO-03  | 建立 Release 分类与模板                                                                            | `.github/release.yml`、`docs/release-template.md`                                                   | YAML 结构、自动分类标签与模板字段人工复核             |
+| SEO-04  | 生成仓库社交预览与站点 OG 图，补 Open Graph / Twitter Card / llms.txt alternate                    | `docs/assets/github-social-preview.png`、`public/og-image.png`、`public/llms.txt`、`app/layout.tsx` | 1280×640 / 453 KB；typecheck、lint、build             |
+| SEO-05  | 更新仓库 About、homepage、Topics，开启 Wiki，并将方案与验收写入文档                                | `docs/github-seo.md`、`docs/wiki/*`、`docs/README.md`、`docs/tasks.md`                              | GitHub API 元数据快照、Wiki GraphQL 状态、`lint:docs` |
+| SEO-06  | 同步 CHANGELOG、文档集版本与任务双文档                                                             | `CHANGELOG.md`、`docs/README.md`、`docs/tasks*.md`                                                  | `format:check`、`lint:docs`、`check:i18n`             |

@@ -4,6 +4,14 @@
 
 ## [v0.13.32] - 2026-12-07
 
+### GitHub 仓库 SEO/GEO (docs / seo)
+
+- 重写中英文 README：补齐一句话定位、数据概览、核心功能、线上截图、环境与安装、数据更新、项目结构、技术栈、6 条 FAQ、AI 可引用事实与引用格式。
+- 新增 `CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`、`.github/release.yml` 与 `docs/release-template.md`，建立社区健康文件与结构化 Release Notes 流程。
+- 新增 `docs/github-seo.md` 与 `docs/wiki/`，记录关键词分层、仓库元数据、优化前后对比、验收命令与效果评估边界。
+- 新增 1280×640 社交预览图 `docs/assets/github-social-preview.png`、站点 `public/og-image.png` 与 `public/llms.txt`；`app/layout.tsx` 增加 Open Graph 图、`summary_large_image` 与 `llms.txt` alternate 链接。
+- 仓库 About、homepage 与 Topics 已更新，Wiki 已在设置中开启；社交预览上传与 Wiki 首启需在 GitHub 网页完成。
+
 ### 文档 (docs)
 
 - 全量校准 README、01~07、部署/API/FAQ/覆盖率/机型图/任务文档与 `openapi.yaml` 的版本口径、目录结构、依赖版本和示例命令。

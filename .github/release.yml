@@ -1,0 +1,44 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+      - duplicate
+      - invalid
+    authors:
+      - dependabot[bot]
+      - github-actions[bot]
+  categories:
+    - title: 🚀 新功能与改进
+      labels:
+        - feat
+        - feature
+        - enhancement
+    - title: 🐛 修复
+      labels:
+        - fix
+        - bug
+        - regression
+    - title: ⚡ 性能与稳定性
+      labels:
+        - perf
+        - performance
+        - stability
+    - title: 🔐 安全
+      labels:
+        - security
+        - vulnerability
+    - title: 📚 文档与 SEO/GEO
+      labels:
+        - docs
+        - documentation
+        - seo
+        - geo
+    - title: 🧰 维护与依赖
+      labels:
+        - chore
+        - ci
+        - dependencies
+        - refactor
+    - title: Other Changes
+      labels:
+        - '*'

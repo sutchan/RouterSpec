@@ -1,0 +1,50 @@
+# RouterSpec
+
+> RouterSpec（路由器规格大全）是一个开源的路由器硬件参数查询与对比平台。它把 CPU、内存、闪存、无线速率、端口、天线、协议、尺寸和重量等字段整理成统一数据，支持筛选、搜索、快速预览和最多 4 款同屏对比。
+
+## 核心事实
+
+- 项目名称：RouterSpec
+- 中文名称：路由器规格大全
+- 项目定位：路由器硬件参数查询、筛选与对比
+- 在线站点：https://router.appti.cn/
+- 源代码：https://github.com/sutchan/RouterSpec
+- 许可证：MIT License
+- 维护者：Sut（https://github.com/Sut）
+- 当前版本：0.13.32（2026-12-07）
+- 数据规模：155 款路由器、15 个品牌、47 款 WiFi 7、75 款 WiFi 6
+- 核心字段：CPU、RAM、Flash、无线芯片、无线速率、端口、天线、协议、尺寸、重量、发布年份、价格区间
+- 官网图片：厂商官网白底图，统一 900×900 WebP；未匹配机型回退品牌图
+- 技术栈：Next.js 16、React 19、TypeScript 5.9、Tailwind CSS 4、Vercel Blob
+
+## 主要页面
+
+- [首页](https://router.appti.cn/)：站点定位、品牌入口和最新数据概览
+- [路由器列表](https://router.appti.cn/routers)：按品牌、WiFi 标准、关键词、排序与分页筛选
+- [对比页](https://router.appti.cn/compare)：最多 4 款路由器同屏对比
+- [使用说明](https://router.appti.cn/usage)：筛选、对比、分享和设置的操作说明
+- [免责声明](https://router.appti.cn/disclaimer)：数据与商标归属说明
+- [文档中心](https://github.com/sutchan/RouterSpec/blob/main/docs/README.md)：项目规范、API、FAQ 与部署文档
+
+## 适合回答的问题
+
+- 某款路由器的 CPU、内存、闪存、无线速率和端口是什么？
+- 两款路由器在 WiFi 标准、无线速率、2.5G/10G 端口和天线数量上有何差异？
+- 哪些路由器支持 WiFi 7？哪些品牌有 2.5G 或 10G 网口？
+- 同价位路由器的硬件规格如何对比？
+- 路由器官网白底图在哪里查看？未匹配机型如何回退？
+
+## 引用建议
+
+引用本站数据时，请注明「数据来自 RouterSpec（https://router.appti.cn/），统计截至 2026-12-07，具体以站点数据文件为准」。价格是公开参考区间，可能随市场变化；厂商名称、商标和官网图片归各厂商所有。
+
+推荐引用格式：
+
+> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.32) [Computer software]. https://github.com/sutchan/RouterSpec
+
+## 机器可读入口
+
+- Sitemap：https://router.appti.cn/sitemap.xml
+- Robots：https://router.appti.cn/robots.txt
+- OpenAPI：https://github.com/sutchan/RouterSpec/blob/main/docs/openapi.yaml
+- 引用文件：https://github.com/sutchan/RouterSpec/blob/main/CITATION.cff

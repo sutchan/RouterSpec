@@ -1,6 +1,6 @@
 # RouterSpec 文档中心
 
-> 文档集版本：`1.7`　|　对应代码版本：`v0.13.32`（`package.json`）　|　最后同步：`2026-12-07`
+> 文档集版本：`1.8`　|　对应代码版本：`v0.13.32`（`package.json`）　|　最后同步：`2026-12-07`
 > 维护责任：文档维护者（见 [`tasks.md`](./tasks.md)）；代码事实以 `app/`、`scripts/`、`data/`、`public/data/` 为准。
 > 术语裁决：本文术语表 > `project.md` > `prototype/` > 历史记忆；冲突时以代码实测为最终依据。
 
@@ -19,6 +19,10 @@
 | —    | [`openapi.yaml`](./openapi.yaml)                              | 机器可读的 OpenAPI 3.1 规范（本文第四章的规范源）              | 工具链 / 集成方 |
 | —    | [`project.md`](./project.md)                                  | 项目约定与规范条目（既有权威文件）                             | 全体            |
 | —    | [`router-images.md`](./router-images.md)                      | Vercel Blob 官网机型图、覆盖率与取图验收流程                   | 设计 / 前端     |
+| —    | [`github-seo.md`](./github-seo.md)                            | GitHub 页面 SEO/GEO、仓库元数据、验收与效果评估                | 维护者 / 增长   |
+| —    | [`release-template.md`](./release-template.md)                | Release Notes 结构与发布检查清单                               | 维护者          |
+| —    | [`releases/`](./releases/)                                    | 已发布版本的 Release Notes 源文件                              | 维护者 / 用户   |
+| —    | [`wiki/`](./wiki/)                                            | GitHub Wiki 源文件：Home、数据口径、SEO/GEO、发布说明          | 全体            |
 | —    | [`tasks.md`](./tasks.md) / [`tasks-done.md`](./tasks-done.md) | 未完成任务 / 归档历史                                          | 全体            |
 | —    | [`code-review-2026-11-13.md`](./code-review-2026-11-13.md)    | 冻结的代码审查快照                                             | 评审者          |
 
@@ -66,3 +70,4 @@
 | 1.5        | 2026-11-30 | 融合未发版批次：全站内容宽度统一、共享面包屑、移动端排序修复与暗色对比度优化                                                  |
 | 1.6        | 2026-12-02 | 同步 v0.13.29：官网机型图与 Blob 方案、域名修复、评价 hydration、SSG、无障碍/语义 ID、依赖审计与 200 行拆分                   |
 | 1.7        | 2026-12-07 | 同步 v0.13.32：全量校准版本口径、目录结构、依赖版本、规范场景、原型说明与任务台账                                             |
+| 1.8        | 2026-12-07 | 补齐 GitHub 仓库 SEO/GEO 方案、Release 模板与 Wiki 源文件；新增社区健康文件、站点 llms.txt / OG 图与 README 结构化内容        |

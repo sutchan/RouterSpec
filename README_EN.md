@@ -183,7 +183,7 @@ Issues and pull requests are welcome. Please read:
 - [Code of Conduct](./CODE_OF_CONDUCT.md) — community expectations and reporting
 - [Security policy](./SECURITY.md) — private vulnerability reporting
 - [Documentation hub](./docs/README.md) — project conventions, modules, API and FAQ
-- [Wiki](https://github.com/sutchan/RouterSpec/wiki) — data conventions, SEO/GEO and release notes
+- [Wiki source](./docs/wiki/Home.md) — data conventions, SEO/GEO and release notes
 
 ---
 

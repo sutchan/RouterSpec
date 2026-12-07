@@ -183,7 +183,7 @@ RouterSpec/
 - [行为准则](./CODE_OF_CONDUCT.md)：社区交流与举报方式
 - [安全策略](./SECURITY.md)：漏洞与敏感问题的私密报告流程
 - [文档中心](./docs/README.md)：项目规范、模块说明、API 与 FAQ
-- [Wiki](https://github.com/sutchan/RouterSpec/wiki)：数据口径、SEO/GEO 与发布说明
+- [Wiki 源文件](./docs/wiki/Home.md)：数据口径、SEO/GEO 与发布说明
 
 ---
 

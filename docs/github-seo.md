@@ -43,8 +43,8 @@
 | 行为准则          | 缺失                                                             | 新增 `CODE_OF_CONDUCT.md`（Contributor Covenant 2.1 适配版）                                                                                                                                                                                                | 已新增     |
 | 安全策略          | 缺失                                                             | 新增 `SECURITY.md`（支持版本、私密报告、响应流程、安全边界）                                                                                                                                                                                                | 已新增     |
 | 引用文件          | 缺失                                                             | 新增 `CITATION.cff`（作者、版本、摘要、关键词、仓库地址）                                                                                                                                                                                                   | 已新增     |
-| Release 说明      | 仅 `v0.5.2`，正文只有一行 Full Changelog                         | 新增 `.github/release.yml` 分类规则与 `docs/release-template.md`；发布 `v0.13.32` 结构化说明                                                                                                                                                                | 已配置     |
-| Wiki              | `has_wiki: false`                                                | 已在仓库设置中开启；首启后需创建 `Home` 页，随后以 git 推送完整 Wiki                                                                                                                                                                                        | 进行中     |
+| Release 说明      | 仅 `v0.5.2`，正文只有一行 Full Changelog                         | 新增 `.github/release.yml` 分类规则与 `docs/release-template.md`；已发布 `v0.13.32` 结构化说明                                                                                                                                                              | 已发布     |
+| Wiki              | `has_wiki: false`                                                | GraphQL `updateRepository` 返回 `hasWikiEnabled: true`，但 REST 仍返回 `false`，Wiki git 仓库尚未初始化；需网页创建 `Home` 后推送 `docs/wiki/`                                                                                                              | 待网页首启 |
 | 社交预览          | 未配置                                                           | 新增 1280×640 `docs/assets/github-social-preview.png`；About 入口需在仓库设置页上传                                                                                                                                                                         | 已生成     |
 | 站点 OG / Twitter | 仅文本，`twitter:card=summary`                                   | `public/og-image.png` + `openGraph.images` + `twitter:card=summary_large_image`                                                                                                                                                                             | 已更新     |
 | AI 摘要           | 缺失                                                             | 新增 `public/llms.txt`，并在页面 `<head>` 以 `rel=alternate` 暴露                                                                                                                                                                                           | 已新增     |
@@ -87,16 +87,17 @@ README 末尾的“项目事实”与 `public/llms.txt` 使用一致口径：项
 
 - `PATCH /repos/sutchan/RouterSpec`：更新 About 描述与 homepage。
 - `PUT /repos/sutchan/RouterSpec/topics`：替换为 18 个 Topics。
-- `GraphQL updateRepository`：`hasWikiEnabled: true`。
+- `POST /repos/sutchan/RouterSpec/releases`：创建 `v0.13.32` 正式 Release（标签 `519c430`）。
+- `GraphQL updateRepository`：请求 `hasWikiEnabled: true`，GraphQL 返回 true；但 REST `has_wiki` 仍为 false，Wiki 仓库未初始化，实际生效仍需网页首启。
 
 ### 4.2 需要在 GitHub 网页设置页完成
 
-GitHub 没有提供以下设置的公开写入接口，需仓库管理员在网页操作：
+GitHub 没有提供以下设置的公开写入接口，或 API 写入未生效，需仓库管理员在网页操作：
 
 1. **Social preview**：`Settings → Social preview → Edit`，上传 `docs/assets/github-social-preview.png`（1280×640，453 KB）。
 2. **Wiki 首启**：`Wiki → Create the first page`，标题填 `Home`，保存任意占位内容；随后执行 `git clone https://github.com/sutchan/RouterSpec.wiki.git` 并推送 `docs/wiki/` 内容。
 3. **About 复核**：确认描述、主页、Topics、Wiki 开关、社交预览四项均已生效。
-4. **Release 发布**：推送 `v0.13.32` 标签后，在 Releases 页面粘贴 `docs/release-template.md` 的结构化正文。
+4. **Release 复核**：`v0.13.32` 已发布，正文来自 `docs/releases/v0.13.32.md`；后续版本继续按 `docs/release-template.md` 执行。
 
 ## 5. 可验证的验收方式
 
@@ -113,7 +114,7 @@ curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
 - `homepage` 为 `https://router.appti.cn/`；
 - `description` 含 `155 款`、`WiFi 7/6`、`对比`、`官网机型图`；
 - `topics` 数量 ≥ 16，包含 `router-comparison`、`wifi7`、`nextjs`、`generative-engine-optimization`；
-- `has_wiki` 为 `true`；
+- `has_wiki` 目标为 `true`；当前 REST 仍为 `false`，以网页首启后的复验结果为准；
 - `private` 保持 `true`。
 
 ### 5.2 页面与链接
@@ -121,7 +122,7 @@ curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
 - 打开 `https://github.com/sutchan/RouterSpec`：About 描述、主页、Topics 与社交预览显示正常。
 - 打开 README：社交预览、线上截图、徽章、目录锚点、文档链接均无 404。
 - 打开 `https://github.com/sutchan/RouterSpec/releases`：`v0.13.32` 说明包含摘要、亮点、修复、升级、验证清单。
-- 打开 `https://github.com/sutchan/RouterSpec/wiki`：Home、侧边栏与至少 3 个内容页可访问。
+- 打开 `https://github.com/sutchan/RouterSpec/wiki`：首启后确认 Home、侧边栏与至少 3 个内容页可访问；首启前 README 指向仓库内 `docs/wiki/Home.md`，不产生 404。
 - 运行 `npm run lint:docs`、`npm run format:check`、`npm run typecheck`、`npm run build`。
 
 ### 5.3 站点 SEO/GEO

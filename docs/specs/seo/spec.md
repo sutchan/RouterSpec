@@ -13,11 +13,7 @@
 - **AND** 包含首页、路由器列表页、对比页、使用说明页、免责声明页
 - **AND** 包含所有路由器详情页
 
-### Requirement: Sitemap 元数据
-
-系统 SHALL 为 sitemap 中的每个页面提供正确的元数据。
-
-#### Scenario: 页面元数据
+#### Scenario: Sitemap 页面元数据
 
 - **WHEN** 查看 sitemap
 - **THEN** 每个页面包含 url、lastModified、changeFrequency、priority
@@ -31,7 +27,7 @@
 
 - **WHEN** 访问首页
 - **THEN** 页面包含 WebSite 类型的 JSON-LD 数据
-- **AND** 包含网站名称、描述、URL、搜索功能
+- **AND** 包含网站名称、描述、URL、语言、发布方与面包屑
 
 #### Scenario: Organization 结构化数据
 
@@ -43,7 +39,8 @@
 
 - **WHEN** 访问路由器详情页
 - **THEN** 页面包含 Product 类型的 JSON-LD 数据
-- **AND** 包含产品名称、品牌、描述、图片、价格信息
+- **AND** 包含产品名称、品牌、描述与静态价格区间
+- **AND** 机型命中官网图映射时包含 `image` 字段，未命中时省略该字段
 
 ### Requirement: Robots.txt
 
@@ -58,7 +55,7 @@
 
 系统 SHALL 为每个页面提供正确的元数据（title、description）。
 
-#### Scenario: 页面元数据
+#### Scenario: HTML 页面元数据
 
 - **WHEN** 访问任何页面
 - **THEN** 页面有正确的 title 标签

@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 文档版本：`1.2`　|　对应代码版本：`v0.13.29`　|　最后同步：`2026-12-02`
+> 文档版本：`1.3`　|　对应代码版本：`v0.13.32`　|　最后同步：`2026-12-07`
 > 事实来源：`package.json`、`app/`、`data/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
 
 ## 目录
@@ -39,7 +39,7 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 | 框架     | Next.js（App Router）                                       | `16.4.5`                                    | RSC 默认服务端、路由约定、Metadata/SEO 内建、`output: 'standalone'` 便于部署 |
 | UI 库    | React                                                       | `19.3.1`                                    | 与 Next 16 配套，支持 RSC 与最新 hooks 语义                                  |
 | 语言     | TypeScript（strict）                                        | `5.9.3`                                     | 数据契约（30 字段全量 / 15 字段索引）需编译期校验                            |
-| 样式     | Tailwind CSS + `@tailwindcss/postcss`                       | `4.1.11`                                    | 工具类驱动，配合 `tw-animate-css`；设计规范见 `prototype/design-system.md`   |
+| 样式     | Tailwind CSS + `@tailwindcss/postcss`                       | `4.3.5`                                     | 工具类驱动，配合 `tw-animate-css`；设计规范见 `prototype/design-system.md`   |
 | 原子组件 | Radix UI（`dialog`/`dropdown-menu`/`slot`）+ CVA            | `^1.1.20` / `^2.1.21` / `^1.3.0` / `^0.7.1` | 无障碍基础（焦点管理、ARIA）由 Radix 保证，样式由 CVA + Tailwind 控制        |
 | 图标     | lucide-react                                                | `^0.553.0`                                  | 轻量 SVG 图标，tree-shaking 友好                                             |
 | 测试     | Vitest + jsdom + `@vitest/coverage-v8`                      | `5.1.0` / `31.0.0` / `5.1.0`                | lib / Hook / Context / 组件单测，V8 覆盖率，85% 门禁                         |
@@ -166,3 +166,4 @@ flowchart TB
 | 1.0      | 2026-11-25 | 首次建立：背景、目标、技术栈选型、分层架构、数据边界、SEO、仓库结构、关键决策与约束             |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：修正三语 hreflang/价格解析/测试目录/数据体积等过时表述，补充安全头与统一容器说明 |
 | 1.2      | 2026-12-02 | 同步 v0.13.29：生产域名改为 `router.appti.cn`；详情页改构建期 SSG；机型图接入 Vercel Blob       |
+| 1.3      | 2026-12-07 | 同步 v0.13.32：更正 Tailwind 版本，补充产品图主导卡片与三语设置入口事实                         |

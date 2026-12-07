@@ -1,6 +1,6 @@
 # 规范覆盖分析（当前态）
 
-> 复核日期：2026-11-29　|　项目版本：v0.13.29
+> 复核日期：2026-12-07　|　项目版本：v0.13.32
 > 本报告分析 `docs/specs/` 功能规范对实际代码实现的覆盖情况。历史版本复核记录见 git 历史。
 
 ## 一、结论
@@ -20,7 +20,7 @@
 | [i18n](specs/i18n/spec.md)                       | 三语支持、翻译函数、插值、回退链、语言持久化             |
 | [navigation](specs/navigation/spec.md)           | 顶部导航、导航链接、底部对比栏、移动端适配               |
 | [reviews](specs/reviews/spec.md)                 | 评价数据结构、展示、提交、持久化、校验                   |
-| [search](specs/search/spec.md)                   | 下拉搜索、防抖、高亮、空结果处理                         |
+| [search](specs/search/spec.md)                   | 主搜索框、防抖、筛选下拉、空结果处理                     |
 | [theme](specs/theme/spec.md)                     | 深/浅主题切换、持久化、引导脚本                          |
 | [toast](specs/toast/spec.md)                     | 消息提示（4 类）、自动消失、手动移除                     |
 | [error-boundary](specs/error-boundary/spec.md)   | 错误捕获、回退 UI、重试                                  |

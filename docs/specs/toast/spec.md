@@ -49,7 +49,7 @@
 
 #### Scenario: 多条消息显示
 
-- **WHEN** 多次调用 `showToast()`
+- **WHEN** 多次调用 `showToast(message)`
 - **THEN** 所有消息依次显示在队列中
 - **AND** 每条消息独立计时自动消失
 

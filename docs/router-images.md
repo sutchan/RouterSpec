@@ -1,19 +1,19 @@
 # Filename: docs/router-images.md
 
-# Version: v0.13.29
+# Version: v0.13.32
 
 # 路由器机型图：Vercel Blob 存储与官网匹配
 
-> 更新时间：2026-12-02
+> 更新时间：2026-12-07
 > 图片来源：各品牌官网产品页的官方产品图（白底或透明底），按机型逐一匹配。
 > 存储：Vercel Blob 公共存储，路径 `routers/{router.id}.webp`。
 
 ## 结论
 
 - 已上传 **66 张**机型图到 Vercel Blob；其中 **65 张**能对应 `data/routers.json` 的 155 个型号。
-- 覆盖率为 **65 / 155（41.9%）**；其余 90 个型号不伪造机型图：列表隐藏缩略图，详情/快速预览回退品牌图。
+- 覆盖率为 **65 / 155（41.9%）**；其余 90 个型号不伪造机型图：列表图台显示品牌图，详情/快速预览同样回退品牌图。
 - 图片统一为 **900 × 900 白底 WebP（quality 84）**；透明底官方图在导出时铺白，不做外观重绘。
-- 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为紧凑缩略图，详情/预览为大方图。
+- 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为 5:4 产品图台（紧凑密度 16:9），详情/预览为 1:1 白底图。
 - 机型图默认开启，用户仍可在设置中关闭 `showModelImage`。
 
 ## 存储与访问
@@ -42,15 +42,17 @@ BLOB_READ_WRITE_TOKEN=***
 
 ## 代码接入
 
-| 文件                                  | 作用                                                        |
-| ------------------------------------- | ----------------------------------------------------------- |
-| `app/lib/router-image-map.ts`         | 图片来源唯一映射：`router.id` → `{ url, site }`             |
-| `app/lib/router-images.ts`            | `getRouterImage(id, brand)`；只读受控映射，未命中回退品牌图 |
-| `app/components/router-card.tsx`      | 列表卡片 56px 白底缩略图，仅映射命中时显示                  |
-| `app/routers/[id]/router-hero.tsx`    | 详情页 1:1 白底画布，`object-contain`                       |
-| `app/components/quick-view-modal.tsx` | 快速预览 1:1 白底画布，`object-contain`                     |
-| `app/lib/storage.ts`                  | `showModelImage` 默认开启                                   |
-| `next.config.ts`                      | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步  |
+| 文件                                   | 作用                                                        |
+| -------------------------------------- | ----------------------------------------------------------- |
+| `app/lib/router-image-map.ts`          | 图片来源唯一映射：`router.id` → `{ url, site }`             |
+| `app/lib/router-images.ts`             | `getRouterImage(id, brand)`；只读受控映射，未命中回退品牌图 |
+| `app/components/router-card-media.tsx` | 列表卡片 5:4 白底产品图台，紧凑密度 16:9                    |
+| `app/components/router-card.tsx`       | 列表卡片编排，按 `showModelImage` 选择机型图/占位图         |
+| `app/components/router-card-specs.tsx` | 规格摘要：CPU / 内存 / 速率 / 闪存                          |
+| `app/routers/[id]/router-hero.tsx`     | 详情页 1:1 白底画布，`object-contain`                       |
+| `app/components/quick-view-modal.tsx`  | 快速预览 1:1 白底画布，`object-contain`                     |
+| `app/lib/storage.ts`                   | `showModelImage` 默认开启                                   |
+| `next.config.ts`                       | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步  |
 
 `getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/routers/{brand}.svg`，品牌未知再回退 `/images/placeholder-router.svg`。
 

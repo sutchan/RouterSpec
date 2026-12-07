@@ -18,7 +18,7 @@
 - **AND** 显示 `WifiOff` 图标
 - **AND** 显示大字号 404 标识（`text-8xl font-black tracking-tighter`，半透明）
 - **AND** 显示错误标题和描述文字
-- **AND** 提供"返回首页"主 CTA 按钮（`rounded-full bg-brand-600`）和"返回上一页"次要按钮
+- **AND** 提供"返回首页"主 CTA 按钮（`rounded-full bg-brand-600`）和"返回列表"次要按钮（无历史时回首页）
 - **AND** 按钮响应式布局：移动端垂直排列，桌面端水平排列
 
 ## 设计细节（Apple 风格）

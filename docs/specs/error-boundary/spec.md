@@ -20,8 +20,8 @@
 
 - **WHEN** ErrorBoundary 捕获到错误
 - **THEN** 显示错误信息页面
-- **AND** 包含错误图标、标题和描述
-- **AND** 提供重新加载和返回首页按钮
+- **AND** 包含错误图标、三语标题与错误描述
+- **AND** 提供"重试"按钮（重置错误态），未提供返回首页按钮
 
 ### Requirement: 自定义回退 UI
 
@@ -32,32 +32,24 @@
 - **WHEN** ErrorBoundary 组件传入 `fallback` 属性
 - **THEN** 使用自定义的回退 UI 而非默认 UI
 
-### Requirement: 自定义标题和描述
+### Requirement: 重试功能
 
-系统 SHALL 支持自定义错误标题和描述。
+系统 SHALL 提供重试入口以重置错误态。
 
-#### Scenario: 自定义错误信息
+#### Scenario: 重置错误态
 
-- **WHEN** ErrorBoundary 组件传入 `title` 和 `description` 属性
-- **THEN** 使用自定义的标题和描述文本
+- **WHEN** 用户点击"重试"按钮
+- **THEN** ErrorBoundary 将 `hasError` 重置为 false 并重新渲染子组件
+- **AND** 不调用 `location.reload()`
 
-### Requirement: 重新加载功能
+### Requirement: 路由变化时重挂载
 
-系统 SHALL 提供重新加载页面的功能。
+系统 SHALL 在路由变化时重挂载错误边界，避免错误态跨路由残留。
 
-#### Scenario: 重新加载页面
+#### Scenario: 切换路由
 
-- **WHEN** 用户点击「重新加载」按钮
-- **THEN** 页面重新加载
-
-### Requirement: 返回首页功能
-
-系统 SHALL 提供返回首页的功能。
-
-#### Scenario: 返回首页
-
-- **WHEN** 用户点击「返回首页」按钮
-- **THEN** 导航到首页
+- **WHEN** `pathname` 发生变化
+- **THEN** ErrorBoundary 使用新的 `key` 重新挂载
 
 ### Requirement: 错误日志
 
@@ -66,15 +58,4 @@
 #### Scenario: 记录错误日志
 
 - **WHEN** ErrorBoundary 捕获到错误
-- **THEN** 将错误和错误信息输出到 console.error
-
-### Requirement: 局部错误边界
-
-系统 SHALL 提供 SectionErrorBoundary 用于局部内容错误捕获。
-
-#### Scenario: 局部错误处理
-
-- **WHEN** SectionErrorBoundary 包裹的内容发生错误
-- **THEN** 只影响该部分内容，其他部分正常显示
-- **AND** 显示错误信息，使用多语言翻译显示标题和描述
-- **AND** 支持通过 sectionName 属性标识出错区域
+- **THEN** 将错误与错误信息输出到 console.error

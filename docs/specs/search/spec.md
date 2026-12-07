@@ -2,15 +2,15 @@
 
 ## Requirements
 
-### Requirement: 下拉框搜索
+### Requirement: 主搜索框搜索
 
-系统 SHALL 在筛选下拉框中支持搜索功能。
+系统 SHALL 在列表页主搜索框提供按关键词搜索型号与品牌的能力。
 
-#### Scenario: 下拉框搜索
+#### Scenario: 按关键词搜索
 
-- **WHEN** 用户在下拉框输入框中输入关键词
-- **THEN** 下拉框选项实时过滤，只显示匹配的选项
-- **AND** 支持模糊匹配
+- **WHEN** 用户在主搜索框输入关键词
+- **THEN** 列表按 `name` / `model` / `brand_zh` / `brand` 进行大小写不敏感的匹配
+- **AND** 品牌与 WiFi 标准筛选按精确匹配叠加生效
 
 ### Requirement: 搜索防抖
 
@@ -22,22 +22,27 @@
 - **THEN** 搜索只在输入停止 300ms 后执行
 - **AND** 避免频繁的列表更新
 
-### Requirement: 搜索结果高亮
+### Requirement: 筛选下拉框
 
-系统 SHALL 在搜索结果中高亮显示匹配的文本。
+系统 SHALL 提供品牌与 WiFi 标准筛选下拉框；当前实现不提供下拉项内搜索或匹配高亮。
 
-#### Scenario: 高亮匹配文本
+#### Scenario: 选择筛选项
 
-- **WHEN** 用户搜索关键词
-- **THEN** 下拉框中匹配的文本高亮显示
-- **AND** 使用区别于普通文本的样式
+- **WHEN** 用户打开品牌或 WiFi 标准下拉框
+- **THEN** 显示可选项与"全部"重置项
+- **AND** 移动端使用原生 `select`，桌面端使用 `FilterDropdown`
+
+#### Scenario: 下拉无匹配项
+
+- **WHEN** 可过滤选项中没有匹配项
+- **THEN** 桌面端下拉框显示 `No results` 空状态文案
 
 ### Requirement: 空搜索结果
 
-系统 SHALL 在搜索无结果时显示提示信息。
+系统 SHALL 在搜索或筛选无结果时显示提示信息。
 
 #### Scenario: 无搜索结果
 
-- **WHEN** 用户搜索的关键词没有匹配结果
-- **THEN** 显示"未找到匹配项"提示
-- **AND** 下拉框为空状态
+- **WHEN** 搜索或筛选后的路由器列表为空
+- **THEN** 显示三语词条 `list.noResults` 与 `list.noResultsHint`
+- **AND** 提供"清除筛选"按钮恢复默认列表

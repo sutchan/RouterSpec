@@ -8,7 +8,7 @@
 | 项       | 值                                                                               |
 | -------- | -------------------------------------------------------------------------------- |
 | 项目名称 | RouterSpec                                                                       |
-| 版本     | v0.13.31                                                                         |
+| 版本     | v0.13.32                                                                         |
 | 描述     | 路由器硬件参数查询与对比网站，支持多品牌横向对比                                 |
 | 技术栈   | Next.js 16（App Router）+ React 19 + TypeScript strict + Tailwind CSS 4 + Vitest |
 | 国际化   | 三语：简体中文 `zh`（默认）→ 繁体中文 `zh-Hant` → 英文 `en`，缺失词条回退简中    |
@@ -55,7 +55,6 @@
 │   └── specs/<capability>/spec.md  # 19 个功能规范
 ├── prototype/                    # 设计规范三件套 + 4 个原型 HTML + README
 ├── public/                       # 静态资源
-│   ├── data/routers.json         # 全量数据源（机型/品牌数量动态计算，仅服务端读取）
 │   ├── data/routers.index.json   # 精简索引（由 scripts/build-router-index.mjs 生成）
 │   ├── images/routers/*.svg      # 品牌主图（离线 SVG）
 │   └── icon.svg / logo.svg / manifest.json
@@ -72,7 +71,7 @@
 
 | 层     | 模块                   | 数据                                              | 使用方                       |
 | ------ | ---------------------- | ------------------------------------------------- | ---------------------------- |
-| 服务端 | `app/lib/data.ts`      | `data/routers.json` 全量（约 222 KB，不对外暴露） | RSC（layout/sitemap/详情页） |
+| 服务端 | `app/lib/data.ts`      | `data/routers.json` 全量（约 211 KB，不对外暴露） | RSC（layout/sitemap/详情页） |
 | 客户端 | `app/lib/summaries.ts` | `routers.index.json` 精简索引（约 81 KB）         | `'use client'` 组件          |
 
 - **约束**：`'use client'` 组件禁止 import `data.ts`（会进入客户端 Bundle）；客户端一律走 `summaries.ts`。
@@ -167,13 +166,13 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 | 文档             | 路径                                 | 版本     |
 | ---------------- | ------------------------------------ | -------- |
-| 设计系统规范     | `prototype/design-system.md`         | v0.13.29 |
-| 组件库规范       | `prototype/component-library.md`     | v0.13.29 |
-| 交互标准         | `prototype/interaction-standards.md` | v0.13.29 |
-| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.29 |
-| 详情页原型       | `prototype/router-detail.html`       | v0.13.29 |
-| 对比页原型       | `prototype/compare.html`             | v0.13.29 |
-| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.29 |
+| 设计系统规范     | `prototype/design-system.md`         | v0.13.32 |
+| 组件库规范       | `prototype/component-library.md`     | v0.13.32 |
+| 交互标准         | `prototype/interaction-standards.md` | v0.13.32 |
+| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.32 |
+| 详情页原型       | `prototype/router-detail.html`       | v0.13.32 |
+| 对比页原型       | `prototype/compare.html`             | v0.13.32 |
+| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.32 |
 
 > **重要**: 当设计规范与 specs 出现不一致时，以设计规范（design-system.md）为准，并及时回写 specs 保持同步。
 

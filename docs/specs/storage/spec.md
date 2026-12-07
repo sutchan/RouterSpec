@@ -10,7 +10,7 @@
 
 - **WHEN** 调用 `createStorage(options)`
 - **THEN** 返回类型安全的 Storage 实例
-- **AND** 实例包含 load、save、remove 方法
+- **AND** 实例包含 load、save、remove、has 方法
 
 ### Requirement: 存储验证
 
@@ -44,7 +44,7 @@
 
 - **WHEN** 使用 settingsStorage
 - **THEN** 存储键为 'routerspec_settings'
-- **AND** 默认值为主图开关关闭、排序 date、每页 12、紧凑密度与减少动画关闭
+- **AND** 默认值为主图开关开启、排序 date、每页 12、紧凑密度与减少动画关闭
 - **AND** 验证器确保各字段类型与枚举合法（isValidSettings）
 
 #### Scenario: 主题设置存储

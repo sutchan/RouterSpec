@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.31-blue.svg" alt="版本">
+    <img src="https://img.shields.io/badge/version-v0.13.32-blue.svg" alt="版本">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证">
@@ -34,7 +34,7 @@
 - 按品牌、WiFi 标准等条件筛选
 - 搜索框快速定位目标型号
 - 支持多种排序方式
-- 列表、详情与快速预览展示官网机型白底图（未匹配型号回退品牌图）
+- 列表、详情与快速预览展示官网机型白底图（未匹配型号回退品牌图）；列表桌面三列、紧凑密度四列
 
 ### ⚖️ 参数对比
 
@@ -63,7 +63,7 @@
 ### 🔗 分享与设置
 
 - 一键分享：复制含当前对比选择的 `/compare?ids=` 链接与站点地址，接收方打开即自动加入对比
-- 应用设置：Header 齿轮入口打开设置面板，统一配置「外观」（浅色/深色）、「语言」（中文/English）、「商品型号主图」、「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」共 7 项，全部持久化至 LocalStorage 并由全局 CSS 生效
+- 应用设置：Header 齿轮入口打开设置面板，统一配置「外观」（浅色/深色）、「语言」（简体中文/繁體中文/English）、「商品型号主图」、「默认排序」（日期/价格/型号）、「每页数量」（12/24/48）、「紧凑密度」、「减少动画」共 7 项，全部持久化至 LocalStorage 并由全局 CSS 生效
 
 ---
 
@@ -135,7 +135,7 @@ open prototype/wireframes.html
 
 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-当前版本 **v0.13.31**：产品卡片规格区将「价格区间」替换为「闪存 (Flash)」，并优化卡片视觉结构；上一版 v0.13.29 全面校准文档事实与版本口径。i18n 词条数始终以 `npm run check:i18n` 输出为准。
+当前版本 **v0.13.32**：全量校准文档与代码事实，统一版本口径、修正规范场景与原型说明；上一版 v0.13.31 完成产品图主导卡片与闪存字段调整。i18n 词条数始终以 `npm run check:i18n` 输出为准。
 
 ---
 

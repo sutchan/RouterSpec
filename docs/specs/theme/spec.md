@@ -6,9 +6,9 @@
 
 系统 SHALL 支持两种主题模式：深色模式（dark）和浅色模式（light）。
 
-#### Scenario: 主题切换
+#### Scenario: 在设置面板切换主题
 
-- **WHEN** 用户点击主题切换按钮
+- **WHEN** 用户打开 Header 的设置面板并在「外观」中选择浅色或深色
 - **THEN** 页面主题在深色和浅色之间切换
 - **AND** 当前主题设置持久化到 LocalStorage
 
@@ -39,6 +39,7 @@
 
 - **WHEN** 组件调用 `useTheme()`
 - **THEN** 返回包含 `theme`、`setTheme` 和 `toggleTheme` 的上下文对象
+- **AND** `toggleTheme` 为 Context API，当前 UI 入口位于设置面板而非独立按钮
 
 ### Requirement: DOM 类名更新
 
@@ -46,7 +47,6 @@
 
 #### Scenario: 主题类名更新
 
-- **WHEN** 主题切换为深色
-- **THEN** `document.documentElement` 添加 `dark` 类，移除 `light` 类
-- **WHEN** 主题切换为浅色
-- **THEN** `document.documentElement` 添加 `light` 类，移除 `dark` 类
+- **WHEN** 主题切换为深色或浅色
+- **THEN** `document.documentElement` 先移除 `dark` 与 `light` 类，再添加当前主题类
+- **AND** `style.colorScheme` 同步为当前主题

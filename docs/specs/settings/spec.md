@@ -28,7 +28,7 @@
 #### Scenario: 非法设置回退
 
 - **WHEN** 存储数据缺少字段、类型错误或枚举非法
-- **THEN** 使用默认值（主图关、排序 date、每页 12、紧凑关、减少动画关）并输出警告
+- **THEN** 使用默认值（主图开、排序 date、每页 12、紧凑关、减少动画关）并输出警告
 
 ### Requirement: 密度与动画生效方式
 
@@ -38,21 +38,21 @@
 
 - **WHEN** 用户切换 `compactDensity` 或 `reduceMotion`
 - **THEN** `document.documentElement` 的 `data-density` / `data-reduce-motion` 同步更新
-- **AND** 全局 CSS 按该属性调整间距与动画，无需逐组件改动
+- **AND** 全局 CSS 按该属性调整间距、列表列数、图台比例与动画，无需逐组件改动
 
 ### Requirement: 商品型号主图开关
 
-系统 SHALL 以「商品型号主图」开关控制详情页与快速预览的主图来源，默认关闭。
+系统 SHALL 以「商品型号主图」开关控制详情页、快速预览与列表卡片的图台来源，默认开启。
 
-#### Scenario: 开关关闭（默认）
+#### Scenario: 开关关闭
 
 - **WHEN** `showModelImage` 为 false
-- **THEN** 详情页与快速预览主图显示中性占位图 `/images/placeholder-router.svg`
+- **THEN** 详情页、快速预览与列表卡片图台显示中性占位图 `/images/placeholder-router.svg`
 
 #### Scenario: 开关开启
 
 - **WHEN** `showModelImage` 为 true
-- **THEN** 主图显示该机型当前主图（`getRouterImage` 解析结果，当前为品牌主图）
+- **THEN** 命中官网图映射的机型显示 Vercel Blob 机型图，未命中机型回退品牌 SVG
 
 ### Requirement: 列表行为设置
 

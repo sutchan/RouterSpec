@@ -1,6 +1,6 @@
 # 02 安装部署指南
 
-> 文档版本：`1.2`　|　对应代码版本：`v0.13.29`　|　最后同步：`2026-12-02`
+> 文档版本：`1.3`　|　对应代码版本：`v0.13.32`　|　最后同步：`2026-12-07`
 > 适用范围：本地开发、预发（staging）与生产（production）。所有命令在项目根目录执行。
 
 ## 目录
@@ -17,13 +17,13 @@
 
 ## 1. 环境依赖清单
 
-| 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                                                  |
-| -------------- | ------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Node.js        | `22.23.5`    | `package.json` → `engines.node` | `.nvmdrc`、CI `node-version` 与 `Dockerfile` 同版本，本机实测亦为 `22.23.5`（见 [07](./07-improvements.md) `OPT-02`） |
-| npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                                            |
-| Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                                                    |
-| 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                                                     |
-| Docker（可选） | 任意现代版本 | —                               | 仓库已提供多阶段 `Dockerfile`（见 [07](./07-improvements.md) `OPT-08`）                                               |
+| 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                                                       |
+| -------------- | ------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Node.js        | `22.23.5`    | `package.json` → `engines.node` | `.nvmdrc`、CI `node-version` 与 `Dockerfile` 同版本，本机实测亦为 `22.23.5`（以 `package.json`、`.nvmdrc` 与 CI 配置为准） |
+| npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                                                 |
+| Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                                                         |
+| 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                                                          |
+| Docker（可选） | 任意现代版本 | —                               | 仓库已提供多阶段 `Dockerfile`（见 [07](./07-improvements.md) `OPT-08`）                                                    |
 
 **不需要**：数据库、Redis、对象存储、第三方密钥或后端服务。站点为纯静态数据 + Next.js 服务端渲染。
 
@@ -120,8 +120,8 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `22.23.5`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.29 .
-docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.29
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.32 .
+docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.32
 ```
 
 生产环境注入值与回滚步骤见 [DEPLOYMENT_RUNBOOK.md](./DEPLOYMENT_RUNBOOK.md)。
@@ -179,3 +179,4 @@ npm run lint:docs && npm run format:check \
 | 1.0      | 2026-11-25 | 首次建立：环境依赖、配置/环境变量、本地/预发/生产/CI 部署、验证清单、回滚与升级流程           |
 | 1.1      | 2026-11-29 | 同步 v0.13.28：更正 Node 实测口径，补充 `distDir`/env/安全头配置与版本升级脚本的真实覆盖范围  |
 | 1.2      | 2026-12-02 | 同步 v0.13.29：生产域名改为 `router.appti.cn`；Docker 示例版本更新；补充 Blob 域名与 SSG 复验 |
+| 1.3      | 2026-12-07 | 同步 v0.13.32：Docker 示例版本与 Node 版本出处校准                                            |

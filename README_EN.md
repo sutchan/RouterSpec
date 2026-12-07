@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Sut">
-    <img src="https://img.shields.io/badge/version-v0.13.31-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.13.32-blue.svg" alt="Version">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
@@ -29,17 +29,17 @@
 
 ## Features
 
-| Feature                     | Description                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 📋 **Router List**          | Browse all routers with brand and WiFi standard filtering                                            |
-| 🖼️ **Official Images**      | White-background model images from vendor sites, with brand-image fallback                           |
-| 🔍 **Detailed Specs**       | View CPU, RAM, flash, wireless chips, port configuration, antennas, protocols, dimensions and weight |
-| ⚖️ **Comparison**           | Compare up to 4 routers side-by-side                                                                 |
-| ⭐ **User Reviews**         | Rate and review routers                                                                              |
-| 👁️ **Quick View**           | Modal preview of router core specs                                                                   |
-| 🔎 **Search**               | Searchable filter dropdowns                                                                          |
-| 🌐 **Internationalization** | Simplified Chinese, Traditional Chinese and English                                                  |
-| 📱 **Responsive Design**    | Adapts to desktop and mobile                                                                         |
+| Feature                     | Description                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 📋 **Router List**          | Browse all routers with brand and WiFi standard filtering                                             |
+| 🖼️ **Official Images**      | White-background model images from vendor sites, with brand-image fallback; three-column desktop grid |
+| 🔍 **Detailed Specs**       | View CPU, RAM, flash, wireless chips, port configuration, antennas, protocols, dimensions and weight  |
+| ⚖️ **Comparison**           | Compare up to 4 routers side-by-side                                                                  |
+| ⭐ **User Reviews**         | Rate and review routers                                                                               |
+| 👁️ **Quick View**           | Modal preview of router core specs                                                                    |
+| 🔎 **Search**               | Debounced keyword search across name, model and brand                                                 |
+| 🌐 **Internationalization** | Simplified Chinese, Traditional Chinese and English                                                   |
+| 📱 **Responsive Design**    | Adapts to desktop and mobile                                                                          |
 
 ---
 

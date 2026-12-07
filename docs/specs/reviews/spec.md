@@ -8,19 +8,19 @@
 
 #### Scenario: 评价数据格式
 
-- **评价对象**包含：`id`, `routerId`, `rating`, `comment`, `userName`, `date`
-- **rating**: 1-5 星评分
-- **date**: ISO 日期格式字符串
+- **WHEN** 用户提交一条评价
+- **THEN** 评价对象包含 `id`、`routerId`、`rating`、`comment`、`userName`、`date`
+- **AND** `rating` 为 1-5 星评分，`date` 为 `YYYY-MM-DD` 格式的本地日期字符串
 
 ### Requirement: 评价展示
 
-系统 SHALL 在路由器详情页展示该路由器的所有评价。
+系统 SHALL 在详情页展示该路由器的本地评价列表。
 
 #### Scenario: 展示评价列表
 
 - **WHEN** 用户访问路由器详情页
-- **THEN** 显示评价列表，包含评分星级、评论内容、用户名称和日期
-- **AND** 显示评价数量统计
+- **THEN** 显示本机存储的评价（最多 50 条）
+- **AND** 每条评价包含评分星级、评论内容、用户名称和日期
 
 ### Requirement: 提交评价
 
@@ -28,10 +28,18 @@
 
 #### Scenario: 提交评价
 
-- **WHEN** 用户填写评价表单（用户名、评分、评论）
-- **AND** 用户点击提交按钮
+- **WHEN** 用户填写用户名与评论并点击提交按钮
 - **THEN** 评价数据保存到 LocalStorage
-- **AND** 表单重置，显示成功提示
+- **AND** 表单重置为默认评分 5 星
+
+### Requirement: 评分默认值
+
+系统 SHALL 将评分控件默认值为 5 星，用户可调整为 1-5 星。
+
+#### Scenario: 未调整评分即提交
+
+- **WHEN** 用户未调整评分控件直接提交
+- **THEN** 以 5 星作为该条评价的评分保存
 
 ### Requirement: 评价数据持久化
 
@@ -40,15 +48,14 @@
 #### Scenario: 数据持久化
 
 - **WHEN** 用户提交评价
-- **THEN** 数据存储到 LocalStorage，key 格式为 `reviews_{routerId}`
+- **THEN** 数据存储到 `routerspec_reviews_<encodeURIComponent(routerId)>`（截断至 64 字符）
 - **AND** 刷新页面后评价仍然存在
 
-### Requirement: 评分校验
+### Requirement: 输入边界
 
-系统 SHALL 对用户评分进行校验。
+系统 SHALL 限制评价输入长度，避免存储污染与界面溢出。
 
-#### Scenario: 无效评分处理
+#### Scenario: 超长输入
 
-- **WHEN** 用户未选择评分即提交
-- **THEN** 显示提示信息"请选择评分"
-- **AND** 阻止表单提交
+- **WHEN** 用户名超过 50 字符或评论超过 1000 字符
+- **THEN** 表单不提交该条评价

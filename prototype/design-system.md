@@ -1,6 +1,6 @@
 # RouterSpec 设计规范文档
 
-> 版本: v0.13.29 | 更新时间: 2026-11-29
+> 版本: v0.13.32 | 更新时间: 2026-12-07
 
 本文档定义了 RouterSpec 项目的完整设计规范，包括色彩系统、字体排版、间距布局、图标规范、动效规范等。所有组件实现必须严格遵循本规范。
 
@@ -137,7 +137,7 @@
 | 数据值 (mono) | `12px` / `14px` | `text-xs` ~ `text-sm` |
 | Display (Hero 超大标题) | `76px` / `1.02` | `text-6xl` ~ `text-7xl`（仅最后 1–2 词应用 `gradient-text`） |
 
-> **字重使用建议**：`900/black` 用于 Hero 主标题与统计数据；`800/extra-bold` 用于 H1/H2 与卡片标题；`700/bold` 用于 H3、按钮文字、价格；`600/semibold` 用于链接与导航；`500/medium` 用于次级正文；`400/normal` 用于常规正文。移动端底部导航文字当前使用 `text-[10px]`，建议最小值不低于 `11px` 以保证可读性。
+> **字重使用建议**：`800/extrabold` 用于 Hero 主标题与统计数据；`700/bold` 用于 H1/H2 与卡片标题；`600/semibold` 用于按钮与强调文字；`500/medium` 用于链接与导航；`400/normal` 用于常规正文。移动端底部导航文字使用 `text-[10px]`。
 
 ### 2.4 字间距
 
@@ -250,7 +250,7 @@
 
 ### 5.1 基础动画
 
-所有动画定义在 [app/globals.css](file:///workspace/app/globals.css)。
+所有动画定义在 [app/globals.css](../app/globals.css)。
 
 | 动画名 | 效果 | 时长 | 缓动 | 用途 |
 |--------|------|------|------|------|
@@ -340,13 +340,13 @@
 
 | 级别 | Tailwind 类 | 使用场景 |
 |------|------------|----------|
-| 轻量 | `bg-white/80 backdrop-blur-xl` | Header 初始状态 |
-| 标准 | `bg-white/95 backdrop-blur-xl` | Header 滚动状态、弹窗遮罩 |
+| 轻量 | `bg-white/60 backdrop-blur-xl` | Header 初始状态 |
+| 标准 | `bg-white/80 backdrop-blur-xl` | Header 滚动状态 |
 | 强力 | `bg-white/95 backdrop-blur-xl shadow-2xl` | 底部对比栏 |
 
 深色模式对应：
+- `bg-zinc-950/60 backdrop-blur-xl`
 - `bg-zinc-950/80 backdrop-blur-xl`
-- `bg-zinc-950/95 backdrop-blur-xl`
 
 > **核心规则**: 所有磨砂玻璃统一使用 `backdrop-blur-xl`，禁止使用 `backdrop-blur-md` 或其他变体。
 

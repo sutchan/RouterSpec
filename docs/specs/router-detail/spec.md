@@ -13,14 +13,34 @@
 - **AND** 包含品牌、型号、价格区间、发布日期等基本信息
 - **AND** 包含 CPU、内存、闪存、芯片组等详细参数
 
+#### Scenario: 详情主图来源
+
+- **WHEN** 机型 id 命中官网图映射且「商品型号主图」开启
+- **THEN** 详情页显示 1:1 白底官网机型图
+- **AND** 未命中映射时回退品牌图，关闭「商品型号主图」时显示中性占位图
+
+### Requirement: 构建期预渲染
+
+系统 SHALL 在构建期预渲染全部已知机型详情页，未知 id 返回真实 404。
+
+#### Scenario: 访问已知机型
+
+- **WHEN** 构建执行 `generateStaticParams()`
+- **THEN** 为 `data/routers.json` 中全部 id 生成静态详情页
+
+#### Scenario: 访问未知机型
+
+- **WHEN** 用户访问未登记的 `/routers/<id>`
+- **THEN** 因 `dynamicParams = false` 返回 404 页面与 HTTP 404 状态码
+
 ### Requirement: 用户评价展示
 
-系统 SHALL 在详情页展示该路由器的用户评价列表。
+系统 SHALL 在详情页展示该路由器的本地用户评价列表。
 
 #### Scenario: 查看评价
 
 - **WHEN** 用户访问路由器详情页
-- **THEN** 显示该路由器的所有用户评价
+- **THEN** 显示本机存储的评价（最多 50 条）
 - **AND** 显示评分星级、评论内容、用户名称和日期
 
 ### Requirement: 提交评价
@@ -33,15 +53,15 @@
 - **THEN** 评价数据保存到 LocalStorage
 - **AND** 页面自动刷新显示新评价
 
-### Requirement: 添加对比
+### Requirement: 详情页对比入口
 
-系统 SHALL 提供从详情页添加路由器到对比列表的功能。
+系统 SHALL 提供从详情页进入对比页的入口。
 
-#### Scenario: 从详情页添加对比
+#### Scenario: 从详情页进入对比页
 
 - **WHEN** 用户点击"添加到对比"按钮
-- **THEN** 路由器被添加到对比列表
-- **AND** 显示成功提示
+- **THEN** 页面跳转到 `/compare`
+- **AND** 对比页显示此前已添加的路由器
 
 ### Requirement: 分享功能
 

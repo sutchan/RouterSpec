@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.13.29 | 更新时间: 2026-11-29
+> 版本: v0.13.32 | 更新时间: 2026-12-07
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -28,9 +28,6 @@
 | `Input` | `input.tsx` | `rounded-xl` + 品牌聚焦环 | §2.2 输入框 |
 | `Dialog` | `dialog.tsx` | `DialogContent`（`rounded-3xl`）+ `DialogTitle` / `DialogDescription`；受控 `open` | §3.4 弹窗 |
 | `DropdownMenu` | `dropdown-menu.tsx` | Radix `DropdownMenuContent`（`rounded-xl`）+ `DropdownMenuItem` | §4.9 下拉菜单 |
-| `Separator` | `separator.tsx` | 横向 / 纵向分割线 | §2.5 分割线 |
-| `Skeleton` | `skeleton.tsx` | `animate-pulse` 骨架占位 | §4.10 骨架屏 |
-| `Tooltip` | `tooltip.tsx` | Radix Tooltip（`z-50`） | §4.12 Tooltip |
 
 > **核心规则**：业务组件（router-card、quick-view-modal、comparison-bar、header、search-filters、sort-dropdown、error-boundary、reviews 等）必须引用 `components/ui/` 原语，禁止重复手写按钮 / 卡片 / 弹窗等基础结构。
 
@@ -217,9 +214,9 @@
 
 #### 设置面板与 Segmented 分段控件 (v0.13.16+)
 
-应用设置由 Header 齿轮按钮（`SettingsDialog`）统一承载，v0.13.20 起整合外观与语言，共 7 项：外观（浅色/深色）、语言（中文/English）、商品型号主图、默认排序、每页数量、紧凑密度、减少动画。**设置按钮在所有端显示**（不限定 `sm:block`）。
+应用设置由 Header 齿轮按钮（`SettingsDialog`）统一承载，v0.13.20 起整合外观与语言，共 7 项：外观（浅色/深色）、语言（简体中文/繁體中文/English）、商品型号主图、默认排序、每页数量、紧凑密度、减少动画。**设置按钮在所有端显示**（不限定 `sm:block`）。
 
-- 外观/语言等二元或枚举选项使用 `Segmented` 分段控件（如浅色|深色、中文|English）。
+- 外观/语言等二元或枚举选项使用 `Segmented` 分段控件（如浅色|深色、简体中文|繁體中文|English）。
 - 设置项以 `Switch` 承载开关（商品型号主图、紧凑密度、减少动画），以 `Select` 承载选项（默认排序、每页数量）。
 - 全部持久化至 `localStorage['routerspec_settings']`（`settingsStorage`/`AppSettings`）；`reduceMotion`/`compactDensity` 经 `<html>` 的 `data-*` 属性由全局 CSS 生效。
 - i18n 文案位于 `settings` 顶层块（`settings.appearance`/`settings.language` 等）。
@@ -293,28 +290,30 @@
 
 ```
 +----------------------------------+
-| [图片区 4:3]                     |
-| [WiFi 徽章]    [+][👁] 操作按钮  |
+| [品牌色条]                        |
+| [5:4 白底产品图台]               |
+| [品牌角标]      [WiFi 标准角标]  |
 +----------------------------------+
-| [品牌徽章]                        |
+| 品牌中文名（眉标）                |
 | 型号名称                          |
-| CPU  xxx                         |
-| RAM  xxx                         |
-| → 查看详情 (hover 显示)          |
+| CPU / RAM / 速率 / 闪存           |
+| [+ 对比] [眼]        → 查看详情  |
 +----------------------------------+
 ```
 
 | 部分 | 规范 |
 |------|------|
 | 容器 | `rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900` |
-| 图片区 | `aspect-[4/3]` + 品牌渐变色背景 + `group-hover:scale-105` |
-| WiFi 徽章 | `rounded-full bg-brand-600/90` |
+| 图片区 | `aspect-[5/4]` + 白底径向渐变 + 细网格 + `translateY(-2px) scale(1.05)` 悬停 |
+| WiFi 徽章 | 卡片图台 `rounded-full bg-zinc-900/85`；快速预览 `bg-brand-600/90` |
 | 操作按钮 | `rounded-full` 圆形，悬停变品牌色 |
 | 内容区 | `p-4 sm:p-5` |
 | 品牌徽章 | `rounded-md` 按品牌色 |
-| 型号 | `text-base sm:text-lg font-bold` |
-| 参数 | `text-xs sm:text-sm font-mono` |
+| 型号 | `text-lg sm:text-xl font-bold` |
+| 参数 | `text-xs font-mono`，四宫格浅色面板：CPU / 内存 / 速率 / 闪存 |
 | 悬停效果 | `card-hover` → `translateY(-2px)` + 阴影 |
+
+> 列表布局：桌面默认三列 5:4 图台；紧凑密度切换为桌面四列 16:9 图台；关闭机型图偏好时仍显示中性占位图。
 
 #### 统计卡片
 
@@ -380,7 +379,7 @@
 |------|-----|
 | 左侧标签列 | `bg-zinc-50/50 dark:bg-zinc-900/30 text-sm font-medium text-zinc-600 dark:text-zinc-500` |
 | 悬停指示条 | `before:w-[3px] before:bg-brand-500 before:opacity-0 hover:before:opacity-100` |
-| 产品头图片 | `aspect-[4/3] rounded-xl border border-zinc-200 dark:border-zinc-800` |
+| 产品头图片 | `aspect-square rounded-xl border border-zinc-200 dark:border-zinc-800` |
 | 删除按钮 | `w-6 h-6 rounded-full` 绝对定位右上角 |
 
 ### 3.4 弹窗 (Modal)
@@ -499,17 +498,17 @@
 
 | 类型 | 背景色 | 持续时间 |
 |------|--------|----------|
-| success | `bg-brand-500` | 2.5s |
-| info | `bg-blue-500` | 4s |
-| warning | `bg-amber-500` | 5s |
-| error | `bg-red-500` | 5s |
+| success | `bg-brand-50` / `dark:bg-brand-500/10` | 2.5s |
+| info | `bg-blue-50` / `dark:bg-blue-500/10` | 4s |
+| warning | `bg-amber-50` / `dark:bg-amber-500/10` | 5s |
+| error | `bg-red-50` / `dark:bg-red-500/10` | 5s |
 
 | 属性 | 值 |
 |------|-----|
 | 位置 | `fixed top-4 right-4 z-[100]` |
 | 容器 | `rounded-xl shadow-lg flex items-center gap-3` |
 | 进入 | `slideInRight 0.3s ease-out` |
-| 退出 | `slideOutRight 0.3s ease-in` |
+| 退出 | 即时移除（代码中未接 `toast-exit` 动画） |
 | 图标 | `h-5 w-5` |
 | 文字 | `text-sm` |
 
@@ -543,7 +542,7 @@
 | 链接 | `text-zinc-500 dark:text-zinc-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors` |
 | 当前页 | `text-zinc-900 dark:text-white font-medium` |
 
-### 4.8 回到顶部按钮（Back to Top）
+### 4.8 回到顶部按钮（Back to Top，仅原型）
 
 | 属性 | 值 |
 |------|-----|
@@ -572,12 +571,12 @@
 | 选中项 | `text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20` |
 | 关闭行为 | 点击外部关闭 |
 
-### 4.10 骨架屏（Skeleton）
+### 4.10 骨架屏（Skeleton，仅原型）
 
 | 属性 | 值 |
 |------|-----|
 | 基础样式 | `animate-skeleton bg-zinc-200 dark:bg-zinc-800 rounded` |
-| 卡片骨架 | `aspect-[4/3] rounded-2xl` |
+| 卡片骨架 | `aspect-[5/4] rounded-2xl`（原型示意，代码未实现骨架屏） |
 | 文字骨架 | `h-4 w-3/4 rounded` |
 | 标题骨架 | `h-6 w-1/2 rounded` |
 | 动画 | `shimmer 1.5s ease-in-out infinite`（背景渐变从左到右） |
@@ -586,11 +585,11 @@
 
 | 属性 | 值 |
 |------|-----|
-| 桌面端 | Dropdown 菜单（语言图标 + 当前语言 + ChevronDown） |
-| 移动端 | 按钮组（`rounded-lg` 按钮，激活项 `bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400`） |
-| 存储 | `localStorage('locale')` |
+| 桌面端 | Header 设置面板内的 `Segmented` 分段控件（三语选项） |
+| 移动端 | 同一设置面板内的 `Segmented` 分段控件（三语选项） |
+| 存储 | `localStorage['routerspec_locale']` |
 
-### 4.12 Tooltip
+### 4.12 Tooltip（仅原型，代码未实现）
 
 | 属性 | 值 |
 |------|-----|
@@ -612,7 +611,7 @@
 **样式约定**
 - 容器：`.state-box` 居中布局，`padding:48px 20px`，文字用 `--muted`，标题用 `--fg`。
 - 图标 `40px`，标题 `17px/700`，说明 `14px`；操作按钮复用 2.1 按钮规范。
-- 骨架屏：4 列网格（移动端 2 列），卡片高度约 230px，使用 `--bg-soft`→`--line-2` 渐变 + `sk` 位移动画（1.2s 循环）。
+- 骨架屏：仅原型提供；代码当前未实现 `loading.tsx` / skeleton 组件，示例数据直接渲染。
 - 离线降级：原型在 `fetch` 失败时回退至内置 `FALLBACK` 示例数据并以 Toast 提示 `已使用离线示例数据 (8 款)`，保证评审可离线查看。
 
 **可访问性**

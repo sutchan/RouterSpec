@@ -10,7 +10,7 @@
 
 - **WHEN** 用户访问任何页面
 - **THEN** 顶部导航栏显示品牌 Logo、导航链接和对比按钮
-- **AND** 使用磨砂玻璃效果（`backdrop-blur-xl bg-white/80`）
+- **AND** 使用磨砂玻璃效果（`backdrop-blur-xl bg-white/60`（滚动后 `bg-white/80`））
 - **AND** 品牌 Logo 使用 SVG 图标 + `rounded-lg bg-gradient-to-br from-brand-500 to-brand-600` 渐变背景
 - **AND** 导航链接包括：首页、全部路由器、对比、使用说明
 - **AND** 导航栏高度：`h-14`（移动端）/ `h-16`（桌面端）
@@ -50,7 +50,7 @@
 - **THEN** 显示全屏导航菜单（磨砂玻璃背景 `backdrop-blur-xl bg-white/95`）
 - **AND** 每个导航项使用圆角卡片（`rounded-xl`），激活状态使用品牌色背景（`bg-brand-50 dark:bg-brand-900/20`）
 - **AND** 每个导航项带图标（Home、Search、BarChart2、HelpCircle）
-- **AND** 显示 Theme 和 Language 切换选项
+- **AND** 显示设置入口；主题与语言在设置面板中切换
 
 ### Requirement: 底部导航栏（移动端）
 
@@ -72,7 +72,7 @@
 #### Scenario: 对比栏展示
 
 - **WHEN** 用户添加路由器到对比列表
-- **THEN** 底部对比栏显示已添加的路由器缩略图
+- **THEN** 底部对比栏显示已添加的路由器名称标签
 - **AND** 使用磨砂玻璃效果（`backdrop-blur-xl bg-white/95 shadow-2xl`）
 - **AND** 显示对比数量和"查看对比"按钮（`bg-brand-600`）
 
@@ -85,7 +85,7 @@
 
 ### Header
 
-- 磨砂玻璃：`sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-zinc-200/60`
+- 磨砂玻璃：`sticky top-0 z-50 backdrop-blur-xl bg-white/60 border-b border-zinc-200/60（滚动后 bg-white/80）`
 - Logo 图标：`h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-gradient-to-br from-brand-500 to-brand-600`
 - 导航间距：`gap-1`（桌面端）
 - 移动端菜单：全屏覆盖，磨砂玻璃背景，圆角卡片

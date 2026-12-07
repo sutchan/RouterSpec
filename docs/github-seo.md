@@ -161,6 +161,21 @@ GitHub 不提供仓库页面的搜索排名或来源分析；私有仓库也不�
 - **间接指标**：GitHub 站内搜索命中、链接 unfurl 是否正确、Vercel Analytics 中来自 GitHub 的 referral / UTM 点击。
 - **不可承诺指标**：Google/Bing 排名、AI 引擎引用次数、star 增长。这些只能在转公开后观察，且受域名权重、竞争页面和模型训练周期影响。
 
+### 5.6 当前验收快照（2026-12-08）
+
+| 项目         | 实测结果                                                                |
+| ------------ | ----------------------------------------------------------------------- |
+| 仓库 About   | 描述已更新；homepage `https://router.appti.cn/`；18 个 Topics           |
+| 仓库可见性   | Private；1 star、0 fork、0 open issue、仓库 1,678 KB                    |
+| Release      | 2 个；最新 `v0.13.32`，正文 2,233 字符，非 draft / 非 prerelease        |
+| README       | 中文 12,379 B、英文 12,372 B；各 22 个二/三级标题、6 条 FAQ、40 个链接  |
+| 社交预览     | `docs/assets/github-social-preview.png` 1280×640、453,084 B；待网页上传 |
+| 站点 OG      | `public/og-image.png` 1280×640、453,084 B；与社交预览同源               |
+| AI 摘要      | `public/llms.txt` 2,793 B；站点 `<head>` 已声明 `rel=alternate`         |
+| 文档门禁     | `lint:docs` 158 条相对链接有效、46 个 Markdown 文件                     |
+| Wiki         | REST `has_wiki: false`；`RouterSpec.wiki.git` 尚未创建，待网页首启      |
+| 站点生产冒烟 | 首页 200；`/llms.txt` 200；`/sitemap.xml` 200、160 个 URL               |
+
 ## 6. 维护约定
 
 - 每次新增机型或品牌，同步更新 README 的“项目事实”、`public/llms.txt`、`CITATION.cff` 的版本/日期，以及 Release Notes 的数据段落。

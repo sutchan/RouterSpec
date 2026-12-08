@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.33] - 2026-12-08
+
+### 官网机型图 (feat / fix)
+
+- 新增或替换 22 张官网产品图并上传 Vercel Blob：Xiaomi 10 款、Redmi 5 款、ASUS 3 款、H3C 2 款、Honor 1 款、Netgear RS700S 1 款；映射覆盖从 65/155 提升到 86/155（55.5%）。
+- 小米/红米改从米家百科 `realIcon` 与小米全球站 JSON-LD 取官方图；Honor 使用全球官网产品列表图；ASUS TUF-BE3600 修正为官网 CDN 正确产品图；Netgear RS700S 修正为官网 `og:image` 塔式主图。
+- 拒绝并剔除错误候选：ASUS 功能宣传图、ZTE 新闻配图/蓝底星空图、华为白色 AX3 系列（无法确认 AX3 Pro/WS7200）、Tenda 二维码图；RS300 图与 RS700S 完全重复，不登记并删除误传对象。
+- 87 个映射对象逐一 HEAD 校验，全部 HTTP 200 且 `content-type: image/webp`；`docs/router-images.md` 同步来源、明细与限制，版本 bump 至 v0.13.33。
+
 ## [v0.13.32] - 2026-12-07
 
 ### GitHub 仓库 SEO/GEO (docs / seo)

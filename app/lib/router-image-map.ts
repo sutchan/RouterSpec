@@ -1,5 +1,5 @@
 // Filename: app/lib/router-image-map.ts
-// Version: v0.13.29
+// Version: v0.13.33
 
 // 官网机型白底图映射。只有确认过官方产品页/官方素材的型号才登记；
 // 未登记的型号由 getRouterImage 回退到品牌占位图，不使用第三方来源冒充官网图。
@@ -21,17 +21,23 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'asus-rt-ac88u': asset('asus-rt-ac88u', 'https://www.asus.com'),
   'asus-rt-ax55': asset('asus-rt-ax55', 'https://www.asus.com'),
   'asus-rt-ax58u': asset('asus-rt-ax58u', 'https://www.asus.com'),
+  'asus-rt-ax3000': asset('asus-rt-ax3000', 'https://www.asus.com'),
+  'asus-rt-ax89x': asset('asus-rt-ax89x', 'https://www.asus.com'),
   'asus-rt-ax82u': asset('asus-rt-ax82u', 'https://www.asus.com'),
   'asus-rt-ax86u-pro': asset('asus-rt-ax86u-pro', 'https://www.asus.com'),
   'asus-rt-be58u': asset('asus-rt-be58u', 'https://www.asus.com'),
   'asus-rt-be88u': asset('asus-rt-be88u', 'https://www.asus.com'),
   'asus-rt-be96u': asset('asus-rt-be96u', 'https://www.asus.com'),
+  'asus-tuf-be3600': asset('asus-tuf-be3600', 'https://www.asus.com'),
   'asus-tuf-gaming-ax4200': asset('asus-tuf-gaming-ax4200', 'https://www.asus.com'),
   'asus-zenwifi-bt10': asset('asus-zenwifi-bt10', 'https://www.asus.com'),
+  'h3c-magic-be18000': asset('h3c-magic-be18000', 'https://www.h3c.com'),
   'h3c-magic-nx15': asset('h3c-magic-nx15', 'https://www.h3c.com'),
   'h3c-magic-nx15000': asset('h3c-magic-nx15000', 'https://www.h3c.com'),
   'h3c-magic-nx30-pro': asset('h3c-magic-nx30-pro', 'https://www.h3c.com'),
   'h3c-magic-nx54-pro': asset('h3c-magic-nx54-pro', 'https://www.h3c.com'),
+  'h3c-magic-r300': asset('h3c-magic-r300', 'https://www.h3c.com'),
+  'honor-x4-pro': asset('honor-x4-pro', 'https://www.honor.com'),
   'huawei-ax3': asset('huawei-ax3', 'https://consumer.huawei.com'),
   'huawei-ax6': asset('huawei-ax6', 'https://consumer.huawei.com'),
   'huawei-be3-pro': asset('huawei-be3-pro', 'https://consumer.huawei.com'),
@@ -82,6 +88,21 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'ubiquiti-u7-pro-max': asset('ubiquiti-u7-pro-max', 'https://store.ui.com'),
   'ubiquiti-udm-pro': asset('ubiquiti-udm-pro', 'https://store.ui.com'),
   'ubiquiti-unifi-dream-router': asset('ubiquiti-unifi-dream-router', 'https://store.ui.com'),
+  'redmi-ax3000': asset('redmi-ax3000', 'https://www.mi.com'),
+  'redmi-ax5400': asset('redmi-ax5400', 'https://www.mi.com'),
+  'redmi-ax6000': asset('redmi-ax6000', 'https://www.mi.com'),
+  'redmi-redmi-router-ax5': asset('redmi-redmi-router-ax5', 'https://www.mi.com'),
+  'redmi-router-ax6000': asset('redmi-router-ax6000', 'https://www.mi.com'),
+  'xiaomi-ax3000': asset('xiaomi-ax3000', 'https://www.mi.com'),
+  'xiaomi-ax3600': asset('xiaomi-ax3600', 'https://www.mi.com'),
+  'xiaomi-ax6000': asset('xiaomi-ax6000', 'https://www.mi.com'),
+  'xiaomi-ax9000': asset('xiaomi-ax9000', 'https://www.mi.com'),
+  'xiaomi-be3600': asset('xiaomi-be3600', 'https://www.mi.com'),
+  'xiaomi-be6500-pro': asset('xiaomi-be6500-pro', 'https://www.mi.com'),
+  'xiaomi-be7000': asset('xiaomi-be7000', 'https://www.mi.com'),
+  'xiaomi-mi-router-4a': asset('xiaomi-mi-router-4a', 'https://www.mi.com'),
+  'xiaomi-mi-router-ax1800': asset('xiaomi-mi-router-ax1800', 'https://www.mi.com'),
+  'xiaomi-router-be5000': asset('xiaomi-router-be5000', 'https://www.mi.com'),
 };
 
 export function hasRouterImage(routerId: string): boolean {

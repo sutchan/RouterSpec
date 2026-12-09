@@ -1,0 +1,42 @@
+name: Fix Router Models
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-router-models.yml'
+      - 'scripts/fix-router-models.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-router-models
+  cancel-in-progress: true
+
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fix-router-models.mjs
+      - run: npm run build:data
+      - run: npx prettier --write data/routers.json public/data/routers.index.json scripts/fix-router-models.mjs
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - run: npm run format:check
+      - name: Commit and push
+        run: |
+          git config user.name 'RouterSpec Data Bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f .github/workflows/fix-router-models.yml scripts/fix-router-models.mjs
+          git add -A
+          git commit -m 'fix(data): correct five unverifiable router models'
+          git push origin HEAD:main

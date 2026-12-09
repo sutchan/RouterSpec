@@ -35,32 +35,32 @@ The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rout
 
 ### At a glance
 
-| Item             | Details                                                                                                               |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.38; `data/routers.json` is authoritative)       |
-| Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification |
-| Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight |
-| Comparison       | Up to 4 routers side by side; share links carry the selected model IDs                                                |
-| Model images     | Official vendor white-background images, normalized to 900×900 WebP; brand image fallback, never third-party photos   |
-| Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                          |
-| License / access | MIT License; self-hostable, read-only public site, preferences stored in browser LocalStorage                         |
+| Item             | Details                                                                                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.39; `data/routers.json` is authoritative)                                      |
+| Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification                                |
+| Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                |
+| Comparison       | Up to 4 routers side by side; share links carry the selected model IDs                                                                               |
+| Model images     | Real white-background images from vendors or authorized retail listings, normalized to 900×900 WebP; brand fallback, no AI or look-alike substitutes |
+| Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                                                         |
+| License / access | MIT License; self-hostable, read-only public site, preferences stored in browser LocalStorage                                                        |
 
 ---
 
 ## Features
 
-| Feature                          | Description                                                                                                            |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 🔍 **Search and filters**        | Filter by brand and Wi-Fi standard; keyword search over model and brand; sort by date, price or model; 12/24/48 paging |
-| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 23 brands; jump to filtered models or the official site     |
-| 🖼️ **Official model images**     | Vendor white-background images on list, detail and quick-view surfaces; brand fallback when no exact match             |
-| 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price |
-| ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                       |
-| 👁️ **Quick view**                | Inspect core specs in a modal without leaving the current filtered list                                                |
-| ⭐ **User reviews**              | 1–5 star ratings and text feedback, stored locally, capped at 50 reviews per model                                     |
-| 🌐 **Trilingual UI**             | Simplified Chinese, Traditional Chinese and English via `?lang=zh`, `?lang=zh-Hant` and `?lang=en`                     |
-| ⚙️ **Preferences**               | Theme, language, model images, default sort, page size, compact density and reduced motion — 7 persisted settings      |
-| 📱 **Responsive and accessible** | Desktop, tablet and mobile layouts; semantic headings, table `scope`, keyboard focus, skip link and `aria-live`        |
+| Feature                          | Description                                                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 🔍 **Search and filters**        | Filter by brand and Wi-Fi standard; keyword search over model and brand; sort by date, price or model; 12/24/48 paging          |
+| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 23 brands; jump to filtered models or the official site              |
+| 🖼️ **Real model images**         | Vendor or authorized-retail white-background images on list, detail and quick-view surfaces; brand fallback when no exact match |
+| 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price          |
+| ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                                |
+| 👁️ **Quick view**                | Inspect core specs in a modal without leaving the current filtered list                                                         |
+| ⭐ **User reviews**              | 1–5 star ratings and text feedback, stored locally, capped at 50 reviews per model                                              |
+| 🌐 **Trilingual UI**             | Simplified Chinese, Traditional Chinese and English via `?lang=zh`, `?lang=zh-Hant` and `?lang=en`                              |
+| ⚙️ **Preferences**               | Theme, language, model images, default sort, page size, compact density and reduced motion — 7 persisted settings               |
+| 📱 **Responsive and accessible** | Desktop, tablet and mobile layouts; semantic headings, table `scope`, keyboard focus, skip link and `aria-live`                 |
 
 ### Product screenshot
 
@@ -158,9 +158,9 @@ RouterSpec/
 
 Specs are collected from vendor product pages and public documentation, then normalized into `data/routers.json`. Prices are reference ranges and change over time. When a field cannot be verified, it is left empty rather than invented.
 
-### Why do some routers have no official image?
+### Why do some routers have no product image?
 
-Each official image must match the exact model. If the vendor has no suitable white-background image, or the match is uncertain, the UI falls back to the brand image. See [docs/router-images.md](./docs/router-images.md).
+Each image must match the exact model. A real white-background product shot is used when it can be verified from the vendor site, an official store or an authorized retail listing; otherwise the UI falls back to the brand image. See [docs/router-images.md](./docs/router-images.md).
 
 ### Can I compare only two routers? Does sharing preserve my selection?
 
@@ -194,7 +194,7 @@ Issues and pull requests are welcome. Please read:
 
 ## Project Facts (for search and AI citation)
 
-These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.38 (2026-12-09)**.
+These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.39 (2026-12-09)**.
 
 - **Name**: RouterSpec (Chinese: 路由器规格大全)
 - **Positioning**: open-source router hardware specification, filtering and comparison platform
@@ -203,7 +203,7 @@ These facts help search engines and generative engines understand and cite the p
 - **Core fields**: CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year and price range
 - **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers, quick view, trilingual UI, brand library
 - **Brand profiles**: 23 brands; 19 with searchable models, 4 with background profiles and models pending verification
-- **Images**: official vendor white-background images normalized to 900×900 WebP; brand fallback when unmatched
+- **Images**: real white-background product images from vendors or authorized retail listings, normalized to 900×900 WebP; brand fallback when unmatched
 - **Stack**: Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob
 - **Live site**: https://router.appti.cn/
 - **Source**: https://github.com/sutchan/RouterSpec
@@ -213,7 +213,7 @@ These facts help search engines and generative engines understand and cite the p
 
 Suggested citation:
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.38) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.39) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

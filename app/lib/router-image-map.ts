@@ -1,8 +1,9 @@
 // Filename: app/lib/router-image-map.ts
-// Version: v0.13.38
+// Version: v0.13.39
 
-// 官网机型白底图映射。只有确认过官方产品页/官方素材的型号才登记；
-// 未登记的型号由 getRouterImage 回退到品牌占位图，不使用第三方来源冒充官网图。
+// 机型白底图映射。登记来源包括品牌官网、官方新闻稿、品牌官方商店及授权零售平台商品图；
+// 只收录可确认型号与外观一致的真实产品图，不使用近似型号或 AI 生成图。未登记型号由
+// getRouterImage 回退到品牌占位图。
 export interface RouterImageAsset {
   url: string;
   site: string;
@@ -18,6 +19,7 @@ const asset = (id: string, site: string): RouterImageAsset => ({
 export const routerImageMap: Record<string, RouterImageAsset> = {
   'asus-ax86u-pro': asset('asus-ax86u-pro', 'https://www.asus.com'),
   'asus-rt-ac86u': asset('asus-rt-ac86u', 'https://www.asus.com'),
+  'asus-rt-ac68u': asset('asus-rt-ac68u', 'https://www.asus.com'),
   'asus-rt-ac88u': asset('asus-rt-ac88u', 'https://www.asus.com'),
   'asus-rt-ax55': asset('asus-rt-ax55', 'https://www.asus.com'),
   'asus-rt-ax58u': asset('asus-rt-ax58u', 'https://www.asus.com'),
@@ -31,15 +33,24 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'asus-tuf-be3600': asset('asus-tuf-be3600', 'https://www.asus.com'),
   'asus-tuf-gaming-ax4200': asset('asus-tuf-gaming-ax4200', 'https://www.asus.com'),
   'asus-zenwifi-bt10': asset('asus-zenwifi-bt10', 'https://www.asus.com'),
+  'asus-zenwifi-xt8': asset('asus-zenwifi-xt8', 'https://www.asus.com'),
   'asus-gt-ax6000': asset('asus-gt-ax6000', 'https://rog.asus.com'),
+  'asus-gt-axe16000': asset('asus-gt-axe16000', 'https://rog.asus.com'),
   'h3c-magic-be18000': asset('h3c-magic-be18000', 'https://www.h3c.com'),
   'h3c-magic-nx15': asset('h3c-magic-nx15', 'https://www.h3c.com'),
   'h3c-magic-nx30-pro': asset('h3c-magic-nx30-pro', 'https://www.h3c.com'),
   'h3c-magic-nx54-pro': asset('h3c-magic-nx54-pro', 'https://www.h3c.com'),
   'h3c-magic-r300': asset('h3c-magic-r300', 'https://www.h3c.com'),
+  'linksys-wrt3200acm': asset('linksys-wrt3200acm', 'https://www.linksys.com'),
+  'linksys-velop-pro-7': asset('linksys-velop-pro-7', 'https://www.linksys.com'),
+  'linksys-mr8300': asset('linksys-mr8300', 'https://www.linksys.com'),
+  'linksys-velop-ax4200': asset('linksys-velop-ax4200', 'https://www.linksys.com'),
   'honor-4': asset('honor-4', 'https://www.honor.com'),
   'honor-x4-pro': asset('honor-x4-pro', 'https://www.honor.com'),
+  'honor-router-cd28': asset('honor-router-cd28', 'https://www.honor.com'),
   'huawei-ax3': asset('huawei-ax3', 'https://consumer.huawei.com'),
+  'huawei-ax3-pro': asset('huawei-ax3-pro', 'https://consumer.huawei.com'),
+  'huawei-router-ws7200': asset('huawei-router-ws7200', 'https://consumer.huawei.com'),
   'huawei-ax6': asset('huawei-ax6', 'https://consumer.huawei.com'),
   'huawei-be3-pro': asset('huawei-be3-pro', 'https://consumer.huawei.com'),
   'huawei-be3-pro-25g': asset('huawei-be3-pro-25g', 'https://consumer.huawei.com'),
@@ -58,17 +69,26 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'mikrotik-hap-ax3': asset('mikrotik-hap-ax3', 'https://mikrotik.com'),
   'mikrotik-rb5009': asset('mikrotik-rb5009', 'https://mikrotik.com'),
   'netgear-nighthawk-rax120': asset('netgear-nighthawk-rax120', 'https://www.netgear.com'),
+  'netgear-nighthawk-rax50': asset('netgear-nighthawk-rax50', 'https://www.netgear.com'),
+  'netgear-nighthawk-rax80': asset('netgear-nighthawk-rax80', 'https://www.netgear.com'),
+  'netgear-nighthawk-rax200': asset('netgear-nighthawk-rax200', 'https://www.netgear.com'),
   'netgear-nighthawk-rax70': asset('netgear-nighthawk-rax70', 'https://www.netgear.com'),
   'netgear-nighthawk-rs200': asset('netgear-nighthawk-rs200', 'https://www.netgear.com'),
   'netgear-nighthawk-rs500': asset('netgear-nighthawk-rs500', 'https://www.netgear.com'),
+  'netgear-r7000p': asset('netgear-r7000p', 'https://www.netgear.com'),
+  'netgear-r6700': asset('netgear-r6700', 'https://www.netgear.com'),
   'netgear-nighthawk-rs700s': asset('netgear-nighthawk-rs700s', 'https://www.netgear.com'),
   'tenda-ac10': asset('tenda-ac10', 'https://www.tenda.com.cn'),
   'tenda-ac21': asset('tenda-ac21', 'https://www.tenda.com.cn'),
   'tenda-ac23': asset('tenda-ac23', 'https://www.tenda.com.cn'),
   'tenda-ax12': asset('tenda-ax12', 'https://www.tenda.com.cn'),
+  'tenda-ax1800': asset('tenda-ax1800', 'https://www.tenda.com.cn'),
+  'tenda-ax3000': asset('tenda-ax3000', 'https://www.tenda.com.cn'),
   'tenda-mw6': asset('tenda-mw6', 'https://www.tenda.com.cn'),
   'tp-link-archer-ax1800': asset('tp-link-archer-ax1800', 'https://www.tp-link.com'),
   'tp-link-archer-ax3000': asset('tp-link-archer-ax3000', 'https://www.tp-link.com'),
+  'tp-link-archer-ax5400': asset('tp-link-archer-ax5400', 'https://www.tp-link.com'),
+  'tp-link-archer-ax7800': asset('tp-link-archer-ax7800', 'https://www.tp-link.com'),
   'tp-link-archer-ax3200': asset('tp-link-archer-ax3200', 'https://www.tp-link.com'),
   'tp-link-archer-ax6000': asset('tp-link-archer-ax6000', 'https://www.tp-link.com'),
   'tp-link-archer-ax72-pro': asset('tp-link-archer-ax72-pro', 'https://www.tp-link.com'),

@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.39] - 2026-12-09
+
+### 第三方平台补齐机型图 (fix / data / docs)
+
+- 从品牌官方商店、官方新闻稿、授权零售平台与跨地区商品页补充 **19 张真实白底产品图**：Netgear 5、Linksys 4、ASUS 3、Huawei 2、Honor 1、Tenda 2、TP-Link 2。
+- 机型图映射从 104 张增至 **123 张**，覆盖 **123/166（74.1%）**；19 张图统一转为 900×900 WebP 并上传 Vercel Blob，逐一 HEAD 200、`content-type: image/webp`。
+- 逐张人工核对机身形态、天线数量、接口布局与型号标识；拒绝 ASUS RT-BE68U（实际返回 RT-BE86U）、RT-BE36U、Xiaomi AX5400（实际为 Redmi AX5400）、Honor XD30 低清图等不可靠候选，继续回退品牌图。
+- 修正两个非 ASCII 机型 ID：`honor-路由cd28` → `honor-router-cd28`、`honor-路由xd30` → `honor-router-xd30`，解决静态详情页 URL 编码后 404 的问题；同步图片对象与映射键。
+- 图片来源口径从“仅官网”扩为“品牌官网 / 官方商店 / 授权零售平台”，README、README_EN、llms.txt、图片文档同步更新；未匹配机型仍不使用 AI 图或近似型号冒充。
+- 同步 `docs/router-images.md`、`docs/tasks.md`、`docs/tasks-done.md`、`docs/README.md`、`docs/03-modules.md`、`CHANGELOG.md`、README / README_EN、CITATION.cff、llms.txt；版本 bump 至 v0.13.39。
+
 ## [v0.13.38] - 2026-12-09
 
 ### 2025–2026 机型补录与新品牌 (feat / data / docs)

@@ -1,0 +1,56 @@
+name: Router Data Audit Patch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/router-data-patch.yml'
+      - 'scripts/apply-router-patch.mjs'
+      - 'scripts/router-patch-data.mjs'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node 运行时
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 应用数据审计补丁
+        run: node scripts/apply-router-patch.mjs
+
+      - name: 重建客户端索引
+        run: npm run build:data
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: 单元测试
+        run: npm test
+
+      - name: 生产构建
+        run: npm run build
+
+      - name: 提交并推送数据更新
+        run: |
+          git config user.name 'RouterSpec Data Bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm scripts/apply-router-patch.mjs scripts/router-patch-data.mjs .github/workflows/router-data-patch.yml
+          git add data/routers.json public/data/routers.index.json
+          git commit -m 'fix(data): audit router specs and add 2020-2026 models'
+          git push origin HEAD:main

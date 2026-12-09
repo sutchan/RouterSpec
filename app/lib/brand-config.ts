@@ -1,5 +1,5 @@
 // Filename: app/lib/brand-config.ts
-// Version: v0.13.37
+// Version: v0.13.38
 
 // 品牌视觉配置单一来源：配色、渐变与主图路径集中维护，新增品牌只需改这里
 export interface BrandStyle {
@@ -152,6 +152,27 @@ const BRAND_STYLES: Record<string, BrandStyle> = {
     bg: 'bg-indigo-100',
     darkBg: 'dark:bg-indigo-900/30',
     gradient: 'from-indigo-50 to-violet-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  Cudy: {
+    text: 'text-orange-600 dark:text-orange-400',
+    bg: 'bg-orange-100',
+    darkBg: 'dark:bg-orange-900/30',
+    gradient: 'from-orange-50 to-amber-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  Acer: {
+    text: 'text-lime-600 dark:text-lime-400',
+    bg: 'bg-lime-100',
+    darkBg: 'dark:bg-lime-900/30',
+    gradient: 'from-lime-50 to-green-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  Keenetic: {
+    text: 'text-indigo-600 dark:text-indigo-400',
+    bg: 'bg-indigo-100',
+    darkBg: 'dark:bg-indigo-900/30',
+    gradient: 'from-indigo-50 to-blue-100 dark:from-zinc-800 dark:to-zinc-700',
     image: '/images/placeholder-router.svg',
   },
 };

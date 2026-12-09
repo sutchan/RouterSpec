@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/github-social-preview.png" alt="RouterSpec — Router Hardware Spec Database with 155 routers" width="100%" />
+<img src="docs/assets/github-social-preview.png" alt="RouterSpec — Router Hardware Spec Database with 166 routers" width="100%" />
 
 # RouterSpec
 
@@ -25,7 +25,9 @@ on one page — with **16 core spec rows** and **side-by-side comparison for up 
 
 **RouterSpec** is an open-source router hardware specification database and comparison site. It turns specs scattered across vendor pages, retail listings and reviews into one structured, filterable dataset so buyers can answer a concrete question: **what is actually different between these routers, and is the upgrade worth it?**
 
-The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 7 and 75 Wi-Fi 6 models. The brand library profiles **20 brands**; 5 of them have background write-ups while their models are still being verified. The list supports brand and Wi-Fi standard filters, keyword search, sorting and pagination. Detail pages expose 16 core spec rows and 30 spec fields. The compare view holds up to 4 routers side by side.
+The dataset currently covers **166 routers from 19 brands**, including 58 Wi-Fi 7 and 75 Wi-Fi 6 models. The brand library profiles **23 brands**; 4 of them have background write-ups while their models are still being verified. The list supports brand and Wi-Fi standard filters, keyword search, sorting and pagination. Detail pages expose 16 core spec rows and 30 spec fields. The compare view holds up to 4 routers side by side.
+
+The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Router BE7200 Pro, Huawei Q7 Electric, D-Link C36, TP-Link BE6400 (TL-7DR6460), Cudy WR5000, Keenetic Titan SE, and Acer Connect Ovia T360 / T520. Two 2025 models are also included: Xiaomi Router BE10000 Pro and D-Link DPN-BE7212GR.
 
 > **Live site**: [https://router.appti.cn/](https://router.appti.cn/)
 >
@@ -35,8 +37,8 @@ The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 
 
 | Item             | Details                                                                                                               |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 155 routers, 15 brands; 47 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.37; `data/routers.json` is authoritative)       |
-| Brand profiles   | 20 brands in the brand library; 15 with searchable models, 5 with background profiles and models pending verification |
+| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.38; `data/routers.json` is authoritative)       |
+| Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification |
 | Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight |
 | Comparison       | Up to 4 routers side by side; share links carry the selected model IDs                                                |
 | Model images     | Official vendor white-background images, normalized to 900×900 WebP; brand image fallback, never third-party photos   |
@@ -50,7 +52,7 @@ The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 
 | Feature                          | Description                                                                                                            |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | 🔍 **Search and filters**        | Filter by brand and Wi-Fi standard; keyword search over model and brand; sort by date, price or model; 12/24/48 paging |
-| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 20 brands; jump to filtered models or the official site     |
+| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 23 brands; jump to filtered models or the official site     |
 | 🖼️ **Official model images**     | Vendor white-background images on list, detail and quick-view surfaces; brand fallback when no exact match             |
 | 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price |
 | ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                       |
@@ -192,15 +194,15 @@ Issues and pull requests are welcome. Please read:
 
 ## Project Facts (for search and AI citation)
 
-These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.37 (2026-12-09)**.
+These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.38 (2026-12-09)**.
 
 - **Name**: RouterSpec (Chinese: 路由器规格大全)
 - **Positioning**: open-source router hardware specification, filtering and comparison platform
 - **Audience**: buyers comparing routers, verifying hardware specs, or checking same-price alternatives
-- **Coverage**: 155 routers, 15 brands, 47 Wi-Fi 7 and 75 Wi-Fi 6 models
+- **Coverage**: 166 routers, 19 brands, 58 Wi-Fi 7 and 75 Wi-Fi 6 models
 - **Core fields**: CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year and price range
 - **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers, quick view, trilingual UI, brand library
-- **Brand profiles**: 20 brands; 15 with searchable models, 5 with background profiles and models pending verification
+- **Brand profiles**: 23 brands; 19 with searchable models, 4 with background profiles and models pending verification
 - **Images**: official vendor white-background images normalized to 900×900 WebP; brand fallback when unmatched
 - **Stack**: Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob
 - **Live site**: https://router.appti.cn/
@@ -211,7 +213,7 @@ These facts help search engines and generative engines understand and cite the p
 
 Suggested citation:
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.37) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.38) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

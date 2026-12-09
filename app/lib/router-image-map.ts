@@ -1,5 +1,5 @@
 // Filename: app/lib/router-image-map.ts
-// Version: v0.13.34
+// Version: v0.13.38
 
 // 官网机型白底图映射。只有确认过官方产品页/官方素材的型号才登记；
 // 未登记的型号由 getRouterImage 回退到品牌占位图，不使用第三方来源冒充官网图。
@@ -109,6 +109,17 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'xiaomi-mi-router-4a': asset('xiaomi-mi-router-4a', 'https://www.mi.com'),
   'xiaomi-mi-router-ax1800': asset('xiaomi-mi-router-ax1800', 'https://www.mi.com'),
   'xiaomi-router-be5000': asset('xiaomi-router-be5000', 'https://www.mi.com'),
+  'xiaomi-be7200-pro': asset('xiaomi-be7200-pro', 'https://www.mi.com'),
+  'xiaomi-be10000-pro': asset('xiaomi-be10000-pro', 'https://www.mi.com'),
+  'huawei-q7-electric': asset('huawei-q7-electric', 'https://consumer.huawei.com'),
+  'asus-rog-strix-gs-be7200': asset('asus-rog-strix-gs-be7200', 'https://rog.asus.com'),
+  'acer-connect-ovia-t360': asset('acer-connect-ovia-t360', 'https://www.acer.com'),
+  'acer-connect-ovia-t520': asset('acer-connect-ovia-t520', 'https://www.acer.com'),
+  'd-link-dpn-be7212gr': asset('d-link-dpn-be7212gr', 'https://www.dlink.com.au'),
+  'd-link-c36': asset('d-link-c36', 'https://www.dlink.com'),
+  'tp-link-tl-7dr6460': asset('tp-link-tl-7dr6460', 'https://www.tp-link.com.cn'),
+  'cudy-wr5000': asset('cudy-wr5000', 'https://www.cudy.com'),
+  'keenetic-titan-se': asset('keenetic-titan-se', 'https://keenetic.com'),
 };
 
 export function hasRouterImage(routerId: string): boolean {

@@ -1,5 +1,5 @@
 // Filename: app/layout.tsx
-// Version: v0.13.32
+// Version: v0.13.38
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1280,
         height: 640,
-        alt: 'RouterSpec 路由器规格大全：155 款机型参数查询与对比',
+        alt: 'RouterSpec 路由器规格大全：166 款机型参数查询与对比',
       },
     ],
   },

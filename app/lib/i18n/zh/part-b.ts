@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-b.ts
-// Version: v0.13.37
+// Version: v0.13.38
 
 import type { NestedTranslations } from '../types';
 
@@ -271,6 +271,7 @@ export const zhPartB: NestedTranslations = {
     origin: {
       cn: '中国',
       tw: '中国台湾',
+      hk: '中国香港',
       us: '美国',
       lv: '拉脱维亚',
     },

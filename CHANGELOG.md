@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.38] - 2026-12-09
+
+### 2025–2026 机型补录与新品牌 (feat / data / docs)
+
+- `data/routers.json` 从 155 款扩至 **166 款 / 19 个品牌**：新增 9 款 2026 机型与 2 款 2025 机型，WiFi 7 机型从 47 款增至 58 款。
+- 2026 新增：ASUS ROG Strix GS-BE7200、Xiaomi Router BE7200 Pro、Huawei 凌霄子母路由 Q7 电线版、D-Link C36、TP-Link 大道 BE6400（TL-7DR6460）、Cudy WR5000、Keenetic Titan SE、Acer Connect Ovia T360 / T520；2025 新增 Xiaomi Router BE10000 Pro、D-Link DPN-BE7212GR。
+- 新增 Cudy、Acer、Keenetic 三个三语品牌档案，品牌库从 20 个扩至 **23 个**（19 个已有在库机型、4 个持续收录），并补品牌配色与占位图回退。
+- 新增 11 张 900×900 官方产品图并上传 Vercel Blob；机型图映射从 93 张增至 **104 张**，覆盖 **104/166（62.7%）**，11 张新图全部 HEAD 200。
+- 同步 `public/data/routers.index.json`（166 条）、`docs/router-images.md`、README / README_EN、CITATION.cff、llms.txt、01/03/04/05 文档、OpenAPI 与任务双文档；版本 bump 至 v0.13.38。
+
 ## [v0.13.37] - 2026-12-09
 
 ### 品牌库与品牌介绍 (feat / docs / seo)

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-b.ts
-// Version: v0.13.37
+// Version: v0.13.38
 
 import type { NestedTranslations } from '../types';
 
@@ -277,6 +277,7 @@ export const enPartB: NestedTranslations = {
     origin: {
       cn: 'China',
       tw: 'Taiwan, China',
+      hk: 'Hong Kong, China',
       us: 'United States',
       lv: 'Latvia',
     },

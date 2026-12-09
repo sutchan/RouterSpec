@@ -6652,5 +6652,489 @@
         "type": "LAN"
       }
     ]
+  },
+  {
+    "id": "xiaomi-be10000-pro",
+    "brand": "Xiaomi",
+    "brand_zh": "小米",
+    "model": "Router BE10000 Pro",
+    "name": "Xiaomi Router BE10000 Pro",
+    "price_range": "¥1699-¥1999",
+    "release_date": "2025-09",
+    "release_year": 2025,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Qualcomm A7 (4-core 1.8GHz)",
+    "ram": "2GB",
+    "ram_mb": 2048,
+    "flash": "未公开",
+    "wireless_speed": "BE10000 (1376+5765+2882 Mbps)",
+    "wireless_speed_mbps": 10000,
+    "ports": "2x 10G WAN/LAN, 4x 2.5G WAN/LAN, 1x USB 3.0, 1x M.2 NVMe",
+    "port_specs": [
+      {
+        "count": 2,
+        "speed": "10G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["Mesh", "10G Port", "M.2 NVMe", "USB 3.0", "Smart Home", "NFC", "Active Cooling"],
+    "chipset": "Qualcomm",
+    "antennas": "12x Internal",
+    "antennas_count": 12,
+    "protocols": ["IPv6", "WPA3", "MiMesh"],
+    "dimensions": "242 x 70 x 273 mm",
+    "dimensions_mm": [242, 70, 273],
+    "weight": "1.8 kg",
+    "weight_g": 1800,
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/xiaomi-routers/be-10000-pro",
+    "status": "active",
+    "description": "小米路由器 BE10000 Pro 是 2025 年 9 月发布的旗舰三频 WiFi 7 路由器，搭载高通跃龙 NPro A7 四核平台、2GB 内存与双 10G + 四 2.5G 网口，内置 M.2 NVMe 与 USB 3.0 可作轻量 NAS。12 根内置天线、主动散热、米家中枢与蓝牙 Mesh 网关，面向万兆宽带与全屋智能。"
+  },
+  {
+    "id": "acer-connect-ovia-t360",
+    "brand": "Acer",
+    "brand_zh": "宏碁",
+    "model": "Connect Ovia T360",
+    "name": "Acer Connect Ovia T360",
+    "price_range": "¥800-¥1000",
+    "release_date": "2026-03",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "2.0GHz quad-core ARM",
+    "ram": "512MB DDR3L",
+    "ram_mb": 512,
+    "flash": "128MB NAND",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "wireless_speed_mbps": 3600,
+    "ports": "1x 1G WAN, 2x 1G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "1G",
+        "type": "WAN"
+      },
+      {
+        "count": 2,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Mesh", "Security", "Parental Controls", "VPN"],
+    "chipset": "ARM",
+    "antennas": "Internal",
+    "protocols": ["IPv6", "WPA3", "Acer Mesh"],
+    "dimensions": "Φ110 x 154.5 mm",
+    "dimensions_mm": [110, 110, 154.5],
+    "weight": "360 g",
+    "weight_g": 360,
+    "image": "/images/placeholder-router.svg",
+    "product_url": "https://www.acer.com/ph-en/networking/wi-fi/acer-connect-ovia-t360-wifi-7-dual-band-mesh-router",
+    "status": "active",
+    "description": "Acer Connect Ovia T360 是宏碁 2026 年 CES 发布、3 月在北美上市的双频 WiFi 7 Mesh 路由器，BE3600 速率、2.0GHz 四核、512MB DDR3L 与 128MB NAND，提供 1 个 WAN + 2 个千兆 LAN。圆柱白底设计、内置天线，适合作为 Ovia Mesh 的入门节点。"
+  },
+  {
+    "id": "asus-rog-strix-gs-be7200",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "ROG Strix GS-BE7200",
+    "name": "ASUS ROG Strix GS-BE7200",
+    "price_range": "¥1600-¥1900",
+    "release_date": "2026-05",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "2.0GHz quad-core",
+    "ram": "1GB DDR4",
+    "ram_mb": 1024,
+    "flash": "128MB",
+    "wireless_speed": "BE7200 (1376+5764 Mbps)",
+    "wireless_speed_mbps": 7200,
+    "ports": "1x 2.5G WAN, 4x 2.5G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN"
+      },
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Gaming", "Mesh", "2.5G Port", "RGB Lighting", "Security", "VPN"],
+    "chipset": "MediaTek",
+    "antennas": "6x Internal (5GHz 5T5R)",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "dimensions": "182.3 x 80 x 207 mm",
+    "dimensions_mm": [182.3, 80, 207],
+    "weight": "750 g",
+    "weight_g": 750,
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://rog.asus.com/networking/rog-strix-gs-be7200/",
+    "status": "active",
+    "description": "ROG Strix GS-BE7200 是华硕 2026 年 5 月发布的双频 WiFi 7 电竞路由器，5GHz 采用 5T5R 五发五收架构与 6 根内置天线，无线速率 BE7200。提供 5 个 2.5G 网口、ROG Gaming Network、Smart Home Master 与 AiMesh，适合中高端电竞与多房间组网。"
+  },
+  {
+    "id": "xiaomi-be7200-pro",
+    "brand": "Xiaomi",
+    "brand_zh": "小米",
+    "model": "Router BE7200 Pro",
+    "name": "Xiaomi Router BE7200 Pro",
+    "price_range": "¥883-¥1199",
+    "release_date": "2026-05",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Qualcomm A55 (4-core 1.8GHz)",
+    "ram": "1GB",
+    "ram_mb": 1024,
+    "flash": "512MB",
+    "wireless_speed": "BE7200 (1376+5765 Mbps)",
+    "wireless_speed_mbps": 7200,
+    "ports": "4x 2.5G WAN/LAN",
+    "port_specs": [
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      }
+    ],
+    "features": ["Mesh", "2.5G Port", "NFC", "Bluetooth Gateway", "Smart Home", "Security"],
+    "chipset": "Qualcomm",
+    "antennas": "8x Internal",
+    "antennas_count": 8,
+    "protocols": ["IPv6", "WPA3", "MiMesh"],
+    "dimensions": "223 x 62.5 x 263 mm",
+    "dimensions_mm": [223, 62.5, 263],
+    "weight": "未公开",
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/xiaomi-router-be7200-pro",
+    "status": "active",
+    "description": "小米路由器 BE7200 Pro 于 2026 年 5 月发布，双频 WiFi 7 速率 7200 兆级，搭载高通 A55 四核 1.8GHz、1GB 内存与 512MB 闪存，配备 4 个全 2.5G 网口和 8 根内置天线。支持 AI 场景加速、AI Mesh 漫游、米家中枢与蓝牙 Mesh 网关，建议零售价 1199 元。"
+  },
+  {
+    "id": "huawei-q7-electric",
+    "brand": "Huawei",
+    "brand_zh": "华为",
+    "model": "凌霄子母路由 Q7 电线版",
+    "name": "HUAWEI 凌霄子母路由 Q7 电线版",
+    "price_range": "¥1219-¥1549",
+    "release_date": "2026-06",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "HiSilicon 凌霄 760 系列",
+    "ram": "512MB",
+    "ram_mb": 512,
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "wireless_speed_mbps": 3600,
+    "ports": "母路由 1x 2.5G WAN + 2x 1G LAN；子路由 1x 1G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Mesh", "PLC", "2.5G Port", "NFC", "Parental Controls", "Gaming"],
+    "chipset": "HiSilicon",
+    "antennas": "内置天线（母 4 根 + 子 2 根）",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "HarmonyOS Mesh"],
+    "dimensions": "母路由 145.32 x 70 x 200 mm",
+    "dimensions_mm": [145.32, 70, 200],
+    "weight": "874 g（1母1子）",
+    "weight_g": 874,
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/cn/routers/q7/specs/",
+    "status": "active",
+    "description": "华为凌霄子母路由 Q7 电线版于 2026 年 6 月发布，采用 WiFi 7+ 与凌霄 760 系列芯片，通过电力线实现理论 1.5Gbps 组网，1 母最多带 15 子。母路由提供 2.5G WAN + 双千兆 LAN，支持星闪电竞专链、星闪+蓝牙双模网关与 AI 抗干扰 2.0；1 母 2 子套装定价 1219 元。"
+  },
+  {
+    "id": "d-link-dpn-be7212gr",
+    "brand": "D-Link",
+    "brand_zh": "友讯",
+    "model": "DPN-BE7212GR",
+    "name": "D-Link DPN-BE7212GR",
+    "price_range": "¥1900-¥2300",
+    "release_date": "2025-04",
+    "release_year": 2025,
+    "wifi_standard": "WiFi 7",
+    "cpu": "1.2GHz quad-core",
+    "ram": "512MB DDR4",
+    "ram_mb": 512,
+    "flash": "512MB NAND",
+    "wireless_speed": "BE7200 (1376+5764 Mbps)",
+    "wireless_speed_mbps": 7200,
+    "ports": "1x 10G WAN, 1x 10G LAN, 4x 1G LAN, 1x USB 3.0",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "WAN"
+      },
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "LAN"
+      },
+      {
+        "count": 4,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["Mesh", "10G Port", "USB 3.0", "Security"],
+    "chipset": "未公开",
+    "antennas": "9x External 3dBi",
+    "antennas_count": 9,
+    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "dimensions": "255 x 190 x 80 mm",
+    "dimensions_mm": [255, 190, 80],
+    "weight": "1.2 kg",
+    "weight_g": 1200,
+    "image": "/images/placeholder-router.svg",
+    "product_url": "https://www.dlink.com.au/products/dpn-be7212gr",
+    "status": "active",
+    "description": "D-Link DPN-BE7212GR 是 2025 年在新加坡首发的 BE7200 双频 WiFi 7 Mesh 路由器，2026 年 7 月进入澳洲与新西兰市场。1.2GHz 四核、512MB DDR4、512MB NAND，提供 10G WAN、10G LAN、4 个千兆 LAN 与 USB 3.0，并内置 9 根 3dBi 天线。面向万兆光纤、NAS 与高并发家庭。"
+  },
+  {
+    "id": "d-link-c36",
+    "brand": "D-Link",
+    "brand_zh": "友讯",
+    "model": "C36",
+    "name": "D-Link C36 BE3600",
+    "price_range": "¥520-¥620",
+    "release_date": "2026-11",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "未公开",
+    "ram": "未公开",
+    "flash": "未公开",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "wireless_speed_mbps": 3600,
+    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Mesh", "2.5G Port", "Security", "Parental Controls"],
+    "chipset": "未公开",
+    "antennas": "5x External（含 1 根 RX）",
+    "antennas_count": 5,
+    "protocols": ["IPv6", "WPA3", "D-Link Mesh"],
+    "dimensions": "180 x 120 x 42.2 mm",
+    "dimensions_mm": [180, 120, 42.2],
+    "weight": "350 g",
+    "weight_g": 350,
+    "image": "/images/placeholder-router.svg",
+    "product_url": "https://www.dlink.com/tw/zh/products/c36-be3600-wifi-7-router",
+    "status": "active",
+    "description": "D-Link C36 是 2026 年 11 月在澳洲与新西兰上市的入门 BE3600 双频 WiFi 7 路由器，2.5G WAN + 3 个千兆 LAN、5 根外置天线（含独立 RX 天线），支持 MLO、WPA3、EN 18031 与 D-Link Mesh。机身仅 350g，适合首次升级 WiFi 7。"
+  },
+  {
+    "id": "tp-link-tl-7dr6460",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "TL-7DR6460",
+    "name": "TP-Link 大道 BE6400 TL-7DR6460",
+    "price_range": "¥389",
+    "release_date": "2026-10",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Realtek RTL8198G (2-core 1.2GHz)",
+    "ram": "512MB",
+    "ram_mb": 512,
+    "flash": "128MB",
+    "wireless_speed": "BE6400 (576+5764 Mbps)",
+    "wireless_speed_mbps": 6400,
+    "ports": "4x 2.5G WAN/LAN, 2x 1G LAN",
+    "port_specs": [
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 2,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Mesh", "Gaming", "2.5G Port", "IPTV", "VPN", "Parental Controls"],
+    "chipset": "Realtek",
+    "antennas": "6x External (5GHz 4T5R)",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "dimensions": "306.9 x 157 x 197.8 mm",
+    "dimensions_mm": [306.9, 157, 197.8],
+    "weight": "未公开",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com.cn/product_4681.html",
+    "status": "active",
+    "description": "TP-Link 大道 BE6400（TL-7DR6460）是 2026 年 10 月上市的双频 WiFi 7 路由器，5GHz 5764Mbps、4T5R 像素天线与 5 颗外置 FEM，配备 4 个 2.5G + 2 个千兆网口。支持 4K QAM、MRU、Preamble Puncture、易展 Mesh、IPTV、VPN 与家长管控，389 元定位主流性价比。"
+  },
+  {
+    "id": "cudy-wr5000",
+    "brand": "Cudy",
+    "brand_zh": "多酷",
+    "model": "WR5000",
+    "name": "Cudy WR5000",
+    "price_range": "¥850-¥1000",
+    "release_date": "2026-11",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek 2.0GHz quad-core Cortex-A53",
+    "ram": "512MB",
+    "ram_mb": 512,
+    "flash": "128MB",
+    "wireless_speed": "BE5000 (688+4324 Mbps)",
+    "wireless_speed_mbps": 5000,
+    "ports": "1x 2.5G WAN, 4x 1G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN"
+      },
+      {
+        "count": 4,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Mesh", "2.5G Port", "OpenWrt", "VPN", "Security"],
+    "chipset": "MediaTek",
+    "antennas": "5x External (5GHz 3T3R)",
+    "antennas_count": 5,
+    "protocols": ["IPv6", "WPA3", "Cudy Mesh", "OpenWrt"],
+    "dimensions": "183.3 x 109 x 34 mm",
+    "dimensions_mm": [183.3, 109, 34],
+    "weight": "340 g",
+    "weight_g": 340,
+    "image": "/images/placeholder-router.svg",
+    "product_url": "https://www.cudy.com/products/wr5000-1-0",
+    "status": "active",
+    "description": "Cudy WR5000 是 2026 年 11 月发布的 BE5000 双频 WiFi 7 路由器，MediaTek 2.0GHz 四核 A53、512MB 内存、128MB ROM，1 个 2.5G WAN + 4 个千兆 LAN。5GHz 3T3R、2.4GHz 2T2R，最多 200 台设备，支持 Cudy Mesh、OpenWrt、WireGuard/OpenVPN，面向预算型 Mesh 与极客用户。"
+  },
+  {
+    "id": "keenetic-titan-se",
+    "brand": "Keenetic",
+    "brand_zh": "凯尼迪",
+    "model": "Titan SE (KN-4210)",
+    "name": "Keenetic Titan SE KN-4210",
+    "price_range": "¥2200-¥2600",
+    "release_date": "2026-08",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "MediaTek MT7988D 1.8GHz tri-core",
+    "ram": "1GB DDR4",
+    "ram_mb": 1024,
+    "flash": "256MB Dual Image",
+    "wireless_speed": "BE7200 (1376+5764 Mbps)",
+    "wireless_speed_mbps": 7200,
+    "ports": "2x 2.5G, 3x 1G, 1x USB 3.2, 1x USB 2.0, 1x DSL, 1x M.2 NVMe",
+    "port_specs": [
+      {
+        "count": 2,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.2",
+        "type": "USB"
+      }
+    ],
+    "features": ["Mesh", "2.5G Port", "USB 3.0", "NVMe", "VPN", "Security"],
+    "chipset": "MediaTek",
+    "antennas": "9x Internal",
+    "antennas_count": 9,
+    "protocols": ["IPv6", "WPA3", "Keenetic Mesh"],
+    "dimensions": "250 x 95 x 250 mm",
+    "dimensions_mm": [250, 95, 250],
+    "weight": "1.05 kg",
+    "weight_g": 1050,
+    "image": "/images/placeholder-router.svg",
+    "product_url": "https://keenetic.com/en/keenetic-titan-se",
+    "status": "active",
+    "description": "Keenetic Titan SE（KN-4210）是 2026 年 8 月发布的多千兆 WiFi 7 Mesh 路由器，MT7988D 1.8GHz 三核、1GB DDR4、256MB 双镜像闪存，2 个 2.5G + 3 个千兆网口，内置 Supervectoring DSL 调制解调器、M.2 2280 NVMe 插槽与 USB 3.2/2.0。BE7200、KeeneticOS、WireGuard 900Mbps，适合需要 DSL/多 WAN 与轻 NAS 的进阶用户。"
+  },
+  {
+    "id": "acer-connect-ovia-t520",
+    "brand": "Acer",
+    "brand_zh": "宏碁",
+    "model": "Connect Ovia T520",
+    "name": "Acer Connect Ovia T520",
+    "price_range": "¥1300-¥1500",
+    "release_date": "2026-07",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "1.5GHz quad-core ARM",
+    "ram": "512MB DDR3L",
+    "ram_mb": 512,
+    "flash": "128MB NAND",
+    "wireless_speed": "BE9300 (688+2882+5764 Mbps)",
+    "wireless_speed_mbps": 9300,
+    "ports": "1x 1G WAN, 3x 1G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "1G",
+        "type": "WAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["Mesh", "2.5G Port", "Security", "Parental Controls", "VPN"],
+    "chipset": "ARM",
+    "antennas": "6x Internal",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "Acer Mesh"],
+    "dimensions": "Φ116 x 202 mm",
+    "dimensions_mm": [116, 116, 202],
+    "weight": "850 g",
+    "weight_g": 850,
+    "image": "/images/placeholder-router.svg",
+    "product_url": "https://www.acer.com/ph-en/networking/wi-fi/acer-connect-ovia-t520-wifi-7-tri-band-mesh-router",
+    "status": "active",
+    "description": "Acer Connect Ovia T520 是宏碁 2026 年 CES 发布、7 月在 EMEA 上市的三频 WiFi 7 Mesh 路由器，BE9300 速率（688+2882+5764 Mbps），1.5GHz 四核、512MB DDR3L、128MB NAND，4 个千兆网口与 6 根内置天线。单只覆盖约 110㎡，适合大户型 Mesh。"
   }
 ]

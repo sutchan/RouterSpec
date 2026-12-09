@@ -1,5 +1,5 @@
 // Filename: components/footer.tsx
-// Version: v0.13.29
+// Version: v0.13.37
 
 'use client';
 
@@ -7,7 +7,16 @@ import Link from 'next/link';
 import { useTranslation } from '@/context/translation-context';
 import { VERSION_LABEL } from '@/lib/version';
 import { routerSummaries, brands } from '@/lib/summaries';
-import { Github, FileText, Shield, ExternalLink, Home, Search, BarChart2 } from 'lucide-react';
+import {
+  Github,
+  FileText,
+  Shield,
+  ExternalLink,
+  Home,
+  Search,
+  Building2,
+  BarChart2,
+} from 'lucide-react';
 
 export function Footer() {
   const { t, interpolate } = useTranslation();
@@ -84,6 +93,15 @@ export function Footer() {
                 >
                   <Search className="h-3.5 w-3.5" />
                   {t('footer.allRouters')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/brands"
+                  className="flex items-center gap-1.5 text-sm text-zinc-500 transition-colors dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                >
+                  <Building2 className="h-3.5 w-3.5" />
+                  {t('nav.brands')}
                 </Link>
               </li>
               <li>

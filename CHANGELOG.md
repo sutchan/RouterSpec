@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.37] - 2026-12-09
+
+### 品牌库与品牌介绍 (feat / docs / seo)
+
+- 新增 `/brands` 品牌库：整理 20 个路由器品牌的定位、成立年份、总部/起源与三语介绍，其中 15 个已有在库机型、5 个为持续收录品牌。
+- 品牌库按「已在库品牌 / 持续收录品牌」分组：有在库机型的品牌显示机型数并直达 `/routers?brand=`，暂无机型的品牌提供官网入口，避免空筛选。
+- 导航、移动端底部栏与页脚新增「品牌」入口；首页品牌墙「查看全部品牌」改指向 `/brands`，品牌卡语义 ID 改为 `brand-showcase-card-<slug>`。
+- `/brands` 输出独立 metadata、canonical、Open Graph、Twitter Card 与 `CollectionPage` + `ItemList` JSON-LD；sitemap 增加 `/brands`，`llms.txt` 与 README 事实同步。
+- 新增品牌档案完整性测试（20 条档案、slug/brand 唯一、三语介绍与 https 官网），`check:i18n` 词条数提升至 299；单文件保持在 200 行以内。
+- 同步 01/03/04/05 文档、OpenAPI、CHANGELOG、README / README_EN、CITATION 与 llms.txt；版本 bump 至 v0.13.37。
+
 ## [v0.13.36] - 2026-12-09
 
 ### 使用说明 (feat / docs / seo)

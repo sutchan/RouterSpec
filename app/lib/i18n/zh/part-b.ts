@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-b.ts
-// Version: v0.13.36
+// Version: v0.13.37
 
 import type { NestedTranslations } from '../types';
 
@@ -247,6 +247,36 @@ export const zhPartB: NestedTranslations = {
     added: '已添加',
     clear: '清空',
     startCompare: '开始对比',
+  },
+  brandDirectory: {
+    eyebrow: '品牌库',
+    title: '路由器品牌介绍',
+    subtitle: '从 {brands} 个品牌的定位、历史与代表系列出发，快速判断哪家厂商更适合你的网络需求。',
+    intro:
+      '已收录 {inData} 个品牌的 {routers} 款机型参数；另有 {watchlist} 个品牌已完成背景整理，机型正在核对官网资料。',
+    indexLabel: '品牌索引',
+    statBrands: '品牌档案',
+    statInData: '已收录机型',
+    statRouters: '款在库机型',
+    sectionInData: '已在库品牌',
+    sectionInDataDesc: '以下品牌已有可查询、可对比的机型参数，点击即可进入对应筛选结果。',
+    sectionWatchlist: '持续收录品牌',
+    sectionWatchlistDesc: '品牌背景已整理，机型参数尚未录入，暂不进入筛选与对比，先提供官网入口。',
+    modelCount: '{count} 款在库机型',
+    pending: '机型整理中',
+    viewModels: '查看机型',
+    officialSite: '访问官网',
+    founded: '成立于 {year}',
+    originLabel: '总部/起源',
+    origin: {
+      cn: '中国',
+      tw: '中国台湾',
+      us: '美国',
+      lv: '拉脱维亚',
+    },
+    note: '品牌介绍依据公开资料整理，产品与商标归各品牌所有；机型参数请以官网为准。',
+    ctaTitle: '继续探索',
+    ctaDesc: '按品牌筛选机型，或把候选路由器放进对比页逐项核对。',
   },
   notFound: {
     title: '404 - 页面未找到',

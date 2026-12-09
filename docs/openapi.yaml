@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: RouterSpec HTTP 接口
-  version: 0.13.32
+  version: 0.13.37
   description: |
     RouterSpec 是静态数据驱动的 Next.js 站点，**不提供写入 API、不提供鉴权接口**。
     本规范描述实际对外可访问的只读 HTTP 资源：页面路由（text/html）、静态数据 JSON、SEO 文件与图标。
@@ -111,6 +111,21 @@ paths:
       responses:
         '200':
           description: 对比页 HTML
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /brands:
+    get:
+      tags: [Pages]
+      summary: 路由器品牌库
+      description: |
+        展示品牌档案（定位、成立年份、总部与代表系列），并区分「已在库品牌」与「持续收录品牌」。
+        已在库品牌可跳转到 `/routers?brand=<brand>` 筛选机型；尚未录入机型的品牌仅提供官网入口。
+      responses:
+        '200':
+          description: 品牌库 HTML
           content:
             text/html:
               schema:

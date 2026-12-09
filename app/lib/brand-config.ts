@@ -1,5 +1,5 @@
 // Filename: app/lib/brand-config.ts
-// Version: v0.13.29
+// Version: v0.13.37
 
 // 品牌视觉配置单一来源：配色、渐变与主图路径集中维护，新增品牌只需改这里
 export interface BrandStyle {
@@ -118,6 +118,41 @@ const BRAND_STYLES: Record<string, BrandStyle> = {
     ...red,
     gradient: 'from-red-50 to-rose-100 dark:from-zinc-800 dark:to-zinc-700',
     image: '/images/routers/mikrotik.svg',
+  },
+  'D-Link': {
+    text: 'text-blue-600 dark:text-blue-400',
+    bg: 'bg-blue-100',
+    darkBg: 'dark:bg-blue-900/30',
+    gradient: 'from-blue-50 to-sky-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  Zyxel: {
+    text: 'text-teal-600 dark:text-teal-400',
+    bg: 'bg-teal-100',
+    darkBg: 'dark:bg-teal-900/30',
+    gradient: 'from-teal-50 to-cyan-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  'Google Nest': {
+    text: 'text-green-600 dark:text-green-400',
+    bg: 'bg-green-100',
+    darkBg: 'dark:bg-green-900/30',
+    gradient: 'from-green-50 to-emerald-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  'Amazon eero': {
+    text: 'text-zinc-700 dark:text-zinc-300',
+    bg: 'bg-zinc-100',
+    darkBg: 'dark:bg-zinc-900/30',
+    gradient: 'from-zinc-100 to-slate-200 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
+  },
+  Synology: {
+    text: 'text-indigo-600 dark:text-indigo-400',
+    bg: 'bg-indigo-100',
+    darkBg: 'dark:bg-indigo-900/30',
+    gradient: 'from-indigo-50 to-violet-100 dark:from-zinc-800 dark:to-zinc-700',
+    image: '/images/placeholder-router.svg',
   },
 };
 

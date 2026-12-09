@@ -1,12 +1,12 @@
 // Filename: components/nav-links.tsx
-// Version: v0.13.29
+// Version: v0.13.37
 
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/context/translation-context';
-import { Home, Search, BarChart2, HelpCircle } from 'lucide-react';
+import { Home, Search, Building2, BarChart2, HelpCircle } from 'lucide-react';
 
 export interface NavLinkDef {
   href: string;
@@ -17,6 +17,7 @@ export interface NavLinkDef {
 export const NAV_LINKS: NavLinkDef[] = [
   { href: '/', labelKey: 'nav.home' },
   { href: '/routers', labelKey: 'nav.allRouters' },
+  { href: '/brands', labelKey: 'nav.brands' },
   { href: '/compare', labelKey: 'nav.compare' },
   { href: '/usage', labelKey: 'nav.usage' },
 ];
@@ -25,6 +26,7 @@ export const NAV_LINKS: NavLinkDef[] = [
 export const NAV_ICONS: Record<string, typeof Home> = {
   '/': Home,
   '/routers': Search,
+  '/brands': Building2,
   '/compare': BarChart2,
   '/usage': HelpCircle,
 };

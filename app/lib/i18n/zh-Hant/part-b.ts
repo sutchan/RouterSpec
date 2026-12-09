@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-b.ts
-// Version: v0.13.36
+// Version: v0.13.37
 
 import type { NestedTranslations } from '../types';
 
@@ -247,6 +247,36 @@ export const zhHantPartB: NestedTranslations = {
     added: '已加入',
     clear: '清空',
     startCompare: '開始比較',
+  },
+  brandDirectory: {
+    eyebrow: '品牌庫',
+    title: '路由器品牌介紹',
+    subtitle: '從 {brands} 個品牌的定位、歷史與代表系列出發，快速判斷哪家廠商更適合你的網路需求。',
+    intro:
+      '已收錄 {inData} 個品牌的 {routers} 款機型參數；另有 {watchlist} 個品牌已完成背景整理，機型正在核對官網資料。',
+    indexLabel: '品牌索引',
+    statBrands: '品牌檔案',
+    statInData: '已收錄機型',
+    statRouters: '款在庫機型',
+    sectionInData: '已在庫品牌',
+    sectionInDataDesc: '以下品牌已有可查詢、可比較的機型參數，點擊即可進入對應篩選結果。',
+    sectionWatchlist: '持續收錄品牌',
+    sectionWatchlistDesc: '品牌背景已整理，機型參數尚未錄入，暫不進入篩選與比較，先提供官網入口。',
+    modelCount: '{count} 款在庫機型',
+    pending: '機型整理中',
+    viewModels: '查看機型',
+    officialSite: '前往官網',
+    founded: '成立於 {year}',
+    originLabel: '總部/起源',
+    origin: {
+      cn: '中國',
+      tw: '中國台灣',
+      us: '美國',
+      lv: '拉脫維亞',
+    },
+    note: '品牌介紹依據公開資料整理，產品與商標歸各品牌所有；機型參數請以官網為準。',
+    ctaTitle: '繼續探索',
+    ctaDesc: '按品牌篩選機型，或把候選路由器放進比較頁逐項核對。',
   },
   notFound: {
     title: '404 - 頁面未找到',

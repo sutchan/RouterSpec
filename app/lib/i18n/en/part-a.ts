@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-a.ts
-// Version: v0.13.29
+// Version: v0.13.37
 
 import type { NestedTranslations } from '../types';
 
@@ -9,6 +9,7 @@ export const enPartA: NestedTranslations = {
     home: 'Home',
     mobileNav: 'Main navigation',
     allRouters: 'All Routers',
+    brands: 'Brands',
     compare: 'Compare',
     usage: 'Usage',
     disclaimer: 'Disclaimer',
@@ -49,7 +50,7 @@ export const enPartA: NestedTranslations = {
     title: 'Browse by Brand',
     subtitle: 'Covering major router vendors, click to jump to a brand',
     viewAll: 'View all brands',
-    brandCount: '{count} brands',
+    brandCount: '{count} brands with model data',
     count: '{count} models',
   },
   stats: {

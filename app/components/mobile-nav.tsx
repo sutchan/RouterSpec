@@ -1,5 +1,5 @@
 // Filename: app/components/mobile-nav.tsx
-// Version: v0.13.29
+// Version: v0.13.37
 
 'use client';
 
@@ -20,7 +20,7 @@ export function MobileNav() {
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label={t('nav.mobileNav')}
     >
-      <div className="flex items-center justify-around h-14 px-2">
+      <div className="flex items-center justify-around h-14 px-1">
         {NAV_LINKS.map(({ href, labelKey }) => {
           const Icon = NAV_ICONS[href];
           const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
@@ -29,10 +29,10 @@ export function MobileNav() {
               key={href}
               href={href}
               aria-current={active ? 'page' : undefined}
-              className={`mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-2 rounded-lg transition-colors touch-target ${active ? 'active' : ''}`}
+              className={`mobile-nav-item flex flex-1 flex-col items-center gap-0.5 px-1 py-2 rounded-lg transition-colors touch-target ${active ? 'active' : ''}`}
             >
               <Icon className="h-5 w-5" />
-              <span className="text-[10px] font-medium">{t(labelKey)}</span>
+              <span className="text-[10px] font-medium whitespace-nowrap">{t(labelKey)}</span>
             </Link>
           );
         })}

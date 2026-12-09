@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-b.ts
-// Version: v0.13.36
+// Version: v0.13.37
 
 import type { NestedTranslations } from '../types';
 
@@ -250,6 +250,39 @@ export const enPartB: NestedTranslations = {
     added: 'Added',
     clear: 'Clear',
     startCompare: 'Start Compare',
+  },
+  brandDirectory: {
+    eyebrow: 'Brand Library',
+    title: 'Router Brand Guide',
+    subtitle:
+      'Compare the positioning, history and signature lines of {brands} router brands to find the vendor that fits your network.',
+    intro:
+      '{inData} brands have {routers} routers with searchable specs. Another {watchlist} brands are profiled while their models are being verified against official sources.',
+    indexLabel: 'Brand Index',
+    statBrands: 'Brand profiles',
+    statInData: 'Brands with models',
+    statRouters: 'Routers in library',
+    sectionInData: 'Brands with data',
+    sectionInDataDesc:
+      'These brands already have searchable, comparable router specs. Open a card to jump to its filtered results.',
+    sectionWatchlist: 'Brands in progress',
+    sectionWatchlistDesc:
+      'Profiles are ready, but models are not yet in the spec library, so they stay out of filters and comparison for now.',
+    modelCount: '{count} routers in library',
+    pending: 'Models being verified',
+    viewModels: 'View models',
+    officialSite: 'Official site',
+    founded: 'Founded {year}',
+    originLabel: 'Origin',
+    origin: {
+      cn: 'China',
+      tw: 'Taiwan, China',
+      us: 'United States',
+      lv: 'Latvia',
+    },
+    note: 'Brand profiles are compiled from public sources. Products and trademarks belong to their owners; always verify specs on the official site.',
+    ctaTitle: 'Keep exploring',
+    ctaDesc: 'Filter routers by brand, or line up your shortlist on the compare page.',
   },
   notFound: {
     title: '404 - Page Not Found',

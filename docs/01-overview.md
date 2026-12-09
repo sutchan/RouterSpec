@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 文档版本：`1.3`　|　对应代码版本：`v0.13.32`　|　最后同步：`2026-12-07`
+> 文档版本：`1.4`　|　对应代码版本：`v0.13.37`　|　最后同步：`2026-12-09`
 > 事实来源：`package.json`、`app/`、`data/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
 
 ## 目录
@@ -26,7 +26,7 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 
 | 维度   | 目标                                                                                                                          |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| 功能   | 参数查询、品牌/WiFi 标准筛选、关键词搜索、排序、分页、最多 4 款同屏对比、快速预览、详情页、用户评价（本地）                   |
+| 功能   | 参数查询、品牌/WiFi 标准筛选、关键词搜索、排序、分页、最多 4 款同屏对比、快速预览、详情页、品牌库、用户评价（本地）           |
 | 内容   | 机型与品牌数量以 `data/routers.json` 为准，`app/lib/data.ts` 计算；详情页展示 16 行核心规格（`app/components/spec-rows.tsx`） |
 | 体验   | 三语（简体中文 / 繁体中文 / 英文）、深浅主题、响应式、键盘可达、`prefers-reduced-motion` 支持                                 |
 | 工程   | CI 全链路门禁：依赖审计、数据一致性、i18n 对齐、文档链接、格式、ESLint、Stylelint、TypeScript、Vitest 与覆盖率、生产构建      |
@@ -111,6 +111,7 @@ flowchart TB
 
 - `app/layout.tsx` 定义 `metadataBase`、canonical、三语 `alternates.languages`（`zh` / `zh-Hant` / `en` / `x-default`）、OpenGraph 与 Twitter 卡片；域名由 `NEXT_PUBLIC_SITE_URL` 注入（默认 `https://router.appti.cn`），语言 URL 用 `?lang=` 表达。
 - `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords 与同语言集合的 alternates；未知 id 触发真实 404。
+- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
 - `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
 - `next.config.ts` 统一注入安全响应头：`nosniff`、`DENY` 帧、`Referrer-Policy`、`Permissions-Policy`、HSTS 与 CSP（生产强制，开发 Report-Only，详见 [04 API](./04-api.md) §5.1）。
@@ -125,7 +126,7 @@ flowchart TB
 │   ├── not-found.tsx         # 404 页面
 │   ├── robots.ts / sitemap.ts# SEO 元数据接口
 │   ├── globals.css / styles/ # 全局样式与工具类
-│   ├── compare/ routers/ usage/ disclaimer/  # 页面路由
+│   ├── compare/ routers/ brands/ usage/ disclaimer/  # 页面路由
 │   ├── components/           # 业务组件（home/、settings/、ui/ 子目录）
 │   ├── context/ hooks/ lib/  # 状态、Hook、数据与纯函数
 ├── docs/                     # 本目录（规范、文档、任务）
@@ -167,3 +168,4 @@ flowchart TB
 | 1.1      | 2026-11-29 | 同步 v0.13.28：修正三语 hreflang/价格解析/测试目录/数据体积等过时表述，补充安全头与统一容器说明 |
 | 1.2      | 2026-12-02 | 同步 v0.13.29：生产域名改为 `router.appti.cn`；详情页改构建期 SSG；机型图接入 Vercel Blob       |
 | 1.3      | 2026-12-07 | 同步 v0.13.32：更正 Tailwind 版本，补充产品图主导卡片与三语设置入口事实                         |
+| 1.4      | 2026-12-09 | 同步 v0.13.37：功能范围与目录树加入 `/brands` 品牌库，补充品牌库 SEO 结构化数据说明             |

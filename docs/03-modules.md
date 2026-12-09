@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`1.4`　|　对应代码版本：`v0.13.32`　|　最后同步：`2026-12-07`
+> 文档版本：`1.5`　|　对应代码版本：`v0.13.37`　|　最后同步：`2026-12-09`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -14,7 +14,8 @@
 7. [设置与偏好模块](#7-设置与偏好模块)
 8. [三语与主题模块](#8-三语与主题模块)
 9. [共享基础模块](#9-共享基础模块)
-10. [变更记录](#10-变更记录)
+10. [品牌库模块](#10-品牌库模块)
+11. [变更记录](#11-变更记录)
 
 ---
 
@@ -42,6 +43,7 @@ flowchart LR
 | 首页       | `/`             | `app/page.tsx`、`components/home/*`                                                                               | 服务端数据 + 设置                       |
 | 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx` | 客户端精简索引 + 本地查询状态           |
 | 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                 | 服务端全量数据（RSC）                   |
+| 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                               | 品牌档案 + 服务端机型计数               |
 | 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`quick-view-modal.tsx`                                              | `ComparisonContext` + URL `?ids=`       |
 | 用户评价   | 详情页内        | `components/reviews.tsx`                                                                                          | `routerspec_reviews_*` LocalStorage     |
 | 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                      | `routerspec_settings`                   |
@@ -216,21 +218,36 @@ flowchart TD
 
 ## 9. 共享基础模块
 
-| 模块                             | 职责                                                                | 备注                                                      |
-| -------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------- |
-| `lib/storage.ts`                 | `createStorage<T>` 统一读写 + validator + `has()`                   | 所有 LocalStorage 访问必须经此模块                        |
-| `hooks/use-stored-state.ts`      | SSR 默认值 → 挂载后恢复 → 后续写回                                  | 避免 hydration 不一致                                     |
-| `hooks/use-click-outside.ts`     | 下拉/弹窗点击外部关闭                                               | —                                                         |
-| `lib/site.ts`                    | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL`              | SEO、hreflang 与分享链接的域名来源                        |
-| `lib/version.ts`                 | `VERSION_LABEL = V<version>· build <id>`                            | 页脚展示                                                  |
-| `lib/router-images.ts`           | `getRouterImage(id, brand)`：按 id 查官网机型图，未命中回退品牌 SVG | `routerId` 为实际查表键，无 `model` 参数                  |
-| `lib/brand-config.ts`            | 品牌配色与 `getBrandImage()`                                        | 主图路径由 `router-images.ts` 统一出口                    |
-| `components/ui/*`                | Badge/Button/Card/Dialog/DropdownMenu/Input                         | Radix + CVA + Tailwind 原子组件                           |
-| `styles/utilities.css`           | `--content-max-width` + `.page-container` 统一最大宽度/居中/边距    | 全站页面容器单一来源，替代各处 `container` 与重复 padding |
-| `components/page-breadcrumb.tsx` | 共享面包屑（首页 / 列表 / 详情 / 对比 / 使用说明 / 免责声明）       | 统一结构与间距，最后一项自动标记 `aria-current="page"`    |
-| `components/json-ld.tsx`         | WebSite/Organization/Product 结构化数据                             | `<` 转义为 `\u003c`                                       |
+| 模块                             | 职责                                                                   | 备注                                                      |
+| -------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------- |
+| `lib/storage.ts`                 | `createStorage<T>` 统一读写 + validator + `has()`                      | 所有 LocalStorage 访问必须经此模块                        |
+| `hooks/use-stored-state.ts`      | SSR 默认值 → 挂载后恢复 → 后续写回                                     | 避免 hydration 不一致                                     |
+| `hooks/use-click-outside.ts`     | 下拉/弹窗点击外部关闭                                                  | —                                                         |
+| `lib/site.ts`                    | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL`                 | SEO、hreflang 与分享链接的域名来源                        |
+| `lib/version.ts`                 | `VERSION_LABEL = V<version>· build <id>`                               | 页脚展示                                                  |
+| `lib/router-images.ts`           | `getRouterImage(id, brand)`：按 id 查官网机型图，未命中回退品牌 SVG    | `routerId` 为实际查表键，无 `model` 参数                  |
+| `lib/brand-config.ts`            | 品牌配色与 `getBrandImage()`                                           | 主图路径由 `router-images.ts` 统一出口                    |
+| `components/ui/*`                | Badge/Button/Card/Dialog/DropdownMenu/Input                            | Radix + CVA + Tailwind 原子组件                           |
+| `styles/utilities.css`           | `--content-max-width` + `.page-container` 统一最大宽度/居中/边距       | 全站页面容器单一来源，替代各处 `container` 与重复 padding |
+| `components/page-breadcrumb.tsx` | 共享面包屑（首页 / 列表 / 详情 / 品牌库 / 对比 / 使用说明 / 免责声明） | 统一结构与间距，最后一项自动标记 `aria-current="page"`    |
+| `components/json-ld.tsx`         | WebSite/Organization/Product 结构化数据                                | `<` 转义为 `\u003c`                                       |
 
-## 10. 变更记录
+## 10. 品牌库模块
+
+**入口**：`/brands`，导航「品牌」与首页品牌墙「查看全部品牌」均可进入。
+
+**功能**：展示品牌档案（中文名、英文名、成立年份、总部/起源、定位与代表系列），按「已在库品牌」和「持续收录品牌」分组。已在库品牌卡片显示在库机型数量，并直达 `/routers?brand=<brand>`；暂无在库机型的品牌显示「机型整理中」，只提供官网入口，不进入列表筛选与对比。
+
+**关键逻辑**：
+
+- `app/lib/brand-profiles.ts` 汇总 `brand-profiles-existing*.ts`（已有在库机型的品牌）与 `brand-profiles-watchlist.ts`（仅品牌档案）；每条档案含三语介绍，页面按当前 `locale` 取用。
+- `app/brands/page.tsx` 在服务端用 `routerSummaries` 统计每个品牌的在库机型数量，生成 `BRAND_PROFILES` + `count` 的可序列化数据，并输出 `CollectionPage` + `ItemList` JSON-LD。
+- `BrandCard` 以 `count > 0` 决定卡片状态与链接：有在库机型走内部筛选页，无在库机型走官网外链。
+- 品牌数量与机型数量均动态计算，不写死在组件或文档里。
+
+**语义 ID**：`brands-page`、`brands-hero`、`brands-stats`、`brands-index`、`brands-index-link-<slug>`、`brands-in-data`、`brands-watchlist`、`brand-card-<slug>`、`brand-name-<slug>`、`brands-footer-cta`、`brands-disclaimer`；首页品牌卡改为 `brand-showcase-card-<slug>`，避免重复 ID。
+
+## 11. 变更记录
 
 | 文档版本 | 日期       | 变更摘要                                                                         |
 | -------- | ---------- | -------------------------------------------------------------------------------- |
@@ -239,3 +256,4 @@ flowchart TD
 | 1.2      | 2026-11-30 | 融合未发版批次：容器宽度令牌化、新增共享面包屑、移动端筛选/排序结构调整          |
 | 1.3      | 2026-12-02 | 同步 v0.13.29：`?brand=` 初始筛选、详情页 SSG、机型图回退与语义化 ID 约定        |
 | 1.4      | 2026-12-07 | 同步 v0.13.32：修正机型图模块描述、列表卡片图台与规格字段事实                    |
+| 1.5      | 2026-12-09 | 新增品牌库模块（`/brands`、品牌档案数据、语义 ID 与 JSON-LD），同步 v0.13.37     |

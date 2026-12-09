@@ -1,6 +1,6 @@
 # 04 API 接口文档
 
-> 文档版本：`1.3`　|　对应代码版本：`v0.13.32`　|　最后同步：`2026-12-07`
+> 文档版本：`1.4`　|　对应代码版本：`v0.13.37`　|　最后同步：`2026-12-09`
 > 规范源：[`openapi.yaml`](./openapi.yaml)（OpenAPI 3.1.0）。本文为人类可读版本。
 
 ## 目录
@@ -26,6 +26,7 @@
 | `/routers/{id}`            | GET  | 页面 | `text/html`        | 详情页；未知 id → 404               |
 | `/compare?ids=...`         | GET  | 页面 | `text/html`        | 对比页；`ids` 为逗号分隔 id         |
 | `/usage`                   | GET  | 页面 | `text/html`        | 使用说明                            |
+| `/brands`                  | GET  | 页面 | `text/html`        | 品牌库；品牌介绍与在库机型入口      |
 | `/disclaimer`              | GET  | 页面 | `text/html`        | 免责声明                            |
 | `/data/routers.index.json` | GET  | 数据 | `application/json` | 客户端精简索引（`RouterSummary[]`） |
 | `/robots.txt`              | GET  | SEO  | `text/plain`       | robots 规则                         |

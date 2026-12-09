@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-a.ts
-// Version: v0.13.29
+// Version: v0.13.37
 
 import type { NestedTranslations } from '../types';
 
@@ -9,6 +9,7 @@ export const zhHantPartA: NestedTranslations = {
     home: '首頁',
     mobileNav: '主導覽',
     allRouters: '所有路由器',
+    brands: '品牌',
     compare: '比較',
     usage: '使用說明',
     disclaimer: '免責聲明',
@@ -49,7 +50,7 @@ export const zhHantPartA: NestedTranslations = {
     title: '品牌一覽',
     subtitle: '覆蓋主流路由器廠商，點擊直達對應品牌機型',
     viewAll: '查看全部品牌',
-    brandCount: '{count} 個品牌',
+    brandCount: '{count} 個在庫品牌',
     count: '{count} 款機型',
   },
   stats: {

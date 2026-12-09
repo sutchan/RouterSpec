@@ -25,7 +25,7 @@ on one page — with **16 core spec rows** and **side-by-side comparison for up 
 
 **RouterSpec** is an open-source router hardware specification database and comparison site. It turns specs scattered across vendor pages, retail listings and reviews into one structured, filterable dataset so buyers can answer a concrete question: **what is actually different between these routers, and is the upgrade worth it?**
 
-The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 7 and 75 Wi-Fi 6 models. The list supports brand and Wi-Fi standard filters, keyword search, sorting and pagination. Detail pages expose 16 core spec rows and 30 spec fields. The compare view holds up to 4 routers side by side.
+The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 7 and 75 Wi-Fi 6 models. The brand library profiles **20 brands**; 5 of them have background write-ups while their models are still being verified. The list supports brand and Wi-Fi standard filters, keyword search, sorting and pagination. Detail pages expose 16 core spec rows and 30 spec fields. The compare view holds up to 4 routers side by side.
 
 > **Live site**: [https://router.appti.cn/](https://router.appti.cn/)
 >
@@ -35,7 +35,8 @@ The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 
 
 | Item             | Details                                                                                                               |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 155 routers, 15 brands; 47 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.32; `data/routers.json` is authoritative)       |
+| Coverage         | 155 routers, 15 brands; 47 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.37; `data/routers.json` is authoritative)       |
+| Brand profiles   | 20 brands in the brand library; 15 with searchable models, 5 with background profiles and models pending verification |
 | Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight |
 | Comparison       | Up to 4 routers side by side; share links carry the selected model IDs                                                |
 | Model images     | Official vendor white-background images, normalized to 900×900 WebP; brand image fallback, never third-party photos   |
@@ -49,6 +50,7 @@ The dataset currently covers **155 routers from 15 brands**, including 47 Wi-Fi 
 | Feature                          | Description                                                                                                            |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | 🔍 **Search and filters**        | Filter by brand and Wi-Fi standard; keyword search over model and brand; sort by date, price or model; 12/24/48 paging |
+| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 20 brands; jump to filtered models or the official site     |
 | 🖼️ **Official model images**     | Vendor white-background images on list, detail and quick-view surfaces; brand fallback when no exact match             |
 | 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price |
 | ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                       |
@@ -123,6 +125,7 @@ open prototype/wireframes.html      # Component library and wireframes
 RouterSpec/
 ├── app/                    # Next.js App Router: pages, components, contexts, hooks, data layer
 │   ├── routers/            # Router list and detail pages
+│   ├── brands/             # Brand library: profiles and model entry points
 │   ├── compare/            # Comparison page
 │   ├── components/         # Feature and UI components
 │   ├── lib/                # Types, site config, i18n and SEO utilities
@@ -189,14 +192,15 @@ Issues and pull requests are welcome. Please read:
 
 ## Project Facts (for search and AI citation)
 
-These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.32 (2026-12-07)**.
+These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.37 (2026-12-09)**.
 
 - **Name**: RouterSpec (Chinese: 路由器规格大全)
 - **Positioning**: open-source router hardware specification, filtering and comparison platform
 - **Audience**: buyers comparing routers, verifying hardware specs, or checking same-price alternatives
 - **Coverage**: 155 routers, 15 brands, 47 Wi-Fi 7 and 75 Wi-Fi 6 models
 - **Core fields**: CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year and price range
-- **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers, quick view, trilingual UI
+- **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers, quick view, trilingual UI, brand library
+- **Brand profiles**: 20 brands; 15 with searchable models, 5 with background profiles and models pending verification
 - **Images**: official vendor white-background images normalized to 900×900 WebP; brand fallback when unmatched
 - **Stack**: Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob
 - **Live site**: https://router.appti.cn/
@@ -207,7 +211,7 @@ These facts help search engines and generative engines understand and cite the p
 
 Suggested citation:
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.36) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.37) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

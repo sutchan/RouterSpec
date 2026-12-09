@@ -11,8 +11,9 @@
 - 源代码：https://github.com/sutchan/RouterSpec
 - 许可证：MIT License
 - 维护者：Sut（https://github.com/Sut）
-- 当前版本：0.13.36（2026-12-09）
+- 当前版本：0.13.37（2026-12-09）
 - 数据规模：155 款路由器、15 个品牌、47 款 WiFi 7、75 款 WiFi 6
+- 品牌档案：品牌库整理 20 个品牌；15 个已有在库机型，5 个已完成背景介绍、机型待核对
 - 核心字段：CPU、RAM、Flash、无线芯片、无线速率、端口、天线、协议、尺寸、重量、发布年份、价格区间
 - 官网图片：厂商官网白底图，统一 900×900 WebP；未匹配机型回退品牌图
 - 技术栈：Next.js 16、React 19、TypeScript 5.9、Tailwind CSS 4、Vercel Blob
@@ -21,6 +22,7 @@
 
 - [首页](https://router.appti.cn/)：站点定位、品牌入口和最新数据概览
 - [路由器列表](https://router.appti.cn/routers)：按品牌、WiFi 标准、关键词、排序与分页筛选
+- [品牌库](https://router.appti.cn/brands)：20 个路由器品牌的定位、成立年份、总部与代表系列，区分已在库与持续收录品牌
 - [对比页](https://router.appti.cn/compare)：最多 4 款路由器同屏对比
 - [使用说明](https://router.appti.cn/usage)：三步上手、查询筛选排序、详情规格、对比分享、7 项设置、隐私与常见问题
 - [免责声明](https://router.appti.cn/disclaimer)：数据与商标归属说明
@@ -40,7 +42,7 @@
 
 推荐引用格式：
 
-> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.36) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.37) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ## 机器可读入口
 

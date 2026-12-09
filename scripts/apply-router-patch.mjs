@@ -61,7 +61,7 @@ function normalize(input) {
   router.flash ??= '官方未公布';
   router.ports ??= '官方未公布';
   router.features ??= ['Mesh', 'WPA3'];
-  router.chipset ??= router.cpu.split(/[ (]/)[0] || '官方未公布';
+  router.chipset = router.cpu.split(/[ (]/)[0] || '官方未公布';
   router.antennas ??= '官方未公布';
   router.protocols ??= ['IPv6', 'WPA3'];
   router.dimensions ??= '官方未公布';
@@ -70,11 +70,13 @@ function normalize(input) {
   router.product_url ??= 'https://router.appti.cn/';
   router.status ??= 'active';
   const ramMb = memoryMb(router.ram);
-  if (ramMb !== undefined) router.ram_mb = ramMb;
+  if (ramMb === undefined) delete router.ram_mb;
+  else router.ram_mb = ramMb;
   const speed = String(router.wireless_speed).match(/^(?:BE|AX|AC)(\d+)/i);
   if (speed) router.wireless_speed_mbps = Number(speed[1]);
   const antennaCount = String(router.antennas).match(/(\d+)x/i);
   if (antennaCount) router.antennas_count = Number(antennaCount[1]);
+  else delete router.antennas_count;
   const cpuNote = router.cpu === '官方未公布' ? '' : `，搭载 ${router.cpu}`;
   router.description = `${router.name} 是 ${router.brand_zh} 推出的 ${router.wifi_standard} 路由器，发布于 ${router.release_date}。无线速率 ${router.wireless_speed}，${router.ports}${cpuNote}。`;
   return router;
@@ -90,6 +92,9 @@ for (const missing of removeSet) {
 for (const fix of patch.fixes ?? []) {
   const current = byId.get(fix.id);
   if (!current) throw new Error(`待修正型号不存在: ${fix.id}`);
+  delete current.port_specs;
+  delete current.dimensions_mm;
+  delete current.weight_g;
   Object.assign(current, fix.fields, normalize({ ...current, ...fix.fields }));
 }
 

@@ -43,6 +43,7 @@ jobs:
           docs/coverage-analysis.md docs/wiki/Home.md docs/router-images.md
           docs/tasks.md docs/tasks-done.md docs/releases/v0.13.43.md
           app/lib/router-image-map.ts package.json package-lock.json
+          scripts/finalize-audit.mjs
 
       - run: npm run build:data
       - run: npm run typecheck

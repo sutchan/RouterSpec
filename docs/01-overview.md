@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 文档版本：`1.6`　|　对应代码版本：`v0.13.39`　|　最后同步：`2026-12-09`
+> 文档版本：`1.7`　|　对应代码版本：`v0.13.40`　|　最后同步：`2026-12-09`
 > 事实来源：`package.json`、`app/`、`data/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
 
 ## 目录
@@ -111,7 +111,7 @@ flowchart TB
 
 - `app/layout.tsx` 定义 `metadataBase`、canonical、三语 `alternates.languages`（`zh` / `zh-Hant` / `en` / `x-default`）、OpenGraph 与 Twitter 卡片；域名由 `NEXT_PUBLIC_SITE_URL` 注入（默认 `https://router.appti.cn`），语言 URL 用 `?lang=` 表达。
 - `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords 与同语言集合的 alternates；未知 id 触发真实 404。
-- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算。
+- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算；`app/lib/brand-logos.ts` 将 23 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
 - `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
 - `next.config.ts` 统一注入安全响应头：`nosniff`、`DENY` 帧、`Referrer-Policy`、`Permissions-Policy`、HSTS 与 CSP（生产强制，开发 Report-Only，详见 [04 API](./04-api.md) §5.1）。
@@ -171,3 +171,4 @@ flowchart TB
 | 1.4      | 2026-12-09 | 同步 v0.13.37：功能范围与目录树加入 `/brands` 品牌库，补充品牌库 SEO 结构化数据说明             |
 | 1.5      | 2026-12-09 | 同步 v0.13.38：数据规模扩至 166 款 19 品牌，补 2025–2026 机型与 3 个新品牌档案                  |
 | 1.6      | 2026-12-09 | 同步 v0.13.39：真实产品图覆盖扩至 123/166（74.1%），图片来源口径补授权零售平台                  |
+| 1.7      | 2026-12-09 | 同步 v0.13.40：品牌库接入 23 个全色 Logo，补充品牌识别资源与本地静态资源说明                    |

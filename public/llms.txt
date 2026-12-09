@@ -11,9 +11,9 @@
 - 源代码：https://github.com/sutchan/RouterSpec
 - 许可证：MIT License
 - 维护者：Sut（https://github.com/Sut）
-- 当前版本：0.13.39（2026-12-09）
+- 当前版本：0.13.40（2026-12-09）
 - 数据规模：166 款路由器、19 个品牌、58 款 WiFi 7、75 款 WiFi 6
-- 品牌档案：品牌库整理 23 个品牌；19 个已有在库机型，4 个已完成背景介绍、机型待核对
+- 品牌档案：品牌库整理 23 个品牌；19 个已有在库机型，4 个已完成背景介绍、机型待核对；每个品牌配全色 Logo
 - 2026 新品：ASUS ROG Strix GS-BE7200、Xiaomi BE7200 Pro、Huawei Q7 电线版、D-Link C36、TP-Link TL-7DR6460、Cudy WR5000、Keenetic Titan SE、Acer Ovia T360/T520；2025 机型：Xiaomi BE10000 Pro、D-Link DPN-BE7212GR
 - 核心字段：CPU、RAM、Flash、无线芯片、无线速率、端口、天线、协议、尺寸、重量、发布年份、价格区间
 - 官网图片：品牌官方/授权零售平台真实白底图，统一 900×900 WebP；未匹配机型回退品牌图
@@ -23,7 +23,7 @@
 
 - [首页](https://router.appti.cn/)：站点定位、品牌入口和最新数据概览
 - [路由器列表](https://router.appti.cn/routers)：按品牌、WiFi 标准、关键词、排序与分页筛选
-- [品牌库](https://router.appti.cn/brands)：23 个路由器品牌的定位、成立年份、总部与代表系列，区分已在库与持续收录品牌
+- [品牌库](https://router.appti.cn/brands)：23 个路由器品牌的全色 Logo、定位、成立年份、总部与代表系列，区分已在库与持续收录品牌
 - [对比页](https://router.appti.cn/compare)：最多 4 款路由器同屏对比
 - [使用说明](https://router.appti.cn/usage)：三步上手、查询筛选排序、详情规格、对比分享、7 项设置、隐私与常见问题
 - [免责声明](https://router.appti.cn/disclaimer)：数据与商标归属说明
@@ -36,6 +36,7 @@
 - 哪些路由器支持 WiFi 7？哪些品牌有 2.5G 或 10G 网口？
 - 同价位路由器的硬件规格如何对比？
 - 路由器官网白底图在哪里查看？未匹配机型如何回退？
+- 品牌库收录了哪些路由器品牌，是否提供品牌 Logo 与品牌背景？
 
 ## 引用建议
 
@@ -43,7 +44,7 @@
 
 推荐引用格式：
 
-> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.39) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.40) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ## 机器可读入口
 

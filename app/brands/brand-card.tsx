@@ -1,12 +1,14 @@
 // Filename: app/brands/brand-card.tsx
-// Version: v0.13.37
+// Version: v0.13.40
 
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { getBrandStyle } from '@/lib/brand-config';
+import { getBrandLogo } from '@/lib/brand-logos';
 import type { BrandProfile } from '@/lib/brand-profile-types';
 
 interface BrandCardProps {
@@ -17,6 +19,7 @@ interface BrandCardProps {
 export function BrandCard({ profile, count }: BrandCardProps) {
   const { t, locale, interpolate } = useTranslation();
   const style = getBrandStyle(profile.brand);
+  const logo = getBrandLogo(profile.slug);
   const hasModels = count > 0;
   const monogram = profile.brand
     .replace(/[^A-Za-z0-9]/g, '')
@@ -33,10 +36,25 @@ export function BrandCard({ profile, count }: BrandCardProps) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${style.gradient} text-sm font-extrabold tracking-tight ${style.text}`}
+            className={`flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-white ${
+              logo
+                ? 'p-1.5'
+                : `bg-gradient-to-br ${style.gradient} ${style.text} text-sm font-extrabold tracking-tight`
+            }`}
             aria-hidden="true"
           >
-            {monogram}
+            {logo ? (
+              <Image
+                id={`brand-logo-${profile.slug}`}
+                src={logo}
+                alt=""
+                width={56}
+                height={44}
+                className="h-full w-full object-contain"
+              />
+            ) : (
+              monogram
+            )}
           </div>
           <div>
             <h3

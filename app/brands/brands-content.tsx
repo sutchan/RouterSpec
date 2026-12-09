@@ -1,13 +1,15 @@
 // Filename: app/brands/brands-content.tsx
-// Version: v0.13.37
+// Version: v0.13.40
 
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Building2, Database, Radar } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { BrandCard } from './brand-card';
+import { getBrandLogo } from '@/lib/brand-logos';
 import type { BrandProfile } from '@/lib/brand-profile-types';
 
 export type BrandWithCount = BrandProfile & { count: number };
@@ -79,17 +81,32 @@ export function BrandsContent({ profiles, routerCount }: BrandsContentProps) {
           {t('brandDirectory.indexLabel')}
         </h2>
         <div id="brands-index-list" className="mt-3 flex flex-wrap gap-2">
-          {profiles.map((profile) => (
-            <a
-              key={profile.slug}
-              href={`#brand-card-${profile.slug}`}
-              id={`brands-index-link-${profile.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:border-brand-300 hover:text-brand-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-700 dark:hover:text-brand-300"
-            >
-              {profile.brandZh}
-              <span className="text-[10px] font-medium text-zinc-400">{profile.brand}</span>
-            </a>
-          ))}
+          {profiles.map((profile) => {
+            const logo = getBrandLogo(profile.slug);
+            return (
+              <a
+                key={profile.slug}
+                href={`#brand-card-${profile.slug}`}
+                id={`brands-index-link-${profile.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:border-brand-300 hover:text-brand-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-700 dark:hover:text-brand-300"
+              >
+                {logo ? (
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white p-0.5">
+                    <Image
+                      id={`brands-index-logo-${profile.slug}`}
+                      src={logo}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                ) : null}
+                {profile.brandZh}
+                <span className="text-[10px] font-medium text-zinc-400">{profile.brand}</span>
+              </a>
+            );
+          })}
         </div>
       </nav>
 

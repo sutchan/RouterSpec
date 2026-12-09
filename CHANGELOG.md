@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.40] - 2026-12-09
+
+### 品牌库 Logo 补全 (feat / ui / docs)
+
+- 为 `/brands` 品牌库补齐 **23 个品牌 Logo**，替换原先由品牌名生成的字母缩写方块；卡片与品牌索引双处展示。
+- 新增 `app/lib/brand-logos.ts` 映射，全部资源位于 `public/images/brands/<slug>.webp`；统一裁白边、透明化、最长边 480 px，单文件普遍小于 30 KB。
+- Logo 来源：13 个来自 Iconify / theSVG Color，10 个来自品牌官网、官方商店或经人工比对的公开品牌标识；来源与标准化流程记录在 `docs/brand-logos.md`。
+- 品牌索引的 18×18 Logo 增加白色底片，修复 ASUS、Netgear、Redmi、Honor 等深色标识在暗色主题下不可见的问题。
+- 新增 `brand-logo-<slug>` / `brands-index-logo-<slug>` 语义 ID 与 `tests/lib/brand-logos.test.ts`，确保每个品牌档案都有唯一存在的 Logo 文件。
+- 同步 `docs/brand-logos.md`、`docs/README.md`、`docs/01-overview.md`、`docs/03-modules.md`、`docs/04-api.md`、`docs/05-user-guide.md`、`docs/wiki/Home.md`、README / README_EN、CITATION.cff、llms.txt、任务双文档与 v0.13.40 发布说明；版本 bump 至 v0.13.40。
+
 ## [v0.13.39] - 2026-12-09
 
 ### 第三方平台补齐机型图 (fix / data / docs)

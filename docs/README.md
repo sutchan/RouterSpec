@@ -1,6 +1,6 @@
 # RouterSpec 文档中心
 
-> 文档集版本：`1.12`　|　对应代码版本：`v0.13.39`（`package.json`）　|　最后同步：`2026-12-09`
+> 文档集版本：`1.13`　|　对应代码版本：`v0.13.40`（`package.json`）　|　最后同步：`2026-12-09`
 > 维护责任：文档维护者（见 [`tasks.md`](./tasks.md)）；代码事实以 `app/`、`scripts/`、`data/`、`public/data/` 为准。
 > 术语裁决：本文术语表 > `project.md` > `prototype/` > 历史记忆；冲突时以代码实测为最终依据。
 
@@ -19,6 +19,7 @@
 | —    | [`openapi.yaml`](./openapi.yaml)                              | 机器可读的 OpenAPI 3.1 规范（本文第四章的规范源）              | 工具链 / 集成方 |
 | —    | [`project.md`](./project.md)                                  | 项目约定与规范条目（既有权威文件）                             | 全体            |
 | —    | [`router-images.md`](./router-images.md)                      | Vercel Blob 官网机型图、覆盖率与取图验收流程                   | 设计 / 前端     |
+| —    | [`brand-logos.md`](./brand-logos.md)                          | 品牌 Logo 来源、标准化流程、暗色适配与商标边界                 | 设计 / 前端     |
 | —    | [`github-seo.md`](./github-seo.md)                            | GitHub 页面 SEO/GEO、仓库元数据、验收与效果评估                | 维护者 / 增长   |
 | —    | [`release-template.md`](./release-template.md)                | Release Notes 结构与发布检查清单                               | 维护者          |
 | —    | [`releases/`](./releases/)                                    | 已发布版本的 Release Notes 源文件                              | 维护者 / 用户   |
@@ -75,3 +76,4 @@
 | 1.10       | 2026-12-09 | 同步 v0.13.37：新增 `/brands` 品牌库、20 个品牌档案与 5 个持续收录品牌；更新 01/03/04/05 与 OpenAPI 路由                      |
 | 1.11       | 2026-12-09 | 同步 v0.13.38：数据扩至 166 款 19 品牌，新增 2025–2026 机型、Cudy/Acer/Keenetic 品牌档案与 104 张机型图                       |
 | 1.12       | 2026-12-09 | 同步 v0.13.39：从第三方平台补 19 张真实产品图，机型图覆盖 123/166（74.1%），来源口径扩至官方商店/授权零售平台                 |
+| 1.13       | 2026-12-09 | 同步 v0.13.40：23 个品牌补齐全色 Logo，新增 `brand-logos.md`、资源映射与暗色适配                                              |

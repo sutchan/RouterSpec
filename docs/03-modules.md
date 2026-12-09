@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`1.7`　|　对应代码版本：`v0.13.39`　|　最后同步：`2026-12-09`
+> 文档版本：`1.8`　|　对应代码版本：`v0.13.40`　|　最后同步：`2026-12-09`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -240,12 +240,13 @@ flowchart TD
 
 **关键逻辑**：
 
+- `app/lib/brand-logos.ts` 维护 `BRAND_LOGO_MAP`，按 `BrandProfile.slug` 映射到 `public/images/brands/<slug>.webp`；`BrandCard` 命中时渲染 Logo，缺失时回退字母缩写。
 - `app/lib/brand-profiles.ts` 汇总 `brand-profiles-existing*.ts`（已有在库机型的品牌）与 `brand-profiles-watchlist.ts`（仅品牌档案）；每条档案含三语介绍，页面按当前 `locale` 取用。
 - `app/brands/page.tsx` 在服务端用 `routerSummaries` 统计每个品牌的在库机型数量，生成 `BRAND_PROFILES` + `count` 的可序列化数据，并输出 `CollectionPage` + `ItemList` JSON-LD。
 - `BrandCard` 以 `count > 0` 决定卡片状态与链接：有在库机型走内部筛选页，无在库机型走官网外链。
-- 品牌数量与机型数量均动态计算，不写死在组件或文档里。
+- 品牌索引标签与卡片图台均给 Logo 加白色底片，避免深色标识在暗色主题下不可见；品牌数量与机型数量均动态计算，不写死在组件或文档里。
 
-**语义 ID**：`brands-page`、`brands-hero`、`brands-stats`、`brands-index`、`brands-index-link-<slug>`、`brands-in-data`、`brands-watchlist`、`brand-card-<slug>`、`brand-name-<slug>`、`brands-footer-cta`、`brands-disclaimer`；首页品牌卡改为 `brand-showcase-card-<slug>`，避免重复 ID。
+**语义 ID**：`brands-page`、`brands-hero`、`brands-stats`、`brands-index`、`brands-index-link-<slug>`、`brands-index-logo-<slug>`、`brands-in-data`、`brands-watchlist`、`brand-card-<slug>`、`brand-name-<slug>`、`brand-logo-<slug>`、`brands-footer-cta`、`brands-disclaimer`；首页品牌卡改为 `brand-showcase-card-<slug>`，避免重复 ID。Logo 来源与标准化流程见 [`brand-logos.md`](./brand-logos.md)。
 
 ## 11. 变更记录
 
@@ -259,3 +260,4 @@ flowchart TD
 | 1.5      | 2026-12-09 | 新增品牌库模块（`/brands`、品牌档案数据、语义 ID 与 JSON-LD），同步 v0.13.37     |
 | 1.6      | 2026-12-09 | 同步 v0.13.38：品牌档案拆出 2026 分组，机型图映射扩至 104 个 key                 |
 | 1.7      | 2026-12-09 | 同步 v0.13.39：机型图映射扩至 123 个 key，来源扩至官方商店/授权零售平台          |
+| 1.8      | 2026-12-09 | 同步 v0.13.40：品牌库接入 23 个全色 Logo、`brand-logos.ts`、暗色适配与语义 ID    |

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: RouterSpec HTTP 接口
-  version: 0.13.39
+  version: 0.13.40
   description: |
     RouterSpec 是静态数据驱动的 Next.js 站点，**不提供写入 API、不提供鉴权接口**。
     本规范描述实际对外可访问的只读 HTTP 资源：页面路由（text/html）、静态数据 JSON、SEO 文件与图标。

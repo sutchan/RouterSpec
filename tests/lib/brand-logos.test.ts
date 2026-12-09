@@ -1,0 +1,22 @@
+// Filename: tests/lib/brand-logos.test.ts
+// Version: v0.13.40
+
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { BRAND_LOGO_MAP } from '@/lib/brand-logos';
+import { BRAND_PROFILES } from '@/lib/brand-profiles';
+
+describe('品牌 Logo 资源', () => {
+  it('每个品牌档案都有唯一的本地 Logo', () => {
+    const slugs = BRAND_PROFILES.map((profile) => profile.slug).sort();
+    expect(Object.keys(BRAND_LOGO_MAP).sort()).toEqual(slugs);
+    expect(new Set(Object.values(BRAND_LOGO_MAP)).size).toBe(slugs.length);
+  });
+
+  it('Logo 文件存在且位于 public/images/brands', () => {
+    for (const logo of Object.values(BRAND_LOGO_MAP)) {
+      expect(logo.startsWith('/images/brands/')).toBe(true);
+      expect(existsSync(join(process.cwd(), 'public', logo))).toBe(true);
+    }
+  });
+});

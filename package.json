@@ -1,6 +1,6 @@
 {
   "name": "routerspec",
-  "version": "0.13.41",
+  "version": "0.13.42",
   "private": true,
   "engines": {
     "node": "22.23.5"

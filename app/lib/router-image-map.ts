@@ -1,5 +1,5 @@
 // Filename: app/lib/router-image-map.ts
-// Version: v0.13.39
+// Version: v0.13.42
 
 // 机型白底图映射。登记来源包括品牌官网、官方新闻稿、品牌官方商店及授权零售平台商品图；
 // 只收录可确认型号与外观一致的真实产品图，不使用近似型号或 AI 生成图。未登记型号由
@@ -44,10 +44,13 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'linksys-wrt3200acm': asset('linksys-wrt3200acm', 'https://www.linksys.com'),
   'linksys-velop-pro-7': asset('linksys-velop-pro-7', 'https://www.linksys.com'),
   'linksys-mr8300': asset('linksys-mr8300', 'https://www.linksys.com'),
+  'linksys-hydra-pro-6e': asset('linksys-hydra-pro-6e', 'https://www.linksys.com'),
+  'linksys-velop-ac2200': asset('linksys-velop-ac2200', 'https://www.linksys.com'),
   'linksys-velop-ax4200': asset('linksys-velop-ax4200', 'https://www.linksys.com'),
   'honor-4': asset('honor-4', 'https://www.honor.com'),
   'honor-x4-pro': asset('honor-x4-pro', 'https://www.honor.com'),
   'honor-router-cd28': asset('honor-router-cd28', 'https://www.honor.com'),
+  'honor-router-xd30': asset('honor-router-xd30', 'https://www.honor.com'),
   'huawei-ax3': asset('huawei-ax3', 'https://consumer.huawei.com'),
   'huawei-ax3-pro': asset('huawei-ax3-pro', 'https://consumer.huawei.com'),
   'huawei-router-ws7200': asset('huawei-router-ws7200', 'https://consumer.huawei.com'),
@@ -75,6 +78,13 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'netgear-nighthawk-rax70': asset('netgear-nighthawk-rax70', 'https://www.netgear.com'),
   'netgear-nighthawk-rs200': asset('netgear-nighthawk-rs200', 'https://www.netgear.com'),
   'netgear-nighthawk-rs500': asset('netgear-nighthawk-rs500', 'https://www.netgear.com'),
+  'netgear-nighthawk-rs700': asset('netgear-nighthawk-rs700', 'https://www.netgear.com'),
+  'netgear-nighthawk-rs300': asset('netgear-nighthawk-rs300', 'https://www.netgear.com'),
+  'netgear-nighthawk-rax-e3000': asset('netgear-nighthawk-rax-e3000', 'https://www.netgear.com'),
+  'netgear-nighthawk-rax-e500': asset('netgear-nighthawk-rax-e500', 'https://www.netgear.com'),
+  'netgear-orbixr1000': asset('netgear-orbixr1000', 'https://www.netgear.com'),
+  'netgear-orbi-rbk853': asset('netgear-orbi-rbk853', 'https://www.netgear.com'),
+  'netgear-nighthawk-xr500': asset('netgear-nighthawk-xr500', 'https://www.netgear.com'),
   'netgear-r7000p': asset('netgear-r7000p', 'https://www.netgear.com'),
   'netgear-r6700': asset('netgear-r6700', 'https://www.netgear.com'),
   'netgear-nighthawk-rs700s': asset('netgear-nighthawk-rs700s', 'https://www.netgear.com'),
@@ -118,6 +128,7 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'redmi-ax5400': asset('redmi-ax5400', 'https://www.mi.com'),
   'redmi-ax6000': asset('redmi-ax6000', 'https://www.mi.com'),
   'redmi-redmi-router-ax5': asset('redmi-redmi-router-ax5', 'https://www.mi.com'),
+  'redmi-redmi-router-ac2100': asset('redmi-redmi-router-ac2100', 'https://www.mi.com'),
   'redmi-router-ax6000': asset('redmi-router-ax6000', 'https://www.mi.com'),
   'xiaomi-ax3000': asset('xiaomi-ax3000', 'https://www.mi.com'),
   'xiaomi-ax3600': asset('xiaomi-ax3600', 'https://www.mi.com'),
@@ -128,9 +139,14 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'xiaomi-be7000': asset('xiaomi-be7000', 'https://www.mi.com'),
   'xiaomi-mi-router-4a': asset('xiaomi-mi-router-4a', 'https://www.mi.com'),
   'xiaomi-mi-router-ax1800': asset('xiaomi-mi-router-ax1800', 'https://www.mi.com'),
+  'xiaomi-mi-router-ac2100': asset('xiaomi-mi-router-ac2100', 'https://www.mi.com'),
+  'xiaomi-be3600-pro': asset('xiaomi-be3600-pro', 'https://www.mi.com'),
   'xiaomi-router-be5000': asset('xiaomi-router-be5000', 'https://www.mi.com'),
   'xiaomi-be7200-pro': asset('xiaomi-be7200-pro', 'https://www.mi.com'),
   'xiaomi-be10000-pro': asset('xiaomi-be10000-pro', 'https://www.mi.com'),
+  'ruijie-rg-ew3000gx-pro': asset('ruijie-rg-ew3000gx-pro', 'https://reyee.ruijie.com'),
+  'ruijie-rg-ew1800gx-pro': asset('ruijie-rg-ew1800gx-pro', 'https://reyee.ruijie.com'),
+  'ruijie-rap2603': asset('ruijie-rap2603', 'https://reyee.ruijie.com'),
   'huawei-q7-electric': asset('huawei-q7-electric', 'https://consumer.huawei.com'),
   'asus-rog-strix-gs-be7200': asset('asus-rog-strix-gs-be7200', 'https://rog.asus.com'),
   'acer-connect-ovia-t360': asset('acer-connect-ovia-t360', 'https://www.acer.com'),

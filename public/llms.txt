@@ -11,7 +11,7 @@
 - 源代码：https://github.com/sutchan/RouterSpec
 - 许可证：MIT License
 - 维护者：Sut（https://github.com/Sut）
-- 当前版本：0.13.41（2026-12-09）
+- 当前版本：0.13.42（2026-12-09）
 - 数据规模：166 款路由器、19 个品牌、58 款 WiFi 7、75 款 WiFi 6
 - 品牌档案：品牌库整理 23 个品牌；19 个已有在库机型，4 个已完成背景介绍、机型待核对；每个品牌配全色 Logo
 - 2026 新品：ASUS ROG Strix GS-BE7200、Xiaomi BE7200 Pro、Huawei Q7 电线版、D-Link C36、TP-Link TL-7DR6460、Cudy WR5000、Keenetic Titan SE、Acer Ovia T360/T520；2025 机型：Xiaomi BE10000 Pro、D-Link DPN-BE7212GR
@@ -44,7 +44,7 @@
 
 推荐引用格式：
 
-> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.41) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.42) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ## 机器可读入口
 

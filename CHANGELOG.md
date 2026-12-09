@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.42] - 2026-12-09
+
+### 继续补齐真实机型白底图 (data / docs)
+
+- 新增 **16 张**真实产品白底图：Netgear 7、Linksys 2、Xiaomi 2、Redmi 1、Honor 1、Ruijie 3。
+- 机型图映射从 123 张增至 **139 张**，覆盖 **139/166（83.7%）**；新增 Blob 对象逐一 HEAD 200、`content-type: image/webp`。
+- 补齐 Netgear RS700 / RS300 / RAXE300 / RAXE500 / RBK752 / RBK853 / XR500，Linksys Hydra Pro 6E / Velop AC2200，Xiaomi Mi Router AC2100 / BE3600 Pro，Redmi Router AC2100，Honor 路由 XD30，以及 3 款锐捷 Wi-Fi 6 路由器。
+- 拒绝品牌或型号不符的候选：Redmi BE5000 实为 Xiaomi BE5000，Honor BE3 Pro 实为华为产品，Linksys MX8000/AX5600 与现有规格不符；未使用 AI 图或近似型号。
+- 同步 `docs/router-images.md`、任务双文档与 v0.13.42 发布说明；版本 bump 至 v0.13.42。
+
 ## [v0.13.41] - 2026-12-09
 
 ### 对比页产品图与入口修复 (fix / ui / test)
@@ -489,6 +499,3 @@
 ## [v0.12.0] 及之前
 
 历史发布记录见 Git 提交历史。
-
-
-

@@ -1,5 +1,5 @@
 // Filename: app/hooks/use-share.ts
-// Version: v0.13.29
+// Version: v0.13.41
 
 'use client';
 
@@ -7,7 +7,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from '@/context/translation-context';
 import { useToast } from '@/context/toast-context';
 import { useComparison } from '@/context/comparison-context';
-import { MAX_COMPARE_COUNT } from '@/lib/constants';
+import { buildCompareHref } from '@/lib/compare-link';
 import { SITE_URL } from '@/lib/site';
 
 const SHARE_TEXT_COUNT = 3;
@@ -32,9 +32,7 @@ export function useShare() {
     const index = Math.floor(Math.random() * SHARE_TEXT_COUNT) + 1;
     const text = t(`share.text${index}`);
     const origin = typeof window !== 'undefined' ? window.location.origin : SITE_URL;
-    const url = new URL('/compare', origin);
-    const ids = selectedRouters.slice(0, MAX_COMPARE_COUNT);
-    if (ids.length > 0) url.searchParams.set('ids', ids.join(','));
+    const url = new URL(buildCompareHref(selectedRouters), origin);
 
     try {
       await navigator.clipboard.writeText(`${text}\n${url.toString()}`);

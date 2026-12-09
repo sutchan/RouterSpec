@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`1.8`　|　对应代码版本：`v0.13.40`　|　最后同步：`2026-12-09`
+> 文档版本：`1.9`　|　对应代码版本：`v0.13.41`　|　最后同步：`2026-12-09`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -44,7 +44,7 @@ flowchart LR
 | 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx` | 客户端精简索引 + 本地查询状态           |
 | 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                 | 服务端全量数据（RSC）                   |
 | 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                               | 品牌档案 + 服务端机型计数               |
-| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`quick-view-modal.tsx`                                              | `ComparisonContext` + URL `?ids=`       |
+| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`lib/compare-link.ts`、`quick-view-modal.tsx`                       | `ComparisonContext` + URL `?ids=`       |
 | 用户评价   | 详情页内        | `components/reviews.tsx`                                                                                          | `routerspec_reviews_*` LocalStorage     |
 | 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                      | `routerspec_settings`                   |
 | 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                | `routerspec_locale`、`routerspec_theme` |
@@ -131,7 +131,7 @@ flowchart TD
 
 ## 5. 参数对比模块
 
-**功能**：最多 4 款路由器同屏对比，底部对比栏常驻，快速预览，分享链接落地。
+**功能**：最多 4 款路由器同屏对比，产品列头展示真实机型图，底部对比栏常驻，快速预览，分享链接落地。
 
 **业务流程图**：
 
@@ -142,7 +142,7 @@ flowchart TD
   B -->|成功| D[ComparisonContext 更新]
   D --> E[写入 routerspec_comparison_routers]
   D --> F[底部 ComparisonBar 显示]
-  F --> G[进入 /compare]
+  F --> G[进入 /compare?ids=...]
   G --> H{URL ?ids=}
   H -->|有| I[mergeSharedIds 正则校验 + 存在性校验]
   I --> J[与已存储集合合并去重，截取上限]
@@ -156,6 +156,8 @@ flowchart TD
 
 - `addRouter` 在闭包与 updater 内**二次校验**数量上限与重复，防止快速连点越界。
 - 分享参数 `ids` 经 `/^[A-Za-z0-9_-]{1,64}$/` 正则与 `routerSummaries.some(...)` 存在性校验，非法 id 被过滤。
+- `buildCompareHref` 统一生成 `/compare?ids=...`；底部「开始对比」与分享链接共用，LocalStorage 不可用时仍可从 URL 恢复。
+- 产品列头通过 `getRouterImage` 显示真实机型图，图台最大宽 220px、固定 4:3；未匹配机型回退品牌图，关闭机型图偏好时显示占位图。
 - `useShare` 在浏览器端用 `window.location.origin` 构造 URL，SSR 回退到 `SITE_URL`；复制成功/失败均有 Toast。
 
 ## 6. 用户评价模块
@@ -250,14 +252,15 @@ flowchart TD
 
 ## 11. 变更记录
 
-| 文档版本 | 日期       | 变更摘要                                                                         |
-| -------- | ---------- | -------------------------------------------------------------------------------- |
-| 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界                  |
-| 1.1      | 2026-11-29 | 同步 v0.13.28：修正价格解析/规格表/存储提示/模块归属等已落地项，补充统一容器说明 |
-| 1.2      | 2026-11-30 | 融合未发版批次：容器宽度令牌化、新增共享面包屑、移动端筛选/排序结构调整          |
-| 1.3      | 2026-12-02 | 同步 v0.13.29：`?brand=` 初始筛选、详情页 SSG、机型图回退与语义化 ID 约定        |
-| 1.4      | 2026-12-07 | 同步 v0.13.32：修正机型图模块描述、列表卡片图台与规格字段事实                    |
-| 1.5      | 2026-12-09 | 新增品牌库模块（`/brands`、品牌档案数据、语义 ID 与 JSON-LD），同步 v0.13.37     |
-| 1.6      | 2026-12-09 | 同步 v0.13.38：品牌档案拆出 2026 分组，机型图映射扩至 104 个 key                 |
-| 1.7      | 2026-12-09 | 同步 v0.13.39：机型图映射扩至 123 个 key，来源扩至官方商店/授权零售平台          |
-| 1.8      | 2026-12-09 | 同步 v0.13.40：品牌库接入 23 个全色 Logo、`brand-logos.ts`、暗色适配与语义 ID    |
+| 文档版本 | 日期       | 变更摘要                                                                          |
+| -------- | ---------- | --------------------------------------------------------------------------------- |
+| 1.0      | 2026-11-25 | 首次建立：9 个模块的职责、流程图（Mermaid）、关键逻辑与已知边界                   |
+| 1.1      | 2026-11-29 | 同步 v0.13.28：修正价格解析/规格表/存储提示/模块归属等已落地项，补充统一容器说明  |
+| 1.2      | 2026-11-30 | 融合未发版批次：容器宽度令牌化、新增共享面包屑、移动端筛选/排序结构调整           |
+| 1.3      | 2026-12-02 | 同步 v0.13.29：`?brand=` 初始筛选、详情页 SSG、机型图回退与语义化 ID 约定         |
+| 1.4      | 2026-12-07 | 同步 v0.13.32：修正机型图模块描述、列表卡片图台与规格字段事实                     |
+| 1.5      | 2026-12-09 | 新增品牌库模块（`/brands`、品牌档案数据、语义 ID 与 JSON-LD），同步 v0.13.37      |
+| 1.6      | 2026-12-09 | 同步 v0.13.38：品牌档案拆出 2026 分组，机型图映射扩至 104 个 key                  |
+| 1.7      | 2026-12-09 | 同步 v0.13.39：机型图映射扩至 123 个 key，来源扩至官方商店/授权零售平台           |
+| 1.8      | 2026-12-09 | 同步 v0.13.40：品牌库接入 23 个全色 Logo、`brand-logos.ts`、暗色适配与语义 ID     |
+| 1.9      | 2026-12-09 | 同步 v0.13.41：对比页产品列头接入真实机型图，补 `buildCompareHref` 入口与图台边界 |

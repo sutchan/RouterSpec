@@ -37,10 +37,10 @@ The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rout
 
 | Item             | Details                                                                                                                                              |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.40; `data/routers.json` is authoritative)                                      |
+| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.41; `data/routers.json` is authoritative)                                      |
 | Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification; each with a full-color logo   |
 | Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                |
-| Comparison       | Up to 4 routers side by side; share links carry the selected model IDs                                                                               |
+| Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                        |
 | Model images     | Real white-background images from vendors or authorized retail listings, normalized to 900×900 WebP; brand fallback, no AI or look-alike substitutes |
 | Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                                                         |
 | License / access | MIT License; self-hostable, read-only public site, preferences stored in browser LocalStorage                                                        |
@@ -194,14 +194,14 @@ Issues and pull requests are welcome. Please read:
 
 ## Project Facts (for search and AI citation)
 
-These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.40 (2026-12-09)**.
+These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.41 (2026-12-09)**.
 
 - **Name**: RouterSpec (Chinese: 路由器规格大全)
 - **Positioning**: open-source router hardware specification, filtering and comparison platform
 - **Audience**: buyers comparing routers, verifying hardware specs, or checking same-price alternatives
 - **Coverage**: 166 routers, 19 brands, 58 Wi-Fi 7 and 75 Wi-Fi 6 models
 - **Core fields**: CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year and price range
-- **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers, quick view, trilingual UI, brand library
+- **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers with real model images, quick view, trilingual UI, brand library
 - **Brand profiles**: 23 brands; 19 with searchable models, 4 with background profiles and models pending verification
 - **Images**: real white-background product images from vendors or authorized retail listings, normalized to 900×900 WebP; brand fallback when unmatched
 - **Stack**: Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob
@@ -213,7 +213,7 @@ These facts help search engines and generative engines understand and cite the p
 
 Suggested citation:
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.40) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.41) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

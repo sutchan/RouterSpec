@@ -1,11 +1,12 @@
 // Filename: app/components/comparison-bar.tsx
-// Version: v0.13.29
+// Version: v0.13.41
 
 'use client';
 
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { routerSummaries } from '@/lib/summaries';
+import { buildCompareHref } from '@/lib/compare-link';
 import { MAX_COMPARE_COUNT } from '@/lib/constants';
 import Link from 'next/link';
 import { X, ArrowRight } from 'lucide-react';
@@ -18,6 +19,8 @@ export function ComparisonBar() {
   if (selectedRouters.length === 0) return null;
 
   const selectedData = routerSummaries.filter((r) => selectedRouters.includes(r.id));
+  // 同时把已选 ID 带进 URL：即使 LocalStorage 写入失败，对比页也不会落空
+  const compareHref = buildCompareHref(selectedRouters);
 
   return (
     <div
@@ -69,7 +72,7 @@ export function ComparisonBar() {
               size="sm"
               className="rounded-full px-4 shadow-sm shadow-brand-500/20 sm:px-5"
             >
-              <Link href="/compare" id="start-compare-btn">
+              <Link href={compareHref} id="start-compare-btn">
                 {t('comparison.startCompare')}
                 <ArrowRight className="h-4 w-4" />
               </Link>

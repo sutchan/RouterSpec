@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.41] - 2026-12-09
+
+### 对比页产品图与入口修复 (fix / ui / test)
+
+- 修复 `/compare` 对比页产品封面始终显示空白 WiFi 图标的问题：列头接入真实机型图 `getRouterImage()`，未匹配机型回退品牌图，关闭机型图偏好时显示中性占位图。
+- 将产品图台限制为 220px 宽并保持 4:3，避免只选 2 款时列宽被拉满、封面撑成巨大空白框。
+- 「开始对比」入口改为携带 `?ids=` 已选机型；即使 LocalStorage 写入失败，对比页也不会落空。分享链接与入口统一使用 `buildCompareHref()`。
+- 新增 `compare-product-image-<id>`、`compare-product-name-<id>` 语义 ID 与 `tests/lib/compare-link.test.ts`。
+- 同步对比页文档、任务双文档与 v0.13.41 发布说明；版本 bump 至 v0.13.41。
+
 ## [v0.13.40] - 2026-12-09
 
 ### 品牌库 Logo 补全 (feat / ui / docs)

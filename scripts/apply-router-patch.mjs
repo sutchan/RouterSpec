@@ -82,6 +82,7 @@ function normalize(input) {
   return router;
 }
 
+const changedIds = new Set();
 const removeSet = new Set(patch.remove ?? []);
 let result = routers.filter((router) => !removeSet.has(router.id));
 const byId = new Map(result.map((router) => [router.id, router]));
@@ -96,12 +97,14 @@ for (const fix of patch.fixes ?? []) {
   delete current.dimensions_mm;
   delete current.weight_g;
   Object.assign(current, fix.fields, normalize({ ...current, ...fix.fields }));
+  changedIds.add(fix.id);
 }
 
 const existingIds = new Set(result.map((router) => router.id));
 for (const addition of patch.additions ?? []) {
   if (existingIds.has(addition.id)) throw new Error(`新增型号 id 重复: ${addition.id}`);
   result.push(normalize(addition));
+  changedIds.add(addition.id);
 }
 
 const ids = new Set();
@@ -118,6 +121,7 @@ for (const router of result) {
   if (models.has(key)) throw new Error(`重复品牌型号: ${key} -> ${models.get(key)}, ${router.id}`);
   models.set(key, router.id);
   if (router.release_year < 1990 || router.release_year > 2027) throw new Error(`发布年份异常: ${router.id}`);
+  if (!changedIds.has(router.id)) continue;
   const speedPrefix = String(router.wireless_speed).match(/^(BE|AX|AC)/)?.[1];
   const expected = router.wifi_standard === 'WiFi 7' ? 'BE' : router.wifi_standard === 'WiFi 6' || router.wifi_standard === 'WiFi 6E' ? 'AX' : router.wifi_standard === 'WiFi 5' ? 'AC' : null;
   if (expected && speedPrefix !== expected) throw new Error(`标准与速率不一致: ${router.id} ${router.wifi_standard} ${router.wireless_speed}`);

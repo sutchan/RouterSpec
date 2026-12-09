@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.29
+// Version: v0.13.42
 
 'use client';
 
@@ -91,8 +91,13 @@ export function Header() {
 
           {/* Header Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Settings（含外观与语言切换） */}
-            <SettingsDialog />
+            {/* Compare Button */}
+            <Button asChild size="sm" id="compare-btn" className="shadow-sm shadow-brand-500/20">
+              <Link href="/compare">
+                <BarChart2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">{t('nav.compare')}</span>
+              </Link>
+            </Button>
 
             {/* Mobile Search */}
             <Link
@@ -116,13 +121,8 @@ export function Header() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
 
-            {/* Compare Button */}
-            <Button asChild size="sm" id="compare-btn" className="shadow-sm shadow-brand-500/20">
-              <Link href="/compare">
-                <BarChart2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                <span className="hidden sm:inline">{t('nav.compare')}</span>
-              </Link>
-            </Button>
+            {/* Settings（含外观与语言切换） */}
+            <SettingsDialog />
           </div>
         </div>
       </header>

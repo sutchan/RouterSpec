@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: finalize-router-audit
+  cancel-in-progress: true
+
 jobs:
   finalize:
     if: github.actor != 'github-actions[bot]'
@@ -33,7 +37,7 @@ jobs:
       - name: 格式化改动文件
         run: >
           npx prettier --write
-          README.md README_EN.md CITATION.cff CHANGELOG.md public/llms.txt
+          README.md README_EN.md CITATION.cff CHANGELOG.md
           docs/01-overview.md docs/03-modules.md docs/04-api.md docs/05-user-guide.md
           docs/README.md docs/github-seo.md docs/openapi.yaml docs/project.md
           docs/coverage-analysis.md docs/wiki/Home.md docs/router-images.md

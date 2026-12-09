@@ -31,6 +31,7 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'asus-tuf-be3600': asset('asus-tuf-be3600', 'https://www.asus.com'),
   'asus-tuf-gaming-ax4200': asset('asus-tuf-gaming-ax4200', 'https://www.asus.com'),
   'asus-zenwifi-bt10': asset('asus-zenwifi-bt10', 'https://www.asus.com'),
+  'asus-gt-ax6000': asset('asus-gt-ax6000', 'https://rog.asus.com'),
   'h3c-magic-be18000': asset('h3c-magic-be18000', 'https://www.h3c.com'),
   'h3c-magic-nx15': asset('h3c-magic-nx15', 'https://www.h3c.com'),
   'h3c-magic-nx30-pro': asset('h3c-magic-nx30-pro', 'https://www.h3c.com'),

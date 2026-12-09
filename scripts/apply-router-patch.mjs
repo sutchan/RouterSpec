@@ -104,8 +104,6 @@ for (const addition of patch.additions ?? []) {
   result.push(normalize(addition));
 }
 
-result = result.map((router) => normalize(router));
-
 const ids = new Set();
 const models = new Map();
 for (const router of result) {

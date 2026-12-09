@@ -1,5 +1,5 @@
 // Filename: components/router-card-media.tsx
-// Version: v0.13.31
+// Version: v0.13.35
 
 'use client';
 
@@ -14,20 +14,19 @@ interface RouterCardMediaProps {
   gradient: string;
 }
 
-// 产品图主导的卡面：白底图台 + 品牌色顶条 + 标准角标，点击图台直达详情
+// 产品图主导的卡面：全幅白底图台 + 品牌色顶条 + 标准角标，点击图台直达详情
 export function RouterCardMedia({ router, imageSrc, gradient }: RouterCardMediaProps) {
   return (
     <Link
       id={`router-card-media-${router.id}`}
       href={`/routers/${router.id}`}
-      className="router-card-media group/media relative block aspect-[5/4] w-full overflow-hidden bg-[#f7f8f6]"
+      className="router-card-media group/media relative block aspect-[5/4] w-full overflow-hidden bg-white"
       aria-label={`${router.brand} ${router.model}`}
     >
       <div
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r ${gradient}`}
       />
-      <div aria-hidden="true" className="router-card-media__grid absolute inset-0" />
       <div
         aria-hidden="true"
         className="absolute bottom-5 left-1/2 h-3 w-2/3 -translate-x-1/2 rounded-[50%] bg-zinc-900/10 blur-md"
@@ -38,7 +37,7 @@ export function RouterCardMedia({ router, imageSrc, gradient }: RouterCardMediaP
         alt={`${router.brand} ${router.model}`}
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="router-card-media__image object-contain p-5 sm:p-7"
+        className="router-card-media__image h-full w-full bg-white object-contain"
       />
       <span className="absolute left-3 top-4 z-10 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-700 shadow-sm backdrop-blur-sm">
         {router.brand}

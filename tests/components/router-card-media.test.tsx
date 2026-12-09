@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Filename: tests/components/router-card-media.test.tsx
-// Version: v0.13.31
+// Version: v0.13.35
 
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -88,6 +88,12 @@ describe('RouterCardMedia', () => {
     const image = container?.querySelector('#router-card-image-asus-rt-ax86u-pro');
     expect(image?.getAttribute('src')).toBe('https://example.com/router.webp');
     expect(image?.getAttribute('alt')).toBe('ASUS RT-AX86U Pro');
+    expect(image?.classList.contains('object-contain')).toBe(true);
+    expect(image?.classList.contains('h-full')).toBe(true);
+    expect(image?.classList.contains('w-full')).toBe(true);
+    expect(image?.classList.contains('bg-white')).toBe(true);
+    expect(image?.className).not.toMatch(/(?:^|\s)p-\d/);
+    expect(media?.classList.contains('bg-white')).toBe(true);
     expect(media?.textContent).toContain('WiFi 7');
   });
 });

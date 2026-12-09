@@ -304,7 +304,7 @@
 | 部分 | 规范 |
 |------|------|
 | 容器 | `rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900` |
-| 图片区 | `aspect-[5/4]` + 白底径向渐变 + 细网格 + `translateY(-2px) scale(1.05)` 悬停 |
+| 图片区 | `aspect-[5/4]` + 全幅白底 + 无内边距（图片铺满容器）+ `translateY(-2px) scale(1.05)` 悬停 |
 | WiFi 徽章 | 卡片图台 `rounded-full bg-zinc-900/85`；快速预览 `bg-brand-600/90` |
 | 操作按钮 | `rounded-full` 圆形，悬停变品牌色 |
 | 内容区 | `p-4 sm:p-5` |

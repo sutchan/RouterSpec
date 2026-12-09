@@ -1,6 +1,6 @@
 # RouterSpec 已完成任务归档
 
-> **本次更新时间戳：2026-12-07 23:57:32 +08:00**（GitHub 仓库 SEO/GEO 与社区健康文件收口）
+> **本次更新时间戳：2026-12-09 15:40:00 +08:00**（列表卡片主图铺满修复归档）
 > 配套文档：`docs/tasks.md`（唯一任务来源，仅保留未完成/部分完成任务）。
 > 归档规则：任务完成并静态自检后，从 `tasks.md` 移入本文件，保留任务 ID、完成内容、改动文件、验证方式与归档时间；本文件只增不删，保持历史可追溯。
 
@@ -203,3 +203,9 @@
 | SEO-04  | 生成仓库社交预览与站点 OG 图，补 Open Graph / Twitter Card / llms.txt alternate                    | `docs/assets/github-social-preview.png`、`public/og-image.png`、`public/llms.txt`、`app/layout.tsx` | 1280×640 / 453 KB；typecheck、lint、build             |
 | SEO-05  | 更新仓库 About、homepage、Topics，请求开启 Wiki，并将方案与验收写入文档                            | `docs/github-seo.md`、`docs/wiki/*`、`docs/README.md`、`docs/tasks.md`                              | GitHub API 元数据快照、Wiki GraphQL 状态、`lint:docs` |
 | SEO-06  | 同步 CHANGELOG、文档集版本与任务双文档                                                             | `CHANGELOG.md`、`docs/README.md`、`docs/tasks*.md`                                                  | `format:check`、`lint:docs`、`check:i18n`             |
+
+## 第十二批：列表卡片主图铺满修复（2026-12-09 15:40:00 +08:00）
+
+| 任务 ID | 完成内容                                                                                                                             | 主要改动文件                                                                                                                                          | 验证方式                                                                        | 归档时间                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------- |
+| UI-08   | 修复产品主图未铺满卡片图台：移除图片内边距与径向渐变/网格，图台改全幅白底，图片 `h-full w-full object-contain`；紧凑密度同步去内边距 | `app/components/router-card-media.tsx`、`app/styles/router-card.css`、`tests/components/router-card-media.test.tsx`、`prototype/component-library.md` | `typecheck`、`lint`、`test`、`build`、`format:check`、`lint:docs`、`check:i18n` | 2026-12-09 15:40:00 +08:00 |

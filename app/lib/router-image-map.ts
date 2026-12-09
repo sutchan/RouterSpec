@@ -17,7 +17,6 @@ const asset = (id: string, site: string): RouterImageAsset => ({
 });
 
 export const routerImageMap: Record<string, RouterImageAsset> = {
-  'asus-ax86u-pro': asset('asus-ax86u-pro', 'https://www.asus.com'),
   'asus-rt-ac86u': asset('asus-rt-ac86u', 'https://www.asus.com'),
   'asus-rt-ac68u': asset('asus-rt-ac68u', 'https://www.asus.com'),
   'asus-rt-ac88u': asset('asus-rt-ac88u', 'https://www.asus.com'),
@@ -39,7 +38,6 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'h3c-magic-be18000': asset('h3c-magic-be18000', 'https://www.h3c.com'),
   'h3c-magic-nx15': asset('h3c-magic-nx15', 'https://www.h3c.com'),
   'h3c-magic-nx30-pro': asset('h3c-magic-nx30-pro', 'https://www.h3c.com'),
-  'h3c-magic-nx54-pro': asset('h3c-magic-nx54-pro', 'https://www.h3c.com'),
   'h3c-magic-r300': asset('h3c-magic-r300', 'https://www.h3c.com'),
   'linksys-wrt3200acm': asset('linksys-wrt3200acm', 'https://www.linksys.com'),
   'linksys-velop-pro-7': asset('linksys-velop-pro-7', 'https://www.linksys.com'),
@@ -57,7 +55,6 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'huawei-ax6': asset('huawei-ax6', 'https://consumer.huawei.com'),
   'huawei-be3-pro': asset('huawei-be3-pro', 'https://consumer.huawei.com'),
   'huawei-be3-pro-25g': asset('huawei-be3-pro-25g', 'https://consumer.huawei.com'),
-  'huawei-be7-pro': asset('huawei-be7-pro', 'https://consumer.huawei.com'),
   'huawei-q6': asset('huawei-q6', 'https://consumer.huawei.com'),
   'huawei-router-ax2-pro': asset('huawei-router-ax2-pro', 'https://consumer.huawei.com'),
   'huawei-router-be7-pro': asset('huawei-router-be7-pro', 'https://consumer.huawei.com'),

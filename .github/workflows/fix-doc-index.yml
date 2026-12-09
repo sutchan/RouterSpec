@@ -1,0 +1,39 @@
+name: Fix Doc Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-doc-index.yml'
+      - 'scripts/fix-doc-index.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-doc-index
+  cancel-in-progress: true
+
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fix-doc-index.mjs
+      - run: npx prettier --write docs/README.md scripts/fix-doc-index.mjs
+      - run: npm run lint:docs
+      - run: npm run format:check
+      - name: Commit and push
+        run: |
+          git config user.name 'RouterSpec Data Bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f .github/workflows/fix-doc-index.yml scripts/fix-doc-index.mjs
+          git add -A
+          git commit -m 'docs: record v0.13.43 audit in documentation index'
+          git push origin HEAD:main

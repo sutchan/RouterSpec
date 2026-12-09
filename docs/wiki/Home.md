@@ -34,8 +34,8 @@ RouterSpec（路由器规格大全）是一个开源的路由器硬件参数查�
 
 ## 数据来源与免责声明
 
-数据来自厂商官网、产品页和公开规格文档；价格是公开参考区间，可能随市场变化。厂商名称、商标和官网图片归各厂商所有。引用本站数据时，请注明“数据来自 RouterSpec，统计截至 2026-12-07，具体以站点数据文件为准”。
+数据来自厂商官网、产品页和公开规格文档；价格是公开参考区间，可能随市场变化。厂商名称、商标和官网图片归各厂商所有。引用本站数据时，请注明“数据来自 RouterSpec，统计截至 2026-12-09，具体以站点数据文件为准”。
 
 推荐引用：
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.32) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.43) [Computer software]. https://github.com/sutchan/RouterSpec

@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-b.ts
-// Version: v0.13.29
+// Version: v0.13.36
 
 import type { NestedTranslations } from '../types';
 
@@ -50,31 +50,121 @@ export const enPartB: NestedTranslations = {
     browseMore: 'Browse More Routers',
   },
   usage: {
+    eyebrow: 'Beginner Guide',
     title: 'Usage Guide',
-    subtitle: 'Learn how to use RouterSpec for router queries and comparison',
+    subtitle: 'Everything from finding a model to finishing a comparison, in one place.',
+    intro:
+      'RouterSpec is a router hardware database that works without login. Search models, filter by WiFi standard, inspect 16 core specs, and compare up to 4 routers side by side.',
+    meta: 'About 5 minutes · No login required',
+    ctaBrowse: 'Browse routers',
+    ctaCompare: 'Open comparison',
+    tocLabel: 'On this page',
+    tocBrowse: 'Search & filters',
+    tocDetail: 'Details & specs',
+    tocCompare: 'Compare & share',
+    tocSettings: 'Preferences',
+    tocPrivacy: 'Data & privacy',
+    tocMobile: 'Mobile & accessibility',
+    tocFaq: 'FAQ',
+    stepsTitle: 'Start in three steps',
+    stepsDesc: 'The fastest path for first-time visitors.',
+    steps: {
+      '1': {
+        title: 'Search or browse',
+        desc: 'Search by name, model or brand, or browse the full model library.',
+      },
+      '2': {
+        title: 'Inspect the specs',
+        desc: 'Open the detail page for the official image, price range and 16 core specs.',
+      },
+      '3': {
+        title: 'Compare and share',
+        desc: 'Select up to 4 models, review the differences and generate a shareable link.',
+      },
+    },
     browse: {
-      title: 'Browse Router List',
-      '1': 'Click "All Routers" in the navigation to view the complete list',
-      '2': 'Use filters to narrow down by brand, series, price and other conditions',
-      '3': 'Click on a router card to view detailed parameters',
+      title: 'Search, filter and sort',
+      desc: 'Narrow the list quickly and find the model you need.',
+      '1': 'Type a router name, model or brand in the top search box. Chinese and English both work, and matching is case-insensitive.',
+      '2': 'Combine the brand and WiFi standard filters. Filters are not written to the URL and reset after a refresh.',
+      '3': 'Sort by release date, price or model, in ascending or descending order. Release date descending is the default.',
+      '4': 'Each page shows 12 models by default; change it to 24 or 48 in settings. Paging keeps the current search and filters.',
+      '5': 'Click the eye icon on a card for a quick preview of key specs without leaving the list.',
+      tip: 'If a model is missing, clear the search and filters first, then try a numeric fragment of the model name.',
+    },
+    detail: {
+      title: 'Detail page and spec table',
+      desc: 'The key facts for judging whether a router is worth buying.',
+      '1': 'The top section shows the official model image, reference price range, release year, WiFi standard and wireless rate.',
+      '2': 'The 16 core spec rows cover the processor, memory, flash, wireless chipset, ports and antennas.',
+      '3': 'Switch between the table view and the spec-card view; the card view works better on mobile.',
+      '4': 'Add the model to a comparison or copy its link directly from the detail page.',
+      tip: 'Specs follow the public information published by the brand. Recheck the official page before buying.',
     },
     compare: {
-      title: 'Add to Comparison List',
-      '1': 'Click the "+Compare" button on router cards to add to comparison list',
-      '2': 'You can compare up to 4 routers simultaneously',
-      '3': 'Click the "-" button on the bottom comparison bar to remove routers',
+      title: 'Compare and share',
+      desc: 'Put the shortlist in one table and see the differences at a glance.',
+      '1': 'Click + Compare on a card or the detail page. You can keep up to 4 routers at the same time.',
+      '2': 'The bottom bar lists the selected models. Remove one or clear them all; the selection is saved in this browser.',
+      '3': 'The comparison page highlights different values, making CPU, memory and wireless-rate gaps easy to spot.',
+      '4': 'Share Comparison creates a compare?ids=... link. Invalid or retired model IDs are ignored silently.',
+      tip: 'The link only carries model IDs. Your nickname, reviews and other local data are never included.',
     },
-    doCompare: {
-      title: 'Compare Routers',
-      '1': 'Click the "Compare" button on the bottom comparison bar to enter comparison page',
-      '2': 'View detailed parameter comparison in the comparison table',
-      '3': 'Different parameter values are highlighted for quick identification',
+    settings: {
+      title: 'Preferences',
+      desc: 'Adjust the list to match how you read it.',
+      '1': 'Appearance offers light and dark themes that you can switch at any time.',
+      '2': 'Language supports Simplified Chinese, Traditional Chinese and English. Changes apply instantly, with missing entries falling back to Simplified Chinese.',
+      '3': 'The list settings cover the product image switch, default sort, 12/24/48 models per page and compact density.',
+      '4': 'Reduce Motion turns off transitions. All settings stay in this browser and do not affect other visitors.',
+      tip: 'Open settings from the gear icon in the top bar. On mobile, go to the list page first, then open settings.',
     },
-    clear: {
-      title: 'Clear Comparison List',
-      '1': 'Click the "Clear" button on the bottom comparison bar to clear all comparisons',
-      '2': 'You can also remove individually by clicking the remove button on each router',
+    privacy: {
+      title: 'Data and privacy',
+      desc: 'No sign-up, no login, and data kept local wherever possible.',
+      '1': 'No account is required. Theme, language, settings, comparisons and reviews are stored in browser LocalStorage.',
+      '2': 'Reviews support a 1-5 star rating, nickname and comment, visible only to you. They disappear when browser data is cleared or you switch devices.',
+      '3': 'Model images come from public product pages on brand websites, and specs follow official information. Recheck the official page before buying.',
+      tip: 'Clearing site data removes settings, comparisons and local reviews at the same time. This cannot be undone.',
     },
+    mobile: {
+      title: 'Mobile and accessibility',
+      desc: 'Small screens and keyboards work just as well.',
+      '1': 'The mobile bottom bar links Home, Routers, Compare and Usage, so you can switch at any time.',
+      '2': 'Filters and sorting collapse into panels on the list page, with main touch targets at least 44px.',
+      '3': 'Keyboard Tab order and Skip to content are supported; Reduce Motion is also available in settings.',
+      tip: 'If your system requests reduced motion, the page respects that preference where possible.',
+    },
+    faq: {
+      title: 'Frequently asked questions',
+      desc: 'Quick answers about accounts, search, comparison and data.',
+      '1': {
+        q: 'Do I need to register or log in?',
+        a: 'No. Every feature works anonymously, and preferences stay in this browser only.',
+      },
+      '2': {
+        q: 'Why can I not find a particular router?',
+        a: 'Clear the filters and search first, then try a model fragment or the English brand name. Models not yet in the database cannot be searched.',
+      },
+      '3': {
+        q: 'How many routers can I compare?',
+        a: 'Up to 4. When you reach the limit, remove one before adding another.',
+      },
+      '4': {
+        q: 'Can others see my reviews through a shared link?',
+        a: 'No. The link only contains model IDs; reviews and nicknames stay in your browser.',
+      },
+      '5': {
+        q: 'Do settings and comparisons sync across devices?',
+        a: 'No. There is no account system, so data does not sync. Clearing browser data removes it as well.',
+      },
+      '6': {
+        q: 'How often are specs and images updated?',
+        a: 'They are added continuously from official sources. If you find an error, open a GitHub Issue and include the official page link.',
+      },
+    },
+    footerTitle: 'Start using RouterSpec',
+    footerDesc: 'Browse the full model library, or open the comparison page directly.',
   },
   disclaimer: {
     title: 'Disclaimer',

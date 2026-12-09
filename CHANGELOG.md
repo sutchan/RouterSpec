@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.36] - 2026-12-09
+
+### 使用说明 (feat / docs / seo)
+
+- `/usage` 从 4 个操作卡片扩展为完整在线指南：快速上手三步、查询筛选排序、详情与 16 行规格、对比与分享、7 项个性化设置、数据隐私、移动端无障碍与 6 条 FAQ，并与 `docs/05-user-guide.md` 对齐。
+- 页面拆分为 `usage-content.tsx`（布局与语义 ID）、`usage-sections.tsx`（章节/步骤/FAQ 渲染）与 `usage-guide-data.ts`（章节配置），保持源码文件不超过 200 行；新增 `usage-*` 锚点与逐条列表 ID，便于调试和深链定位。
+- 补齐简体中文、繁体中文、英文三套 `usage.*` 词条，`check:i18n` 词条数由 210 提升至 273，键集合一致。
+- 更新 `/usage` metadata、canonical、Open Graph、Twitter Card 与 `FAQPage` JSON-LD，补全查询/筛选/对比/隐私相关关键词。
+- 新增使用说明组件测试，锁定章节条目数、提示区、FAQ `details` 与语义 ID；同步用户指南至 1.3，版本 bump 至 v0.13.36。
+
 ## [v0.13.35] - 2026-12-09
 
 ### 列表卡片主图 (fix)

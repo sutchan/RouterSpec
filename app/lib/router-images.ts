@@ -1,13 +1,14 @@
 // Filename: app/lib/router-images.ts
-// Version: v0.13.29
+// Version: v0.13.42
 
 import { getBrandImage } from '@/lib/brand-config';
+import { getBrandLogoByBrand } from '@/lib/brand-logos';
 import { routerImageMap, hasRouterImage } from '@/lib/router-image-map';
 
 export { hasRouterImage };
 
-// 机型官网图优先；没有匹配到官网图的型号回退到品牌占位图。
+// 机型官网图优先；没有匹配到官网图的型号回退到品牌 Logo，而不是通用路由器插画。
 // 只读取受控映射表，不接受外部传入任意 URL，避免开放重定向/混合内容风险。
 export function getRouterImage(routerId: string, brand: string): string {
-  return routerImageMap[routerId]?.url ?? getBrandImage(brand);
+  return routerImageMap[routerId]?.url ?? getBrandLogoByBrand(brand) ?? getBrandImage(brand);
 }

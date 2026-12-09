@@ -99,7 +99,7 @@ flowchart TD
 
 > 价格解析优先匹配带货币符号的金额，再按显式区间提取；无货币符号且含型号数字时可回退末尾数字，边界用例见 `tests/lib/parse-price.test.ts`。
 >
-> 机型图由 `getRouterImage(routerId, brand)` 读取受控映射表：命中官网白底图（Vercel Blob），未命中回退品牌图；列表卡片始终显示产品图台（默认 5:4，紧凑密度 16:9），关闭机型图偏好时显示中性占位图。详见 [机型图文档](./router-images.md)。
+> 机型图由 `getRouterImage(routerId, brand)` 读取受控映射表：命中官网白底图（Vercel Blob），未命中回退品牌 Logo；列表卡片始终显示产品图台（默认 5:4，紧凑密度 16:9），关闭机型图偏好时显示中性占位图。详见 [机型图文档](./router-images.md)。
 >
 > 列表容器、筛选区、单卡与计数均带语义化 ID（如 `router-grid`、`search-filters`、`router-card-${id}`），便于调试与端到端定位；动态实例后缀使用数据 id，天然唯一。
 
@@ -157,7 +157,7 @@ flowchart TD
 - `addRouter` 在闭包与 updater 内**二次校验**数量上限与重复，防止快速连点越界。
 - 分享参数 `ids` 经 `/^[A-Za-z0-9_-]{1,64}$/` 正则与 `routerSummaries.some(...)` 存在性校验，非法 id 被过滤。
 - `buildCompareHref` 统一生成 `/compare?ids=...`；底部「开始对比」与分享链接共用，LocalStorage 不可用时仍可从 URL 恢复。
-- 产品列头通过 `getRouterImage` 显示真实机型图，图台最大宽 220px、固定 4:3；未匹配机型回退品牌图，关闭机型图偏好时显示占位图。
+- 产品列头通过 `getRouterImage` 显示真实机型图，图台最大宽 220px、固定 4:3；未匹配机型回退品牌 Logo，关闭机型图偏好时显示占位图。
 - `useShare` 在浏览器端用 `window.location.origin` 构造 URL，SSR 回退到 `SITE_URL`；复制成功/失败均有 Toast。
 
 ## 6. 用户评价模块
@@ -227,7 +227,7 @@ flowchart TD
 | `hooks/use-click-outside.ts`     | 下拉/弹窗点击外部关闭                                                  | —                                                         |
 | `lib/site.ts`                    | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL`                 | SEO、hreflang 与分享链接的域名来源                        |
 | `lib/version.ts`                 | `VERSION_LABEL = V<version>· build <id>`                               | 页脚展示                                                  |
-| `lib/router-images.ts`           | `getRouterImage(id, brand)`：按 id 查官网机型图，未命中回退品牌 SVG    | `routerId` 为实际查表键，无 `model` 参数                  |
+| `lib/router-images.ts`           | `getRouterImage(id, brand)`：按 id 查官网机型图，未命中回退品牌 Logo   | `routerId` 为实际查表键，无 `model` 参数                  |
 | `lib/brand-config.ts`            | 品牌配色与 `getBrandImage()`                                           | 主图路径由 `router-images.ts` 统一出口                    |
 | `components/ui/*`                | Badge/Button/Card/Dialog/DropdownMenu/Input                            | Radix + CVA + Tailwind 原子组件                           |
 | `styles/utilities.css`           | `--content-max-width` + `.page-container` 统一最大宽度/居中/边距       | 全站页面容器单一来源，替代各处 `container` 与重复 padding |

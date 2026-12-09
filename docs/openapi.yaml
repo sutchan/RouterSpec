@@ -255,7 +255,7 @@ paths:
   /images/{path}:
     get:
       tags: [Assets]
-      summary: 静态图片（品牌主图 / 占位图）
+      summary: 静态图片（品牌 Logo / 占位图）
       parameters:
         - name: path
           in: path
@@ -263,11 +263,14 @@ paths:
           description: public/images 下的相对路径
           schema:
             type: string
-          example: routers/asus.svg
+          example: brands/asus.webp
       responses:
         '200':
-          description: SVG 图片
+          description: WebP 品牌 Logo 或 SVG 占位图
           content:
+            image/webp:
+              schema:
+                type: string
             image/svg+xml:
               schema:
                 type: string

@@ -19,22 +19,22 @@
 
 ## 1. 接口总览
 
-| 路径                       | 方法 | 分类 | 返回类型           | 说明                                |
-| -------------------------- | ---- | ---- | ------------------ | ----------------------------------- |
-| `/`                        | GET  | 页面 | `text/html`        | 首页                                |
-| `/routers`                 | GET  | 页面 | `text/html`        | 路由器列表；支持 `?brand=` 初始筛选 |
-| `/routers/{id}`            | GET  | 页面 | `text/html`        | 详情页；未知 id → 404               |
-| `/compare?ids=...`         | GET  | 页面 | `text/html`        | 对比页；`ids` 为逗号分隔 id         |
-| `/usage`                   | GET  | 页面 | `text/html`        | 使用说明                            |
-| `/brands`                  | GET  | 页面 | `text/html`        | 品牌库；品牌介绍与在库机型入口      |
-| `/disclaimer`              | GET  | 页面 | `text/html`        | 免责声明                            |
-| `/data/routers.index.json` | GET  | 数据 | `application/json` | 客户端精简索引（`RouterSummary[]`） |
-| `/robots.txt`              | GET  | SEO  | `text/plain`       | robots 规则                         |
-| `/sitemap.xml`             | GET  | SEO  | `application/xml`  | 站点地图                            |
-| `/manifest.json`           | GET  | SEO  | `application/json` | Web App Manifest                    |
-| `/icon.svg`                | GET  | 资源 | `image/svg+xml`    | 站点图标                            |
-| `/logo.svg`                | GET  | 资源 | `image/svg+xml`    | README/页头展示用 Logo              |
-| `/images/{path}`           | GET  | 资源 | `image/svg+xml`    | 品牌主图 / 占位图                   |
+| 路径                       | 方法 | 分类 | 返回类型                       | 说明                                |
+| -------------------------- | ---- | ---- | ------------------------------ | ----------------------------------- |
+| `/`                        | GET  | 页面 | `text/html`                    | 首页                                |
+| `/routers`                 | GET  | 页面 | `text/html`                    | 路由器列表；支持 `?brand=` 初始筛选 |
+| `/routers/{id}`            | GET  | 页面 | `text/html`                    | 详情页；未知 id → 404               |
+| `/compare?ids=...`         | GET  | 页面 | `text/html`                    | 对比页；`ids` 为逗号分隔 id         |
+| `/usage`                   | GET  | 页面 | `text/html`                    | 使用说明                            |
+| `/brands`                  | GET  | 页面 | `text/html`                    | 品牌库；品牌介绍与在库机型入口      |
+| `/disclaimer`              | GET  | 页面 | `text/html`                    | 免责声明                            |
+| `/data/routers.index.json` | GET  | 数据 | `application/json`             | 客户端精简索引（`RouterSummary[]`） |
+| `/robots.txt`              | GET  | SEO  | `text/plain`                   | robots 规则                         |
+| `/sitemap.xml`             | GET  | SEO  | `application/xml`              | 站点地图                            |
+| `/manifest.json`           | GET  | SEO  | `application/json`             | Web App Manifest                    |
+| `/icon.svg`                | GET  | 资源 | `image/svg+xml`                | 站点图标                            |
+| `/logo.svg`                | GET  | 资源 | `image/svg+xml`                | README/页头展示用 Logo              |
+| `/images/{path}`           | GET  | 资源 | `image/webp` / `image/svg+xml` | 品牌 Logo / 占位图                  |
 
 - 共 13 个只读路径；基础 URL：默认 `https://router.appti.cn`（`NEXT_PUBLIC_SITE_URL`）；本地为 `http://localhost:3000`。
 - 请求方法：**全部为 GET**；本站没有 POST/PUT/PATCH/DELETE 接口。

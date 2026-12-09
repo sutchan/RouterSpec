@@ -35,15 +35,15 @@ The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rout
 
 ### At a glance
 
-| Item             | Details                                                                                                                                              |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.42; `data/routers.json` is authoritative)                                      |
-| Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification; each with a full-color logo   |
-| Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                |
-| Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                        |
-| Model images     | Real white-background images from vendors or authorized retail listings, normalized to 900×900 WebP; brand fallback, no AI or look-alike substitutes |
-| Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                                                         |
-| License / access | MIT License; self-hostable, read-only public site, preferences stored in browser LocalStorage                                                        |
+| Item             | Details                                                                                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Coverage         | 166 routers, 19 brands; 58 Wi-Fi 7 and 75 Wi-Fi 6 models (as of v0.13.42; `data/routers.json` is authoritative)                                           |
+| Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification; each with a full-color logo        |
+| Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                     |
+| Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                             |
+| Model images     | Real white-background images from vendors or authorized retail listings, normalized to 900×900 WebP; brand-logo fallback, no AI or look-alike substitutes |
+| Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                                                              |
+| License / access | MIT License; self-hostable, read-only public site, preferences stored in browser LocalStorage                                                             |
 
 ---
 
@@ -53,7 +53,7 @@ The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rout
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🔍 **Search and filters**        | Filter by brand and Wi-Fi standard; keyword search over model and brand; sort by date, price or model; 12/24/48 paging                          |
 | 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 23 brands, each with a full-color logo; jump to filtered models or the official site |
-| 🖼️ **Real model images**         | Vendor or authorized-retail white-background images on list, detail and quick-view surfaces; brand fallback when no exact match                 |
+| 🖼️ **Real model images**         | Vendor or authorized-retail white-background images on list, detail and quick-view surfaces; brand-logo fallback when no exact match            |
 | 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price                          |
 | ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                                                |
 | 👁️ **Quick view**                | Inspect core specs in a modal without leaving the current filtered list                                                                         |
@@ -160,7 +160,7 @@ Specs are collected from vendor product pages and public documentation, then nor
 
 ### Why do some routers have no product image?
 
-Each image must match the exact model. A real white-background product shot is used when it can be verified from the vendor site, an official store or an authorized retail listing; otherwise the UI falls back to the brand image. See [docs/router-images.md](./docs/router-images.md).
+Each image must match the exact model. A real white-background product shot is used when it can be verified from the vendor site, an official store or an authorized retail listing; otherwise the UI falls back to the brand logo. See [docs/router-images.md](./docs/router-images.md).
 
 ### Can I compare only two routers? Does sharing preserve my selection?
 
@@ -203,7 +203,7 @@ These facts help search engines and generative engines understand and cite the p
 - **Core fields**: CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year and price range
 - **Core capabilities**: brand/Wi-Fi filters, keyword search, sorting and pagination, 16 spec rows, comparison for up to 4 routers with real model images, quick view, trilingual UI, brand library
 - **Brand profiles**: 23 brands; 19 with searchable models, 4 with background profiles and models pending verification
-- **Images**: real white-background product images from vendors or authorized retail listings, normalized to 900×900 WebP; brand fallback when unmatched
+- **Images**: real white-background product images from vendors or authorized retail listings, normalized to 900×900 WebP; brand-logo fallback when unmatched
 - **Stack**: Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob
 - **Live site**: https://router.appti.cn/
 - **Source**: https://github.com/sutchan/RouterSpec

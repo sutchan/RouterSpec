@@ -3,7 +3,7 @@
 
 // 机型白底图映射。登记来源包括品牌官网、官方新闻稿、品牌官方商店及授权零售平台商品图；
 // 只收录可确认型号与外观一致的真实产品图，不使用近似型号或 AI 生成图。未登记型号由
-// getRouterImage 回退到品牌占位图。
+// getRouterImage 回退到品牌 Logo。
 export interface RouterImageAsset {
   url: string;
   site: string;

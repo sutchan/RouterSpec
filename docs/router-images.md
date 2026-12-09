@@ -11,7 +11,7 @@
 ## 结论
 
 - 映射中登记 **139 张**机型图，全部对应 `data/routers.json` 的 166 个型号；无孤儿映射。
-- 覆盖率为 **139 / 166（83.7%）**；其余 27 个型号不伪造机型图：列表图台显示品牌图，详情/快速预览同样回退品牌图。
+- 覆盖率为 **139 / 166（83.7%）**；其余 27 个型号不伪造机型图：列表图台显示品牌 Logo（`public/images/brands/*.webp`），详情/快速预览同样回退品牌 Logo。
 - 本轮新增 **16 张**真实白底图：Netgear 7、Linksys 2、Xiaomi 2、Redmi 1、Honor 1、Ruijie 3。
 - 图片统一为 **900 × 900 白底 WebP（quality 84）**；透明底原图在导出时铺白，不做外观重绘。
 - 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为 5:4 产品图台（紧凑密度 16:9），详情/预览为 1:1 白底图。
@@ -43,19 +43,19 @@ BLOB_READ_WRITE_TOKEN=***
 
 ## 代码接入
 
-| 文件                                   | 作用                                                        |
-| -------------------------------------- | ----------------------------------------------------------- |
-| `app/lib/router-image-map.ts`          | 图片来源唯一映射：`router.id` → `{ url, site }`             |
-| `app/lib/router-images.ts`             | `getRouterImage(id, brand)`；只读受控映射，未命中回退品牌图 |
-| `app/components/router-card-media.tsx` | 列表卡片 5:4 白底产品图台，紧凑密度 16:9                    |
-| `app/components/router-card.tsx`       | 列表卡片编排，按 `showModelImage` 选择机型图/占位图         |
-| `app/components/router-card-specs.tsx` | 规格摘要：CPU / 内存 / 速率 / 闪存                          |
-| `app/routers/[id]/router-hero.tsx`     | 详情页 1:1 白底画布，`object-contain`                       |
-| `app/components/quick-view-modal.tsx`  | 快速预览 1:1 白底画布，`object-contain`                     |
-| `app/lib/storage.ts`                   | `showModelImage` 默认开启                                   |
-| `next.config.ts`                       | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步  |
+| 文件                                   | 作用                                                           |
+| -------------------------------------- | -------------------------------------------------------------- |
+| `app/lib/router-image-map.ts`          | 图片来源唯一映射：`router.id` → `{ url, site }`                |
+| `app/lib/router-images.ts`             | `getRouterImage(id, brand)`；只读受控映射，未命中回退品牌 Logo |
+| `app/components/router-card-media.tsx` | 列表卡片 5:4 白底产品图台，紧凑密度 16:9                       |
+| `app/components/router-card.tsx`       | 列表卡片编排，按 `showModelImage` 选择机型图/占位图            |
+| `app/components/router-card-specs.tsx` | 规格摘要：CPU / 内存 / 速率 / 闪存                             |
+| `app/routers/[id]/router-hero.tsx`     | 详情页 1:1 白底画布，`object-contain`                          |
+| `app/components/quick-view-modal.tsx`  | 快速预览 1:1 白底画布，`object-contain`                        |
+| `app/lib/storage.ts`                   | `showModelImage` 默认开启                                      |
+| `next.config.ts`                       | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步     |
 
-`getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/routers/{brand}.svg`，品牌未知再回退 `/images/placeholder-router.svg`。
+`getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/brands/{slug}.webp`，品牌无 Logo 时再回退 `/images/placeholder-router.svg`。
 
 ## 覆盖明细
 

@@ -1,11 +1,15 @@
 // Filename: tests/lib/router-images.test.ts
 // Version: v0.13.42
 
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { routers } from '@/lib/data';
 import { getRouterImage, hasRouterImage } from '@/lib/router-images';
 
 describe('getRouterImage', () => {
-  it('未命中映射时按品牌返回离线主图', () => {
-    expect(getRouterImage('any-id', 'ASUS')).toBe('/images/routers/asus.svg');
+  it('未命中映射时返回品牌 Logo', () => {
+    expect(getRouterImage('any-id', 'ASUS')).toBe('/images/brands/asus.webp');
+    expect(getRouterImage('any-id', 'TP-Link')).toBe('/images/brands/tp-link.webp');
     expect(getRouterImage('any-id', 'unknown')).toBe('/images/placeholder-router.svg');
   });
 
@@ -16,9 +20,20 @@ describe('getRouterImage', () => {
     expect(hasRouterImage('asus-rt-ax86u-pro')).toBe(true);
   });
 
-  it('未命中映射时回退品牌图，不读取外部 URL', () => {
-    expect(getRouterImage('any-id', 'ASUS')).toBe('/images/routers/asus.svg');
+  it('未命中映射时回退品牌 Logo，不读取外部 URL', () => {
+    expect(getRouterImage('any-id', 'ASUS')).toBe('/images/brands/asus.webp');
     expect(hasRouterImage('any-id')).toBe(false);
+  });
+
+  it('所有缺图机型都回退到存在的品牌 Logo', () => {
+    const missing = routers.filter((router) => !hasRouterImage(router.id));
+    expect(missing.length).toBeGreaterThan(0);
+
+    for (const router of missing) {
+      const fallback = getRouterImage(router.id, router.brand);
+      expect(fallback).toMatch(/^\/images\/brands\/[a-z0-9-]+\.webp$/);
+      expect(existsSync(join(process.cwd(), 'public', fallback))).toBe(true);
+    }
   });
 
   it('v0.13.42 新增机型命中真实图映射', () => {

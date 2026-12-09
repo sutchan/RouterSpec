@@ -1,5 +1,5 @@
 // Filename: app/lib/brand-logos.ts
-// Version: v0.13.40
+// Version: v0.13.42
 
 // 品牌 Logo 使用公开的品牌标识资源，统一裁切、去白底并转为 WebP。
 // 文件位于 public/images/brands/<slug>.webp，缺失时卡片回退到字母缩写。
@@ -31,4 +31,18 @@ export const BRAND_LOGO_MAP: Record<string, string> = {
 
 export function getBrandLogo(slug: string): string | undefined {
   return BRAND_LOGO_MAP[slug];
+}
+
+// 将数据中的品牌显示名归一为 Logo 文件名使用的 slug，例如
+// TP-Link → tp-link、D-Link → d-link、Google Nest → google-nest。
+export function brandToSlug(brand: string): string {
+  return brand
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function getBrandLogoByBrand(brand: string): string | undefined {
+  return getBrandLogo(brandToSlug(brand));
 }

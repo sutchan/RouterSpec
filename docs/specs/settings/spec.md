@@ -52,7 +52,7 @@
 #### Scenario: 开关开启
 
 - **WHEN** `showModelImage` 为 true
-- **THEN** 命中官网图映射的机型显示 Vercel Blob 机型图，未命中机型回退品牌 SVG
+- **THEN** 命中官网图映射的机型显示 Vercel Blob 机型图，未命中机型回退品牌 Logo
 
 ### Requirement: 列表行为设置
 

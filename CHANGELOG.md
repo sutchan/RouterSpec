@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.43] - 2026-12-10
+
+### 全量参数审计与 2020–2026 机型补录 (fix / data / docs)
+
+- 审计 166 款现有数据：修正 14 条参数、删除 8 条重复/虚构/不可确认记录、新增 29 款 2020–2026 主流零售机型，总数达到 **187 款 / 19 个品牌**（55 款 WiFi 7、92 款 WiFi 6、7 款 WiFi 6E、32 款 WiFi 5、1 款无 WiFi）。
+- 重点修正 ASUS RT-BE96U / RT-BE88U / RT-BE58U / RT-BE86U / RT-BE82U / RT-BE92U 的速率、端口、内存与尺寸；Linksys Velop AX4200 由错误的 WiFi 6E/BE19000 改回 WiFi 6/AX4200；H3C NX30 Pro、ZTE AX3000/AX5400 系列、Huawei BE7 Pro / BE3 Pro、TP-Link Archer AX72 Pro、Redmi AX6000 同步官网口径。
+- 删除重复或虚构型号：ASUS AX86U Pro 重复项、RT-BE68U、RT-BE36U，Huawei BE7 Pro 重复项，H3C NX54 Pro，TP-Link Archer AX9000，Netgear RB-EORS700S / 600S；新增 Netgear Orbi RBE971S / RBE873S 真实型号。
+- 新增 29 款：ASUS 5、TP-Link 6、Xiaomi 2、Redmi 1、Huawei 1、Honor 2、ZTE 1、H3C 2、Ruijie 1、Tenda 2、Linksys 1、Netgear 5。
+- 清理 3 个孤儿图片映射（`asus-ax86u-pro`、`h3c-magic-nx54-pro`、`huawei-be7-pro`），映射实算 **136/187（72.7%）**；新增机型暂未配图，统一回退品牌 Logo，不用近似型号冒充。
+- 同步 README / README_EN、CITATION、llms.txt、01/03/04/05 文档、机型图文档、任务双文档与 v0.13.43 发布说明；版本 bump 至 v0.13.43。
+
 ## [v0.13.42] - 2026-12-09
 
 ### 继续补齐真实机型白底图 (data / docs)

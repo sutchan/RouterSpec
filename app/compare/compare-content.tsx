@@ -29,10 +29,13 @@ export function CompareContent({ routers }: { routers: RouterSpec[] }) {
         <div className="mb-6 h-32 w-32 sm:h-36 sm:w-36 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-xl">
           <AlertCircle className="h-14 w-14 sm:h-16 sm:w-16 text-white" />
         </div>
-        <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">
+        <h1 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">
+          {t('compare.title')}
+        </h1>
+        <h2 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
           {t('compare.noSelection')}
-        </h3>
-        <p className="mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
+        </h2>
+        <p className="mt-1 mb-6 sm:mb-8 text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
           {t('compare.noSelectionHint')}
         </p>
         <Link

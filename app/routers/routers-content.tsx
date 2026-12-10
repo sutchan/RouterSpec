@@ -17,8 +17,13 @@ import { ROUTER_LIST_PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 import { filterSummaries, sortSummaries, paginate, clampPage } from '@/lib/router-query';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 
+const TOTAL_ROUTERS = routerSummaries.length;
+const TOTAL_BRANDS = new Set(routerSummaries.map((router) => router.brand)).size;
+const WIFI7_TOTAL = routerSummaries.filter((router) => router.wifi_standard === 'WiFi 7').length;
+const WIFI6_TOTAL = routerSummaries.filter((router) => router.wifi_standard === 'WiFi 6').length;
+
 export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
-  const { t, interpolate } = useTranslation();
+  const { t, interpolate, locale } = useTranslation();
   const { defaultSort, pageSize, reduceMotion } = useSettings();
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -133,11 +138,18 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
         items={[{ label: t('nav.home'), href: '/' }, { label: t('list.title') }]}
       />
 
-      <div id="routers-page-header" className="mb-8">
+      <div id="routers-page-header" className="mb-8 max-w-3xl">
         <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
           {t('list.title')}
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          {locale === 'en'
+            ? `RouterSpec covers ${TOTAL_ROUTERS} routers from ${TOTAL_BRANDS} brands, including ${WIFI7_TOTAL} WiFi 7 and ${WIFI6_TOTAL} WiFi 6 models. Filter by brand, wireless standard or model, then check CPU, RAM, flash, wireless speed and 2.5G/10G ports.`
+            : locale === 'zh-Hant'
+              ? `RouterSpec 收錄 ${TOTAL_ROUTERS} 款路由器、${TOTAL_BRANDS} 個品牌，其中 WiFi 7 ${WIFI7_TOTAL} 款、WiFi 6 ${WIFI6_TOTAL} 款。可依品牌、無線標準與型號檢索，逐台核對 CPU、記憶體、快閃記憶體、無線速率與 2.5G/10G 連接埠。`
+              : `RouterSpec 收录 ${TOTAL_ROUTERS} 款路由器、${TOTAL_BRANDS} 个品牌，其中 WiFi 7 ${WIFI7_TOTAL} 款、WiFi 6 ${WIFI6_TOTAL} 款。可按品牌、无线标准与型号检索，逐台核对 CPU、内存、闪存、无线速率与 2.5G/10G 端口。`}
+        </p>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           {interpolate(t('list.resultCount'), { count: sortedRouters.length })}
         </p>
       </div>

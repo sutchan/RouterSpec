@@ -111,7 +111,7 @@ flowchart TB
 
 - `app/layout.tsx` 定义 `metadataBase`、canonical、三语 `alternates.languages`（`zh` / `zh-Hant` / `en` / `x-default`）、OpenGraph 与 Twitter 卡片；域名由 `NEXT_PUBLIC_SITE_URL` 注入（默认 `https://router.appti.cn`），语言 URL 用 `?lang=` 表达。
 - `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords 与同语言集合的 alternates；未知 id 触发真实 404。
-- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算；`app/lib/brand-logos.ts` 将 23 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo。
+- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算（当前 54 个）；`app/lib/brand-logos.ts` 将已有 23 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo，新增品牌暂以字母缩写回退。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
 - `app/about|sources|privacy|terms/page.tsx` 复用 `InfoPage` 输出独立 title/description/canonical/Open Graph 与 `WebPage`/`AboutPage` + `BreadcrumbList` JSON-LD；正文由三语词条驱动，页脚按浏览、资源、关于三组导航链接到全部信息页。
 - `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。

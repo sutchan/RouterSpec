@@ -25,7 +25,7 @@ export function BrandsContent({ profiles, routerCount }: BrandsContentProps) {
   const watchlist = profiles.filter((profile) => profile.count === 0);
 
   return (
-    <main id="brands-page" className="page-container py-8 sm:py-10">
+    <div id="brands-page" className="page-container py-8 sm:py-10">
       <PageBreadcrumb
         id="brands-breadcrumb"
         items={[{ label: t('nav.home'), href: '/' }, { label: t('nav.brands') }]}
@@ -185,6 +185,6 @@ export function BrandsContent({ profiles, routerCount }: BrandsContentProps) {
       >
         {t('brandDirectory.note')}
       </p>
-    </main>
+    </div>
   );
 }

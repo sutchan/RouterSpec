@@ -21,7 +21,7 @@ export const enPartA: NestedTranslations = {
   },
   hero: {
     badge: '{count} routers supported, covering {brands} brands',
-    title: 'Explore Extreme Network Performance',
+    title: 'Router Specs, Search & Comparison',
     subtitle:
       'Professional router hardware database. Query CPU, RAM, wireless chip solutions, compare all aspects, help you choose the best router.',
     browse: 'Browse Database',
@@ -65,7 +65,7 @@ export const enPartA: NestedTranslations = {
       'We provide the most comprehensive router spec data to help you make informed purchasing decisions.',
   },
   list: {
-    title: 'All Routers',
+    title: 'Router Directory: WiFi 7 / WiFi 6 Specs',
     search: 'Search brand or model...',
     filter: 'Filter',
     clearFilters: 'Clear Filters',

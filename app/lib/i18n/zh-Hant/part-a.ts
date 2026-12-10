@@ -21,7 +21,7 @@ export const zhHantPartA: NestedTranslations = {
   },
   hero: {
     badge: '支援 {count} 款路由器，涵蓋 {brands} 個品牌',
-    title: '探索極致網路性能',
+    title: '路由器參數查詢與比較',
     subtitle:
       '專業的路由器硬體參數資料庫。查看CPU、記憶體、無線晶片方案，全方位比較，助你選出最強路由器',
     browse: '瀏覽資料',
@@ -64,7 +64,7 @@ export const zhHantPartA: NestedTranslations = {
     subtitle: '我們提供最全面的路由器參數資料，幫助您做出明智的購買決策',
   },
   list: {
-    title: '所有路由器',
+    title: '路由器大全：WiFi 7 / WiFi 6 機型參數查詢',
     search: '搜尋品牌或型號...',
     filter: '篩選',
     clearFilters: '清除篩選',

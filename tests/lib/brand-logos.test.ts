@@ -7,10 +7,12 @@ import { BRAND_LOGO_MAP, brandToSlug, getBrandLogoByBrand } from '@/lib/brand-lo
 import { BRAND_PROFILES } from '@/lib/brand-profiles';
 
 describe('品牌 Logo 资源', () => {
-  it('每个品牌档案都有唯一的本地 Logo', () => {
-    const slugs = BRAND_PROFILES.map((profile) => profile.slug).sort();
-    expect(Object.keys(BRAND_LOGO_MAP).sort()).toEqual(slugs);
-    expect(new Set(Object.values(BRAND_LOGO_MAP)).size).toBe(slugs.length);
+  it('已接入 Logo 的品牌都有唯一本地文件', () => {
+    const slugs = new Set(BRAND_PROFILES.map((profile) => profile.slug));
+    for (const slug of Object.keys(BRAND_LOGO_MAP)) {
+      expect(slugs.has(slug)).toBe(true);
+    }
+    expect(new Set(Object.values(BRAND_LOGO_MAP)).size).toBe(Object.keys(BRAND_LOGO_MAP).length);
   });
 
   it('Logo 文件存在且位于 public/images/brands', () => {

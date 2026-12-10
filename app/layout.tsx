@@ -18,7 +18,7 @@ import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/json-ld';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { SkipLink } from '@/components/skip-link';
 import { routers, brands } from '@/lib/data';
-import { absoluteUrl, localizedAlternates } from '@/lib/site';
+import { absoluteUrl } from '@/lib/site';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -29,18 +29,37 @@ export const viewport: Viewport = {
 
 const ROUTER_COUNT = routers.length;
 const BRAND_COUNT = brands.length;
-const SEO_DESC = `专业的路由器硬件参数数据库，支持 ${ROUTER_COUNT} 款路由器、${BRAND_COUNT} 个品牌的参数对比。查询 CPU、内存、无线芯片方案，全方位对比，助你选出最强路由。`;
+const WIFI7_COUNT = routers.filter((router) => router.wifi_standard === 'WiFi 7').length;
+const WIFI6_COUNT = routers.filter((router) => router.wifi_standard === 'WiFi 6').length;
+const SEO_DESC = `RouterSpec 路由器规格大全：查询 ${ROUTER_COUNT} 款路由器、${BRAND_COUNT} 个品牌的 CPU、内存、无线速率、2.5G/10G 端口等硬件参数，支持筛选与最多 4 款同屏对比。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(absoluteUrl('/')),
+  applicationName: 'RouterSpec',
   title: {
     default: 'RouterSpec - 路由器硬件参数查询与对比',
     template: '%s | RouterSpec',
   },
   description: SEO_DESC,
-  keywords: ['路由器', 'Router', 'WiFi 7', 'WiFi 6', '硬件参数', '路由器对比'],
-  authors: [{ name: 'Sut' }],
+  keywords: [
+    '路由器',
+    '路由器参数',
+    '路由器规格',
+    '路由器对比',
+    'WiFi 7 路由器',
+    'WiFi 6 路由器',
+    'RouterSpec',
+  ],
+  authors: [{ name: 'Sut', url: 'https://github.com/Sut' }],
+  creator: 'Sut',
+  publisher: 'RouterSpec',
   robots: { index: true, follow: true },
+  formatDetection: { telephone: false, address: false, email: false },
+  appleWebApp: {
+    capable: true,
+    title: 'RouterSpec',
+    statusBarStyle: 'black-translucent',
+  },
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
@@ -53,7 +72,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1280,
         height: 640,
-        alt: 'RouterSpec 路由器规格大全：166 款机型参数查询与对比',
+        alt: `RouterSpec 路由器规格大全：${ROUTER_COUNT} 款机型、${WIFI7_COUNT} 款 WiFi 7 参数查询与对比`,
       },
     ],
   },
@@ -63,13 +82,18 @@ export const metadata: Metadata = {
     description: SEO_DESC,
     images: ['/og-image.png'],
   },
-  alternates: localizedAlternates('/'),
   category: 'Technology',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: ['/icon.svg'],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     other: [{ url: '/manifest.json', rel: 'manifest' }],
   },
   manifest: '/manifest.json',
+  other: {
+    'wifi7-count': String(WIFI7_COUNT),
+    'wifi6-count': String(WIFI6_COUNT),
+  },
 };
 
 // 首屏同步应用主题与语言，避免闪烁；内容均为静态字符串，不注入用户输入
@@ -83,7 +107,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="alternate" type="text/plain" href="/llms.txt" title="RouterSpec AI summary" />
       </head>
       <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-brand-200 flex flex-col pb-16 md:pb-0">
-        <WebsiteJsonLd routerCount={ROUTER_COUNT} brandCount={BRAND_COUNT} />
+        <WebsiteJsonLd
+          routerCount={ROUTER_COUNT}
+          brandCount={BRAND_COUNT}
+          wifi7Count={WIFI7_COUNT}
+          wifi6Count={WIFI6_COUNT}
+        />
         <OrganizationJsonLd />
         <ThemeProvider>
           <TranslationProvider>

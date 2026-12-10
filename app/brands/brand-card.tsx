@@ -5,7 +5,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { getBrandStyle } from '@/lib/brand-config';
 import { getBrandLogo } from '@/lib/brand-logos';
@@ -25,7 +25,7 @@ export function BrandCard({ profile, count }: BrandCardProps) {
     .replace(/[^A-Za-z0-9]/g, '')
     .slice(0, 2)
     .toUpperCase();
-  const href = hasModels ? `/routers?brand=${encodeURIComponent(profile.brand)}` : profile.website;
+  const href = `/brands/${profile.slug}`;
 
   return (
     <article
@@ -86,7 +86,11 @@ export function BrandCard({ profile, count }: BrandCardProps) {
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
-        <span>{interpolate(t('brandDirectory.founded'), { year: profile.founded })}</span>
+        <span>
+          {profile.founded
+            ? interpolate(t('brandDirectory.founded'), { year: profile.founded })
+            : t('brandDirectory.foundedUnknown')}
+        </span>
         <span className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700" aria-hidden="true" />
         <span>
           {t('brandDirectory.originLabel')}: {t(`brandDirectory.origin.${profile.origin}`)}
@@ -95,16 +99,10 @@ export function BrandCard({ profile, count }: BrandCardProps) {
 
       <Link
         href={href}
-        target={hasModels ? undefined : '_blank'}
-        rel={hasModels ? undefined : 'noopener noreferrer'}
         className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
       >
-        {hasModels ? t('brandDirectory.viewModels') : t('brandDirectory.officialSite')}
-        {hasModels ? (
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        ) : (
-          <ExternalLink className="h-3.5 w-3.5" />
-        )}
+        {hasModels ? t('brandDirectory.viewModels') : t('brandDirectory.viewProfile')}
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
     </article>
   );

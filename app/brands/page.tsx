@@ -1,18 +1,19 @@
 // Filename: app/brands/page.tsx
-// Version: v0.13.37
+// Version: v0.13.49
 
 import type { Metadata } from 'next';
 import { routerSummaries } from '@/lib/summaries';
 import { BRAND_PROFILES } from '@/lib/brand-profiles';
-import { absoluteUrl, localizedAlternates } from '@/lib/site';
+import { absoluteUrl } from '@/lib/site';
+import { buildPageMetadata } from '@/lib/seo';
 import { BrandsContent, type BrandWithCount } from './brands-content';
 
 const ROUTER_COUNT = routerSummaries.length;
 const IN_DATA_COUNT = new Set(routerSummaries.map((router) => router.brand)).size;
 const BRAND_COUNT = BRAND_PROFILES.length;
 
-const TITLE = `路由器品牌介绍：${BRAND_COUNT} 个品牌定位、历史与代表机型`;
-const DESCRIPTION = `RouterSpec 品牌库整理 ${BRAND_COUNT} 个路由器品牌的定位、成立年份、总部与代表系列，已收录 ${IN_DATA_COUNT} 个品牌 ${ROUTER_COUNT} 款机型参数，可直达筛选与对比。`;
+const TITLE = `路由器品牌大全：${BRAND_COUNT} 个品牌定位、历史与代表机型`;
+const DESCRIPTION = `RouterSpec 品牌库整理 ${BRAND_COUNT} 个路由器品牌的定位、成立年份、总部与代表系列，已收录 ${IN_DATA_COUNT} 个品牌、${ROUTER_COUNT} 款机型。可按品牌进入机型列表，直达参数核对与同屏对比。`;
 
 function buildProfiles(): BrandWithCount[] {
   const counts = new Map<string, number>();
@@ -25,12 +26,12 @@ function buildProfiles(): BrandWithCount[] {
   }));
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
     '路由器品牌',
-    '路由器品牌介绍',
+    '路由器品牌大全',
     '路由器厂商',
     'WiFi 7 路由器品牌',
     '华硕路由器',
@@ -38,31 +39,9 @@ export const metadata: Metadata = {
     '小米路由器',
     'RouterSpec 品牌库',
   ],
-  robots: { index: true, follow: true },
-  alternates: localizedAlternates('/brands'),
-  openGraph: {
-    type: 'website',
-    locale: 'zh_CN',
-    url: absoluteUrl('/brands'),
-    siteName: 'RouterSpec',
-    title: `${TITLE} | RouterSpec`,
-    description: DESCRIPTION,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1280,
-        height: 640,
-        alt: 'RouterSpec 路由器品牌库',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${TITLE} | RouterSpec`,
-    description: DESCRIPTION,
-    images: ['/og-image.png'],
-  },
-};
+  path: '/brands',
+  imageAlt: 'RouterSpec 路由器品牌库',
+});
 
 export default function BrandsPage() {
   const profiles = buildProfiles();
@@ -82,10 +61,7 @@ export default function BrandsPage() {
           '@type': 'Brand',
           name: profile.brand,
           description: profile.intro.zh,
-          url:
-            profile.count > 0
-              ? absoluteUrl(`/routers?brand=${encodeURIComponent(profile.brand)}`)
-              : profile.website,
+          url: profile.count > 0 ? absoluteUrl(`/brands/${profile.slug}`) : profile.website,
         },
       })),
     },

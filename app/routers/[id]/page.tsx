@@ -1,16 +1,17 @@
 // Filename: app/routers/[id]/page.tsx
-// Version: v0.13.29
+// Version: v0.13.49
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getRouterById, routers } from '@/lib/data';
-import { localizedAlternates } from '@/lib/site';
 import { getRouterImage, hasRouterImage } from '@/lib/router-images';
 import { ProductJsonLd } from '@/components/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 import { RouterDetailContent } from './router-detail-content';
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }
 
 // 数据完全静态：构建期预渲染全部机型详情，避免线上每次请求重复渲染 RSC
@@ -30,24 +31,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const modelImage = hasRouterImage(router.id)
     ? getRouterImage(router.id, router.brand)
     : undefined;
-  const imageAlt = `${router.brand} ${router.model}`;
+  const imageAlt = `${router.brand} ${router.model} 路由器产品图`;
+  const year = router.release_date.slice(0, 4);
 
-  return {
-    title: `${router.brand} ${router.model}`,
-    description: `${router.brand} ${router.model} 详细参数：${router.cpu}，${router.ram} 内存，${router.wifi_standard} WiFi，无线速率 ${router.wireless_speed}。在 RouterSpec 查看完整规格并与其他路由器对比。`,
-    keywords: [router.brand, router.model, router.cpu, router.wifi_standard, '路由器', '参数对比'],
-    openGraph: {
-      title: `${router.brand} ${router.model} - RouterSpec`,
-      description: `查看 ${router.brand} ${router.model} 的详细硬件参数，并与 ${routers.length} 款路由器进行对比。`,
-      locale: 'zh_CN',
-      images: modelImage ? [{ url: modelImage, alt: imageAlt }] : undefined,
-    },
-    twitter: {
-      card: modelImage ? 'summary_large_image' : 'summary',
-      images: modelImage ? [modelImage] : undefined,
-    },
-    alternates: localizedAlternates(`/routers/${id}`),
-  };
+  return buildPageMetadata({
+    title: `${router.brand} ${router.model} 路由器参数、端口与价格`,
+    description: `${router.brand_zh} ${router.model}（${year} 年）硬件参数：${router.cpu}，${router.ram} 内存，${router.wifi_standard}，无线速率 ${router.wireless_speed}，端口 ${router.ports}，参考价 ${router.price_range}。在 RouterSpec 查看完整规格并与其他路由器对比。`,
+    keywords: [
+      router.brand,
+      router.model,
+      `${router.brand} ${router.model}`,
+      `${router.model} 参数`,
+      `${router.brand_zh} ${router.model}`,
+      router.cpu,
+      router.wifi_standard,
+      '路由器参数',
+    ],
+    path: `/routers/${router.id}`,
+    image: modelImage,
+    imageAlt,
+    imageWidth: modelImage ? 900 : undefined,
+    imageHeight: modelImage ? 900 : undefined,
+    socialTitle: `${router.brand} ${router.model} 参数与对比 | RouterSpec`,
+  });
 }
 
 export default async function RouterDetailPage({ params }: PageProps) {

@@ -1,8 +1,8 @@
 // Filename: app/lib/info-page-seo.ts
-// Version: v0.13.45
+// Version: v0.13.49
 
 import type { Metadata } from 'next';
-import { absoluteUrl, localizedAlternates } from '@/lib/site';
+import { buildPageMetadata } from '@/lib/seo';
 import { INFO_PAGE_PATHS, type InfoPageKey } from '@/lib/info-page-config';
 
 interface InfoPageSeo {
@@ -15,8 +15,14 @@ export const INFO_PAGE_SEO: Record<InfoPageKey, InfoPageSeo> = {
   about: {
     title: '关于 RouterSpec：开源路由器硬件参数数据库',
     description:
-      '了解 RouterSpec 的项目定位、数据维护方式、开源许可与独立性。收录主流路由器硬件参数，支持查询、筛选与最多 4 款同屏对比。',
-    keywords: ['关于 RouterSpec', '路由器参数数据库', '开源路由器项目', '路由器规格查询'],
+      '了解 RouterSpec 的项目定位、数据维护方式、开源许可与独立性。收录 187 款路由器、19 个品牌，支持参数查询、筛选与最多 4 款同屏对比。',
+    keywords: [
+      '关于 RouterSpec',
+      '路由器参数数据库',
+      '开源路由器项目',
+      '路由器规格查询',
+      'RouterSpec',
+    ],
   },
   sources: {
     title: '数据来源与核对方法：路由器参数如何验证',
@@ -25,10 +31,10 @@ export const INFO_PAGE_SEO: Record<InfoPageKey, InfoPageSeo> = {
     keywords: ['路由器参数来源', '路由器数据核实', '路由器官网规格', 'RouterSpec 数据方法'],
   },
   privacy: {
-    title: '隐私政策：本地存储与无追踪说明',
+    title: '隐私政策：匿名浏览、服务端互动与无追踪说明',
     description:
-      'RouterSpec 无需账号，主题、语言、设置与对比记录只保存在浏览器 LocalStorage；站点不设置广告或分析 Cookie。',
-    keywords: ['RouterSpec 隐私政策', '路由器网站隐私', 'LocalStorage', '无追踪'],
+      'RouterSpec 无需账号：主题、语言、设置、对比与匿名标识保存在浏览器；点赞和评价写入 Vercel Blob，仅保存匿名哈希；不设置广告或分析 Cookie。',
+    keywords: ['RouterSpec 隐私政策', '路由器网站隐私', '匿名评价', '无追踪', 'Vercel Blob'],
   },
   terms: {
     title: '使用条款：MIT 许可、引用与合理使用',
@@ -42,26 +48,12 @@ export function buildInfoMetadata(pageKey: InfoPageKey): Metadata {
   const seo = INFO_PAGE_SEO[pageKey];
   const path = INFO_PAGE_PATHS[pageKey];
 
-  return {
+  return buildPageMetadata({
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
-    robots: { index: true, follow: true },
-    alternates: localizedAlternates(path),
-    openGraph: {
-      type: 'article',
-      locale: 'zh_CN',
-      url: absoluteUrl(path),
-      siteName: 'RouterSpec',
-      title: `${seo.title} | RouterSpec`,
-      description: seo.description,
-      images: [{ url: '/og-image.png', width: 1280, height: 640, alt: 'RouterSpec' }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${seo.title} | RouterSpec`,
-      description: seo.description,
-      images: ['/og-image.png'],
-    },
-  };
+    path,
+    type: 'article',
+    imageAlt: `${seo.title} | RouterSpec`,
+  });
 }

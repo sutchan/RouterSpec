@@ -1,18 +1,19 @@
 // Filename: app/usage/page.tsx
-// Version: v0.13.36
+// Version: v0.13.49
 
 import type { Metadata } from 'next';
 import { UsageContent } from './usage-content';
-import { absoluteUrl, localizedAlternates } from '@/lib/site';
+import { absoluteUrl } from '@/lib/site';
+import { buildPageMetadata } from '@/lib/seo';
 
 const TITLE = '使用说明：路由器查询、筛选与对比指南';
 const DESCRIPTION =
-  'RouterSpec 使用指南：如何搜索与筛选路由器、查看 16 行硬件规格、对比最多 4 款机型、分享对比链接及个性化设置。无需登录，数据保存在本地浏览器。';
+  'RouterSpec 使用指南：如何搜索与筛选 187 款路由器、查看 16 行硬件规格、对比最多 4 款机型、分享对比链接、发表评价及调整个性化设置。无需登录，偏好存浏览器、互动存服务端。';
 
 const FAQ_ITEMS = [
   {
     q: '需要注册或登录吗？',
-    a: '不需要。RouterSpec 全部功能均可匿名使用，偏好只保存在当前浏览器。',
+    a: '不需要。RouterSpec 全部功能均可匿名使用；偏好保存在当前浏览器，点赞与评价写入服务端。',
   },
   {
     q: '为什么搜索不到某款路由器？',
@@ -24,29 +25,52 @@ const FAQ_ITEMS = [
   },
   {
     q: '分享对比链接后，对方能看到我的评价吗？',
-    a: '不能。链接只携带机型 ID，评价与昵称仅保存在你的浏览器。',
+    a: '能看到公开的评价内容，但看不到你的匿名标识；分享链接本身只携带机型 ID。',
   },
   {
     q: '设置和对比记录会同步到其他设备吗？',
-    a: '不会。当前没有账号体系，数据不会跨设备同步；清除浏览器数据会一并清空。',
+    a: '设置和对比记录不会跨设备同步；点赞与评价已存服务端，换浏览器后仍可见。',
   },
   {
     q: '参数和图片多久更新一次？',
-    a: '随官方资料持续补充。如发现错误，可通过 GitHub Issue 反馈，并附上官网页面对应链接。',
+    a: '随官方资料持续补充，最近一次数据审计为 2026-12-10。如发现错误，可通过 GitHub Issue 反馈，并附上官网页面对应链接。',
   },
 ];
 
 const FAQ_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${absoluteUrl('/usage')}#webpage`,
+      url: absoluteUrl('/usage'),
+      name: `${TITLE} | RouterSpec`,
+      description: DESCRIPTION,
+      inLanguage: 'zh-CN',
+      isPartOf: { '@id': `${absoluteUrl('/')}#website` },
+      about: { '@id': `${absoluteUrl('/')}#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${absoluteUrl('/usage')}#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${absoluteUrl('/usage')}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: absoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: '使用说明', item: absoluteUrl('/usage') },
+      ],
+    },
+  ],
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
@@ -56,32 +80,12 @@ export const metadata: Metadata = {
     '路由器对比',
     'WiFi 7 路由器',
     '路由器硬件参数',
+    '路由器评价',
   ],
-  robots: { index: true, follow: true },
-  alternates: localizedAlternates('/usage'),
-  openGraph: {
-    type: 'article',
-    locale: 'zh_CN',
-    url: absoluteUrl('/usage'),
-    siteName: 'RouterSpec',
-    title: `${TITLE} | RouterSpec`,
-    description: DESCRIPTION,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1280,
-        height: 640,
-        alt: 'RouterSpec 使用说明：路由器查询、筛选与对比指南',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${TITLE} | RouterSpec`,
-    description: DESCRIPTION,
-    images: ['/og-image.png'],
-  },
-};
+  path: '/usage',
+  type: 'article',
+  imageAlt: 'RouterSpec 使用说明：路由器查询、筛选与对比指南',
+});
 
 export default function UsagePage() {
   return (

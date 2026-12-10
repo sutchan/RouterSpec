@@ -21,7 +21,7 @@ export const zhPartA: NestedTranslations = {
   },
   hero: {
     badge: '支持 {count} 款路由器，涵盖 {brands} 个品牌',
-    title: '探索极致网络性能',
+    title: '路由器参数查询与对比',
     subtitle:
       '专业的路由器硬件参数数据库。查看CPU、内存、无线芯片方案，全方位对比，助你选出最强路由器',
     browse: '浏览数据',
@@ -64,7 +64,7 @@ export const zhPartA: NestedTranslations = {
     subtitle: '我们提供最全面的路由器参数数据，帮助您做出明智的购买决策',
   },
   list: {
-    title: '所有路由器',
+    title: '路由器大全：WiFi 7 / WiFi 6 机型参数查询',
     search: '搜索品牌或型号...',
     filter: '筛选',
     clearFilters: '清除筛选',

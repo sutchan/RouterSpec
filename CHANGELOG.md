@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.49] - 2026-12-10
+
+### 扩充 31 个路由器品牌 (feat / data / seo)
+
+- 按用户清单新增 31 个品牌档案：国产消费级 5 个（迅捷 FAST、磊科 netcore、360 安全路由、京东云无线宝、GL.iNet）、国产企业/商用 6 个（迈普、神州数码 DCN、飞鱼星、艾泰、维盟、深信服）、运营商光猫/家庭网关 5 个（烽火、天邑、九联、创维、友华）、台湾地区及日韩 7 个（EDIMAX、DrayTek、EnGenius、TOTOLINK、ipTIME、Buffalo、Elecom）、欧美及企业级 8 个（AVM、Firewalla、Plume、Cisco、Aruba、Juniper、Fortinet、Ruckus）。
+- 品牌档案总数由 23 增至 54；每个品牌补齐三语简介、总部、官网与可核实的成立年份，无法确认的年份留空并显示「待考」，不编造。
+- `BrandOrigin` 新增德国、日本、韩国；品牌卡统一链接站内 `/brands/{slug}`，无在库机型时显示「查看品牌档案」。
+- 零机型品牌详情页改用「品牌档案」标题，最新发布显示「暂无」，避免把成立年份误标为最新机型年份；结构化数据在年份为空时省略 `foundingDate`。
+- 品牌详情页不再对零机型品牌 `noindex`，全部 54 个品牌页纳入 sitemap，强化品牌长尾检索与 AI 引用覆盖。
+- 更新品牌档案与 Logo 资源测试；版本 bump 至 v0.13.49。
+
 ## [v0.13.48] - 2026-12-10
 
 ### 点赞与评价迁移到服务端 (feat / api / storage)

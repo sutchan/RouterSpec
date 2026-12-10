@@ -1,5 +1,5 @@
 // Filename: app/routers/routers-content.tsx
-// Version: v0.13.29
+// Version: v0.13.47
 
 'use client';
 
@@ -19,7 +19,7 @@ import { PageBreadcrumb } from '@/components/page-breadcrumb';
 
 export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
   const { t, interpolate } = useTranslation();
-  const { defaultSort, pageSize } = useSettings();
+  const { defaultSort, pageSize, reduceMotion } = useSettings();
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState<string | null>(initialBrand);
@@ -80,6 +80,19 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
   const safePage = clampPage(currentPage, totalPages);
   const paginatedRouters = paginate(sortedRouters, safePage, effectivePageSize);
 
+  // 翻页后回到列表顶部，避免用户在页尾切换后还要手动向上滚动
+  const handlePageChange = useCallback(
+    (page: number) => {
+      if (page === currentPage) return;
+      setCurrentPage(page);
+      document.getElementById('routers-list-page')?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    },
+    [currentPage, reduceMotion],
+  );
+
   const toggleSort = useCallback(
     (option: SortOption) => {
       setCurrentPage(1);
@@ -114,7 +127,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
   const hasActiveFilters = Boolean(selectedBrand || selectedStandard || searchQuery);
 
   return (
-    <div id="routers-list-page" className="page-container page-slide-up-fade">
+    <div id="routers-list-page" className="page-container page-slide-up-fade scroll-mt-20">
       <PageBreadcrumb
         id="routers-breadcrumb"
         items={[{ label: t('nav.home'), href: '/' }, { label: t('list.title') }]}
@@ -164,7 +177,7 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
         onClearFilters={clearFilters}
       />
 
-      <Pagination currentPage={safePage} totalPages={totalPages} onPageChange={setCurrentPage} />
+      <Pagination currentPage={safePage} totalPages={totalPages} onPageChange={handlePageChange} />
 
       {selectedRouter && (
         <QuickViewModal router={selectedRouter} onClose={() => setSelectedRouter(null)} />

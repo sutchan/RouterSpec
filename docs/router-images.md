@@ -1,6 +1,6 @@
 # Filename: docs/router-images.md
 
-# Version: v0.13.46
+# Version: v0.13.47
 
 # 路由器机型图：Vercel Blob 存储与真实产品图匹配
 
@@ -62,7 +62,7 @@ BLOB_READ_WRITE_TOKEN=***
 
 `getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/brands/{slug}.webp`，品牌无 Logo 时再回退 `/images/placeholder-router.svg`。`isBrandLogoFallback` 只在「无机型图且品牌 Logo 存在」时返回 true：列表卡片与对比列头把 Logo 放入 30% × 30% 的居中框架，详情页与快速预览用 35% 内边距得到约 30% 的可视尺寸；普通产品图与中性占位图保持满幅。
 
-## 覆盖明细（v0.13.46 实算）
+## 覆盖明细（v0.13.47 实算）
 
 | 品牌     | 已匹配 / 总数 |
 | -------- | ------------- |

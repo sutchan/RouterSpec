@@ -1,10 +1,11 @@
 // Filename: app/components/pagination.tsx
-// Version: v0.13.29
+// Version: v0.13.47
 
 'use client';
 
-import { ChevronLeft, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
+import { getPaginationItems } from '@/lib/pagination-items';
 
 interface PaginationProps {
   currentPage: number;
@@ -12,97 +13,105 @@ interface PaginationProps {
   onPageChange: (page: number) => void;
 }
 
-const PAGE_WINDOW = 2;
+const stepButtonClass =
+  'inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-600 transition-colors hover:border-brand-300 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-zinc-200 disabled:hover:text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-500 dark:hover:text-brand-300 dark:disabled:hover:border-zinc-700 dark:disabled:hover:text-zinc-300';
 
-// 只生成当前窗口与首尾页码，避免页数增长时全量创建 DOM 节点
-function getVisiblePages(currentPage: number, totalPages: number): number[] {
-  const candidates = [1, totalPages];
-  for (let delta = -PAGE_WINDOW; delta <= PAGE_WINDOW; delta += 1) {
-    candidates.push(currentPage + delta);
-  }
-  return Array.from(new Set(candidates))
-    .filter((page) => page >= 1 && page <= totalPages)
-    .sort((a, b) => a - b);
-}
+const pageButtonBase =
+  'inline-flex h-11 min-w-11 items-center justify-center rounded-lg border px-2 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2';
 
 export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   const { t } = useTranslation();
 
   if (totalPages <= 1) return null;
 
-  const visiblePages = getVisiblePages(currentPage, totalPages);
-  const buttonClass =
-    'flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors';
+  const items = getPaginationItems(currentPage, totalPages);
 
   return (
     <nav
       id="pagination"
-      className="flex items-center justify-center gap-1"
-      role="navigation"
+      className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5"
       aria-label={t('list.page')}
     >
-      <button
-        onClick={() => onPageChange(1)}
-        disabled={currentPage === 1}
-        className={buttonClass}
-        aria-label={`${t('list.page')} 1`}
-      >
-        <ChevronsLeft className="h-4 w-4" />
-      </button>
+      <div id="pagination-controls" className="order-2 flex items-center gap-2 sm:order-1">
+        <button
+          type="button"
+          id="prev-page-btn"
+          onClick={() => onPageChange(Math.max(1, currentPage - 1))}
+          disabled={currentPage === 1}
+          className={stepButtonClass}
+          aria-label={t('list.prevPage')}
+        >
+          <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">{t('list.prevPage')}</span>
+        </button>
 
-      <button
-        id="prev-page-btn"
-        onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-        disabled={currentPage === 1}
-        className={buttonClass}
-        aria-label={t('list.prevPage')}
-      >
-        <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
-      </button>
+        <div id="pagination-pages" className="hidden items-center gap-1 sm:flex">
+          {items.map((item) => {
+            if (typeof item !== 'number') {
+              return (
+                <span
+                  key={item}
+                  id={`pagination-${item}`}
+                  aria-hidden="true"
+                  className="flex h-9 min-w-5 items-center justify-center text-sm text-zinc-400 dark:text-zinc-500"
+                >
+                  …
+                </span>
+              );
+            }
 
-      <span
+            const isActive = item === currentPage;
+            return (
+              <button
+                type="button"
+                key={item}
+                id={`pagination-page-${item}`}
+                onClick={() => onPageChange(item)}
+                aria-current={isActive ? 'page' : undefined}
+                aria-label={`${t('list.page')} ${item}`}
+                className={`${pageButtonBase} ${
+                  isActive
+                    ? 'border-brand-500 bg-brand-500 text-white shadow-sm shadow-brand-500/25'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-500 dark:hover:text-brand-300'
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          id="next-page-btn"
+          onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
+          disabled={currentPage === totalPages}
+          className={stepButtonClass}
+          aria-label={t('list.nextPage')}
+        >
+          <span className="hidden sm:inline">{t('list.nextPage')}</span>
+          <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </button>
+      </div>
+
+      <p
         id="pagination-info"
-        className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 px-2"
+        aria-live="polite"
+        className="order-1 text-xs text-zinc-500 sm:order-2 sm:text-sm dark:text-zinc-400"
       >
         {t('list.page')}{' '}
-        <span id="current-page" className="font-medium text-zinc-900 dark:text-white">
+        <span
+          id="current-page"
+          className="font-semibold tabular-nums text-zinc-900 dark:text-white"
+        >
           {currentPage}
         </span>{' '}
         {t('list.of')}{' '}
-        <span id="total-pages" className="font-medium text-zinc-900 dark:text-white">
+        <span id="total-pages" className="font-semibold tabular-nums text-zinc-900 dark:text-white">
           {totalPages}
         </span>{' '}
         {t('list.totalPages')}
-      </span>
-
-      <div className="flex items-center gap-1 mx-1">
-        {visiblePages.map((page) => {
-          const isActive = page === currentPage;
-          return (
-            <button
-              key={page}
-              onClick={() => onPageChange(page)}
-              className={`h-1.5 rounded-full transition-all ${
-                isActive
-                  ? 'w-4 bg-brand-500'
-                  : 'w-1.5 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400'
-              }`}
-              aria-label={`${t('list.page')} ${page}`}
-              aria-current={isActive ? 'page' : undefined}
-            />
-          );
-        })}
-      </div>
-
-      <button
-        id="next-page-btn"
-        onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
-        disabled={currentPage === totalPages}
-        className={buttonClass}
-        aria-label={t('list.nextPage')}
-      >
-        <ChevronsRight className="h-4 w-4" />
-      </button>
+      </p>
     </nav>
   );
 }

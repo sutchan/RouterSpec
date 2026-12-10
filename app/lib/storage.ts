@@ -1,7 +1,6 @@
 // Filename: app/lib/storage.ts
-// Version: v0.13.29
+// Version: v0.13.48
 
-import type { Review } from '@/lib/types/router';
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config';
 import type { Theme } from '@/context/theme-context';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
@@ -90,32 +89,6 @@ export function isValidStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
 
-export function isValidReview(value: unknown): value is Review {
-  if (typeof value !== 'object' || value === null) return false;
-  const review = value as Record<string, unknown>;
-  return (
-    typeof review.id === 'string' &&
-    review.id.length > 0 &&
-    review.id.length <= 64 &&
-    typeof review.routerId === 'string' &&
-    review.routerId.length > 0 &&
-    review.routerId.length <= 64 &&
-    typeof review.rating === 'number' &&
-    review.rating >= 1 &&
-    review.rating <= 5 &&
-    typeof review.comment === 'string' &&
-    review.comment.length <= 1000 &&
-    typeof review.userName === 'string' &&
-    review.userName.length <= 50 &&
-    typeof review.date === 'string' &&
-    review.date.length <= 10
-  );
-}
-
-export function isValidReviewsArray(value: unknown): value is Review[] {
-  return Array.isArray(value) && value.every((item) => isValidReview(item));
-}
-
 export { isLocale as isValidLocale };
 
 export function isValidTheme(value: unknown): value is Theme {
@@ -177,13 +150,3 @@ export const settingsStorage = createStorage<AppSettings>({
   },
   validator: isValidSettings,
 });
-
-// routerId 会拼进存储 key，统一编码净化，避免污染其他键
-export function createReviewsStorage(routerId: string): Storage<Review[]> {
-  const safeId = encodeURIComponent(routerId).slice(0, 64);
-  return createStorage<Review[]>({
-    key: `${LOCAL_STORAGE_KEYS.REVIEWS_PREFIX}${safeId}`,
-    defaultValue: [],
-    validator: isValidReviewsArray,
-  });
-}

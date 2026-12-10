@@ -69,17 +69,17 @@ export const zhPages: NestedTranslations = {
     privacy: {
       eyebrow: '隐私',
       title: '隐私政策',
-      subtitle: '无需账号；你的偏好数据只保存在当前浏览器。',
+      subtitle: '无需账号；偏好留在浏览器，社区互动数据保存到服务端。',
       intro:
         'RouterSpec 不要求注册或登录，也不建立用户画像。本页说明站点会处理哪些数据、数据保存在哪里，以及你可以如何控制它们。',
       sections: {
         collection: {
-          title: '我们收集什么',
-          body: '本站不收集姓名、邮箱、账号或支付信息，不建立用户画像。托管平台为安全与运维可能短期记录 IP、请求路径和错误信息，项目不将它们用于营销或画像。',
+          title: '我们处理什么',
+          body: '本站不收集姓名、邮箱、账号或支付信息。发布评价时，你主动填写的昵称、评分、评论会公开展示；点赞与评价还会使用浏览器生成的匿名标识，服务端仅保存其不可逆哈希，用于去重和防止刷屏。托管平台为安全与运维可能短期记录 IP、请求路径和错误信息，项目不将它们用于营销或画像。',
         },
         storage: {
-          title: '浏览器本地存储',
-          body: '主题、语言、列表设置、对比清单和本地评价保存在浏览器 LocalStorage，键名以 routerspec_ 开头。它们只存在当前浏览器，不会上传到服务器，也不会跨设备同步。',
+          title: '浏览器与服务端存储',
+          body: '主题、语言、列表设置、对比清单和匿名互动标识保存在浏览器 LocalStorage，键名以 routerspec_ 开头。点赞名单与评价内容经同源 API 写入 Vercel Blob，以便跨浏览器共享；昵称和评论属于公开内容，请勿填写隐私信息。',
         },
         cookies: {
           title: 'Cookie 与追踪',
@@ -87,11 +87,11 @@ export const zhPages: NestedTranslations = {
         },
         thirdparty: {
           title: '第三方资源',
-          body: '机型图由 Vercel Blob 提供，加载图片时请求会到达 Vercel 域名；GitHub 链接、Release 与 Issue 遵循 GitHub 自身隐私政策。本站无法控制这些外部站点。',
+          body: '机型图与社区互动数据由 Vercel Blob 提供或保存，相关请求会到达 Vercel 域名；GitHub 链接、Release 与 Issue 遵循 GitHub 自身隐私政策。本站无法控制这些外部站点。',
         },
         rights: {
           title: '你的控制权',
-          body: '你可以在浏览器设置中查看或清除 LocalStorage，也可以随时停止使用，无需注销账号。清除站点数据后，设置、对比清单和本地评价无法恢复。',
+          body: '你可以在浏览器设置中查看或清除 LocalStorage，也可以在详情页删除自己发布的评价并取消点赞。清除站点数据会生成新的匿名标识；如需删除服务端旧评价，请先在页面执行删除。',
         },
       },
     },

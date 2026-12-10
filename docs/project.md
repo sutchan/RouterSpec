@@ -146,7 +146,7 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 | comparison                               | 对比管理、差异高亮、分享链接落地                               | 已实现 |
 | home-page                                | 首页 Hero/统计/特性/品牌展示/热门推荐                          | 已实现 |
 | settings                                 | 应用设置面板（7 项：外观/语言/主图/排序/每页数/紧凑/减少动画） | 已实现 |
-| reviews                                  | 评价系统（1-5 星，LocalStorage）                               | 已实现 |
+| reviews                                  | 评价系统（1-5 星、点赞、服务端共享与本人删除）                 | 已实现 |
 | i18n                                     | 三语支持与回退链                                               | 已实现 |
 | navigation                               | 顶部导航、对比栏、移动端适配                                   | 已实现 |
 | footer                                   | 页脚、统计、版本标识                                           | 已实现 |

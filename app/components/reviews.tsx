@@ -1,168 +1,163 @@
-// Filename: components/reviews.tsx
-// Version: v0.13.29
+// Filename: app/components/reviews.tsx
+// Version: v0.13.48
 
 'use client';
 
-import { useMemo, useState, type FormEvent } from 'react';
-import { useTranslation } from '@/context/translation-context';
-import { Star, User } from 'lucide-react';
+import { Heart, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import type { Review } from '@/lib/types/router';
-import { createReviewsStorage } from '@/lib/storage';
-import { useStoredState } from '@/hooks/use-stored-state';
-
-// Security: Input length limits to prevent storage pollution and UI overflow
-const MAX_USERNAME = 50;
-const MAX_COMMENT = 1000;
-const MAX_REVIEWS = 50;
-
-// 单机评价 ID：优先 UUID，旧浏览器回退时间戳 + 随机后缀，避免同一毫秒重复 key
-function createReviewId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
+import { useTranslation } from '@/context/translation-context';
+import { useRouterEngagement } from '@/hooks/use-router-engagement';
+import { ReviewForm } from '@/components/reviews/review-form';
+import { ReviewList } from '@/components/reviews/review-list';
 
 export function Reviews({ routerId }: { routerId: string }) {
-  const { t } = useTranslation();
-  const reviewsStorage = useMemo(() => createReviewsStorage(routerId), [routerId]);
-  // 挂载后再读取本地评价，避免 SSR 空数组与客户端已有数据造成 hydration 不一致
-  const { value: reviews, update: updateReviews } = useStoredState(reviewsStorage);
-  const [rating, setRating] = useState(5);
-  const [comment, setComment] = useState('');
-  const [userName, setUserName] = useState('');
+  const { t, interpolate } = useTranslation();
+  const {
+    data,
+    loading,
+    loadError,
+    actionError,
+    likePending,
+    submitPending,
+    deletePending,
+    retry,
+    toggleRouterLike,
+    publishReview,
+    deleteMyReview,
+  } = useRouterEngagement(routerId);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    // Security: Trim and validate input length before processing
-    const trimmedComment = comment.trim();
-    const trimmedUserName = userName.trim();
-    if (!trimmedComment || !trimmedUserName) return;
-    if (trimmedComment.length > MAX_COMMENT || trimmedUserName.length > MAX_USERNAME) return;
+  const averageLabel =
+    data && data.averageRating !== null
+      ? interpolate(t('reviews.ratingSummary'), {
+          rating: data.averageRating,
+          count: data.reviewCount,
+        })
+      : t('reviews.noReviews');
 
-    const newReview: Review = {
-      id: createReviewId(),
-      routerId,
-      rating,
-      comment: trimmedComment,
-      userName: trimmedUserName,
-      date: new Date().toISOString().slice(0, 10),
-    };
+  const actionErrorText = actionError
+    ? t(
+        actionError === 'storage_unavailable' || actionError === 'request_failed'
+          ? 'reviews.serviceUnavailable'
+          : actionError === 'rate_limited'
+            ? 'reviews.tooFrequent'
+            : actionError === 'already_reviewed'
+              ? 'reviews.alreadyReviewed'
+              : actionError === 'network_error'
+                ? 'reviews.networkError'
+                : 'reviews.actionFailed',
+      )
+    : null;
 
-    const updatedReviews = [newReview, ...reviews].slice(0, MAX_REVIEWS);
-    updateReviews(updatedReviews);
-    setComment('');
-    setUserName('');
-    setRating(5);
+  const handleDelete = () => {
+    if (typeof window !== 'undefined' && !window.confirm(t('reviews.deleteConfirm'))) return;
+    void deleteMyReview();
   };
 
   return (
     <div
       id="reviews-container"
-      className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/50 sm:p-6"
+      className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/50 sm:p-6"
     >
-      <form
-        id="reviews-form"
-        onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900"
+      <div
+        id="community-stats"
+        className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900"
       >
-        <h4 className="font-medium text-zinc-700 dark:text-zinc-200">{t('reviews.writeReview')}</h4>
-
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <div className="w-full space-y-2 sm:flex-1">
-            <label className="text-xs text-zinc-500 dark:text-zinc-400">
-              {t('reviews.nickname')}
-            </label>
-            <Input
-              type="text"
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              maxLength={MAX_USERNAME}
-              placeholder={t('reviews.yourNickname')}
-              required
-            />
-          </div>
-          <div className="space-y-2">
-            <label className="text-xs text-zinc-500 dark:text-zinc-400">
-              {t('reviews.rating')}
-            </label>
-            <div className="flex gap-1">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setRating(star)}
-                  className="focus:outline-none"
-                >
-                  <Star
-                    className={`h-6 w-6 ${
-                      star <= rating
-                        ? 'fill-yellow-400 text-yellow-400'
-                        : 'text-zinc-300 dark:text-zinc-600'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">
+            {t('reviews.community')}
+          </p>
+          <p id="review-average" className="mt-1 font-medium text-zinc-900 dark:text-white">
+            {data ? averageLabel : t('reviews.loading')}
+          </p>
         </div>
 
-        <div className="space-y-2">
-          <label className="text-xs text-zinc-500 dark:text-zinc-400">{t('reviews.comment')}</label>
-          <textarea
-            value={comment}
-            onChange={(e) => setComment(e.target.value)}
-            maxLength={MAX_COMMENT}
-            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-brand-500 focus:outline-none"
-            rows={3}
-            placeholder={t('reviews.shareExperience')}
-            required
+        <button
+          type="button"
+          id="router-like-btn"
+          onClick={() => void toggleRouterLike()}
+          disabled={!data || loading || likePending}
+          aria-pressed={data?.viewerLiked ?? false}
+          aria-label={interpolate(t('reviews.likeAria'), { count: data?.likes ?? 0 })}
+          className={`inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border px-4 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50 sm:self-auto ${
+            data?.viewerLiked
+              ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-300'
+              : 'border-zinc-200 bg-white text-zinc-700 hover:border-rose-200 hover:text-rose-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-rose-500/40 dark:hover:text-rose-300'
+          }`}
+        >
+          <Heart
+            className={`h-4 w-4 ${data?.viewerLiked ? 'fill-rose-500 text-rose-500' : ''}`}
+            aria-hidden="true"
           />
-        </div>
-
-        <Button type="submit">{t('reviews.submit')}</Button>
-      </form>
-
-      <div id="reviews-list" className="space-y-4">
-        {reviews.length === 0 ? (
-          <p className="text-center text-zinc-500 dark:text-zinc-400">{t('reviews.noReviews')}</p>
-        ) : (
-          reviews.map((review) => (
-            <div
-              id={`review-card-${review.id}`}
-              key={review.id}
-              className="border-b border-zinc-200 dark:border-zinc-800 pb-4 last:border-0"
-            >
-              <div className="mb-2 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
-                    <User className="h-4 w-4" />
-                  </div>
-                  <span className="font-medium text-zinc-700 dark:text-zinc-200">
-                    {review.userName}
-                  </span>
-                </div>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">{review.date}</span>
-              </div>
-              <div className="mb-2 flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-4 w-4 ${
-                      i < review.rating
-                        ? 'fill-yellow-400 text-yellow-400'
-                        : 'text-zinc-200 dark:text-zinc-700'
-                    }`}
-                  />
-                ))}
-              </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">{review.comment}</p>
-            </div>
-          ))
-        )}
+          <span>{data?.viewerLiked ? t('reviews.liked') : t('reviews.likes')}</span>
+          <span id="like-count" className="tabular-nums">
+            {data?.likes ?? 0}
+          </span>
+        </button>
       </div>
+
+      {loading ? (
+        <div id="reviews-loading" className="space-y-3" role="status" aria-live="polite">
+          <div className="h-4 w-40 animate-pulse rounded bg-zinc-200 motion-reduce:animate-none dark:bg-zinc-800" />
+          <div className="h-24 animate-pulse rounded-xl bg-zinc-100 motion-reduce:animate-none dark:bg-zinc-800/60" />
+          <p className="sr-only">{t('reviews.loading')}</p>
+        </div>
+      ) : loadError ? (
+        <div
+          id="reviews-load-error"
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm dark:border-red-500/30 dark:bg-red-500/10"
+        >
+          <p className="text-red-700 dark:text-red-300">{t('reviews.loadFailed')}</p>
+          <Button
+            id="reviews-retry-btn"
+            type="button"
+            variant="secondary"
+            onClick={retry}
+            className="mt-3 h-11"
+          >
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            {t('reviews.retry')}
+          </Button>
+        </div>
+      ) : (
+        <>
+          {data && !data.viewerReviewId && (
+            <ReviewForm pending={submitPending} disabled={submitPending} onSubmit={publishReview} />
+          )}
+
+          {data?.viewerReviewId && (
+            <div
+              id="reviewed-notice"
+              className="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm dark:border-brand-500/30 dark:bg-brand-500/10"
+            >
+              <ShieldCheck
+                className="mt-0.5 h-5 w-5 shrink-0 text-brand-600 dark:text-brand-300"
+                aria-hidden="true"
+              />
+              <p className="text-brand-800 dark:text-brand-200">{t('reviews.youReviewed')}</p>
+            </div>
+          )}
+
+          {actionErrorText && (
+            <p
+              id="reviews-action-error"
+              role="alert"
+              className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300"
+            >
+              {actionErrorText}
+            </p>
+          )}
+
+          {data && (
+            <ReviewList
+              reviews={data.reviews}
+              myReviewId={data.viewerReviewId}
+              deletePending={deletePending}
+              onDelete={handleDelete}
+            />
+          )}
+        </>
+      )}
     </div>
   );
 }

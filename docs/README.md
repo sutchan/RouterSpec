@@ -1,6 +1,6 @@
 # RouterSpec 文档中心
 
-> 文档集版本：`1.20`　|　对应代码版本：`v0.13.47`（`package.json`）　|　最后同步：`2026-12-10`
+> 文档集版本：`1.21`　|　对应代码版本：`v0.13.48`（`package.json`）　|　最后同步：`2026-12-10`
 > 维护责任：文档维护者（见 [`tasks.md`](./tasks.md)）；代码事实以 `app/`、`scripts/`、`data/`、`public/data/` 为准。
 > 术语裁决：本文术语表 > `project.md` > `prototype/` > 历史记忆；冲突时以代码实测为最终依据。
 
@@ -43,9 +43,10 @@
 | 服务端组件 | RSC                     | React Server Component，默认运行于服务端，不产生客户端 Bundle                                 |
 | 客户端组件 | `'use client'`          | 显式声明的浏览器组件，可读取精简索引与持久化偏好                                              |
 | 词条       | i18n key                | `app/lib/i18n/<locale>/part-*.ts` 中的翻译键，三语键集合须一致                                |
-| 持久化偏好 | LocalStorage preference | 经 `app/hooks/use-stored-state.ts` 管理的主题/语言/设置/对比/评论                             |
+| 持久化偏好 | LocalStorage preference | 经 `app/hooks/use-stored-state.ts` 管理的主题/语言/设置/对比集合                              |
+| 服务端互动 | Engagement Blob         | 点赞与评价经 `/api/routers/*` 写入 Vercel Blob；匿名标识哈希去重，单机型上限 50 条            |
 | 对比集合   | comparison              | 用户选中的路由器 id 列表，上限由 `MAX_COMPARE_COUNT` 决定                                     |
-| HTTP 接口  | HTTP endpoint           | 本站对外可访问的 URL；本站**仅提供只读 GET 接口**，无写入 API                                 |
+| HTTP 接口  | HTTP endpoint           | 页面与数据资源为只读 GET；`/api/routers/*` 提供点赞/评价写入接口                              |
 | 页面路由   | page route              | `app/**/page.tsx` 对应的 HTML 页面，属于 HTTP 接口的一种                                      |
 | 门禁       | quality gate            | CI / 本地执行的 lint、类型、测试、覆盖率、i18n、数据一致性、文档链接、构建校验                |
 | 语言链接   | `hreflang`              | 通过 `?lang=` 加 `zh` / `zh-Hant` / `en` 指向三语页面；词条数以 `npm run check:i18n` 输出为准 |
@@ -84,3 +85,4 @@
 | 1.18       | 2026-12-10 | 同步 v0.13.45：新增 `/about`、`/sources`、`/privacy`、`/terms` 信息页与页脚三组导航，补三语词条与 SEO                         |
 | 1.19       | 2026-12-10 | 同步 v0.13.46：缺图机型的品牌 Logo 改为约 30% 尺寸，覆盖列表卡、详情、对比与快速预览                                          |
 | 1.20       | 2026-12-10 | 同步 v0.13.47：列表翻页条重构为页码 + 省略号，补移动端前后翻页与页码摘要                                                      |
+| 1.21       | 2026-12-10 | 同步 v0.13.48：点赞与评价迁至 Vercel Blob，补互动 API、匿名哈希去重、限流、JSON 错误体与部署变量                              |

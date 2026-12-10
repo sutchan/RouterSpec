@@ -69,17 +69,17 @@ export const zhHantPages: NestedTranslations = {
     privacy: {
       eyebrow: '隱私',
       title: '隱私政策',
-      subtitle: '無需帳號；你的偏好資料只保存在目前瀏覽器。',
+      subtitle: '無需帳號；偏好留在瀏覽器，社群互動資料保存到伺服器。',
       intro:
         'RouterSpec 不要求註冊或登入，也不建立使用者輪廓。本頁說明網站會處理哪些資料、資料保存在哪裡，以及你可以如何控制它們。',
       sections: {
         collection: {
-          title: '我們收集什麼',
-          body: '本站不收集姓名、電子郵件、帳號或付款資訊，不建立使用者輪廓。託管平台為安全與維運可能短期記錄 IP、請求路徑和錯誤資訊，專案不將它們用於行銷或輪廓分析。',
+          title: '我們處理什麼',
+          body: '本站不收集姓名、電子郵件、帳號或付款資訊。發布評價時，你主動填寫的暱稱、評分、留言會公開展示；按讚與評價還會使用瀏覽器產生的匿名識別碼，伺服器僅保存其不可逆雜湊，用於去重與防止洗版。託管平台為安全與維運可能短期記錄 IP、請求路徑和錯誤資訊，專案不將它們用於行銷或輪廓分析。',
         },
         storage: {
-          title: '瀏覽器本機儲存',
-          body: '主題、語言、列表設定、比較清單和本機評價保存在瀏覽器 LocalStorage，鍵名以 routerspec_ 開頭。它們只存在目前瀏覽器，不會上傳到伺服器，也不會跨裝置同步。',
+          title: '瀏覽器與伺服器儲存',
+          body: '主題、語言、列表設定、比較清單和匿名互動識別碼保存在瀏覽器 LocalStorage，鍵名以 routerspec_ 開頭。按讚名單與評價內容經同源 API 寫入 Vercel Blob，以便跨瀏覽器共享；暱稱和留言屬於公開內容，請勿填寫隱私資訊。',
         },
         cookies: {
           title: 'Cookie 與追蹤',
@@ -87,11 +87,11 @@ export const zhHantPages: NestedTranslations = {
         },
         thirdparty: {
           title: '第三方資源',
-          body: '機型圖由 Vercel Blob 提供，載入圖片時請求會到達 Vercel 網域；GitHub 連結、Release 與 Issue 遵循 GitHub 自身隱私政策。本站無法控制這些外部網站。',
+          body: '機型圖與社群互動資料由 Vercel Blob 提供或保存，相關請求會到達 Vercel 網域；GitHub 連結、Release 與 Issue 遵循 GitHub 自身隱私政策。本站無法控制這些外部網站。',
         },
         rights: {
           title: '你的控制權',
-          body: '你可以在瀏覽器設定中檢視或清除 LocalStorage，也可以隨時停止使用，無需註銷帳號。清除網站資料後，設定、比較清單和本機評價無法復原。',
+          body: '你可以在瀏覽器設定中檢視或清除 LocalStorage，也可以在詳情頁刪除自己發布的評價並取消按讚。清除網站資料會產生新的匿名識別碼；如需刪除伺服器舊評價，請先在頁面執行刪除。',
         },
       },
     },

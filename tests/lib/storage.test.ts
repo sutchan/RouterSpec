@@ -2,14 +2,7 @@
 // Version: v0.13.25
 // @vitest-environment jsdom
 
-import {
-  createStorage,
-  createReviewsStorage,
-  isValidReviewsArray,
-  isValidSettings,
-  isValidStringArray,
-  isValidTheme,
-} from '@/lib/storage';
+import { createStorage, isValidSettings, isValidStringArray, isValidTheme } from '@/lib/storage';
 
 describe('createStorage', () => {
   beforeEach(() => localStorage.clear());
@@ -58,21 +51,9 @@ describe('validators', () => {
     expect(isValidSettings(null)).toBe(false);
   });
 
-  it('主题与评论数组校验', () => {
+  it('主题枚举校验', () => {
     expect(isValidTheme('dark')).toBe(true);
+    expect(isValidTheme('light')).toBe(true);
     expect(isValidTheme('blue')).toBe(false);
-    expect(isValidReviewsArray([])).toBe(true);
-    expect(
-      isValidReviewsArray([
-        { id: '1', routerId: 'a', rating: 5, comment: 'ok', userName: 'u', date: '2026-01-01' },
-      ]),
-    ).toBe(true);
-    expect(isValidReviewsArray([{ id: '1', rating: 9 }])).toBe(false);
-  });
-
-  it('routerId 编码净化，不污染其他前缀键', () => {
-    const storage = createReviewsStorage('../settings');
-    expect(storage.save([])).toBe(true);
-    expect(localStorage.getItem('routerspec_settings')).toBeNull();
   });
 });

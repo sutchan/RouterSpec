@@ -54,15 +54,18 @@
 - **AND** 默认值为 'dark'
 - **AND** 验证器确保值为 'dark' 或 'light'
 
-### Requirement: 评价存储
+### Requirement: 匿名互动标识
 
-系统 SHALL 支持按路由器 ID 创建评价存储。
+系统 SHALL 在浏览器本地保存匿名互动标识。
 
-#### Scenario: 创建评价存储
+#### Scenario: 读取或生成 viewerId
 
-- **WHEN** 调用 `createReviewsStorage(routerId)`
-- **THEN** 返回该路由器的评价存储实例
-- **AND** 存储键为 `routerspec_reviews_<encodeURIComponent(routerId)>`（routerId 编码净化并截断至 64 字符）
+- **WHEN** 详情页首次加载评价区
+- **THEN** `getOrCreateViewerId()` 读取 `routerspec_viewer_id`
+- **AND** 值缺失或格式非法时生成 16–64 位 URL 安全随机标识并写回
+- **AND** 标识只用于服务端哈希去重，评价与点赞正文保存到 Vercel Blob
+
+> 旧的 `createReviewsStorage` / `routerspec_reviews_*` 已移除；升级后旧本地评价不再展示，也不会自动上传。
 
 ### Requirement: 服务端安全处理
 

@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`2.5`　|　对应代码版本：`v0.13.47`　|　最后同步：`2026-12-10`
+> 文档版本：`2.6`　|　对应代码版本：`v0.13.48`　|　最后同步：`2026-12-10`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -47,7 +47,7 @@ flowchart LR
 | 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                      | 服务端全量数据（RSC）                   |
 | 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                                    | 品牌档案 + 服务端机型计数               |
 | 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`lib/compare-link.ts`、`quick-view-modal.tsx`                            | `ComparisonContext` + URL `?ids=`       |
-| 用户评价   | 详情页内        | `components/reviews.tsx`                                                                                               | `routerspec_reviews_*` LocalStorage     |
+| 用户评价   | 详情页内        | `components/reviews.tsx`、`components/reviews/*`、`hooks/use-router-engagement.ts`、`lib/engagement/*`                 | Vercel Blob + 匿名浏览器标识            |
 | 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                           | `routerspec_settings`                   |
 | 信息与合规 | `/about` 等     | `components/info-page.tsx`、`info-page-content.tsx`、`footer-links.tsx`、`lib/info-page-config.ts`、`info-page-seo.ts` | 三语词条 + 静态 SEO                     |
 | 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                     | `routerspec_locale`、`routerspec_theme` |
@@ -168,31 +168,35 @@ flowchart TD
 
 ## 6. 用户评价模块
 
-**功能**：详情页用户对机型评分（1–5 星）、填写昵称与评论（最长 1000 字），本地保存与展示。
+**功能**：详情页展示社区点赞数、平均评分与评价列表；用户可点赞/取消点赞，填写昵称、1–5 星评分与最长 1000 字评论，发布后可删除自己的评价。
 
 **业务流程图**：
 
 ```mermaid
 flowchart TD
-  A[打开详情页评价区] --> B[useMemo 创建 createReviewsStorage routerId]
-  B --> C[load 并校验 isValidReviewsArray]
-  C --> D[渲染已有评价]
-  D --> E[提交表单]
-  E --> F[trim + 长度校验]
-  F --> G{合法?}
-  G -->|否| H[静默返回]
-  G -->|是| I[构造 Review: id=Date.now, date=YYYY-MM-DD]
-  I --> J[setState + storage.save]
-  J --> K{保存成功?}
-  K -->|否| L[Toast error.storage 警告]
-  K -->|是| M[清空表单]
+  A[打开详情页评价区] --> B[getOrCreateViewerId 读取/生成匿名标识]
+  B --> C[GET /api/routers/:id/engagement]
+  C --> D[渲染点赞数、平均分与评价列表]
+  D --> E[点赞按钮]
+  E --> F[乐观更新 + POST /like]
+  F -->|失败| G[回滚并提示]
+  D --> H[提交评价]
+  H --> I[POST /reviews]
+  I -->|409| J[提示每浏览器每机型一条]
+  I -->|成功| K[展示我的评价]
+  K --> L[DELETE /reviews]
 ```
 
 **关键逻辑**：
 
-- 存储键前缀 `routerspec_reviews_`，`routerId` 经 `encodeURIComponent(...).slice(0, 64)` 净化，避免污染其他键。
-- 校验器限制 `rating ∈ [1,5]`、`comment ≤ 1000`、`userName ≤ 50`，防止存储污染与 UI 溢出。
-- **评价仅存于当前浏览器**，不上报服务端、不跨设备同步；见 [FAQ](./06-faq.md)。
+- 请求经同源 API 读写 Vercel Blob；`app/lib/engagement/store.ts` 使用 ETag 乐观并发，点赞文档与评价文档分离，避免两类写入互相覆盖。
+- 浏览器生成 16–64 位匿名 `viewerId`，服务端用 `sha256("routerspec:engagement:{routerId}:{viewerId}")` 取前 32 位十六进制保存；不保存原始标识。
+- 同一浏览器对同一机型只计一次点赞、只保留一条评价；删除后可重新提交。评价最多保留 50 条，超出丢弃最旧记录。
+- 评分必须为 1–5 整数；昵称 ≤ 50 字、评论 ≤ 1000 字；服务端清理控制字符与零宽字符、统一换行并压缩连续空行，React 渲染负责 HTML 转义。
+- 写入接口按 IP + 机型做进程内滑动窗口限流（点赞 30 次/分、评价 6 次/10 分），仅作为单实例成本保护，不宣称强一致安全边界。
+- 读取与写入均 `Cache-Control: no-store`；`useCache: false` 保证跨浏览器尽快看到最新互动。
+- 当前 Blob store 为 public，互动数据路径包含由服务端密钥派生的 24 位命名空间，页面不暴露直链；如切换 private store，设 `ROUTER_ENGAGEMENT_ACCESS=private`。
+- 主题、语言、设置与对比清单仍在 LocalStorage；评价不再写 LocalStorage，见 [04 API](./04-api.md) 与站点 `/privacy` 页面。
 
 ## 7. 设置与偏好模块
 
@@ -228,7 +232,9 @@ flowchart TD
 
 | 模块                             | 职责                                                                   | 备注                                                      |
 | -------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------- |
-| `lib/storage.ts`                 | `createStorage<T>` 统一读写 + validator + `has()`                      | 所有 LocalStorage 访问必须经此模块                        |
+| `lib/storage.ts`                 | `createStorage<T>` 统一读写 + validator + `has()`                      | 通用 LocalStorage 访问；评价已迁到服务端                  |
+| `hooks/use-router-engagement.ts` | 匿名标识、加载/重试、乐观点赞、评价发布/删除                           | 详情页社区互动状态                                        |
+| `lib/engagement/*`               | 类型、校验、状态归并、哈希、Blob 读写、限流与 API 客户端/错误映射      | 服务端与客户端共享的类型边界                              |
 | `hooks/use-stored-state.ts`      | SSR 默认值 → 挂载后恢复 → 后续写回                                     | 避免 hydration 不一致                                     |
 | `hooks/use-click-outside.ts`     | 下拉/弹窗点击外部关闭                                                  | —                                                         |
 | `lib/site.ts`                    | `absoluteUrl()` / `localizedAlternates()` / `SITE_URL`                 | SEO、hreflang 与分享链接的域名来源                        |
@@ -260,7 +266,7 @@ flowchart TD
 
 **入口**：页脚「浏览 / 资源 / 关于」三组导航；信息页路径由 `lib/info-page-config.ts` 统一登记。
 
-**功能**：`/about` 说明项目定位、维护方式与独立性；`/sources` 说明首选来源、机型图匹配、核对流程、价格口径与纠错机制；`/privacy` 说明无账号、LocalStorage、Cookie 与第三方资源；`/terms` 说明 MIT 许可、引用、合理使用与责任限制。四个页面共用 `InfoPage` 布局，均提供目录、章节卡片、相关入口与三语正文。
+**功能**：`/about` 说明项目定位、维护方式与独立性；`/sources` 说明首选来源、机型图匹配、核对流程、价格口径与纠错机制；`/privacy` 说明无账号、服务端互动数据、LocalStorage、Cookie 与第三方资源；`/terms` 说明 MIT 许可、引用、合理使用与责任限制。四个页面共用 `InfoPage` 布局，均提供目录、章节卡片、相关入口与三语正文。
 
 **关键逻辑**：
 
@@ -290,3 +296,4 @@ flowchart TD
 | 2.3      | 2026-12-10 | 同步 v0.13.45：新增信息页与页脚三组导航，补 `InfoPage`、SEO/JSON-LD 与三语词条拆分       |
 | 2.4      | 2026-12-10 | 同步 v0.13.46：`isBrandLogoFallback` 统一识别缺图回退，Logo 按约 30% 展示而非撑满图台    |
 | 2.5      | 2026-12-10 | 同步 v0.13.47：翻页条重构为页码 + 省略号，补 `getPaginationItems` 纯函数与移动端摘要布局 |
+| 2.6      | 2026-12-10 | 同步 v0.13.48：评价迁移到 Vercel Blob，新增点赞/平均分/删除评价、匿名哈希去重与限流      |

@@ -1,6 +1,6 @@
 # 02 安装部署指南
 
-> 文档版本：`1.3`　|　对应代码版本：`v0.13.32`　|　最后同步：`2026-12-07`
+> 文档版本：`1.4`　|　对应代码版本：`v0.13.48`　|　最后同步：`2026-12-10`
 > 适用范围：本地开发、预发（staging）与生产（production）。所有命令在项目根目录执行。
 
 ## 目录
@@ -25,7 +25,7 @@
 | 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                                                          |
 | Docker（可选） | 任意现代版本 | —                               | 仓库已提供多阶段 `Dockerfile`（见 [07](./07-improvements.md) `OPT-08`）                                                    |
 
-**不需要**：数据库、Redis、对象存储、第三方密钥或后端服务。站点为纯静态数据 + Next.js 服务端渲染。
+**不需要**独立数据库、Redis 或自建对象存储。机型图与社区互动数据使用 Vercel Blob；互动 API 需要 `BLOB_READ_WRITE_TOKEN`。
 
 ## 2. 快速开始（本地开发）
 
@@ -53,14 +53,20 @@ npm run check:i18n
 
 ### 3.1 环境变量
 
-| 变量                      | 类型   | 默认值                              | 作用                                                              | 设置时机                                     |
-| ------------------------- | ------ | ----------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`    | 字符串 | `https://router.appti.cn`           | 站点域名单一来源；用于 metadata、canonical、JSON-LD、分享链接兜底 | **构建期**（`next.config.ts` 的 `env` 注入） |
-| `NEXT_PUBLIC_BUILD_ID`    | 字符串 | 构建时刻 `yymmddhhmm`（本地时区）   | 页脚构建编号；CI 可显式覆盖                                       | **构建期**                                   |
-| `NEXT_PUBLIC_APP_VERSION` | 字符串 | 由 `package.json` 的 `version` 注入 | 页脚版本号                                                        | 构建期自动                                   |
-| `NODE_ENV`                | 枚举   | 由脚本设置                          | `development` / `production`                                      | 运行时                                       |
+| 变量                       | 类型   | 默认值                              | 作用                                                              | 设置时机                                     |
+| -------------------------- | ------ | ----------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`     | 字符串 | `https://router.appti.cn`           | 站点域名单一来源；用于 metadata、canonical、JSON-LD、分享链接兜底 | **构建期**（`next.config.ts` 的 `env` 注入） |
+| `NEXT_PUBLIC_BUILD_ID`     | 字符串 | 构建时刻 `yymmddhhmm`（本地时区）   | 页脚构建编号；CI 可显式覆盖                                       | **构建期**                                   |
+| `NEXT_PUBLIC_APP_VERSION`  | 字符串 | 由 `package.json` 的 `version` 注入 | 页脚版本号                                                        | 构建期自动                                   |
+| `BLOB_READ_WRITE_TOKEN`    | 密钥   | 无                                  | 读写 Vercel Blob 中的机型图与点赞/评价 JSON                       | 运行时（Vercel 自动注入）                    |
+| `ROUTER_ENGAGEMENT_ACCESS` | 枚举   | `public`                            | Blob 访问级别；当前生产 store 为 public；私有 store 设 `private`  | 运行时                                       |
+| `ROUTER_ENGAGEMENT_SECRET` | 密钥   | 回退到 `BLOB_READ_WRITE_TOKEN`      | 派生互动数据路径中的不可枚举命名空间，避免公开路径被扫描          | 运行时；轮换会改变路径                       |
+| `ROUTER_ENGAGEMENT_PREFIX` | 字符串 | `router-engagement/v1`              | 互动数据前缀；本地/测试用隔离前缀，避免污染生产                   | 运行时                                       |
+| `NODE_ENV`                 | 枚举   | 由脚本设置                          | `development` / `production`                                      | 运行时                                       |
 
-> 这些是 `NEXT_PUBLIC_*` 变量，会被 Next.js 在构建期内联到客户端 Bundle。**修改后必须重新构建**；运行时修改无效。
+> `NEXT_PUBLIC_*` 会在构建期内联到客户端 Bundle，修改后必须重新构建；运行时修改无效。`BLOB_READ_WRITE_TOKEN` 等密钥只在服务端读取，禁止写成 `NEXT_PUBLIC_*`。
+>
+> 当前 Vercel Blob store 为 **public**，互动 JSON 不会被页面直接链接；路径中包含由 `ROUTER_ENGAGEMENT_SECRET`（缺省回退读写令牌）派生的 24 位哈希命名空间，无法通过机型 id 枚举。若后续切换到 private store，将 `ROUTER_ENGAGEMENT_ACCESS=private` 即可，代码会改用带鉴权的 `get`。
 
 示例（生产构建）：
 
@@ -88,6 +94,15 @@ npm run build:data
 - `env` 注入 `NEXT_PUBLIC_APP_VERSION`（读 `package.json`）、`NEXT_PUBLIC_BUILD_ID`（默认当前 `yymmddhhmm`）与 `NEXT_PUBLIC_SITE_URL`。
 - `headers()` 集中配置安全响应头（详见 [04 API](./04-api.md) §5.1）。
 - Next.js 16 已移除配置中的 `eslint` 项，Lint 由 CI 的 `npm run lint` 独立执行。
+
+### 3.4 Vercel Blob 互动存储
+
+- 机型图使用 public Blob 前缀 `routers/`；社区互动数据使用独立前缀 `router-engagement/v1/{namespace}/{routerId}/likes.json|reviews.json`。
+- `likes.json` 保存匿名哈希到点赞时间的映射；`reviews.json` 保存评价列表和匿名哈希到评价 id 的映射，从而在不登录的前提下限制“每个浏览器、每个机型一条评价”。
+- 写入使用 ETag 乐观并发（`ifMatch`）最多重试 4 次；首次创建禁止覆盖，已有文档允许覆盖但要求 ETag 匹配。
+- 读取使用 `useCache: false`，避免 CDN 缓存导致点赞/评价延迟。
+- 生产必须配置 `BLOB_READ_WRITE_TOKEN`；缺失时互动 API 返回 `503 storage_unavailable`，其余页面仍可正常访问。
+- 本地联调建议使用隔离前缀：`ROUTER_ENGAGEMENT_PREFIX=router-engagement/test-<日期>`，测试后删除对应 Blob。
 
 ## 4. 多环境部署方案
 
@@ -180,3 +195,4 @@ npm run lint:docs && npm run format:check \
 | 1.1      | 2026-11-29 | 同步 v0.13.28：更正 Node 实测口径，补充 `distDir`/env/安全头配置与版本升级脚本的真实覆盖范围  |
 | 1.2      | 2026-12-02 | 同步 v0.13.29：生产域名改为 `router.appti.cn`；Docker 示例版本更新；补充 Blob 域名与 SSG 复验 |
 | 1.3      | 2026-12-07 | 同步 v0.13.32：Docker 示例版本与 Node 版本出处校准                                            |
+| 1.4      | 2026-12-10 | 同步 v0.13.48：新增 Vercel Blob 互动存储、读写令牌与访问级别配置，修正“无需对象存储”旧口径    |

@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 文档版本：`2.4`　|　对应代码版本：`v0.13.47`　|　最后同步：`2026-12-10`
+> 文档版本：`2.5`　|　对应代码版本：`v0.13.48`　|　最后同步：`2026-12-10`
 > 事实来源：`package.json`、`app/`、`data/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
 
 ## 目录
@@ -26,11 +26,11 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 
 | 维度   | 目标                                                                                                                          |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| 功能   | 参数查询、品牌/WiFi 标准筛选、关键词搜索、排序、分页、最多 4 款同屏对比、快速预览、详情页、品牌库、用户评价（本地）           |
+| 功能   | 参数查询、品牌/WiFi 标准筛选、关键词搜索、排序、分页、最多 4 款同屏对比、快速预览、详情页、品牌库、点赞与评价（服务端共享）   |
 | 内容   | 机型与品牌数量以 `data/routers.json` 为准，`app/lib/data.ts` 计算；详情页展示 16 行核心规格（`app/components/spec-rows.tsx`） |
 | 体验   | 三语（简体中文 / 繁体中文 / 英文）、深浅主题、响应式、键盘可达、`prefers-reduced-motion` 支持                                 |
 | 工程   | CI 全链路门禁：依赖审计、数据一致性、i18n 对齐、文档链接、格式、ESLint、Stylelint、TypeScript、Vitest 与覆盖率、生产构建      |
-| 非目标 | 用户账号体系、服务端 API、真实评论后端、在线付款、实时价格抓取；评价与偏好仅存于浏览器 LocalStorage                           |
+| 非目标 | 用户账号体系、在线付款、实时价格抓取；偏好与对比集合留在浏览器，点赞/评价经匿名标识写入 Vercel Blob                           |
 
 ## 3. 技术栈选型
 
@@ -105,7 +105,7 @@ flowchart TB
 | `ToastContext`       | 提示消息（不持久化）                   | —                               |
 | `ComparisonContext`  | 对比集合（上限 `MAX_COMPARE_COUNT`）   | `routerspec_comparison_routers` |
 
-评价数据按机型独立存储：`routerspec_reviews_<encodedRouterId>`，写入前经 `isValidReviewsArray` 校验。所有存储键统一前缀 `routerspec_`（`app/lib/constants.ts`）。
+评价与点赞不再写 LocalStorage：服务端用 Vercel Blob 按机型保存 `likes.json` 与 `reviews.json`，浏览器只保留匿名 `routerspec_viewer_id` 供服务端哈希去重。所有 LocalStorage 键统一前缀 `routerspec_`（`app/lib/constants.ts`）。
 
 ### 4.5 SEO 设计
 
@@ -181,3 +181,4 @@ flowchart TB
 | 2.2      | 2026-12-10 | 同步 v0.13.45：新增 `/about`、`/sources`、`/privacy`、`/terms` 信息页与三组页脚导航，补对应 SEO 与 JSON-LD      |
 | 2.3      | 2026-12-10 | 同步 v0.13.46：缺图机型的品牌 Logo 不再撑满图台，按约 30% 尺寸展示，覆盖列表、详情、对比与快速预览              |
 | 2.4      | 2026-12-10 | 同步 v0.13.47：列表翻页条改为页码 + 省略号结构，桌面显示完整页码，移动端用前后翻页与页码摘要                    |
+| 2.5      | 2026-12-10 | 同步 v0.13.48：点赞与评价改为 Vercel Blob 服务端共享，补匿名哈希去重、限流与 JSON 错误体                        |

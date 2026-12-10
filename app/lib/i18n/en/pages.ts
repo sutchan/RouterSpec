@@ -70,17 +70,17 @@ export const enPages: NestedTranslations = {
     privacy: {
       eyebrow: 'Privacy',
       title: 'Privacy policy',
-      subtitle: 'No account required; your preferences stay in this browser.',
+      subtitle: 'No account required; preferences stay local, community data syncs to the server.',
       intro:
         'RouterSpec does not require registration or login and does not build user profiles. This page explains what data is processed, where it is stored and how you can control it.',
       sections: {
         collection: {
-          title: 'What we collect',
-          body: 'We do not collect names, email addresses, accounts or payment details, and we do not build user profiles. The hosting platform may briefly log IP addresses, request paths and errors for security and operations; the project does not use them for marketing or profiling.',
+          title: 'What we process',
+          body: 'We do not collect names, email addresses, accounts or payment details. When you post a review, the nickname, rating and comment you provide are publicly displayed. Likes and reviews also use a browser-generated anonymous identifier; the server stores only its irreversible hash to deduplicate actions and prevent spam. The hosting platform may briefly log IP addresses, request paths and errors for security and operations; the project does not use them for marketing or profiling.',
         },
         storage: {
-          title: 'Browser storage',
-          body: 'Theme, language, list settings, the comparison list and local reviews are stored in browser LocalStorage under keys beginning with routerspec_. They exist only in this browser, are not uploaded to a server and do not sync across devices.',
+          title: 'Browser and server storage',
+          body: 'Theme, language, list settings, the comparison list and the anonymous engagement identifier live in browser LocalStorage under keys beginning with routerspec_. Like lists and review content are written to Vercel Blob through same-origin APIs so they can be shared across browsers. Nicknames and comments are public; do not include private information.',
         },
         cookies: {
           title: 'Cookies and tracking',
@@ -88,11 +88,11 @@ export const enPages: NestedTranslations = {
         },
         thirdparty: {
           title: 'Third-party resources',
-          body: 'Router images are served by Vercel Blob, so image requests reach the Vercel domain. GitHub links, releases and issues follow the GitHub privacy policy. We do not control those external sites.',
+          body: 'Router images and community engagement data are served or stored by Vercel Blob, so related requests reach the Vercel domain. GitHub links, releases and issues follow the GitHub privacy policy. We do not control those external sites.',
         },
         rights: {
           title: 'Your choices',
-          body: 'You can inspect or clear LocalStorage in your browser settings and stop using the site at any time without deleting an account. Once site data is cleared, settings, the comparison list and local reviews cannot be recovered.',
+          body: 'You can inspect or clear LocalStorage in your browser settings, delete your own review and remove your like on the detail page. Clearing site data creates a new anonymous identifier; to remove an older server-side review, delete it on the page first.',
         },
       },
     },

@@ -13,7 +13,7 @@ export const STORAGE_PREFIX = 'routerspec_';
 export const LOCAL_STORAGE_KEYS = {
   COMPARISON_ROUTERS: `${STORAGE_PREFIX}comparison_routers`,
   LOCALE: `${STORAGE_PREFIX}locale`,
-  REVIEWS_PREFIX: `${STORAGE_PREFIX}reviews_`,
   THEME: `${STORAGE_PREFIX}theme`,
   SETTINGS: `${STORAGE_PREFIX}settings`,
+  VIEWER_ID: `${STORAGE_PREFIX}viewer_id`,
 } as const;

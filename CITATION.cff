@@ -4,9 +4,10 @@ title: 'RouterSpec: Router Hardware Spec Database'
 abstract: >-
   RouterSpec is an open-source router hardware specification database and
   comparison site. It normalizes CPU, RAM, flash, wireless speed, port,
-  antenna, protocol, dimension and weight fields for 166 routers from 19
+  antenna, protocol, dimension and weight fields for 187 routers from 19
   brands, and supports filtering, keyword search, quick view and side-by-side
-  comparison for up to four models.
+  comparison for up to four models. Likes and reviews are stored server-side
+  in Vercel Blob with anonymous hash deduplication.
 authors:
   - name: 'Sut'
     website: 'https://github.com/Sut'
@@ -14,7 +15,7 @@ type: software
 license: MIT
 repository-code: 'https://github.com/sutchan/RouterSpec'
 url: 'https://router.appti.cn/'
-version: '0.13.47'
+version: '0.13.48'
 date-released: '2026-12-10'
 keywords:
   - router

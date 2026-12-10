@@ -53,6 +53,8 @@ export interface Review {
   comment: string;
   userName: string;
   date: string;
+  /** 服务端写入时间，用于同一天评价的稳定排序；旧本地评价可缺省 */
+  createdAt?: string;
 }
 
 export type SortOption = 'date' | 'price' | 'model';

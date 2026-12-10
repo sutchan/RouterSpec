@@ -1,12 +1,11 @@
 openapi: 3.1.0
 info:
   title: RouterSpec HTTP 接口
-  version: 0.13.41
+  version: 0.13.48
   description: |
-    RouterSpec 是静态数据驱动的 Next.js 站点，**不提供写入 API、不提供鉴权接口**。
-    本规范描述实际对外可访问的只读 HTTP 资源：页面路由（text/html）、静态数据 JSON、SEO 文件与图标。
-    所有用户偏好与评价均保存在浏览器 LocalStorage，不经过服务端。
-    词条的「错误码」在页面场景下体现为 HTTP 状态码 + 页面内提示（Toast），无 JSON 错误体。
+    RouterSpec 是静态数据驱动的 Next.js 站点，页面与数据资源为只读 GET。
+    社区互动（点赞与评价）通过同源 API 写入 Vercel Blob，使用匿名浏览器标识哈希去重，不提供账号或鉴权。
+    互动 API 返回 JSON 错误体 `{ error: { code, message } }`；页面场景仍以 HTTP 状态码 + 页面内提示表达。
     所有路径统一返回安全响应头（nosniff / X-Frame-Options: DENY / Referrer-Policy / Permissions-Policy / HSTS / CSP），详见 docs/04-api.md §5.1。
   contact:
     name: RouterSpec
@@ -33,6 +32,8 @@ tags:
     description: robots / sitemap / manifest 等元数据文件
   - name: Assets
     description: 图标与图片资源
+  - name: Engagement
+    description: 点赞与评价的同源写接口，数据保存在 Vercel Blob
 
 paths:
   /:
@@ -277,8 +278,194 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
 
+  /api/routers/{id}/engagement:
+    get:
+      tags: [Engagement]
+      summary: 读取点赞与评价快照
+      description: |
+        返回点赞数、平均分与最多 50 条评价。合法 `viewerId` 会附带本人点赞状态与评价 id。
+        响应 `Cache-Control: no-store`；未知机型返回 JSON `not_found`。
+      parameters:
+        - $ref: '#/components/parameters/RouterId'
+        - name: viewerId
+          in: query
+          required: false
+          description: 浏览器匿名标识；非法值会被忽略，仅返回公共数据
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 64
+            pattern: '^[A-Za-z0-9_-]+$'
+      responses:
+        '200':
+          description: 互动快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EngagementSnapshot'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '429':
+          $ref: '#/components/responses/ApiRateLimited'
+        '503':
+          $ref: '#/components/responses/ApiStorageUnavailable'
+        '500':
+          $ref: '#/components/responses/ApiInternalError'
+
+  /api/routers/{id}/like:
+    post:
+      tags: [Engagement]
+      summary: 点赞或取消点赞
+      description: 同一匿名浏览器对同一机型只计一次；重复点赞与取消未点赞均为幂等。
+      parameters:
+        - $ref: '#/components/parameters/RouterId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LikeInput'
+      responses:
+        '200':
+          description: 最新点赞状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LikeResponse'
+        '400':
+          $ref: '#/components/responses/ApiBadRequest'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '429':
+          $ref: '#/components/responses/ApiRateLimited'
+        '503':
+          $ref: '#/components/responses/ApiStorageUnavailable'
+        '500':
+          $ref: '#/components/responses/ApiInternalError'
+
+  /api/routers/{id}/reviews:
+    post:
+      tags: [Engagement]
+      summary: 发布评价
+      description: |
+        每个匿名浏览器对同一机型只能保留一条评价；重复提交返回 `409 already_reviewed`。
+        每机型最多保留 50 条，超出丢弃最旧记录。
+      parameters:
+        - $ref: '#/components/parameters/RouterId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewWriteInput'
+      responses:
+        '200':
+          description: 最新评价列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewListResponse'
+        '400':
+          $ref: '#/components/responses/ApiBadRequest'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiConflict'
+        '413':
+          $ref: '#/components/responses/ApiPayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/ApiRateLimited'
+        '503':
+          $ref: '#/components/responses/ApiStorageUnavailable'
+        '500':
+          $ref: '#/components/responses/ApiInternalError'
+    delete:
+      tags: [Engagement]
+      summary: 删除本人评价
+      description: 按 `viewerId` 删除本人评价；无评价时幂等返回当前列表。
+      parameters:
+        - $ref: '#/components/parameters/RouterId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewerInput'
+      responses:
+        '200':
+          description: 删除后的评价列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewListResponse'
+        '400':
+          $ref: '#/components/responses/ApiBadRequest'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '429':
+          $ref: '#/components/responses/ApiRateLimited'
+        '503':
+          $ref: '#/components/responses/ApiStorageUnavailable'
+        '500':
+          $ref: '#/components/responses/ApiInternalError'
+
 components:
+  parameters:
+    RouterId:
+      name: id
+      in: path
+      required: true
+      description: data/routers.json 中已登记的机型 id
+      schema:
+        type: string
   responses:
+    ApiBadRequest:
+      description: 请求字段、动作或 Content-Type 非法
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ApiNotFound:
+      description: 机型不存在
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ApiConflict:
+      description: 同一匿名浏览器已评价过该机型
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ApiPayloadTooLarge:
+      description: 请求体超过约 4 KB
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ApiRateLimited:
+      description: 触发进程内滑动窗口限流
+      headers:
+        Retry-After:
+          description: 建议等待秒数
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ApiStorageUnavailable:
+      description: Vercel Blob 读取或写入失败
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ApiInternalError:
+      description: 未预期服务端错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
     NotFound:
       description: 资源不存在。页面返回 NotFound 组件渲染的 HTML（HTTP 404），静态资源返回默认 404。
       content:
@@ -424,3 +611,158 @@ components:
               type: string
               format: uri
               description: 详情页仅允许 https 协议外链
+    ViewerInput:
+      type: object
+      additionalProperties: false
+      required: [viewerId]
+      properties:
+        viewerId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: '^[A-Za-z0-9_-]+$'
+          description: 浏览器生成的匿名标识，服务端只保存其哈希
+    LikeInput:
+      allOf:
+        - $ref: '#/components/schemas/ViewerInput'
+        - type: object
+          additionalProperties: false
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [like, unlike]
+    ReviewWriteInput:
+      allOf:
+        - $ref: '#/components/schemas/ViewerInput'
+        - type: object
+          additionalProperties: false
+          required: [rating, comment]
+          properties:
+            userName:
+              type: string
+              maxLength: 50
+            rating:
+              type: integer
+              minimum: 1
+              maximum: 5
+            comment:
+              type: string
+              minLength: 1
+              maxLength: 1000
+    Review:
+      type: object
+      required: [id, routerId, rating, comment, userName, date, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        routerId:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+          maxLength: 1000
+        userName:
+          type: string
+          maxLength: 50
+        date:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+    EngagementSnapshot:
+      type: object
+      required:
+        [
+          routerId,
+          likes,
+          viewerLiked,
+          viewerReviewId,
+          reviews,
+          reviewCount,
+          averageRating,
+          updatedAt,
+        ]
+      properties:
+        routerId:
+          type: string
+        likes:
+          type: integer
+          minimum: 0
+        viewerLiked:
+          type: boolean
+        viewerReviewId:
+          type: [string, 'null']
+          description: 未评价时为 null
+        reviews:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Review'
+        reviewCount:
+          type: integer
+          minimum: 0
+        averageRating:
+          type: [number, 'null']
+          description: 保留一位小数；无评价时为 null
+        updatedAt:
+          type: string
+          format: date-time
+    LikeResponse:
+      type: object
+      required: [likes, viewerLiked, updatedAt]
+      properties:
+        likes:
+          type: integer
+          minimum: 0
+        viewerLiked:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+    ReviewListResponse:
+      type: object
+      required: [reviews, reviewCount, averageRating, viewerReviewId, updatedAt]
+      properties:
+        reviews:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Review'
+        reviewCount:
+          type: integer
+          minimum: 0
+        averageRating:
+          type: [number, 'null']
+        viewerReviewId:
+          type: [string, 'null']
+        updatedAt:
+          type: string
+          format: date-time
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                [
+                  not_found,
+                  invalid_request,
+                  payload_too_large,
+                  already_reviewed,
+                  rate_limited,
+                  storage_unavailable,
+                  internal_error,
+                ]
+            message:
+              type: string

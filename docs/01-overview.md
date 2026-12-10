@@ -111,7 +111,7 @@ flowchart TB
 
 - `app/layout.tsx` 定义 `metadataBase`、canonical、三语 `alternates.languages`（`zh` / `zh-Hant` / `en` / `x-default`）、OpenGraph 与 Twitter 卡片；域名由 `NEXT_PUBLIC_SITE_URL` 注入（默认 `https://router.appti.cn`），语言 URL 用 `?lang=` 表达。
 - `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords 与同语言集合的 alternates；未知 id 触发真实 404。
-- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算（当前 54 个）；`app/lib/brand-logos.ts` 将已有 23 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo，新增品牌暂以字母缩写回退。
+- `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算（当前 54 个）；`app/lib/brand-logos.ts` 将全部 54 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo，新增品牌仍保留字母缩写兜底。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
 - `app/about|sources|privacy|terms/page.tsx` 复用 `InfoPage` 输出独立 title/description/canonical/Open Graph 与 `WebPage`/`AboutPage` + `BreadcrumbList` JSON-LD；正文由三语词条驱动，页脚按浏览、资源、关于三组导航链接到全部信息页。
 - `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
@@ -182,3 +182,4 @@ flowchart TB
 | 2.3      | 2026-12-10 | 同步 v0.13.46：缺图机型的品牌 Logo 不再撑满图台，按约 30% 尺寸展示，覆盖列表、详情、对比与快速预览              |
 | 2.4      | 2026-12-10 | 同步 v0.13.47：列表翻页条改为页码 + 省略号结构，桌面显示完整页码，移动端用前后翻页与页码摘要                    |
 | 2.5      | 2026-12-10 | 同步 v0.13.48：点赞与评价改为 Vercel Blob 服务端共享，补匿名哈希去重、限流与 JSON 错误体                        |
+| 2.6      | 2026-12-10 | 同步 v0.13.49–v0.13.50：品牌档案 23→54；新增品牌全部补齐真实 Logo，品牌卡与索引图台放大，映射覆盖率 54/54       |

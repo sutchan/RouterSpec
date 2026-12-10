@@ -36,9 +36,9 @@ export function BrandCard({ profile, count }: BrandCardProps) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div
-            className={`flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-white ${
+            className={`flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-white ${
               logo
-                ? 'p-1.5'
+                ? 'p-2'
                 : `bg-gradient-to-br ${style.gradient} ${style.text} text-sm font-extrabold tracking-tight`
             }`}
             aria-hidden="true"
@@ -48,8 +48,8 @@ export function BrandCard({ profile, count }: BrandCardProps) {
                 id={`brand-logo-${profile.slug}`}
                 src={logo}
                 alt=""
-                width={56}
-                height={44}
+                width={96}
+                height={64}
                 className="h-full w-full object-contain"
               />
             ) : (

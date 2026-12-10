@@ -24,7 +24,7 @@
 
 - [首页](https://router.appti.cn/)：站点定位、品牌入口和最新数据概览
 - [路由器列表](https://router.appti.cn/routers)：按品牌、WiFi 标准、关键词、排序与分页筛选
-- [品牌库](https://router.appti.cn/brands)：54 个路由器品牌的定位、成立年份、总部与代表系列，区分已在库与持续收录品牌；已有 23 个全色 Logo，其余以字母缩写回退
+- [品牌库](https://router.appti.cn/brands)：54 个路由器品牌的定位、成立年份、总部与代表系列，区分已在库与持续收录品牌；每个品牌均接入真实 Logo
 - [对比页](https://router.appti.cn/compare)：最多 4 款路由器同屏对比，列头展示真实机型图，支持 `?ids=` 分享恢复
 - [使用说明](https://router.appti.cn/usage)：三步上手、查询筛选排序、详情规格、对比分享、7 项设置、隐私与常见问题
 - [关于 RouterSpec](https://router.appti.cn/about)：项目定位、维护方式、开源许可与独立性

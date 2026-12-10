@@ -91,13 +91,13 @@ export function BrandsContent({ profiles, routerCount }: BrandsContentProps) {
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:border-brand-300 hover:text-brand-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-700 dark:hover:text-brand-300"
               >
                 {logo ? (
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white p-0.5">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white p-0.5">
                     <Image
                       id={`brands-index-logo-${profile.slug}`}
                       src={logo}
                       alt=""
-                      width={18}
-                      height={18}
+                      width={24}
+                      height={24}
                       className="h-full w-full object-contain"
                     />
                   </span>

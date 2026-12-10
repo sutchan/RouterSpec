@@ -35,15 +35,15 @@ The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rout
 
 ### At a glance
 
-| Item             | Details                                                                                                                                                                                |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 187 routers, 19 brands; 55 Wi-Fi 7 and 92 Wi-Fi 6 models (as of v0.13.48; `data/routers.json` is authoritative)                                                                        |
-| Brand profiles   | 54 brands in the brand library; 19 with searchable models, 35 with background profiles and models pending verification; 23 with full-color logos, newer entries fall back to monograms |
-| Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                                                  |
-| Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                                                          |
-| Model images     | Real white-background images from vendors or authorized retail listings, normalized to 900×900 WebP; brand-logo fallback, no AI or look-alike substitutes                              |
-| Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                                                                                           |
-| License / access | MIT License; self-hostable, read-only browsing; preferences stay in the browser, likes and reviews go to Vercel Blob                                                                   |
+| Item             | Details                                                                                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Coverage         | 187 routers, 19 brands; 55 Wi-Fi 7 and 92 Wi-Fi 6 models (as of v0.13.48; `data/routers.json` is authoritative)                                           |
+| Brand profiles   | 54 brands in the brand library; 19 with searchable models, 35 with background profiles and models pending verification; all 54 use real brand logos       |
+| Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                     |
+| Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                             |
+| Model images     | Real white-background images from vendors or authorized retail listings, normalized to 900×900 WebP; brand-logo fallback, no AI or look-alike substitutes |
+| Stack            | Next.js 16 App Router, React 19, TypeScript 5.9, Tailwind CSS 4, Vercel Blob                                                                              |
+| License / access | MIT License; self-hostable, read-only browsing; preferences stay in the browser, likes and reviews go to Vercel Blob                                      |
 
 ---
 

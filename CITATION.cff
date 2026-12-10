@@ -15,7 +15,7 @@ type: software
 license: MIT
 repository-code: 'https://github.com/sutchan/RouterSpec'
 url: 'https://router.appti.cn/'
-version: '0.13.48'
+version: '0.13.50'
 date-released: '2026-12-10'
 keywords:
   - router

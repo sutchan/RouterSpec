@@ -1,6 +1,6 @@
 # Filename: docs/router-images.md
 
-# Version: v0.13.44
+# Version: v0.13.45
 
 # 路由器机型图：Vercel Blob 存储与真实产品图匹配
 

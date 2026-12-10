@@ -1,5 +1,5 @@
 // Filename: app/sitemap.ts
-// Version: v0.13.37
+// Version: v0.13.45
 
 import type { MetadataRoute } from 'next';
 import { routers, DATA_UPDATED_AT } from '@/lib/data';
@@ -43,6 +43,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: DATA_UPDATED_AT,
       changeFrequency: 'monthly',
       priority: 0.3,
+    },
+    {
+      url: absoluteUrl('/about'),
+      lastModified: DATA_UPDATED_AT,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: absoluteUrl('/sources'),
+      lastModified: DATA_UPDATED_AT,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: absoluteUrl('/privacy'),
+      lastModified: DATA_UPDATED_AT,
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: absoluteUrl('/terms'),
+      lastModified: DATA_UPDATED_AT,
+      changeFrequency: 'yearly',
+      priority: 0.2,
     },
   ];
 

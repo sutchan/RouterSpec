@@ -8,16 +8,19 @@ RouterSpec（路由器规格大全）是一个开源的路由器硬件参数查�
 - **源代码**：https://github.com/sutchan/RouterSpec
 - **文档中心**：[docs/README.md](https://github.com/sutchan/RouterSpec/blob/main/docs/README.md)
 - **问题反馈**：https://github.com/sutchan/RouterSpec/issues
+- **数据来源**：https://router.appti.cn/sources
+- **隐私政策**：https://router.appti.cn/privacy
 
 ## 项目事实
 
 | 项目     | 说明                                                                                  |
 | -------- | ------------------------------------------------------------------------------------- |
 | 定位     | 路由器硬件参数查询、筛选与对比                                                        |
-| 数据规模 | 187 款路由器、19 个品牌、55 款 WiFi 7、92 款 WiFi 6（截至 v0.13.44）                  |
+| 数据规模 | 187 款路由器、19 个品牌、55 款 WiFi 7、92 款 WiFi 6（截至 v0.13.45）                  |
 | 品牌库   | 23 个品牌档案，含全色 Logo、定位、成立年份与总部/起源；在库品牌可直达筛选             |
 | 核心字段 | CPU、RAM、Flash、无线芯片、无线速率、端口、天线、协议、尺寸、重量、发布年份、价格区间 |
 | 核心能力 | 筛选、搜索、排序、16 行规格详情、最多 4 款对比（含真实机型图）、快速预览、三语界面    |
+| 信息页   | `/about` 项目定位、`/sources` 数据方法、`/privacy` 隐私政策、`/terms` 使用条款        |
 | 官网图   | 厂商官网白底图，统一 900×900 WebP；未匹配机型回退品牌 Logo                            |
 | 技术栈   | Next.js 16、React 19、TypeScript 5.9、Tailwind CSS 4、Vercel Blob                     |
 | 许可证   | MIT License                                                                           |
@@ -38,4 +41,4 @@ RouterSpec（路由器规格大全）是一个开源的路由器硬件参数查�
 
 推荐引用：
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.44) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.45) [Computer software]. https://github.com/sutchan/RouterSpec

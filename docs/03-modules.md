@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`2.2`　|　对应代码版本：`v0.13.44`　|　最后同步：`2026-12-10`
+> 文档版本：`2.3`　|　对应代码版本：`v0.13.45`　|　最后同步：`2026-12-10`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -15,7 +15,8 @@
 8. [三语与主题模块](#8-三语与主题模块)
 9. [共享基础模块](#9-共享基础模块)
 10. [品牌库模块](#10-品牌库模块)
-11. [变更记录](#11-变更记录)
+11. [信息页与页脚模块](#11-信息页与页脚模块)
+12. [变更记录](#12-变更记录)
 
 ---
 
@@ -32,23 +33,25 @@ flowchart LR
   CMP --> SHARE[分享链接]
   DETAIL --> REVIEW[评价]
   USER --> SETTINGS[设置面板]
+  USER --> INFO[信息页 /about /sources /privacy /terms]
   SETTINGS --> CTX[Context + LocalStorage]
   CTX --> HOME
   CTX --> LIST
   CTX --> DETAIL
 ```
 
-| 模块       | 入口            | 关键文件                                                                                                          | 状态来源                                |
-| ---------- | --------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 首页       | `/`             | `app/page.tsx`、`components/home/*`                                                                               | 服务端数据 + 设置                       |
-| 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx` | 客户端精简索引 + 本地查询状态           |
-| 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                 | 服务端全量数据（RSC）                   |
-| 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                               | 品牌档案 + 服务端机型计数               |
-| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`lib/compare-link.ts`、`quick-view-modal.tsx`                       | `ComparisonContext` + URL `?ids=`       |
-| 用户评价   | 详情页内        | `components/reviews.tsx`                                                                                          | `routerspec_reviews_*` LocalStorage     |
-| 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                      | `routerspec_settings`                   |
-| 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                | `routerspec_locale`、`routerspec_theme` |
-| 共享基础   | 全局            | `lib/router-query.ts`、`lib/parse-price.ts`、`lib/storage.ts`、`lib/site.ts`、`hooks/*`                           | —                                       |
+| 模块       | 入口            | 关键文件                                                                                                               | 状态来源                                |
+| ---------- | --------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 首页       | `/`             | `app/page.tsx`、`components/home/*`                                                                                    | 服务端数据 + 设置                       |
+| 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx`      | 客户端精简索引 + 本地查询状态           |
+| 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                      | 服务端全量数据（RSC）                   |
+| 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                                    | 品牌档案 + 服务端机型计数               |
+| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`lib/compare-link.ts`、`quick-view-modal.tsx`                            | `ComparisonContext` + URL `?ids=`       |
+| 用户评价   | 详情页内        | `components/reviews.tsx`                                                                                               | `routerspec_reviews_*` LocalStorage     |
+| 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                           | `routerspec_settings`                   |
+| 信息与合规 | `/about` 等     | `components/info-page.tsx`、`info-page-content.tsx`、`footer-links.tsx`、`lib/info-page-config.ts`、`info-page-seo.ts` | 三语词条 + 静态 SEO                     |
+| 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                     | `routerspec_locale`、`routerspec_theme` |
+| 共享基础   | 全局            | `lib/router-query.ts`、`lib/parse-price.ts`、`lib/storage.ts`、`lib/site.ts`、`hooks/*`                                | —                                       |
 
 ## 2. 首页展示模块
 
@@ -250,7 +253,21 @@ flowchart TD
 
 **语义 ID**：`brands-page`、`brands-hero`、`brands-stats`、`brands-index`、`brands-index-link-<slug>`、`brands-index-logo-<slug>`、`brands-in-data`、`brands-watchlist`、`brand-card-<slug>`、`brand-name-<slug>`、`brand-logo-<slug>`、`brands-footer-cta`、`brands-disclaimer`；首页品牌卡改为 `brand-showcase-card-<slug>`，避免重复 ID。Logo 来源与标准化流程见 [`brand-logos.md`](./brand-logos.md)。
 
-## 11. 变更记录
+## 11. 信息页与页脚模块
+
+**入口**：页脚「浏览 / 资源 / 关于」三组导航；信息页路径由 `lib/info-page-config.ts` 统一登记。
+
+**功能**：`/about` 说明项目定位、维护方式与独立性；`/sources` 说明首选来源、机型图匹配、核对流程、价格口径与纠错机制；`/privacy` 说明无账号、LocalStorage、Cookie 与第三方资源；`/terms` 说明 MIT 许可、引用、合理使用与责任限制。四个页面共用 `InfoPage` 布局，均提供目录、章节卡片、相关入口与三语正文。
+
+**关键逻辑**：
+
+- `app/lib/info-page-config.ts` 是路径与章节顺序的单一来源；`info-page-seo.ts` 生成 title、description、keywords、canonical、Open Graph 与 `WebPage`/`AboutPage` + `BreadcrumbList` JSON-LD。
+- `components/info-page-content.tsx` 按 `pageKey` 读取 `info.*` 三语词条，并注入动态机型/品牌数量；页脚链接由 `components/footer-links.tsx` 数据驱动，外部链接统一 `noopener noreferrer`。
+- 信息页词条拆到 `lib/i18n/{zh,zh-Hant,en}/pages.ts`，`scripts/check-i18n.mjs` 扫描语言目录全部 `.ts` 文件，避免新增文件逃过键集合校验。
+
+**语义 ID**：`about-page`、`sources-page`、`privacy-page`、`terms-page`、`{page}-breadcrumb`、`{page}-hero`、`{page}-toc`、`{page}-section-<key>`、`{page}-related`、`{page}-jsonld`；页脚为 `footer-links-explore|resources|about`、`footer-link-<group>-<key>`、`footer-stats`、`footer-social-github`。
+
+## 12. 变更记录
 
 | 文档版本 | 日期       | 变更摘要                                                                               |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
@@ -267,3 +284,4 @@ flowchart TD
 | 2.0      | 2026-12-09 | 同步 v0.13.42：机型图映射扩至 139 个 key，新增 Netgear、Linksys、小米/红米、荣耀与锐捷 |
 | 2.1      | 2026-12-10 | 同步 v0.13.43：数据审计至 187 款，清理 3 个孤儿映射，有效映射 136 个 key（136/187）    |
 | 2.2      | 2026-12-10 | 同步 v0.13.44：RB5009 主图由电源适配器替换为官方整机图（900×900 WebP）                 |
+| 2.3      | 2026-12-10 | 同步 v0.13.45：新增信息页与页脚三组导航，补 `InfoPage`、SEO/JSON-LD 与三语词条拆分     |

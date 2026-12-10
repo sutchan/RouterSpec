@@ -1,6 +1,6 @@
 # 04 API 接口文档
 
-> 文档版本：`2.0`　|　对应代码版本：`v0.13.44`　|　最后同步：`2026-12-10`
+> 文档版本：`2.1`　|　对应代码版本：`v0.13.45`　|　最后同步：`2026-12-10`
 > 规范源：[`openapi.yaml`](./openapi.yaml)（OpenAPI 3.1.0）。本文为人类可读版本。
 
 ## 目录
@@ -27,6 +27,10 @@
 | `/compare?ids=...`         | GET  | 页面 | `text/html`                    | 对比页；`ids` 为逗号分隔 id         |
 | `/usage`                   | GET  | 页面 | `text/html`                    | 使用说明                            |
 | `/brands`                  | GET  | 页面 | `text/html`                    | 品牌库；品牌介绍与在库机型入口      |
+| `/about`                   | GET  | 页面 | `text/html`                    | 关于项目、维护方式与独立性          |
+| `/sources`                 | GET  | 页面 | `text/html`                    | 数据来源、核对流程与纠错机制        |
+| `/privacy`                 | GET  | 页面 | `text/html`                    | 隐私政策；本地存储与无追踪说明      |
+| `/terms`                   | GET  | 页面 | `text/html`                    | 使用条款；许可、引用与合理使用      |
 | `/disclaimer`              | GET  | 页面 | `text/html`                    | 免责声明                            |
 | `/data/routers.index.json` | GET  | 数据 | `application/json`             | 客户端精简索引（`RouterSummary[]`） |
 | `/robots.txt`              | GET  | SEO  | `text/plain`                   | robots 规则                         |
@@ -182,3 +186,4 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://router.appti.cn/routers/does-n
 | 1.8      | 2026-12-09 | 同步 v0.13.41：对比入口改为 `/compare?ids=...`，`ids` 解析与校验契约未变                                    |
 | 1.9      | 2026-12-09 | 同步 v0.13.43：仅新增静态机型图映射，无 API 路由或响应契约变更                                              |
 | 2.0      | 2026-12-10 | 同步 v0.13.44：RB5009 商品主图修复，不涉及 API 路由或响应契约                                               |
+| 2.1      | 2026-12-10 | 同步 v0.13.45：新增 `/about`、`/sources`、`/privacy`、`/terms` 只读页面路由与 sitemap 条目                  |

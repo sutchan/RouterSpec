@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 文档版本：`2.1`　|　对应代码版本：`v0.13.44`　|　最后同步：`2026-12-10`
+> 文档版本：`2.2`　|　对应代码版本：`v0.13.45`　|　最后同步：`2026-12-10`
 > 事实来源：`package.json`、`app/`、`data/`、`public/data/`、`scripts/`；机型与品牌数量由 `app/lib/data.ts` 动态计算，**不在文档中硬编码**。
 
 ## 目录
@@ -113,6 +113,7 @@ flowchart TB
 - `app/routers/[id]/page.tsx` 通过 `generateMetadata` 生成机型级 title/description/keywords 与同语言集合的 alternates；未知 id 触发真实 404。
 - `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算；`app/lib/brand-logos.ts` 将 23 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
+- `app/about|sources|privacy|terms/page.tsx` 复用 `InfoPage` 输出独立 title/description/canonical/Open Graph 与 `WebPage`/`AboutPage` + `BreadcrumbList` JSON-LD；正文由三语词条驱动，页脚按浏览、资源、关于三组导航链接到全部信息页。
 - `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
 - `next.config.ts` 统一注入安全响应头：`nosniff`、`DENY` 帧、`Referrer-Policy`、`Permissions-Policy`、HSTS 与 CSP（生产强制，开发 Report-Only，详见 [04 API](./04-api.md) §5.1）。
 
@@ -127,6 +128,7 @@ flowchart TB
 │   ├── robots.ts / sitemap.ts# SEO 元数据接口
 │   ├── globals.css / styles/ # 全局样式与工具类
 │   ├── compare/ routers/ brands/ usage/ disclaimer/  # 页面路由
+│   ├── about/ sources/ privacy/ terms/               # 信息、数据方法与合规页
 │   ├── components/           # 业务组件（home/、settings/、ui/ 子目录）
 │   ├── context/ hooks/ lib/  # 状态、Hook、数据与纯函数
 ├── docs/                     # 本目录（规范、文档、任务）
@@ -176,3 +178,4 @@ flowchart TB
 | 1.9      | 2026-12-09 | 同步 v0.13.42：真实机型图覆盖扩至 139/166（83.7%），补 Netgear、Linksys、小米/红米、荣耀与锐捷                  |
 | 2.0      | 2026-12-10 | 同步 v0.13.43：全量参数审计 187 款；修正 14 条、删除 8 条、新增 29 条；清理 3 个孤儿映射后有效 136/187（72.7%） |
 | 2.1      | 2026-12-10 | 同步 v0.13.44：修复 MikroTik RB5009 主图，替换为官方产品图并改用 v2 Blob 对象                                   |
+| 2.2      | 2026-12-10 | 同步 v0.13.45：新增 `/about`、`/sources`、`/privacy`、`/terms` 信息页与三组页脚导航，补对应 SEO 与 JSON-LD      |

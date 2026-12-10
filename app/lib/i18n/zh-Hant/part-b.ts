@@ -224,11 +224,23 @@ export const zhHantPartB: NestedTranslations = {
   footer: {
     description: '路由器硬體參數查詢與比較工具，幫助你輕鬆找到適合的路由器。',
     github: 'GitHub',
-    quickLinks: '快速連結',
-    about: '關於',
     allRouters: '所有路由器',
     compareTool: '比較工具',
     copyright: '保留所有權利。',
+    groups: {
+      explore: '瀏覽',
+      resources: '資源',
+      about: '關於',
+    },
+    links: {
+      about: '關於我們',
+      privacy: '隱私政策',
+      terms: '使用條款',
+      sources: '資料來源',
+      releases: '版本發佈',
+      repository: '開源倉庫',
+      issues: '問題回報',
+    },
     stats: {
       routers: '{count} 款路由器',
       brands: '{count} 個品牌',

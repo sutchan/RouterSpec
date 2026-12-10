@@ -224,11 +224,23 @@ export const zhPartB: NestedTranslations = {
   footer: {
     description: '路由器硬件参数查询与对比工具，帮助你轻松找到适合的路由器。',
     github: 'GitHub',
-    quickLinks: '快速链接',
-    about: '关于',
     allRouters: '所有路由器',
     compareTool: '对比工具',
     copyright: '保留所有权利。',
+    groups: {
+      explore: '浏览',
+      resources: '资源',
+      about: '关于',
+    },
+    links: {
+      about: '关于我们',
+      privacy: '隐私政策',
+      terms: '使用条款',
+      sources: '数据来源',
+      releases: '版本发布',
+      repository: '开源仓库',
+      issues: '问题反馈',
+    },
     stats: {
       routers: '{count} 款路由器',
       brands: '{count} 个品牌',

@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.45] - 2026-12-10
+
+### 信息页与页脚导航完善 (feat / docs / i18n)
+
+- 新增 `/about`、`/sources`、`/privacy`、`/terms` 四个信息页，覆盖项目定位、数据来源与核对方法、隐私政策和 MIT 使用条款。
+- 页脚重构为「浏览 / 资源 / 关于」三组导航，补充动态机型与品牌统计、GitHub 仓库/Release 入口和全部信息页链接。
+- 信息页复用 `InfoPage` 布局，输出独立 metadata、canonical、Open Graph、`WebPage`/`AboutPage` + `BreadcrumbList` JSON-LD，并纳入 sitemap 与 `llms.txt`。
+- 三语词条拆出 `lib/i18n/{zh,zh-Hant,en}/pages.ts`，i18n 门禁改为扫描语言目录全部 `.ts` 文件；版本 bump 至 v0.13.45。
+
 ## [v0.13.44] - 2026-12-10
 
 ### 修复 MikroTik RB5009 商品主图 (fix / images)

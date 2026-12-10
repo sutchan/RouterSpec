@@ -227,11 +227,23 @@ export const enPartB: NestedTranslations = {
     description:
       'Router hardware parameter query and comparison tool to help you easily find the right router.',
     github: 'GitHub',
-    quickLinks: 'Quick Links',
-    about: 'About',
     allRouters: 'All Routers',
     compareTool: 'Compare Tool',
     copyright: 'All rights reserved.',
+    groups: {
+      explore: 'Explore',
+      resources: 'Resources',
+      about: 'About',
+    },
+    links: {
+      about: 'About us',
+      privacy: 'Privacy',
+      terms: 'Terms of use',
+      sources: 'Data sources',
+      releases: 'Releases',
+      repository: 'Source code',
+      issues: 'Issues',
+    },
     stats: {
       routers: '{count} routers',
       brands: '{count} brands',

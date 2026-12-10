@@ -1,8 +1,8 @@
 // Filename: scripts/check-i18n.mjs
-// Version: v0.13.24
+// Version: v0.13.45
 
 // 校验三语词条键集合一致、繁中台湾用语与 {count} 占位符
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -71,8 +71,11 @@ const bannedSimplified = [
 ];
 
 function readLanguage(lang) {
-  return ['part-a.ts', 'part-b.ts']
-    .map((part) => readFileSync(resolve(root, `app/lib/i18n/${lang}/${part}`), 'utf8'))
+  const dir = resolve(root, `app/lib/i18n/${lang}`);
+  return readdirSync(dir)
+    .filter((file) => file.endsWith('.ts') && file !== 'index.ts')
+    .sort()
+    .map((file) => readFileSync(resolve(dir, file), 'utf8'))
     .join('\n');
 }
 

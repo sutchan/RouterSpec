@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 文档版本：`2.3`　|　对应代码版本：`v0.13.45`　|　最后同步：`2026-12-10`
+> 文档版本：`2.4`　|　对应代码版本：`v0.13.46`　|　最后同步：`2026-12-10`
 > 事实来源：`app/` 组件与 Context、`app/lib/` 纯函数。机型/品牌数量动态计算，不在文档中硬编码。
 
 ## 目录
@@ -102,7 +102,7 @@ flowchart TD
 
 > 价格解析优先匹配带货币符号的金额，再按显式区间提取；无货币符号且含型号数字时可回退末尾数字，边界用例见 `tests/lib/parse-price.test.ts`。
 >
-> 机型图由 `getRouterImage(routerId, brand)` 读取受控映射表：命中官网白底图（Vercel Blob），未命中回退品牌 Logo；列表卡片始终显示产品图台（默认 5:4，紧凑密度 16:9），关闭机型图偏好时显示中性占位图。详见 [机型图文档](./router-images.md)。
+> 机型图由 `getRouterImage(routerId, brand)` 读取受控映射表：命中官网白底图（Vercel Blob），未命中回退品牌 Logo；`isBrandLogoFallback` 仅在该回退场景返回 true，Logo 按约 30% 尺寸展示，避免撑满图台。列表卡片始终显示产品图台（默认 5:4，紧凑密度 16:9），关闭机型图偏好时显示中性占位图。详见 [机型图文档](./router-images.md)。
 >
 > 列表容器、筛选区、单卡与计数均带语义化 ID（如 `router-grid`、`search-filters`、`router-card-${id}`），便于调试与端到端定位；动态实例后缀使用数据 id，天然唯一。
 
@@ -160,7 +160,7 @@ flowchart TD
 - `addRouter` 在闭包与 updater 内**二次校验**数量上限与重复，防止快速连点越界。
 - 分享参数 `ids` 经 `/^[A-Za-z0-9_-]{1,64}$/` 正则与 `routerSummaries.some(...)` 存在性校验，非法 id 被过滤。
 - `buildCompareHref` 统一生成 `/compare?ids=...`；底部「开始对比」与分享链接共用，LocalStorage 不可用时仍可从 URL 恢复。
-- 产品列头通过 `getRouterImage` 显示真实机型图，图台最大宽 220px、固定 4:3；未匹配机型回退品牌 Logo，关闭机型图偏好时显示占位图。
+- 产品列头通过 `getRouterImage` 显示真实机型图，图台最大宽 220px、固定 4:3；未匹配机型回退品牌 Logo（约 30% 尺寸），关闭机型图偏好时显示占位图。
 - `useShare` 在浏览器端用 `window.location.origin` 构造 URL，SSR 回退到 `SITE_URL`；复制成功/失败均有 Toast。
 
 ## 6. 用户评价模块
@@ -285,3 +285,4 @@ flowchart TD
 | 2.1      | 2026-12-10 | 同步 v0.13.43：数据审计至 187 款，清理 3 个孤儿映射，有效映射 136 个 key（136/187）    |
 | 2.2      | 2026-12-10 | 同步 v0.13.44：RB5009 主图由电源适配器替换为官方整机图（900×900 WebP）                 |
 | 2.3      | 2026-12-10 | 同步 v0.13.45：新增信息页与页脚三组导航，补 `InfoPage`、SEO/JSON-LD 与三语词条拆分     |
+| 2.4      | 2026-12-10 | 同步 v0.13.46：`isBrandLogoFallback` 统一识别缺图回退，Logo 按约 30% 展示而非撑满图台  |

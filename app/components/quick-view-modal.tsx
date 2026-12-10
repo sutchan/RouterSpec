@@ -1,5 +1,5 @@
 // Filename: app/components/quick-view-modal.tsx
-// Version: v0.13.29
+// Version: v0.13.46
 
 'use client';
 
@@ -9,7 +9,7 @@ import type { RouterSummary } from '@/lib/types/router-summary';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { ExternalLink, Wifi, Cpu, MemoryStick } from 'lucide-react';
-import { getRouterImage } from '@/lib/router-images';
+import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,7 @@ interface QuickViewModalProps {
 export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
   const { t } = useTranslation();
   const { showModelImage } = useSettings();
+  const isLogoFallback = !!router && showModelImage && isBrandLogoFallback(router.id, router.brand);
 
   return (
     <Dialog
@@ -48,7 +49,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
                 alt={`${router.brand} ${router.model}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-contain"
+                className={isLogoFallback ? 'object-contain p-[35%]' : 'object-contain'}
               />
 
               {/* WiFi Badge */}

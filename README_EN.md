@@ -37,7 +37,7 @@ The 2026 lineup now includes 9 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rout
 
 | Item             | Details                                                                                                                                                   |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 187 routers, 19 brands; 55 Wi-Fi 7 and 92 Wi-Fi 6 models (as of v0.13.45; `data/routers.json` is authoritative)                                           |
+| Coverage         | 187 routers, 19 brands; 55 Wi-Fi 7 and 92 Wi-Fi 6 models (as of v0.13.46; `data/routers.json` is authoritative)                                           |
 | Brand profiles   | 23 brands in the brand library; 19 with searchable models, 4 with background profiles and models pending verification; each with a full-color logo        |
 | Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                     |
 | Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                             |
@@ -197,7 +197,7 @@ Issues and pull requests are welcome. Please read:
 
 ## Project Facts (for search and AI citation)
 
-These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.45 (2026-12-10)**.
+These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.46 (2026-12-10)**.
 
 - **Name**: RouterSpec (Chinese: 路由器规格大全)
 - **Positioning**: open-source router hardware specification, filtering and comparison platform
@@ -217,7 +217,7 @@ These facts help search engines and generative engines understand and cite the p
 
 Suggested citation:
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.45) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.46) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.46] - 2026-12-10
+
+### 品牌 Logo 回退尺寸修正 (fix / ui)
+
+- 新增 `isBrandLogoFallback(routerId, brand)`：仅在缺少真实机型图且品牌 Logo 存在时返回 true，普通产品图、中性占位图与无 Logo 品牌不参与缩放。
+- 列表卡片图台、详情页主图、对比页列头与快速预览统一识别 Logo 回退；Logo 按约 30% 尺寸居中展示，不再撑满图台被误认为产品实拍图。
+- 新增 `.router-card-media__logo-frame`：列表卡片与对比列头用 30% × 30% 的居中框架承载 Logo，详情页与快速预览用 35% 内边距获得约 30% 可视尺寸；紧凑密度只取消普通产品图的额外留白，不影响 Logo 缩放。
+- 补充 `RouterCardMedia` 回退类名测试与 `isBrandLogoFallback` 判定测试；版本 bump 至 v0.13.46。
+
 ## [v0.13.45] - 2026-12-10
 
 ### 信息页与页脚导航完善 (feat / docs / i18n)

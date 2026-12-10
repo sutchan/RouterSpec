@@ -1,6 +1,6 @@
 # RouterSpec 组件库规范
 
-> 版本: v0.13.32 | 更新时间: 2026-12-07
+> 版本: v0.13.46 | 更新时间: 2026-12-10
 
 本文档定义了 RouterSpec 项目的所有组件规范，包括基础组件、复合组件、业务组件及其使用规则。
 
@@ -304,7 +304,7 @@
 | 部分 | 规范 |
 |------|------|
 | 容器 | `rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900` |
-| 图片区 | `aspect-[5/4]` + 全幅白底 + 无内边距（图片铺满容器）+ `translateY(-2px) scale(1.05)` 悬停 |
+| 图片区 | `aspect-[5/4]` + 全幅白底 + 无内边距（产品图铺满容器）+ `translateY(-2px) scale(1.05)` 悬停；缺实拍图时品牌 Logo 放在 30% × 30% 居中框架内，不撑满图台 |
 | WiFi 徽章 | 卡片图台 `rounded-full bg-zinc-900/85`；快速预览 `bg-brand-600/90` |
 | 操作按钮 | `rounded-full` 圆形，悬停变品牌色 |
 | 内容区 | `p-4 sm:p-5` |

@@ -1,10 +1,10 @@
 // Filename: tests/lib/router-images.test.ts
-// Version: v0.13.42
+// Version: v0.13.46
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { routers } from '@/lib/data';
-import { getRouterImage, hasRouterImage } from '@/lib/router-images';
+import { getRouterImage, hasRouterImage, isBrandLogoFallback } from '@/lib/router-images';
 
 describe('getRouterImage', () => {
   it('未命中映射时返回品牌 Logo', () => {
@@ -18,6 +18,12 @@ describe('getRouterImage', () => {
       'https://5go8qhoqypowgmzx.public.blob.vercel-storage.com/routers/asus-rt-ax86u-pro.webp',
     );
     expect(hasRouterImage('asus-rt-ax86u-pro')).toBe(true);
+  });
+
+  it('仅缺真实机型图且存在品牌 Logo 时标记为 Logo 回退', () => {
+    expect(isBrandLogoFallback('any-id', 'ASUS')).toBe(true);
+    expect(isBrandLogoFallback('asus-rt-ax86u-pro', 'ASUS')).toBe(false);
+    expect(isBrandLogoFallback('any-id', 'unknown')).toBe(false);
   });
 
   it('未命中映射时回退品牌 Logo，不读取外部 URL', () => {

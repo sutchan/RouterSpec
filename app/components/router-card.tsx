@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Version: v0.13.31
+// Version: v0.13.46
 
 'use client';
 
@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { memo, useCallback, type MouseEvent } from 'react';
 import type { RouterSummary } from '@/lib/types/router-summary';
 import { getBrandStyle } from '@/lib/brand-config';
-import { getRouterImage } from '@/lib/router-images';
+import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
@@ -62,6 +62,7 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   const imageSrc = showModelImage
     ? getRouterImage(router.id, router.brand)
     : '/images/placeholder-router.svg';
+  const isLogoFallback = showModelImage && isBrandLogoFallback(router.id, router.brand);
 
   return (
     <article
@@ -70,7 +71,12 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
       aria-labelledby={`router-card-title-${router.id}`}
     >
       <Card className="card-hover group/card flex h-full flex-col overflow-hidden">
-        <RouterCardMedia router={router} imageSrc={imageSrc} gradient={brandStyle.gradient} />
+        <RouterCardMedia
+          router={router}
+          imageSrc={imageSrc}
+          gradient={brandStyle.gradient}
+          isLogoFallback={isLogoFallback}
+        />
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
           {/* 品牌作为眉标，型号作为主标题，让产品图之后再读参数 */}

@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-hero.tsx
-// Version: v0.13.29
+// Version: v0.13.46
 
 'use client';
 
@@ -9,7 +9,7 @@ import { ArrowLeft, ExternalLink, Share2 } from 'lucide-react';
 import { useSettings } from '@/context/settings-context';
 import { useTranslation } from '@/context/translation-context';
 import { useToast } from '@/context/toast-context';
-import { getRouterImage } from '@/lib/router-images';
+import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
 import type { RouterSpec } from '@/lib/types/router';
 
 // 仅允许 https 外链，避免数据扩充时引入 javascript: 等危险协议
@@ -27,6 +27,7 @@ export function RouterHero({ router }: { router: RouterSpec }) {
   const { showToast } = useToast();
   const { showModelImage } = useSettings();
   const productUrl = safeExternalUrl(router.product_url);
+  const isLogoFallback = showModelImage && isBrandLogoFallback(router.id, router.brand);
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -73,7 +74,7 @@ export function RouterHero({ router }: { router: RouterSpec }) {
             }
             alt={`${router.brand} ${router.model}`}
             fill
-            className="object-contain"
+            className={isLogoFallback ? 'object-contain p-[35%]' : 'object-contain'}
             sizes="(max-width: 1024px) 100vw, 50vw"
             priority
           />

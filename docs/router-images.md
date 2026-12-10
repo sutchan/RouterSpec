@@ -1,6 +1,6 @@
 # Filename: docs/router-images.md
 
-# Version: v0.13.45
+# Version: v0.13.46
 
 # 路由器机型图：Vercel Blob 存储与真实产品图匹配
 
@@ -11,10 +11,11 @@
 ## 结论
 
 - 映射中登记 **136 张**机型图，全部对应 `data/routers.json` 的 187 个型号；无孤儿映射。
-- 覆盖率为 **136 / 187（72.7%）**；其余 51 个型号不伪造机型图：列表图台显示品牌 Logo（`public/images/brands/*.webp`），详情/快速预览同样回退品牌 Logo。
+- 覆盖率为 **136 / 187（72.7%）**；其余 51 个型号不伪造机型图：列表图台显示品牌 Logo（`public/images/brands/*.webp`），详情、对比与快速预览同样回退品牌 Logo。
+- 品牌 Logo 仅用于说明「该型号属于此品牌」，不是产品实拍图；所有回退场景把 Logo 缩至图台约 **30%**，避免撑满卡片被误认为机型图。
 - 本轮新增 **16 张**真实白底图：Netgear 7、Linksys 2、Xiaomi 2、Redmi 1、Honor 1、Ruijie 3。
 - 图片统一为 **900 × 900 白底 WebP（quality 84–90）**；透明底原图在导出时铺白，不做外观重绘。
-- 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为 5:4 产品图台（紧凑密度 16:9），详情/预览为 1:1 白底图。
+- 前端在 **列表卡片、详情页、对比页、快速预览** 四处使用；列表为 5:4 产品图台（紧凑密度 16:9），详情/预览为 1:1 白底图。
 - 机型图默认开启，用户仍可在设置中关闭 `showModelImage`。
 
 > 2026-12 数据审计新增 29 款（暂未配图），删除 8 条重复或不可确认记录，并移除 3 个孤儿映射；新增机型全部回退品牌 Logo。
@@ -47,21 +48,21 @@ BLOB_READ_WRITE_TOKEN=***
 
 ## 代码接入
 
-| 文件                                   | 作用                                                           |
-| -------------------------------------- | -------------------------------------------------------------- |
-| `app/lib/router-image-map.ts`          | 图片来源唯一映射：`router.id` → `{ url, site }`                |
-| `app/lib/router-images.ts`             | `getRouterImage(id, brand)`；只读受控映射，未命中回退品牌 Logo |
-| `app/components/router-card-media.tsx` | 列表卡片 5:4 白底产品图台，紧凑密度 16:9                       |
-| `app/components/router-card.tsx`       | 列表卡片编排，按 `showModelImage` 选择机型图/占位图            |
-| `app/components/router-card-specs.tsx` | 规格摘要：CPU / 内存 / 速率 / 闪存                             |
-| `app/routers/[id]/router-hero.tsx`     | 详情页 1:1 白底画布，`object-contain`                          |
-| `app/components/quick-view-modal.tsx`  | 快速预览 1:1 白底画布，`object-contain`                        |
-| `app/lib/storage.ts`                   | `showModelImage` 默认开启                                      |
-| `next.config.ts`                       | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步     |
+| 文件                                   | 作用                                                                                               |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `app/lib/router-image-map.ts`          | 图片来源唯一映射：`router.id` → `{ url, site }`                                                    |
+| `app/lib/router-images.ts`             | `getRouterImage(id, brand)` 与 `isBrandLogoFallback(id, brand)`；只读受控映射，未命中回退品牌 Logo |
+| `app/components/router-card-media.tsx` | 列表卡片 5:4 白底产品图台，紧凑密度 16:9；Logo 回退缩小至 30%                                      |
+| `app/components/router-card.tsx`       | 列表卡片编排，按 `showModelImage` 选择机型图/占位图                                                |
+| `app/components/router-card-specs.tsx` | 规格摘要：CPU / 内存 / 速率 / 闪存                                                                 |
+| `app/routers/[id]/router-hero.tsx`     | 详情页 1:1 白底画布，`object-contain`                                                              |
+| `app/components/quick-view-modal.tsx`  | 快速预览 1:1 白底画布，`object-contain`                                                            |
+| `app/lib/storage.ts`                   | `showModelImage` 默认开启                                                                          |
+| `next.config.ts`                       | `images.remotePatterns` 放行 Blob 域名；CSP `img-src` 同步                                         |
 
-`getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/brands/{slug}.webp`，品牌无 Logo 时再回退 `/images/placeholder-router.svg`。
+`getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/brands/{slug}.webp`，品牌无 Logo 时再回退 `/images/placeholder-router.svg`。`isBrandLogoFallback` 只在「无机型图且品牌 Logo 存在」时返回 true：列表卡片与对比列头把 Logo 放入 30% × 30% 的居中框架，详情页与快速预览用 35% 内边距得到约 30% 的可视尺寸；普通产品图与中性占位图保持满幅。
 
-## 覆盖明细（v0.13.44 实算）
+## 覆盖明细（v0.13.46 实算）
 
 | 品牌     | 已匹配 / 总数 |
 | -------- | ------------- |

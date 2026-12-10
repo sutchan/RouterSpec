@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Filename: tests/components/router-card-media.test.tsx
-// Version: v0.13.35
+// Version: v0.13.46
 
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -95,5 +95,26 @@ describe('RouterCardMedia', () => {
     expect(image?.className).not.toMatch(/(?:^|\s)p-\d/);
     expect(media?.classList.contains('bg-white')).toBe(true);
     expect(media?.textContent).toContain('WiFi 7');
+  });
+
+  it('品牌 Logo 回退时缩小到约 30% 并保留正常产品图逻辑', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() =>
+      root?.render(
+        <RouterCardMedia
+          router={router}
+          imageSrc="/images/brands/asus.webp"
+          gradient="from-blue-50 to-indigo-100"
+          isLogoFallback
+        />,
+      ),
+    );
+
+    const image = container?.querySelector('#router-card-image-asus-rt-ax86u-pro');
+    expect(image?.getAttribute('src')).toBe('/images/brands/asus.webp');
+    expect(image?.closest('.router-card-media__logo-frame')).not.toBeNull();
   });
 });

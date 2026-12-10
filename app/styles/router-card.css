@@ -1,5 +1,5 @@
 /* Filename: app/styles/router-card.css */
-/* Version: v0.13.35 */
+/* Version: v0.13.46 */
 
 /* 路由器卡片图台：全幅白底商品图，产品图铺满容器 */
 .router-card-media {
@@ -8,6 +8,16 @@
 
 .router-card-media__image {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 品牌 Logo 不是产品实拍图：限定在 30% × 30% 的居中框架内，图台其余区域保持留白 */
+.router-card-media__logo-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  height: 30%;
+  transform: translate(-50%, -50%);
 }
 
 .router-card-media:hover .router-card-media__image {

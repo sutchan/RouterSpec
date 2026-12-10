@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-table.tsx
-// Version: v0.13.41
+// Version: v0.13.46
 
 'use client';
 
@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { X } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
-import { getRouterImage } from '@/lib/router-images';
+import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
 import type { RouterSpec } from '@/lib/types/router';
 import { CompareRow } from './compare-row';
 
@@ -32,6 +32,7 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
               const imageSrc = showModelImage
                 ? getRouterImage(router.id, router.brand)
                 : '/images/placeholder-router.svg';
+              const isLogoFallback = showModelImage && isBrandLogoFallback(router.id, router.brand);
 
               return (
                 <th key={router.id} className="min-w-[180px] p-3 align-top sm:min-w-[240px] sm:p-4">
@@ -46,15 +47,21 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
                       <X className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                     </button>
                     <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-lg border border-zinc-200 bg-white sm:rounded-xl dark:border-zinc-700">
-                      <div className="relative aspect-[4/3] w-full">
-                        <Image
-                          id={`compare-product-image-${router.id}`}
-                          src={imageSrc}
-                          alt={`${router.brand} ${router.model}`}
-                          fill
-                          sizes="(max-width: 640px) 180px, 220px"
-                          className="object-contain p-2"
-                        />
+                      <div className="relative flex aspect-[4/3] w-full items-center justify-center">
+                        <div
+                          className={
+                            isLogoFallback ? 'relative h-[30%] w-[30%]' : 'relative h-full w-full'
+                          }
+                        >
+                          <Image
+                            id={`compare-product-image-${router.id}`}
+                            src={imageSrc}
+                            alt={`${router.brand} ${router.model}`}
+                            fill
+                            sizes="(max-width: 640px) 180px, 220px"
+                            className={isLogoFallback ? 'object-contain' : 'object-contain p-2'}
+                          />
+                        </div>
                       </div>
                     </div>
                     <div className="text-center">

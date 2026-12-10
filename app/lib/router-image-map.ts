@@ -1,5 +1,5 @@
 // Filename: app/lib/router-image-map.ts
-// Version: v0.13.43
+// Version: v0.13.44
 
 // 机型白底图映射。登记来源包括品牌官网、官方新闻稿、品牌官方商店及授权零售平台商品图；
 // 只收录可确认型号与外观一致的真实产品图，不使用近似型号或 AI 生成图。未登记型号由
@@ -67,7 +67,10 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'mikrotik-cap-ax': asset('mikrotik-cap-ax', 'https://mikrotik.com'),
   'mikrotik-hap-ac3': asset('mikrotik-hap-ac3', 'https://mikrotik.com'),
   'mikrotik-hap-ax3': asset('mikrotik-hap-ax3', 'https://mikrotik.com'),
-  'mikrotik-rb5009': asset('mikrotik-rb5009', 'https://mikrotik.com'),
+  'mikrotik-rb5009': {
+    url: `${BLOB_BASE}mikrotik-rb5009-v2.webp`,
+    site: 'https://mikrotik.com',
+  },
   'netgear-nighthawk-rax120': asset('netgear-nighthawk-rax120', 'https://www.netgear.com'),
   'netgear-nighthawk-rax50': asset('netgear-nighthawk-rax50', 'https://www.netgear.com'),
   'netgear-nighthawk-rax80': asset('netgear-nighthawk-rax80', 'https://www.netgear.com'),

@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.44] - 2026-12-10
+
+### 修复 MikroTik RB5009 商品主图 (fix / images)
+
+- 原 `mikrotik-rb5009.webp` 实际为电源适配器照片，与机型不符；替换为 MikroTik 官网 RB5009UG+S+IN 整机产品图。
+- 统一处理为 900×900 白底 WebP，上传至 Vercel Blob 新对象 `routers/mikrotik-rb5009-v2.webp`，避免旧对象 CDN 缓存继续返回错误图。
+- `app/lib/router-image-map.ts` 改为指向 v2 对象；版本 bump 至 v0.13.44。
+
 ## [v0.13.43] - 2026-12-10
 
 ### 全量参数审计与 2020–2026 机型补录 (fix / data / docs)

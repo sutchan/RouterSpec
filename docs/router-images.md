@@ -1,10 +1,10 @@
 # Filename: docs/router-images.md
 
-# Version: v0.13.43
+# Version: v0.13.44
 
 # 路由器机型图：Vercel Blob 存储与真实产品图匹配
 
-> 更新时间：2026-12-09
+> 更新时间：2026-12-10
 > 图片来源：品牌官网、官方新闻稿、品牌官方商店及授权零售平台的真实产品图（白底或透明底），按机型逐一匹配。
 > 存储：Vercel Blob 公共存储，路径 `routers/{router.id}.webp`。
 
@@ -13,22 +13,24 @@
 - 映射中登记 **136 张**机型图，全部对应 `data/routers.json` 的 187 个型号；无孤儿映射。
 - 覆盖率为 **136 / 187（72.7%）**；其余 51 个型号不伪造机型图：列表图台显示品牌 Logo（`public/images/brands/*.webp`），详情/快速预览同样回退品牌 Logo。
 - 本轮新增 **16 张**真实白底图：Netgear 7、Linksys 2、Xiaomi 2、Redmi 1、Honor 1、Ruijie 3。
-- 图片统一为 **900 × 900 白底 WebP（quality 84）**；透明底原图在导出时铺白，不做外观重绘。
+- 图片统一为 **900 × 900 白底 WebP（quality 84–90）**；透明底原图在导出时铺白，不做外观重绘。
 - 前端在 **列表卡片、详情页、快速预览** 三处使用；列表为 5:4 产品图台（紧凑密度 16:9），详情/预览为 1:1 白底图。
 - 机型图默认开启，用户仍可在设置中关闭 `showModelImage`。
 
 > 2026-12 数据审计新增 29 款（暂未配图），删除 8 条重复或不可确认记录，并移除 3 个孤儿映射；新增机型全部回退品牌 Logo。
 
+> 2026-12-10 修复 MikroTik RB5009：原 `mikrotik-rb5009.webp` 实际为电源适配器，已替换为官网整机图，并存为 `routers/mikrotik-rb5009-v2.webp`；这是当前唯一不使用 `{router.id}.webp` 命名的映射。
+
 ## 存储与访问
 
-| 项         | 值                                                        |
-| ---------- | --------------------------------------------------------- |
-| Blob Store | `router-spec-blob`                                        |
-| Store ID   | `store_5go8QHoqyPOWGMzx`                                  |
-| 访问级别   | Public                                                    |
-| 区域       | IAD1                                                      |
-| 公共域名   | `https://5go8qhoqypowgmzx.public.blob.vercel-storage.com` |
-| 对象路径   | `/routers/{router.id}.webp`                               |
+| 项         | 值                                                                             |
+| ---------- | ------------------------------------------------------------------------------ |
+| Blob Store | `router-spec-blob`                                                             |
+| Store ID   | `store_5go8QHoqyPOWGMzx`                                                       |
+| 访问级别   | Public                                                                         |
+| 区域       | IAD1                                                                           |
+| 公共域名   | `https://5go8qhoqypowgmzx.public.blob.vercel-storage.com`                      |
+| 对象路径   | 一般 `/routers/{router.id}.webp`；RB5009 为 `/routers/mikrotik-rb5009-v2.webp` |
 
 示例：
 
@@ -59,7 +61,7 @@ BLOB_READ_WRITE_TOKEN=***
 
 `getRouterImage` 不接收任意外部 URL，只查询代码内登记的映射；未登记型号回退 `/images/brands/{slug}.webp`，品牌无 Logo 时再回退 `/images/placeholder-router.svg`。
 
-## 覆盖明细（v0.13.43 实算）
+## 覆盖明细（v0.13.44 实算）
 
 | 品牌     | 已匹配 / 总数 |
 | -------- | ------------- |
@@ -133,4 +135,4 @@ BLOB_READ_WRITE_TOKEN=***
 - 不为凑覆盖率伪造、拼接或拿相近型号替代真实产品图；Xiaomi AX9000 的全球站官方图仅 256×256，已按规范放大到 900×900，清晰度低于其他机型。
 - Blob 是公开只读资源；写入 token 只存在本地，不进入仓库与构建产物。
 - 若后续补充图片，按同一路径命名覆盖对象即可，无需改代码；新增型号需同步 `router-image-map.ts`。
-- 已于 2026-12-09 更新映射与文档；本次新增 16 个 Blob 对象已逐一 HEAD 校验；线上以 `main` 部署后的 Blob 资源为准。
+- 已于 2026-12-10 更新映射与文档；本次新增 16 个 Blob 对象已逐一 HEAD 校验；线上以 `main` 部署后的 Blob 资源为准。

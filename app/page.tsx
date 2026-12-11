@@ -17,7 +17,7 @@ const ROUTER_COUNT = routerSummaries.length;
 const BRAND_COUNT = brands.length;
 const WIFI7_COUNT = routerSummaries.filter((router) => router.wifi_standard === 'WiFi 7').length;
 const WIFI6_COUNT = routerSummaries.filter((router) => router.wifi_standard === 'WiFi 6').length;
-const HOME_TITLE = 'RouterSpec：路由器参数查询与对比（187 款机型）';
+const HOME_TITLE = 'RouterSpec：路由器参数查询与对比（222 款机型）';
 const HOME_DESCRIPTION = `RouterSpec 收录 ${ROUTER_COUNT} 款路由器、${BRAND_COUNT} 个品牌，覆盖 ${WIFI7_COUNT} 款 WiFi 7 与 ${WIFI6_COUNT} 款 WiFi 6 机型。查询 CPU、内存、无线速率与 2.5G/10G 端口，并支持最多 4 款同屏对比。`;
 
 export const metadata: Metadata = buildPageMetadata({
@@ -64,11 +64,11 @@ export default function Home() {
   return (
     <>
       <WebPageJsonLd
-        name={HOME_TITLE.replace('（187 款机型）', '')}
+        name={HOME_TITLE.replace('（222 款机型）', '')}
         description={HOME_DESCRIPTION}
         path="/"
         breadcrumbs={[{ name: '首页', path: '/' }]}
-        dateModified="2026-12-10"
+        dateModified="2026-12-11"
       />
       <div id="home-page" className="space-y-0">
         <HeroSection routerCount={ROUTER_COUNT} brandCount={BRAND_COUNT} />

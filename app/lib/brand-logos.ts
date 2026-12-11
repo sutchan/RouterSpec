@@ -67,11 +67,16 @@ export function getBrandLogo(slug: string): string | undefined {
 // 将数据中的品牌显示名归一为 Logo 文件名使用的 slug，例如
 // TP-Link → tp-link、D-Link → d-link、Google Nest → google-nest。
 export function brandToSlug(brand: string): string {
-  return brand
+  const slug = brand
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+  // GL.iNet 的数据显示名归一后是 gl-inet，品牌档案 slug 为 glinet。
+  if (slug === 'gl-inet') return 'glinet';
+  // Unionman 的数据显示名为 Unionman，品牌档案 slug 为 jiulian。
+  if (slug === 'unionman') return 'jiulian';
+  return slug;
 }
 
 export function getBrandLogoByBrand(brand: string): string | undefined {

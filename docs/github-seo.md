@@ -33,7 +33,7 @@
 | 项目              | 优化前                                                           | 本次设置                                                                                                                                                                                                                                                    | 状态       |
 | ----------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | 仓库名称          | `RouterSpec`                                                     | 保持 `RouterSpec`：已同时包含 Router + Spec，改名会破坏已有链接与 clone 地址                                                                                                                                                                                | 保持       |
-| About 描述        | `路由器规格大全`（11 字，未覆盖对比、WiFi、技术栈）              | `RouterSpec（路由器规格大全）— 187 款路由器硬件参数查询、16 行核心规格对比与官网机型图。覆盖 WiFi 7/6、19 个品牌，支持筛选、快速预览、三语界面。Next.js + TypeScript，MIT 开源。在线：https://router.appti.cn`                                              | 已更新     |
+| About 描述        | `路由器规格大全`（11 字，未覆盖对比、WiFi、技术栈）              | `RouterSpec（路由器规格大全）— 222 款路由器硬件参数查询、16 行核心规格对比与官网机型图。覆盖 WiFi 7/6/6E、54 个品牌，支持筛选、快速预览、三语界面。Next.js + TypeScript，MIT 开源。在线：https://router.appti.cn`                                           | 已更新     |
 | Homepage          | `https://router.ewuse.com`（已失效）                             | `https://router.appti.cn/`（真实生产站点）                                                                                                                                                                                                                  | 已更新     |
 | Topics            | 5 个：`network`、`router`、`specification`、`typescript`、`wifi` | 18 个：`router`、`wifi`、`wifi7`、`wifi6`、`network`、`networking`、`hardware`、`router-comparison`、`router-specs`、`tech-specs`、`home-network`、`nextjs`、`typescript`、`tailwindcss`、`open-source`、`seo`、`generative-engine-optimization`、`web-app` | 已更新     |
 | README 中文       | 5,404 B；18 个标题；无 FAQ；功能与安装说明偏薄                   | 约 12.4 KB；简介、功能、截图、安装、数据更新、结构、技术栈、6 条 FAQ、贡献、AI 可引用事实、引用格式                                                                                                                                                         | 已重写     |
@@ -60,7 +60,7 @@
 - **核心品类词**：路由器参数、路由器规格、路由器对比、路由器数据库、硬件参数。
 - **标准/场景词**：WiFi 7、WiFi 6、2.5G 网口、10G 网口、Mesh、Home Network。
 - **技术词**：Next.js、TypeScript、Tailwind CSS、Vercel Blob、MIT、Open Source。
-- **GEO 实体词**：166 routers、19 brands、16 core spec rows、30 spec fields、official vendor images。
+- **GEO 实体词**：222 routers、54 brands、16 core spec rows、30 spec fields、official vendor images。
 
 关键词只出现在真实可验证的语境中；不堆砌、不承诺排名、不把“推荐/最强”作为事实断言。
 

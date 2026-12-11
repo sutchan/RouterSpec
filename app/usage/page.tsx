@@ -8,7 +8,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 const TITLE = '使用说明：路由器查询、筛选与对比指南';
 const DESCRIPTION =
-  'RouterSpec 使用指南：如何搜索与筛选 187 款路由器、查看 16 行硬件规格、对比最多 4 款机型、分享对比链接、发表评价及调整个性化设置。无需登录，偏好存浏览器、互动存服务端。';
+  'RouterSpec 使用指南：如何搜索与筛选 222 款路由器、查看 16 行硬件规格、对比最多 4 款机型、分享对比链接、发表评价及调整个性化设置。无需登录，偏好存浏览器、互动存服务端。';
 
 const FAQ_ITEMS = [
   {

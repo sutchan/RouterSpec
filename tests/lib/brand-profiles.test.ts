@@ -61,4 +61,11 @@ describe('品牌档案', () => {
     const dataBrands = new Set(routerSummaries.map((router) => router.brand));
     expect([...dataBrands].every((brand) => known.has(brand))).toBe(true);
   });
+
+  it('每个品牌档案都有至少一款在库机型', () => {
+    const dataBrands = new Set(routerSummaries.map((router) => router.brand));
+    for (const profile of BRAND_PROFILES) {
+      expect(dataBrands.has(profile.brand)).toBe(true);
+    }
+  });
 });

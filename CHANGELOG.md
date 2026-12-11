@@ -2,6 +2,20 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.51] - 2026-12-11
+
+### 35 个零机型品牌补代表机型 (feat / data / brands)
+
+- 为 31 个新增品牌与 Zyxel、Google Nest、Amazon eero、Synology 四个旧档案各补 1 款可核实的代表路由器、网关或 AP，共 35 款；机型库 187→222 款。
+- 54 个品牌全部至少拥有 1 款在库机型，零机型品牌页不再只显示「暂无」。
+- 覆盖 WiFi 7、WiFi 6E、WiFi 6、WiFi 5 与无 WiFi 的企业网关/AP；企业设备沿用 `wifi_standard`、`wireless_speed`、`antennas` 为「无」的既有口径。
+- 新增机型均附官网或产品页链接；Maipu、WayOS 的 HEAD 请求异常但 GET 正常，Fortinet 与 Juniper 已替换为可访问产品页。
+- 新增 35 款机型无核实白底图，继续通过 `getRouterImage()` 回退品牌 Logo，不伪造产品图、不用近似型号冒充。
+- 修正 `tp-link-archer-be230` 的发布年份为 2024，并把描述改为与 BE3600、2.5G 端口一致；CPU/RAM/Flash 仍为 `N/A`。
+- `brandToSlug()` 增加 `gl-inet → glinet`、`unionman → jiulian` 特例，修复品牌 Logo 回退找不到档案。
+- 新增品牌覆盖测试：每个品牌档案都必须有至少一款在库机型；测试总数 95。
+- 数据索引重建为 222 条；README、llms.txt、概览、用户指南、图片文档与 Wiki 同步为 222 款 / 54 品牌 / 图片 136 张。
+
 ## [v0.13.50] - 2026-12-10
 
 ### 补齐 31 个新品牌 Logo (feat / assets / brands)

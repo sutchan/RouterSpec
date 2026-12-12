@@ -22,7 +22,7 @@
 - 查阅组件规范 → 打开 `wireframes.html`
 - 查看单页精修稿 → 打开 `router-detail.html` / `compare.html`
 
-> 所有原型均支持暗色模式（点击右上角 🌓）与中英文切换。`prototypes.html` 通过 `fetch('../data/routers.json')` 加载仓库内全量数据（当前 **166 款 / 19 个品牌**，离线时降级内置 8 款示例），列表展示全部机型并支持按完整型号名搜索。
+> 所有原型均支持暗色模式（点击右上角 🌓）与中英文切换。`prototypes.html` 通过 `fetch('../data/routers.json')` 加载仓库内全量数据（当前 **230 款 / 54 个品牌**，离线时降级内置 8 款示例），列表展示全部机型并支持按完整型号名搜索。
 
 ## 页面清单（prototypes.html）
 

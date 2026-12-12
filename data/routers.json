@@ -93,9 +93,9 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "N/A",
-    "ram": "N/A",
-    "flash": "N/A",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
+    "flash": "官方未公布",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
     "features": ["Mesh", "HomeShield", "MLO"],
@@ -111,7 +111,7 @@
     "status": "active",
     "description": "TP-Link Archer BE230 是 普联 推出的 WiFi 7 双频路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，配备 1x 2.5G WAN、1x 2.5G LAN、3x 1G LAN 与 USB 3.0，支持 MLO 与 EasyMesh。",
     "ram_mb": 1024,
-    "wireless_speed_mbps": 23000,
+    "wireless_speed_mbps": 3600,
     "port_specs": [
       {
         "count": 1,
@@ -2989,15 +2989,15 @@
     "price_range": "¥2800-¥3200",
     "release_date": "2020",
     "release_year": 2020,
-    "wifi_standard": "WiFi 5",
+    "wifi_standard": "无",
     "cpu": "Quad ARM Cortex-A57 Core at 1.7 GHz",
     "ram": "4GB DDR4",
     "flash": "16GB eMMC",
-    "wireless_speed": "N/A (Gateway only)",
+    "wireless_speed": "无",
     "ports": "1x 10G SFP+ WAN, 1x 1G WAN, 8x 1G LAN, 1x 10G SFP+ LAN",
     "features": ["UniFi OS", "IPS/IDS", "NVR"],
     "chipset": "Annapurna Labs",
-    "antennas": "N/A",
+    "antennas": "无",
     "protocols": ["IPv6", "VLAN", "VPN"],
     "dimensions": "442.4 x 43.7 x 285.6 mm",
     "weight": "3.90 kg",
@@ -3006,7 +3006,7 @@
     "image": "/images/routers/ubiquiti.svg",
     "product_url": "https://ui.com/",
     "status": "active",
-    "description": "Ubiquiti Dream Machine Pro 是 优倍快 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 N/A (Gateway only)，搭载 Quad ARM Cortex-A57 Core at 1.7 GHz，配备 4GB DDR4 内存。主要特性：UniFi OS、IPS/IDS、NVR。",
+    "description": "Ubiquiti Dream Machine Pro 是优倍快 2020 年推出的机架式有线路由/网关，无内置 WiFi。搭载 4 核 ARM Cortex-A57 1.7GHz 与 4GB DDR4，提供 8 个千兆 LAN、2 个 10G SFP+ 等接口，内置 UniFi OS、IPS/IDS 与 NVR。",
     "ram_mb": 4096,
     "port_specs": [
       {
@@ -3031,7 +3031,9 @@
       }
     ],
     "dimensions_mm": [442.4, 43.7, 285.6],
-    "weight_g": 3900
+    "weight_g": 3900,
+    "wireless_speed_mbps": 0,
+    "antennas_count": 0
   },
   {
     "id": "ubiquiti-dream-machine",
@@ -3083,15 +3085,15 @@
     "price_range": "¥1500-¥1800",
     "release_date": "2021",
     "release_year": 2021,
-    "wifi_standard": "WiFi 5",
+    "wifi_standard": "无",
     "cpu": "Marvell Armada 88F7040 (4-core 1.4GHz)",
     "ram": "1GB DDR4",
     "flash": "1GB NAND",
-    "wireless_speed": "N/A (Wired)",
+    "wireless_speed": "无",
     "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+",
     "features": ["RouterOS", "Container Support", "USB 3.0"],
     "chipset": "Marvell",
-    "antennas": "N/A",
+    "antennas": "无",
     "protocols": ["IPv6", "MPLS", "BGP", "OSPF"],
     "dimensions": "220 x 125 x 22 mm",
     "weight": "0.9 kg",
@@ -3100,7 +3102,7 @@
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "active",
-    "description": "MikroTik RB5009UG+S+IN 是 微客 推出的 WiFi 5 标准路由器，发布于 2021。无线速率 N/A (Wired)，搭载 Marvell Armada 88F7040 (4-core 1.4GHz)，配备 1GB DDR4 内存。主要特性：RouterOS、Container Support、USB 3.0。",
+    "description": "MikroTik RB5009UG+S+IN 是微客 2021 年推出的有线路由器，无内置 WiFi。搭载 Marvell Armada 88F7040 四核 1.4GHz 与 1GB DDR4，提供 1 个 2.5G、7 个千兆与 1 个 10G SFP+，支持 RouterOS 与容器。",
     "ram_mb": 1024,
     "port_specs": [
       {
@@ -3110,7 +3112,9 @@
       }
     ],
     "dimensions_mm": [220, 125, 22],
-    "weight_g": 900
+    "weight_g": 900,
+    "wireless_speed_mbps": 0,
+    "antennas_count": 0
   },
   {
     "id": "mikrotik-hap-ac3",
@@ -3246,7 +3250,7 @@
     "wifi_standard": "WiFi 7",
     "cpu": "Dual-core 1.0GHz",
     "ram": "512MB",
-    "flash": "N/A",
+    "flash": "官方未公布",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 3x 1G LAN",
     "features": ["Mesh", "MLO", "OFDMA"],
@@ -3262,7 +3266,7 @@
     "status": "active",
     "description": "Xiaomi Router BE7000T 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7000 (574+2402+4032 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：MiMo Mesh、NAS Support、Gaming Acceleration。",
     "ram_mb": 512,
-    "wireless_speed_mbps": 7000,
+    "wireless_speed_mbps": 3600,
     "port_specs": [
       {
         "count": 1,
@@ -3404,8 +3408,8 @@
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
     "cpu": "Quad-core 2.2GHz",
-    "ram": "N/A",
-    "flash": "N/A",
+    "ram": "官方未公布",
+    "flash": "官方未公布",
     "wireless_speed": "BE19000 (1376+5764+11528 Mbps)",
     "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
     "features": ["Mesh", "Game Accelerator", "RGB", "MLO"],
@@ -4998,11 +5002,11 @@
     "price_range": "¥400-¥600",
     "release_date": "2020",
     "release_year": 2020,
-    "wifi_standard": "WiFi 5",
+    "wifi_standard": "无",
     "cpu": "MT7621 (2-core 880MHz)",
     "ram": "256MB",
     "flash": "16MB",
-    "wireless_speed": "Router",
+    "wireless_speed": "无",
     "ports": "1x GbE WAN, 8x GbE LAN",
     "features": ["VLAN", "AC"],
     "chipset": "MediaTek",
@@ -5013,7 +5017,7 @@
     "image": "/images/routers/ruijie.svg",
     "product_url": "https://www.ruijie.com.cn/",
     "status": "active",
-    "description": "Ruijie RG-EG210G 是 锐捷 推出的 WiFi 5 标准路由器，发布于 2020。无线速率 Router，搭载 MT7621 (2-core 880MHz)，配备 256MB 内存。主要特性：VLAN、AC。",
+    "description": "锐捷 RG-EG210G 是 2020 年推出的企业有线路由/网关，无内置 WiFi。搭载 MT7621 双核 880MHz 与 256MB 内存，提供 1 个千兆 WAN 与 8 个千兆 LAN，支持 VLAN 与 AC 管理。",
     "ram_mb": 256,
     "dimensions_mm": [250, 150, 40],
     "weight_g": 600,
@@ -5028,7 +5032,9 @@
         "speed": "1G",
         "type": "LAN"
       }
-    ]
+    ],
+    "wireless_speed_mbps": 0,
+    "antennas_count": 0
   },
   {
     "id": "ubiquiti-unifi-dream-router",
@@ -5701,7 +5707,7 @@
     "wifi_standard": "WiFi 7",
     "cpu": "ZTE ZX279133 (8-core NPU)",
     "ram": "1GB DDR4",
-    "flash": "N/A",
+    "flash": "官方未公布",
     "wireless_speed": "BE7200 (1376+5764 Mbps)",
     "ports": "2x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.0",
     "features": ["Mesh", "Gaming", "MLO", "NAS"],
@@ -5716,7 +5722,7 @@
     "product_url": "https://www.zte.com.cn/",
     "status": "active",
     "description": "ZTE 问天 BE7200 Pro 是 中兴 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7200 (1376+5760 Mbps)，搭载 ZX279133 (2-core 1.2GHz)，配备 512MB 内存。主要特性：EasyMesh、Game Turbo。",
-    "ram_mb": 512,
+    "ram_mb": 1024,
     "wireless_speed_mbps": 7200,
     "port_specs": [
       {
@@ -5786,9 +5792,9 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "N/A",
-    "ram": "N/A",
-    "flash": "N/A",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
+    "flash": "官方未公布",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "3x 1G WAN/LAN (per unit)",
     "features": ["Mesh", "MLO", "WPA3"],
@@ -5804,7 +5810,7 @@
     "status": "active",
     "description": "Mercusys Halo BE25 是 水星网络 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5000 (688+4323 Mbps)，搭载 MediaTek (2-core 1.0GHz)，配备 256MB 内存。主要特性：EasyMesh、Whole-Home。",
     "ram_mb": 256,
-    "wireless_speed_mbps": 5000,
+    "wireless_speed_mbps": 3600,
     "port_specs": [
       {
         "count": 2,
@@ -6734,7 +6740,8 @@
     "status": "active",
     "ram_mb": 1024,
     "antennas_count": 6,
-    "description": "ASUS RT-AXE7800 是 华硕 推出的 WiFi 6E 路由器，发布于 2022。无线速率 AXE7800 (574+2402+4804 Mbps)，1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0，搭载 2.0GHz quad-core。"
+    "description": "ASUS RT-AXE7800 是 华硕 推出的 WiFi 6E 路由器，发布于 2022。无线速率 AXE7800 (574+2402+4804 Mbps)，1x 2.5G WAN/LAN, 4x 1G LAN, 1x USB 3.0，搭载 2.0GHz quad-core。",
+    "wireless_speed_mbps": 7800
   },
   {
     "id": "tp-link-archer-ax10",
@@ -8446,5 +8453,384 @@
     "dimensions_mm": [175, 320, 200],
     "weight_g": 1600,
     "antennas_count": 4
+  },
+  {
+    "id": "xiaomi-be19000-pro",
+    "brand": "Xiaomi",
+    "brand_zh": "小米",
+    "model": "Router BE19000 Pro",
+    "name": "Xiaomi Router BE19000 Pro",
+    "price_range": "¥4999",
+    "release_date": "2026-03",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Qualcomm Networking Pro A7 (4-core 1.8GHz)",
+    "ram": "2GB",
+    "ram_mb": 2048,
+    "flash": "官方未公布（支持 M.2 NVMe）",
+    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
+    "wireless_speed_mbps": 19000,
+    "ports": "2x 10G WAN/LAN, 4x 2.5G WAN/LAN, 1x USB 3.0, 1x M.2 NVMe",
+    "port_specs": [
+      {
+        "count": 2,
+        "speed": "10G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["WiFi 7", "Tri-Band", "10G Port", "M.2 NVMe", "Bluetooth Mesh", "AI Mesh"],
+    "chipset": "Qualcomm",
+    "antennas": "12 根内置高增益天线 + NFC 天线 + 蓝牙天线",
+    "antennas_count": 12,
+    "protocols": ["IPv6", "WPA3", "MLO", "AI Mesh"],
+    "dimensions": "242 × 70 × 273 mm",
+    "dimensions_mm": [242, 70, 273],
+    "weight": "2.739 kg",
+    "weight_g": 2739,
+    "image": "/images/routers/xiaomi.svg",
+    "product_url": "https://www.mi.com/global/product/xiaomi-router-be19000-pro/",
+    "status": "active",
+    "description": "Xiaomi Router BE19000 Pro 是小米 2026 年推出的三频 WiFi 7 旗舰，2.4/5/6GHz 均为 4×4，合计 18,656Mbps。搭载高通 Networking Pro A7 四核 1.8GHz 与 2GB 内存，提供 2 个 10G、4 个 2.5G 网口、USB 3.0 与 M.2 NVMe 插槽，并内置蓝牙 Mesh 网关。"
+  },
+  {
+    "id": "huawei-x2-pro",
+    "brand": "Huawei",
+    "brand_zh": "华为",
+    "model": "Router X2 Pro",
+    "name": "HUAWEI Router X2 Pro",
+    "price_range": "¥588",
+    "release_date": "2026-10",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Huawei Lingxiao 760 series",
+    "ram": "256MB",
+    "ram_mb": 256,
+    "flash": "128MB",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "wireless_speed_mbps": 3600,
+    "ports": "1x 2.5G WAN/LAN, 3x 1G WAN/LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "WAN/LAN"
+      }
+    ],
+    "features": ["WiFi 7", "AI Mesh", "2.5G Port", "NearLink", "Bluetooth Gateway", "HomeSec"],
+    "chipset": "Huawei Lingxiao",
+    "antennas": "4 根 Wi-Fi 内置天线 + 1 根智能天线 + 1 根蓝牙/星闪天线",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "802.11k/v/r"],
+    "dimensions": "141.1 × 51.1 × 191.7 mm",
+    "dimensions_mm": [141.1, 51.1, 191.7],
+    "weight": "475 g",
+    "weight_g": 475,
+    "image": "/images/routers/huawei.svg",
+    "product_url": "https://consumer.huawei.com/cn/routers/x2-pro/specs/",
+    "status": "active",
+    "description": "华为路由 X2 Pro 是 2026 年发布的书本式 WiFi 7 路由器，双频 BE3600（688+2882Mbps），搭载凌霄 760 系列芯片、256MB 内存与 128MB 闪存。提供 1 个 2.5G 和 3 个千兆网口，支持 AI Mesh、星闪电竞专链与蓝牙/星闪网关。"
+  },
+  {
+    "id": "tp-link-archer-be670",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "Archer BE670",
+    "name": "TP-Link Archer BE670",
+    "price_range": "¥1799-¥1999",
+    "release_date": "2026-01",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "四核 2.0GHz（第三方拆解）",
+    "ram": "1GB DDR4（第三方拆解）",
+    "ram_mb": 1024,
+    "flash": "128MB（第三方拆解）",
+    "wireless_speed": "BE12000 (688+5765+5765 Mbps)",
+    "wireless_speed_mbps": 12000,
+    "ports": "1x 10G WAN/LAN, 1x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.0",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["WiFi 7", "Tri-Band", "10G Port", "USB 3.0", "EasyMesh", "HomeShield"],
+    "chipset": "官方未公布",
+    "antennas": "6 根外置天线",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "dimensions": "268.6 × 153 × 47.6 mm",
+    "dimensions_mm": [268.6, 153, 47.6],
+    "weight": "790 g",
+    "weight_g": 790,
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/en/home-networking/wifi-router/archer-be670/v1/",
+    "status": "active",
+    "description": "TP-Link Archer BE670 是 2026 年上市的三频 WiFi 7 路由器，BE12000（688+5765+5765Mbps），配备 6 根外置天线。接口为 1 个 10G、1 个 2.5G 与 3 个千兆 LAN，另带 USB 3.0，支持 EasyMesh 与 HomeShield。"
+  },
+  {
+    "id": "tp-link-archer-be9700",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "Archer BE9700",
+    "name": "TP-Link Archer BE9700",
+    "price_range": "¥1699-¥1999",
+    "release_date": "2025-05",
+    "release_year": 2025,
+    "wifi_standard": "WiFi 7",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
+    "flash": "官方未公布",
+    "wireless_speed": "BE9700 (1032+2882+5765 Mbps)",
+    "wireless_speed_mbps": 9700,
+    "ports": "1x 10G WAN/LAN, 1x 2.5G WAN/LAN, 3x 2.5G LAN, 1x USB 3.0",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["WiFi 7", "Tri-Band", "10G Port", "USB 3.0", "EasyMesh", "HomeShield"],
+    "chipset": "官方未公布",
+    "antennas": "6 根外置高性能天线",
+    "antennas_count": 6,
+    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "dimensions": "289.6 × 139.7 × 45.7 mm",
+    "dimensions_mm": [289.6, 139.7, 45.7],
+    "weight": "官方未公布",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-be9700/",
+    "status": "active",
+    "description": "TP-Link Archer BE9700 是 2025 年推出的三频 WiFi 7 路由器，BE9700（1032+2882+5765Mbps），配备 6 根外置天线。提供 1 个 10G、4 个 2.5G 网口与 USB 3.0，支持 EasyMesh 与 HomeShield。"
+  },
+  {
+    "id": "tp-link-tl-7dr7290",
+    "brand": "TP-Link",
+    "brand_zh": "普联",
+    "model": "TL-7DR7290",
+    "name": "TP-Link TL-7DR7290",
+    "price_range": "¥499-¥599",
+    "release_date": "2026-01",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "官方未公布",
+    "ram": "1GB DDR4",
+    "ram_mb": 1024,
+    "flash": "官方未公布",
+    "wireless_speed": "BE7200 (1376+5765 Mbps)",
+    "wireless_speed_mbps": 7200,
+    "ports": "4x 2.5G WAN/LAN, 4x 1G WAN/LAN",
+    "port_specs": [
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 4,
+        "speed": "1G",
+        "type": "WAN/LAN"
+      }
+    ],
+    "features": ["WiFi 7", "4x 2.5G", "EasyMesh 3.0", "Game Accelerator", "VPN"],
+    "chipset": "官方未公布",
+    "antennas": "外置天线（10 颗独立 FEM）",
+    "protocols": ["IPv6", "WPA3", "EasyMesh"],
+    "dimensions": "340 × 265 × 205 mm",
+    "dimensions_mm": [340, 265, 205],
+    "weight": "官方未公布",
+    "image": "/images/routers/tp-link.svg",
+    "product_url": "https://service.tp-link.com.cn/download/pdf/4190.pdf",
+    "status": "active",
+    "description": "TP-Link TL-7DR7290 是 2026 年推出的双频 WiFi 7 路由器，BE7200（1376+5765Mbps），配备 1GB DDR4 内存与 10 颗独立 FEM。提供 4 个 2.5G 和 4 个千兆自适应网口，支持双 WAN、端口聚合、EasyMesh 3.0 与 VPN。"
+  },
+  {
+    "id": "asus-rt-be9700",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "RT-BE9700",
+    "name": "ASUS RT-BE9700",
+    "price_range": "¥1999-¥2299",
+    "release_date": "2025-09",
+    "release_year": 2025,
+    "wifi_standard": "WiFi 7",
+    "cpu": "2.0GHz quad-core",
+    "ram": "1GB DDR4",
+    "ram_mb": 1024,
+    "flash": "256MB",
+    "wireless_speed": "BE9700 (1032+2882+5764 Mbps)",
+    "wireless_speed_mbps": 9700,
+    "ports": "1x 10G WAN/LAN, 1x 2.5G WAN/LAN, 3x 2.5G LAN, 1x USB 3.2 Gen1",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 4,
+        "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["WiFi 7", "Tri-Band", "10G Port", "AiMesh", "AiProtection", "VPN"],
+    "chipset": "官方未公布",
+    "antennas": "4 根外置天线",
+    "antennas_count": 4,
+    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "dimensions": "247.18 × 101.59 × 287.47 mm",
+    "dimensions_mm": [247.18, 101.59, 287.47],
+    "weight": "官方未公布",
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://shop.asus.com/us/90ig0950-ma1a4v-asus-rt-be9700.html",
+    "status": "active",
+    "description": "ASUS RT-BE9700 是 2025 年推出的三频 WiFi 7 路由器，BE9700（1032+2882+5764Mbps），搭载 2.0GHz 四核处理器、1GB DDR4 与 256MB 闪存。提供 1 个 10G、4 个 2.5G 网口与 USB 3.2，支持 AiMesh 与 AiProtection。"
+  },
+  {
+    "id": "asus-prt-be5000",
+    "brand": "ASUS",
+    "brand_zh": "华硕",
+    "model": "ProArt PRT-BE5000",
+    "name": "ASUS ProArt Router PRT-BE5000",
+    "price_range": "¥999-¥1499",
+    "release_date": "2026-09",
+    "release_year": 2026,
+    "wifi_standard": "WiFi 7",
+    "cpu": "2.0GHz quad-core",
+    "ram": "1GB",
+    "ram_mb": 1024,
+    "flash": "128MB",
+    "wireless_speed": "BE5000 (688+4320 Mbps)",
+    "wireless_speed_mbps": 5000,
+    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN"
+      },
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      }
+    ],
+    "features": ["WiFi 7", "ProArt", "2.5G Port", "AiMesh", "AiProtection"],
+    "chipset": "官方未公布",
+    "antennas": "5 根内置天线",
+    "antennas_count": 5,
+    "protocols": ["IPv6", "WPA3", "AiMesh"],
+    "dimensions": "131 × 37.5 × 200 mm",
+    "dimensions_mm": [131, 37.5, 200],
+    "weight": "503.7 g",
+    "weight_g": 503.7,
+    "image": "/images/routers/asus.svg",
+    "product_url": "https://www.asus.com/bt/networking-iot-servers/wifi-routers/all-series/proart-router-prt-be5000/techspec/",
+    "status": "active",
+    "description": "ASUS ProArt PRT-BE5000 是 2026 年推出的创作者向双频 WiFi 7 路由器，BE5000（688+4320Mbps），搭载 2.0GHz 四核、1GB 内存与 128MB 闪存。提供 2 个 2.5G 与 3 个千兆网口，内置 5 根天线，支持 AiMesh 与 AiProtection。"
+  },
+  {
+    "id": "netgear-rs700s",
+    "brand": "Netgear",
+    "brand_zh": "网件",
+    "model": "Nighthawk RS700S",
+    "name": "Netgear Nighthawk RS700S",
+    "price_range": "¥4999-¥5999",
+    "release_date": "2024-03",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Quad-core 2.6GHz",
+    "ram": "2GB",
+    "ram_mb": 2048,
+    "flash": "512MB NAND",
+    "wireless_speed": "BE19000 (1.4+5.8+11.5 Gbps)",
+    "wireless_speed_mbps": 19000,
+    "ports": "1x 10G WAN, 1x 10G LAN, 4x 1G LAN, 1x USB 3.0",
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "WAN"
+      },
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "LAN"
+      },
+      {
+        "count": 4,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "3.0",
+        "type": "USB"
+      }
+    ],
+    "features": ["WiFi 7", "Tri-Band", "10G Port", "NETGEAR Armor", "VPN"],
+    "chipset": "Broadcom",
+    "antennas": "8 根内置高性能天线",
+    "antennas_count": 8,
+    "protocols": ["IPv6", "WPA3"],
+    "dimensions": "281.7 × 124.03 × 142 mm",
+    "dimensions_mm": [281.7, 124.03, 142],
+    "weight": "1.635 kg",
+    "weight_g": 1635,
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/home/wifi/routers/rs700s/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS700S 是 2024 年推出的三频 WiFi 7 旗舰，BE19000（1.4+5.8+11.5Gbps），搭载四核 2.6GHz 处理器、2GB 内存与 512MB NAND。提供 1 个 10G WAN、1 个 10G LAN、4 个千兆 LAN 与 USB 3.0，内置 8 根天线。"
   }
 ]

@@ -15,7 +15,7 @@ export const INFO_PAGE_SEO: Record<InfoPageKey, InfoPageSeo> = {
   about: {
     title: '关于 RouterSpec：开源路由器硬件参数数据库',
     description:
-      '了解 RouterSpec 的项目定位、数据维护方式、开源许可与独立性。收录 222 款路由器、54 个品牌，支持参数查询、筛选与最多 4 款同屏对比。',
+      '了解 RouterSpec 的项目定位、数据维护方式、开源许可与独立性。收录 230 款路由器、54 个品牌，支持参数查询、筛选与最多 4 款同屏对比。',
     keywords: [
       '关于 RouterSpec',
       '路由器参数数据库',

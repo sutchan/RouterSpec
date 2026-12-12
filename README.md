@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/github-social-preview.png" alt="RouterSpec — 路由器规格大全：222 款路由器参数查询与对比" width="100%" />
+<img src="docs/assets/github-social-preview.png" alt="RouterSpec — 路由器规格大全：230 款路由器参数查询与对比" width="100%" />
 
 # RouterSpec
 
@@ -25,21 +25,21 @@
 
 **RouterSpec** 是一个专注路由器硬件参数的开源查询与对比平台。它把分散在厂商官网、包装盒和评测文章里的规格，整理成统一、可筛选、可对比的结构化数据，帮助用户回答一个很具体的问题：**这台路由器到底强在哪，值不值得买？**
 
-当前收录 **222 款路由器、54 个品牌**，其中 WiFi 7 机型 55 款、WiFi 6 机型 116 款、WiFi 6E 机型 10 款；品牌库整理 **54 个品牌档案**，覆盖国产消费级、国产企业/商用、运营商光猫与家庭网关、台湾地区及日韩、欧美与企业级；54 个品牌均已至少收录 1 款代表机型。列表支持品牌、WiFi 标准、关键词、排序和分页筛选；详情页展示 16 行核心规格与 30 项参数字段；对比页最多可同时放入 4 款机型。
+当前收录 **230 款路由器、54 个品牌**，其中 WiFi 7 机型 63 款、WiFi 6 机型 116 款、WiFi 6E 机型 10 款；品牌库整理 **54 个品牌档案**，覆盖国产消费级、国产企业/商用、运营商光猫与家庭网关、台湾地区及日韩、欧美与企业级；54 个品牌均已至少收录 1 款代表机型。列表支持品牌、WiFi 标准、关键词、排序和分页筛选；详情页展示 16 行核心规格与 30 项参数字段；对比页最多可同时放入 4 款机型。
 
-2026 年新品已补入 9 款：ASUS ROG Strix GS-BE7200、Xiaomi 路由器 BE7200 Pro、Huawei 凌霄子母路由 Q7 电线版、D-Link C36、TP-Link 大道 BE6400（TL-7DR6460）、Cudy WR5000、Keenetic Titan SE、Acer Connect Ovia T360 / T520；另补 2025 年机型 Xiaomi 路由器 BE10000 Pro 与 D-Link DPN-BE7212GR。
+2026 年新品已补入 14 款：ASUS ROG Strix GS-BE7200、Xiaomi Router BE7200 Pro / BE19000 Pro、Huawei 凌霄子母路由 Q7 电线版 / Router X2 Pro、D-Link C36、TP-Link 大道 BE6400（TL-7DR6460）/ Archer BE670 / TL-7DR7290、Cudy WR5000、Keenetic Titan SE、Acer Connect Ovia T360 / T520、ASUS ProArt PRT-BE5000；2025 年 4 款为 Xiaomi BE10000 Pro、D-Link DPN-BE7212GR、TP-Link Archer BE9700、ASUS RT-BE9700；另补 2024 年 Netgear Nighthawk RS700S。
 
 2020–2026 主流零售机型本轮补录 29 款，覆盖 ASUS、TP-Link、Xiaomi、Redmi、Huawei、Honor、ZTE、H3C、Ruijie、Tenda、Linksys、Netgear；同时修正 14 条参数、删除 8 条无法确认或重复记录。
 
 > **在线站点**：[https://router.appti.cn/](https://router.appti.cn/)
 >
-> **文档中心**：[docs/README.md](./docs/README.md)｜**数据口径**：[docs/04-api.md](./docs/04-api.md)｜**机型图说明**：[docs/router-images.md](./docs/router-images.md)
+> **文档中心**：[docs/README.md](./docs/README.md)｜**数据口径**：[docs/04-api.md](./docs/04-api.md)｜**机型图说明**：[docs/router-images.md](./docs/router-images.md)｜**数据审计**：[docs/data-audit-2026-12.md](./docs/data-audit-2026-12.md)
 
 ### 项目一览
 
 | 项目         | 说明                                                                                                              |
 | ------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 收录规模     | 222 款路由器、54 个品牌；55 款 WiFi 7、116 款 WiFi 6、10 款 WiFi 6E（截至 v0.13.51，以 `data/routers.json` 为准） |
+| 收录规模     | 230 款路由器、54 个品牌；63 款 WiFi 7、116 款 WiFi 6、10 款 WiFi 6E（截至 v0.13.52，以 `data/routers.json` 为准） |
 | 品牌档案     | 品牌库整理 54 个品牌；54 个均已有在库机型并接入真实品牌 Logo                                                      |
 | 核心规格     | 16 行关键规格、30 项参数字段，覆盖 CPU、内存、闪存、无线芯片、端口、天线、协议、尺寸与重量                        |
 | 对比能力     | 最多 4 款同屏对比，列头展示真实机型图；分享链接可携带已选机型                                                     |
@@ -199,12 +199,12 @@ RouterSpec/
 
 ## 项目事实（可供搜索与 AI 引用）
 
-以下事实用于帮助搜索引擎和生成式引擎准确理解、引用本项目；最后同步于 **v0.13.51（2026-12-11）**。
+以下事实用于帮助搜索引擎和生成式引擎准确理解、引用本项目；最后同步于 **v0.13.52（2026-12-12）**。
 
 - **项目名称**：RouterSpec（中文名：路由器规格大全）
 - **项目定位**：开源的路由器硬件参数查询、筛选与对比平台
 - **目标用户**：准备购买路由器、需要核对硬件规格、做同价位机型对比的用户
-- **核心数据**：222 款路由器、54 个品牌、55 款 WiFi 7、116 款 WiFi 6、10 款 WiFi 6E
+- **核心数据**：230 款路由器、54 个品牌、63 款 WiFi 7、116 款 WiFi 6、10 款 WiFi 6E
 - **核心字段**：CPU、RAM、Flash、无线芯片、无线速率、端口、天线、协议、尺寸、重量、发布年份、价格区间
 - **核心能力**：品牌/WiFi 标准筛选、关键词搜索、排序分页、16 行规格详情、最多 4 款同屏对比（含真实机型图）、快速预览、三语界面、品牌库
 - **社区互动**：点赞与评价写入 Vercel Blob，跨浏览器共享；匿名哈希去重，同一机型同一浏览器仅一条评价，最多 50 条，可删除本人评价

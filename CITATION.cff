@@ -4,7 +4,7 @@ title: 'RouterSpec: Router Hardware Spec Database'
 abstract: >-
   RouterSpec is an open-source router hardware specification database and
   comparison site. It normalizes CPU, RAM, flash, wireless speed, port,
-  antenna, protocol, dimension and weight fields for 222 routers from 54
+  antenna, protocol, dimension and weight fields for 230 routers from 54
   brands, and supports filtering, keyword search, quick view and side-by-side
   comparison for up to four models. Likes and reviews are stored server-side
   in Vercel Blob with anonymous hash deduplication.

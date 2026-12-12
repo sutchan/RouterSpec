@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/page.tsx
-// Version: v0.13.49
+// Version: v0.13.55
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -7,6 +7,7 @@ import { getRouterById, routers } from '@/lib/data';
 import { getRouterImage, hasRouterImage } from '@/lib/router-images';
 import { ProductJsonLd } from '@/components/json-ld';
 import { buildPageMetadata } from '@/lib/seo';
+import { getRouterDescriptor, getRouterDisplayName } from '@/lib/router-name';
 import { RouterDetailContent } from './router-detail-content';
 
 interface PageProps {
@@ -31,18 +32,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const modelImage = hasRouterImage(router.id)
     ? getRouterImage(router.id, router.brand)
     : undefined;
-  const imageAlt = `${router.brand} ${router.model} 路由器产品图`;
+  const displayName = getRouterDisplayName(router, 'zh');
+  const descriptor = getRouterDescriptor(router, 'zh');
+  const imageAlt = `${displayName}（${descriptor}）产品图`;
   const year = router.release_date.slice(0, 4);
 
   return buildPageMetadata({
-    title: `${router.brand} ${router.model} 路由器参数、端口与价格`,
-    description: `${router.brand_zh} ${router.model}（${year} 年）硬件参数：${router.cpu}，${router.ram} 内存，${router.wifi_standard}，无线速率 ${router.wireless_speed}，端口 ${router.ports}，参考价 ${router.price_range}。在 RouterSpec 查看完整规格并与其他路由器对比。`,
+    title: `${displayName} ${descriptor} 参数、端口与价格`,
+    description: `${displayName}（${year} 年，${descriptor}）硬件参数：${router.cpu}，${router.ram} 内存，${router.wifi_standard}，无线速率 ${router.wireless_speed}，端口 ${router.ports}，参考价 ${router.price_range}。在 RouterSpec 查看完整规格并与其他路由器对比。`,
     keywords: [
       router.brand,
       router.model,
-      `${router.brand} ${router.model}`,
+      displayName,
       `${router.model} 参数`,
-      `${router.brand_zh} ${router.model}`,
+      `${displayName} 参数`,
+      descriptor,
       router.cpu,
       router.wifi_standard,
       '路由器参数',
@@ -52,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     imageAlt,
     imageWidth: modelImage ? 900 : undefined,
     imageHeight: modelImage ? 900 : undefined,
-    socialTitle: `${router.brand} ${router.model} 参数与对比 | RouterSpec`,
+    socialTitle: `${displayName} ${descriptor} 参数与对比 | RouterSpec`,
   });
 }
 

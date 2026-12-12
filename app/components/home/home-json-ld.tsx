@@ -1,7 +1,8 @@
 // Filename: app/components/home/home-json-ld.tsx
-// Version: v0.13.53
+// Version: v0.13.55
 
 import { absoluteUrl } from '@/lib/site';
+import { getRouterDisplayName } from '@/lib/router-name';
 import type { RouterSummary } from '@/lib/types/router-summary';
 
 function JsonLdScript({ schema }: { schema: Record<string, unknown> }) {
@@ -37,7 +38,7 @@ export function HomeItemListJsonLd({
           '@type': 'ListItem',
           position: index + 1,
           url: absoluteUrl(`/routers/${router.id}`),
-          name: `${router.brand} ${router.model}`,
+          name: getRouterDisplayName(router, 'zh'),
         })),
       }}
     />

@@ -1,10 +1,11 @@
 // Filename: app/compare/page.tsx
-// Version: v0.13.49
+// Version: v0.13.55
 
 import type { Metadata } from 'next';
 import { CompareContent } from './compare-content';
 import { routers } from '@/lib/data';
 import { buildPageMetadata } from '@/lib/seo';
+import { getRouterDisplayName } from '@/lib/router-name';
 import { WebPageJsonLd } from '@/components/json-ld';
 
 const ROUTER_COUNT = routers.length;
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const hasSelection = ids.length > 0;
 
   const title = hasSelection
-    ? `${selected.map((router) => `${router.brand} ${router.model}`).join(' vs ')} 参数对比`
+    ? `${selected.map((router) => getRouterDisplayName(router, 'zh')).join(' vs ')} 参数对比`
     : '路由器参数对比工具：最多 4 款同屏对比 CPU、端口与无线规格';
 
   return buildPageMetadata({

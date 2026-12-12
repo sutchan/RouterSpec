@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Filename: tests/components/router-card-media.test.tsx
-// Version: v0.13.46
+// Version: v0.13.55
 
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -77,6 +77,8 @@ describe('RouterCardMedia', () => {
           router={router}
           imageSrc="https://example.com/router.webp"
           gradient="from-blue-50 to-indigo-100"
+          displayName="华硕 RT-AX86U Pro"
+          descriptor="WiFi 7 路由器"
         />,
       ),
     );
@@ -87,7 +89,7 @@ describe('RouterCardMedia', () => {
 
     const image = container?.querySelector('#router-card-image-asus-rt-ax86u-pro');
     expect(image?.getAttribute('src')).toBe('https://example.com/router.webp');
-    expect(image?.getAttribute('alt')).toBe('ASUS RT-AX86U Pro');
+    expect(image?.getAttribute('alt')).toBe('华硕 RT-AX86U Pro，WiFi 7 路由器');
     expect(image?.classList.contains('object-contain')).toBe(true);
     expect(image?.classList.contains('h-full')).toBe(true);
     expect(image?.classList.contains('w-full')).toBe(true);
@@ -108,6 +110,8 @@ describe('RouterCardMedia', () => {
           router={router}
           imageSrc="/images/brands/asus.webp"
           gradient="from-blue-50 to-indigo-100"
+          displayName="华硕 RT-AX86U Pro"
+          descriptor="WiFi 7 路由器"
           isLogoFallback
         />,
       ),

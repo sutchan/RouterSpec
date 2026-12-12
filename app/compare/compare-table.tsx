@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-table.tsx
-// Version: v0.13.46
+// Version: v0.13.55
 
 'use client';
 
@@ -9,6 +9,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
+import { getRouterDescriptor, getRouterDisplayName } from '@/lib/router-name';
 import type { RouterSpec } from '@/lib/types/router';
 import { CompareRow } from './compare-row';
 
@@ -19,7 +20,7 @@ interface CompareTableProps {
 
 // 对比表格独立承载列头与全部规格行，降低 CompareContent 的渲染职责
 export function CompareTable({ routers, onRemove }: CompareTableProps) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { showModelImage } = useSettings();
 
   return (
@@ -33,6 +34,9 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
                 ? getRouterImage(router.id, router.brand)
                 : '/images/placeholder-router.svg';
               const isLogoFallback = showModelImage && isBrandLogoFallback(router.id, router.brand);
+              const displayName = getRouterDisplayName(router, locale);
+              const descriptor = getRouterDescriptor(router, locale);
+              const accessibleName = descriptor ? `${displayName}，${descriptor}` : displayName;
 
               return (
                 <th key={router.id} className="min-w-[180px] p-3 align-top sm:min-w-[240px] sm:p-4">
@@ -41,7 +45,7 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
                       type="button"
                       id={`compare-remove-${router.id}`}
                       onClick={() => onRemove(router.id)}
-                      aria-label={`${t('card.removeFromCompare')}: ${router.name}`}
+                      aria-label={`${t('card.removeFromCompare')}: ${displayName}`}
                       className="absolute -top-1 -right-1 z-10 rounded-full bg-zinc-200 p-1 text-zinc-500 hover:bg-red-500 hover:text-white sm:-right-2 sm:-top-2 dark:bg-zinc-800 dark:text-zinc-400"
                     >
                       <X className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
@@ -56,7 +60,7 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
                           <Image
                             id={`compare-product-image-${router.id}`}
                             src={imageSrc}
-                            alt={`${router.brand} ${router.model}`}
+                            alt={accessibleName}
                             fill
                             sizes="(max-width: 640px) 180px, 220px"
                             className={isLogoFallback ? 'object-contain' : 'object-contain p-2'}
@@ -66,15 +70,20 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
                     </div>
                     <div className="text-center">
                       <div className="text-xs text-zinc-500 dark:text-zinc-500">
-                        {router.brand_zh}
+                        {locale === 'en' ? router.brand : router.brand_zh}
                       </div>
                       <Link
                         id={`compare-product-name-${router.id}`}
                         href={`/routers/${router.id}`}
                         className="text-sm font-bold text-zinc-900 hover:text-brand-600 sm:text-base dark:text-white dark:hover:text-brand-400"
                       >
-                        {router.name}
+                        {router.model}
                       </Link>
+                      {descriptor && (
+                        <div className="mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                          {descriptor}
+                        </div>
+                      )}
                       <div className="mt-1 text-xs text-brand-600 sm:text-sm dark:text-brand-500">
                         {router.price_range}
                       </div>

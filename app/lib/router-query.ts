@@ -1,9 +1,10 @@
 // Filename: app/lib/router-query.ts
-// Version: v0.13.29
+// Version: v0.13.55
 
 import type { RouterSummary } from '@/lib/types/router-summary';
 import type { SortOption, SortOrder } from '@/lib/types/router';
 import { parsePrice } from '@/lib/parse-price';
+import { getRouterDescriptor } from '@/lib/router-name';
 
 export interface RouterQuery {
   search: string;
@@ -25,9 +26,14 @@ export const DEFAULT_QUERY: RouterQuery = {
 export function filterSummaries(items: RouterSummary[], query: RouterQuery): RouterSummary[] {
   const keyword = query.search.trim().toLowerCase();
   return items.filter((router) => {
-    const matchesIdentity = [router.name, router.model, router.brand_zh, router.brand].some(
-      (value) => value.toLowerCase().includes(keyword),
-    );
+    const matchesIdentity = [
+      router.name,
+      router.model,
+      router.brand_zh,
+      router.brand,
+      getRouterDescriptor(router, 'zh'),
+      getRouterDescriptor(router, 'zh-Hant'),
+    ].some((value) => value.toLowerCase().includes(keyword));
     const matchesSpecs =
       keyword.length >= 2 &&
       [router.wifi_standard, router.wireless_speed, router.ports, ...router.features].some(

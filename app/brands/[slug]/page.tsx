@@ -1,5 +1,5 @@
 // Filename: app/brands/[slug]/page.tsx
-// Version: v0.13.49
+// Version: v0.13.55
 
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -10,6 +10,7 @@ import { BRAND_PROFILES, getBrandProfile } from '@/lib/brand-profiles';
 import { routerSummaries } from '@/lib/summaries';
 import { absoluteUrl } from '@/lib/site';
 import { buildPageMetadata } from '@/lib/seo';
+import { getRouterDisplayName } from '@/lib/router-name';
 import { getBrandLogo } from '@/lib/brand-logos';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { RouterCard } from '@/components/router-card';
@@ -135,7 +136,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
                 itemListElement: models.slice(0, 30).map((router, index) => ({
                   '@type': 'ListItem',
                   position: index + 1,
-                  name: `${router.brand} ${router.model}`,
+                  name: getRouterDisplayName(router, 'zh'),
                   url: absoluteUrl(`/routers/${router.id}`),
                 })),
               }

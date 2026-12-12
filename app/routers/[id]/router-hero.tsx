@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-hero.tsx
-// Version: v0.13.46
+// Version: v0.13.55
 
 'use client';
 
@@ -10,6 +10,7 @@ import { useSettings } from '@/context/settings-context';
 import { useTranslation } from '@/context/translation-context';
 import { useToast } from '@/context/toast-context';
 import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
+import { getRouterDescriptor, getRouterDisplayName } from '@/lib/router-name';
 import type { RouterSpec } from '@/lib/types/router';
 
 // 仅允许 https 外链，避免数据扩充时引入 javascript: 等危险协议
@@ -23,15 +24,19 @@ function safeExternalUrl(url: string): string | null {
 }
 
 export function RouterHero({ router }: { router: RouterSpec }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { showToast } = useToast();
   const { showModelImage } = useSettings();
   const productUrl = safeExternalUrl(router.product_url);
   const isLogoFallback = showModelImage && isBrandLogoFallback(router.id, router.brand);
+  const displayName = getRouterDisplayName(router, locale);
+  const descriptor = getRouterDescriptor(router, locale);
+  const brandLabel = locale === 'en' ? router.brand : router.brand_zh;
+  const accessibleName = descriptor ? `${displayName}，${descriptor}` : displayName;
 
   const handleShare = async () => {
     const url = window.location.href;
-    const shareData = { title: `${router.brand} ${router.model}`, url };
+    const shareData = { title: accessibleName, url };
 
     if (typeof navigator.share === 'function') {
       try {
@@ -72,7 +77,7 @@ export function RouterHero({ router }: { router: RouterSpec }) {
                 ? getRouterImage(router.id, router.brand)
                 : '/images/placeholder-router.svg'
             }
-            alt={`${router.brand} ${router.model}`}
+            alt={accessibleName}
             fill
             className={isLogoFallback ? 'object-contain p-[35%]' : 'object-contain'}
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -86,11 +91,16 @@ export function RouterHero({ router }: { router: RouterSpec }) {
         >
           <div id="router-title-section">
             <span className="mb-1.5 inline-block rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 sm:mb-2 sm:px-3 sm:py-1 sm:text-sm dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-400">
-              {router.brand_zh}
+              {brandLabel}
             </span>
             <h1 className="text-2xl font-bold text-zinc-900 sm:text-3xl lg:text-4xl dark:text-white">
-              {router.name}
+              {router.model}
             </h1>
+            {descriptor && (
+              <p className="mt-1.5 text-sm font-medium text-zinc-500 sm:text-base dark:text-zinc-400">
+                {descriptor}
+              </p>
+            )}
           </div>
 
           <div id="router-tags-section" className="flex flex-wrap gap-2 sm:gap-3">

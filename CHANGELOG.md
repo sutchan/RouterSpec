@@ -2,6 +2,18 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.55] - 2026-12-12
+
+### 中文产品命名与定位 (feat / i18n / SEO)
+
+- 新增 `app/lib/router-name.ts`，在中文环境使用「中文品牌 + 原型号 + 中文产品定位」组合；型号作为官方专有名词保留，不做强行意译。
+- 根据频段与品类生成「三频 WiFi 7 Mesh 路由器」「双频 WiFi 6 游戏路由器」「企业路由器」「安全网关」「无线 AP」等定位；只把 Deco/Orbi/Velop/ZenWiFi/Halo/Nova 等专门 Mesh 系列判定为 Mesh，避免 EasyMesh/OneMesh 兼容机型被误标。
+- 列表卡片、详情页 H1、快速预览、对比表、热门机型、底部对比栏、面包屑、规格表与图片 alt 全部接入中文定位；英文环境保留英文品牌与型号。
+- 详情页标题、描述、关键词、Open Graph、Product/WebPage/Breadcrumb JSON-LD 与首页、品牌页结构化数据同步使用中文品牌名，并补充产品定位关键词。
+- 搜索支持「三频」「安全网关」等中文定位词，解决只能搜品牌/型号的问题。
+- 三语词条未新增 key；中文定位词内置简中/繁中/英文三套术语。测试新增 `router-name` 12 条、中文定位搜索 1 条，并更新卡片图台用例。
+- 本地验证：typecheck、lint、test（29 套件 / 117 用例）、check:i18n、format:check、lint:docs、build（298 页）全通过。
+
 ## [v0.13.54] - 2026-12-12
 
 ### 全站文案与机型参数复核 (fix / data / docs)

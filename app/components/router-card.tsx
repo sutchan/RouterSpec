@@ -1,5 +1,5 @@
 // Filename: components/router-card.tsx
-// Version: v0.13.46
+// Version: v0.13.55
 
 'use client';
 
@@ -8,6 +8,7 @@ import { memo, useCallback, type MouseEvent } from 'react';
 import type { RouterSummary } from '@/lib/types/router-summary';
 import { getBrandStyle } from '@/lib/brand-config';
 import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
+import { getRouterDescriptor, getRouterDisplayName } from '@/lib/router-name';
 import { useComparison } from '@/context/comparison-context';
 import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
@@ -25,10 +26,12 @@ interface RouterCardProps {
 
 function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
   const { isInComparison, addRouter, removeRouter } = useComparison();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { showModelImage } = useSettings();
   const { showToast } = useToast();
   const isSelected = isInComparison(router.id);
+  const displayName = getRouterDisplayName(router, locale);
+  const descriptor = getRouterDescriptor(router, locale);
 
   const toggleCompare = useCallback(
     (e: MouseEvent) => {
@@ -73,6 +76,8 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
       <Card className="card-hover group/card flex h-full flex-col overflow-hidden">
         <RouterCardMedia
           router={router}
+          displayName={displayName}
+          descriptor={descriptor}
           imageSrc={imageSrc}
           gradient={brandStyle.gradient}
           isLogoFallback={isLogoFallback}
@@ -94,6 +99,11 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
               {router.model}
             </Link>
           </h3>
+          {descriptor && (
+            <p className="mt-1 truncate text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              {descriptor}
+            </p>
+          )}
 
           <RouterCardSpecs
             cpu={router.cpu}
@@ -114,7 +124,7 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
                     ? 'border-brand-600 bg-brand-600 text-white shadow-sm shadow-brand-500/20'
                     : 'border-zinc-200 bg-white text-zinc-600 hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-700 dark:hover:text-brand-300',
                 )}
-                aria-label={isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}
+                aria-label={`${isSelected ? t('card.removeFromCompare') : t('card.addToCompare')}: ${displayName}`}
                 aria-pressed={isSelected}
               >
                 {isSelected ? (
@@ -130,7 +140,7 @@ function RouterCardComponent({ router, onQuickView }: RouterCardProps) {
                   type="button"
                   onClick={handleQuickView}
                   className="flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition-colors hover:border-blue-300 hover:text-blue-600 touch-target dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-blue-700 dark:hover:text-blue-400"
-                  aria-label={t('card.quickView')}
+                  aria-label={`${t('card.quickView')}: ${displayName}`}
                   title={t('card.quickView')}
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />

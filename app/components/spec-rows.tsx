@@ -1,5 +1,5 @@
 // Filename: app/components/spec-rows.tsx
-// Version: v0.13.29
+// Version: v0.13.55
 
 import type { ReactNode } from 'react';
 import type { RouterSpec } from '@/lib/types/router';
@@ -14,7 +14,7 @@ export interface SpecRowData {
 export function getSpecRows(router: RouterSpec, t: (key: string) => string): SpecRowData[] {
   return [
     { label: t('spec.brand'), value: router.brand_zh },
-    { label: t('spec.model'), value: router.name },
+    { label: t('spec.model'), value: router.model },
     { label: t('spec.priceRange'), value: router.price_range },
     { label: t('spec.releaseYear'), value: router.release_date },
     { label: t('spec.wifiStandard'), value: router.wifi_standard, highlight: true },

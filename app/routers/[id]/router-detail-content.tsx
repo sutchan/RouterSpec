@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.29
+// Version: v0.13.55
 
 'use client';
 
@@ -7,6 +7,7 @@ import { useTranslation } from '@/context/translation-context';
 import { SpecTable } from '@/components/spec-table';
 import { Reviews } from '@/components/reviews';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
+import { getRouterDisplayName } from '@/lib/router-name';
 import type { RouterSpec } from '@/lib/types/router';
 import { RouterHero } from './router-hero';
 
@@ -15,7 +16,8 @@ interface RouterDetailContentProps {
 }
 
 export function RouterDetailContent({ router }: RouterDetailContentProps) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const displayName = getRouterDisplayName(router, locale);
 
   return (
     <>
@@ -25,7 +27,7 @@ export function RouterDetailContent({ router }: RouterDetailContentProps) {
           items={[
             { label: t('nav.home'), href: '/' },
             { label: t('nav.allRouters'), href: '/routers' },
-            { label: router.name },
+            { label: displayName },
           ]}
         />
 

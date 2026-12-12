@@ -1,5 +1,5 @@
 // Filename: tests/lib/router-query.test.ts
-// Version: v0.13.29
+// Version: v0.13.55
 
 import {
   DEFAULT_QUERY,
@@ -63,6 +63,28 @@ describe('filterSummaries', () => {
     expect(filterSummaries(portItems, { ...DEFAULT_QUERY, search: '2.5G' })[0].id).toBe('x');
     expect(filterSummaries(portItems, { ...DEFAULT_QUERY, search: 'mesh' })[0].id).toBe('x');
     expect(filterSummaries(portItems, { ...DEFAULT_QUERY, search: 'ax3000' })[0].id).toBe('y');
+  });
+
+  it('支持中文产品定位搜索', () => {
+    const localized = [
+      item({
+        id: 'mesh',
+        brand: 'TP-Link',
+        brand_zh: '普联',
+        model: 'Deco BE75',
+        features: ['Tri-Band', 'Deco Mesh'],
+      }),
+      item({
+        id: 'gateway',
+        model: 'RB5009',
+        wifi_standard: '无',
+        features: ['RouterOS', 'Firewall'],
+      }),
+    ];
+    expect(filterSummaries(localized, { ...DEFAULT_QUERY, search: '三频' })[0].id).toBe('mesh');
+    expect(filterSummaries(localized, { ...DEFAULT_QUERY, search: '安全网关' })[0].id).toBe(
+      'gateway',
+    );
   });
 
   it('按品牌与 WiFi 标准组合筛选', () => {

@@ -1,5 +1,5 @@
 // Filename: app/components/quick-view-modal.tsx
-// Version: v0.13.46
+// Version: v0.13.55
 
 'use client';
 
@@ -10,6 +10,7 @@ import { useTranslation } from '@/context/translation-context';
 import { useSettings } from '@/context/settings-context';
 import { ExternalLink, Wifi, Cpu, MemoryStick } from 'lucide-react';
 import { getRouterImage, isBrandLogoFallback } from '@/lib/router-images';
+import { getRouterDescriptor, getRouterDisplayName } from '@/lib/router-name';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,9 +21,13 @@ interface QuickViewModalProps {
 }
 
 export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { showModelImage } = useSettings();
   const isLogoFallback = !!router && showModelImage && isBrandLogoFallback(router.id, router.brand);
+  const displayName = router ? getRouterDisplayName(router, locale) : '';
+  const descriptor = router ? getRouterDescriptor(router, locale) : '';
+  const brandLabel = router ? (locale === 'en' ? router.brand : router.brand_zh) : '';
+  const accessibleName = descriptor ? `${displayName}，${descriptor}` : displayName;
 
   return (
     <Dialog
@@ -46,7 +51,7 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
                     ? getRouterImage(router.id, router.brand)
                     : '/images/placeholder-router.svg'
                 }
-                alt={`${router.brand} ${router.model}`}
+                alt={accessibleName}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
                 className={isLogoFallback ? 'object-contain p-[35%]' : 'object-contain'}
@@ -65,9 +70,14 @@ export function QuickViewModal({ router, onClose }: QuickViewModalProps) {
               {/* Header */}
               <div id="quick-view-header" className="mb-4">
                 <Badge variant="brand" className="mb-2">
-                  {router.brand_zh}
+                  {brandLabel}
                 </Badge>
-                <DialogTitle className="text-2xl md:text-3xl">{router.name}</DialogTitle>
+                <DialogTitle className="text-2xl md:text-3xl">{router.model}</DialogTitle>
+                {descriptor && (
+                  <p className="mt-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    {descriptor}
+                  </p>
+                )}
                 <DialogDescription className="mt-1 text-sm">{router.price_range}</DialogDescription>
               </div>
 

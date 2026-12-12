@@ -37,7 +37,7 @@ The 2026 lineup now includes 14 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rou
 
 | Item             | Details                                                                                                                                                   |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Coverage         | 230 routers, 54 brands; 63 Wi-Fi 7, 116 Wi-Fi 6 and 10 Wi-Fi 6E models (as of v0.13.54; `data/routers.json` is authoritative)                             |
+| Coverage         | 230 routers, 54 brands; 63 Wi-Fi 7, 116 Wi-Fi 6 and 10 Wi-Fi 6E models (as of v0.13.55; `data/routers.json` is authoritative)                             |
 | Brand profiles   | 54 brands in the brand library; every brand has at least one searchable model; all 54 use real brand logos                                                |
 | Core specs       | 16 key rows / 30 fields covering CPU, RAM, flash, wireless chipset, ports, antennas, protocols, dimensions and weight                                     |
 | Comparison       | Up to 4 routers side by side with real model images; share links carry the selected model IDs                                                             |
@@ -49,19 +49,20 @@ The 2026 lineup now includes 14 new models: ASUS ROG Strix GS-BE7200, Xiaomi Rou
 
 ## Features
 
-| Feature                          | Description                                                                                                                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🔍 **Search and filters**        | Search from the homepage by brand, model, 2.5G/10G port or Mesh; quick filters jump into the list. The list filters by brand and Wi-Fi standard, sorts by date/price/model and pages 12/24/48 at a time |
-| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 54 brands; jump to filtered models or the brand profile / official site                                                                      |
-| 🖼️ **Real model images**         | Vendor or authorized-retail white-background images on list, detail and quick-view surfaces; brand-logo fallback when no exact match                                                                    |
-| 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price                                                                                  |
-| ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                                                                                                        |
-| 👁️ **Quick view**                | Inspect core specs in a modal without leaving the current filtered list                                                                                                                                 |
-| ⭐ **User reviews**              | 1–5 star ratings and text feedback; likes and reviews are stored in Vercel Blob, deduplicated by an anonymous hash, capped at 50 reviews per model                                                      |
-| 🌐 **Trilingual UI**             | Simplified Chinese, Traditional Chinese and English via `?lang=zh`, `?lang=zh-Hant` and `?lang=en`                                                                                                      |
-| ⚙️ **Preferences**               | Theme, language, model images, default sort, page size, compact density and reduced motion — 7 persisted settings                                                                                       |
-| 📄 **Info and policy pages**     | `/about`, `/sources`, `/privacy` and `/terms` cover project scope, data method, privacy and terms; footer groups links into Explore, Resources and About                                                |
-| 📱 **Responsive and accessible** | Desktop, tablet and mobile layouts; semantic headings, table `scope`, keyboard focus, skip link and `aria-live`                                                                                         |
+| Feature                          | Description                                                                                                                                                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔍 **Search and filters**        | Search from the homepage by brand, model, Chinese positioning, 2.5G/10G port or Mesh; quick filters jump into the list. The list filters by brand and Wi-Fi standard, sorts by date/price/model and pages 12/24/48 at a time |
+| 🈶 **Chinese product naming**    | The Chinese UI shows a Chinese brand, the official model code and a descriptor such as "Tri-Band Wi-Fi 7 Mesh Router"; model codes are never translated                                                                      |
+| 🏷️ **Brand library**             | Positioning, founding year, origin and signature lines for 54 brands; jump to filtered models or the brand profile / official site                                                                                           |
+| 🖼️ **Real model images**         | Vendor or authorized-retail white-background images on list, detail and quick-view surfaces; brand-logo fallback when no exact match                                                                                         |
+| 📋 **Detailed specs**            | CPU, RAM, flash, wireless chipset, wireless speed, ports, antennas, protocols, dimensions, weight, release year, price                                                                                                       |
+| ⚖️ **Side-by-side comparison**   | Compare up to 4 routers; persistent compare bar; shareable `/compare?ids=` links                                                                                                                                             |
+| 👁️ **Quick view**                | Inspect core specs in a modal without leaving the current filtered list                                                                                                                                                      |
+| ⭐ **User reviews**              | 1–5 star ratings and text feedback; likes and reviews are stored in Vercel Blob, deduplicated by an anonymous hash, capped at 50 reviews per model                                                                           |
+| 🌐 **Trilingual UI**             | Simplified Chinese, Traditional Chinese and English via `?lang=zh`, `?lang=zh-Hant` and `?lang=en`                                                                                                                           |
+| ⚙️ **Preferences**               | Theme, language, model images, default sort, page size, compact density and reduced motion — 7 persisted settings                                                                                                            |
+| 📄 **Info and policy pages**     | `/about`, `/sources`, `/privacy` and `/terms` cover project scope, data method, privacy and terms; footer groups links into Explore, Resources and About                                                                     |
+| 📱 **Responsive and accessible** | Desktop, tablet and mobile layouts; semantic headings, table `scope`, keyboard focus, skip link and `aria-live`                                                                                                              |
 
 ### Product screenshot
 
@@ -197,7 +198,7 @@ Issues and pull requests are welcome. Please read:
 
 ## Project Facts (for search and AI citation)
 
-These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.54 (2026-12-12)**.
+These facts help search engines and generative engines understand and cite the project accurately. Last synced with **v0.13.55 (2026-12-12)**.
 
 - **Name**: RouterSpec (Chinese: 路由器规格大全)
 - **Positioning**: open-source router hardware specification, filtering and comparison platform

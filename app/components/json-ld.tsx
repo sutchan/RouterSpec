@@ -1,10 +1,11 @@
 // Filename: app/components/json-ld.tsx
-// Version: v0.13.49
+// Version: v0.13.55
 
 import type { RouterSpec } from '@/lib/types/router';
 import { parsePrice, parsePriceHigh } from '@/lib/parse-price';
 import { absoluteUrl } from '@/lib/site';
 import { getRouterImage, hasRouterImage } from '@/lib/router-images';
+import { getRouterDescriptor, getRouterDisplayName } from '@/lib/router-name';
 
 // JSON-LD 中所有 `<` 统一转义，避免任意字符串提前闭合 script 标签
 function sanitizeForJsonLd(json: string): string {
@@ -178,6 +179,8 @@ export function RouterCollectionJsonLd({
 
 export function ProductJsonLd({ router }: { router: RouterSpec }) {
   const url = absoluteUrl(`/routers/${router.id}`);
+  const displayName = getRouterDisplayName(router, 'zh');
+  const descriptor = getRouterDescriptor(router, 'zh');
   const lowPrice = parsePrice(router.price_range);
   const highPrice = parsePriceHigh(router.price_range);
   const hasPrice = lowPrice > 0 || highPrice > 0;
@@ -190,8 +193,8 @@ export function ProductJsonLd({ router }: { router: RouterSpec }) {
           {
             '@type': 'Product',
             '@id': `${url}#product`,
-            name: `${router.brand} ${router.model}`,
-            description: `${router.brand_zh} ${router.model} 路由器，${router.wifi_standard}，无线速率 ${router.wireless_speed}，CPU: ${router.cpu}，内存: ${router.ram}，接口: ${router.ports}。`,
+            name: displayName,
+            description: `${displayName}${descriptor ? `（${descriptor}）` : ''}，${router.wifi_standard}，无线速率 ${router.wireless_speed}，CPU: ${router.cpu}，内存: ${router.ram}，接口: ${router.ports}。`,
             // 只有确认过的官网图才写入结构化数据，不用站点图标冒充商品图
             ...(hasRouterImage(router.id)
               ? { image: getRouterImage(router.id, router.brand) }
@@ -230,8 +233,8 @@ export function ProductJsonLd({ router }: { router: RouterSpec }) {
             '@type': 'WebPage',
             '@id': `${url}#webpage`,
             url,
-            name: `${router.brand} ${router.model} 路由器参数、端口与价格 | RouterSpec`,
-            description: `${router.brand_zh} ${router.model} 的完整硬件规格与参考价。`,
+            name: `${displayName} ${descriptor} 参数、端口与价格 | RouterSpec`,
+            description: `${displayName}（${descriptor}）的完整硬件规格与参考价。`,
             inLanguage: 'zh-CN',
             isPartOf: { '@id': `${absoluteUrl('/')}#website` },
             primaryImageOfPage: hasRouterImage(router.id)
@@ -253,7 +256,7 @@ export function ProductJsonLd({ router }: { router: RouterSpec }) {
               {
                 '@type': 'ListItem',
                 position: 3,
-                name: `${router.brand} ${router.model}`,
+                name: displayName,
                 item: url,
               },
             ],

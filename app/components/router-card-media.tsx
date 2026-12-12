@@ -1,5 +1,5 @@
 // Filename: components/router-card-media.tsx
-// Version: v0.13.46
+// Version: v0.13.55
 
 'use client';
 
@@ -12,6 +12,8 @@ interface RouterCardMediaProps {
   router: RouterSummary;
   imageSrc: string;
   gradient: string;
+  displayName: string;
+  descriptor?: string;
   isLogoFallback?: boolean;
 }
 
@@ -21,6 +23,8 @@ export function RouterCardMedia({
   router,
   imageSrc,
   gradient,
+  displayName,
+  descriptor,
   isLogoFallback = false,
 }: RouterCardMediaProps) {
   return (
@@ -28,7 +32,7 @@ export function RouterCardMedia({
       id={`router-card-media-${router.id}`}
       href={`/routers/${router.id}`}
       className="router-card-media group/media relative block aspect-[5/4] w-full overflow-hidden bg-white"
-      aria-label={`${router.brand} ${router.model}`}
+      aria-label={descriptor ? `${displayName}，${descriptor}` : displayName}
     >
       <div
         aria-hidden="true"
@@ -45,7 +49,7 @@ export function RouterCardMedia({
           <Image
             id={`router-card-image-${router.id}`}
             src={imageSrc}
-            alt={`${router.brand} ${router.model}`}
+            alt={descriptor ? `${displayName}，${descriptor}` : displayName}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="router-card-media__image h-full w-full bg-white object-contain"

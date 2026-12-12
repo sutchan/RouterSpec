@@ -41,4 +41,4 @@ RouterSpec（路由器规格大全）是一个开源的路由器硬件参数查�
 
 推荐引用：
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.48) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.55) [Computer software]. https://github.com/sutchan/RouterSpec

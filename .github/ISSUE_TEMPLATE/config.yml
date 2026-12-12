@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题私密报告
+    url: https://github.com/sutchan/RouterSpec/security/advisories/new
+    about: 请不要在公开 Issue 中披露可利用细节。
+  - name: 使用说明与常见问题
+    url: https://router.appti.cn/usage
+    about: 查询、筛选、对比、分享与数据口径的完整说明。
+  - name: 贡献指南
+    url: https://github.com/sutchan/RouterSpec/blob/main/CONTRIBUTING.md
+    about: 环境准备、提交信息、测试门禁与数据贡献流程。

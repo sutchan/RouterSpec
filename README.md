@@ -12,6 +12,7 @@
 [在线使用](https://router.appti.cn/) · [核心功能](#核心功能) · [快速开始](#快速开始) · [常见问题](#常见问题) · [文档中心](./docs/README.md) · [English](./README_EN.md)
 
 [![Release](https://img.shields.io/github/v/release/sutchan/RouterSpec?display_name=tag&label=release&color=10b981)](https://github.com/sutchan/RouterSpec/releases)
+[![CI](https://github.com/sutchan/RouterSpec/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/RouterSpec/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-000000.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
@@ -221,7 +222,7 @@ RouterSpec/
 
 推荐引用格式：
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.48) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.55) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

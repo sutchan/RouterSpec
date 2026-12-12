@@ -88,7 +88,7 @@
 
 ## 7. 环境注意事项（本机）
 
-- `git push` 直连 github.com:443 会失败，需代理：`git -c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172 push origin main`（`-c` 临时传入，不改配置）。
+- `git push` 若本机直连 github.com:443 失败，请通过自己的 HTTPS 代理推送；不要把代理地址、账号或令牌写进仓库。可用 `git -c http.proxy=<your-proxy>` 临时传入，**不要改 git config**。
 - 长命令/多输出命令可能被转入后台执行，**结果不可见**：将逻辑写入 `.tmp/*.mjs` 脚本落盘执行，结果写文件后再读取。
 - PowerShell 内联 node 遇 UTF-8 BOM 文件会报 `Unexpected token`，须用脚本文件读写；中文提交信息用 `-F <文件>` 传递避免编码问题。
 - 仓库未配置 git 身份时，用环境变量 `GIT_AUTHOR_*`/`GIT_COMMITTER_*` 指定，**不要改 git config**。

@@ -1,0 +1,71 @@
+name: Bug 报告
+description: 报告可复现的功能、数据或页面问题
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索现有 Issue，并确认问题可以在最新 `main` 或线上站点复现。
+        安全问题请不要公开发布，按 [SECURITY.md](https://github.com/sutchan/RouterSpec/blob/main/SECURITY.md) 私密报告。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题类型
+      options:
+        - 页面或交互
+        - 机型数据或参数
+        - 图片或品牌 Logo
+        - 对比或分享链接
+        - 构建、测试或部署
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 相关页面或文件
+      description: 线上页面请贴完整 URL；数据问题请贴机型 id 或文件路径。
+      placeholder: https://router.appti.cn/routers/...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际表现
+      description: 发生了什么？可附截图、控制台报错或接口响应。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望表现
+      description: 你期望看到的结果，以及判断依据（如厂商官网规格页）。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请给出最小、稳定的复现步骤。
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 出现 ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 浏览器/系统版本，或本地 Node.js 版本。
+      placeholder: Chrome 131 / Windows 11；Node.js 22.23.5
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，未发现重复问题
+          required: true
+        - label: 这不是安全漏洞，或我已按 SECURITY.md 私密报告
+          required: true

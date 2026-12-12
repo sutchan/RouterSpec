@@ -50,7 +50,7 @@
 
 推荐引用格式：
 
-> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.48) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). *RouterSpec: Router Hardware Spec Database* (Version 0.13.55) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ## 机器可读入口
 

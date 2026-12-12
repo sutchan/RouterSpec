@@ -17,5 +17,7 @@ audit-*.json
 .env*
 !.env.example
 *.tsbuildinfo
+/.codebuddy/
 /.workbuddy
+*.code-workspace
 scripts/_img_jobs.json

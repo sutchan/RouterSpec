@@ -2,6 +2,26 @@
   "name": "routerspec",
   "version": "0.13.55",
   "private": true,
+  "description": "Router hardware specification database and side-by-side comparison site.",
+  "license": "MIT",
+  "author": "Sut (https://github.com/Sut)",
+  "homepage": "https://router.appti.cn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sutchan/RouterSpec.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sutchan/RouterSpec/issues"
+  },
+  "keywords": [
+    "router",
+    "wifi",
+    "wifi-7",
+    "wifi-6",
+    "hardware-specifications",
+    "router-comparison",
+    "nextjs"
+  ],
   "engines": {
     "node": "22.23.5"
   },

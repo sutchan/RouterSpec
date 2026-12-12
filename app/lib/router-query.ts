@@ -21,15 +21,19 @@ export const DEFAULT_QUERY: RouterQuery = {
   order: 'desc',
 };
 
-// 搜索命中 name/model/中英文品牌，空串视为不过滤
+// 搜索命中型号与中英文品牌；两字以上再匹配标准、速率、端口与功能标签，避免单字误命中
 export function filterSummaries(items: RouterSummary[], query: RouterQuery): RouterSummary[] {
   const keyword = query.search.trim().toLowerCase();
   return items.filter((router) => {
-    const matchesSearch =
-      !keyword ||
-      [router.name, router.model, router.brand_zh, router.brand].some((value) =>
-        value.toLowerCase().includes(keyword),
+    const matchesIdentity = [router.name, router.model, router.brand_zh, router.brand].some(
+      (value) => value.toLowerCase().includes(keyword),
+    );
+    const matchesSpecs =
+      keyword.length >= 2 &&
+      [router.wifi_standard, router.wireless_speed, router.ports, ...router.features].some(
+        (value) => value.toLowerCase().includes(keyword),
       );
+    const matchesSearch = !keyword || matchesIdentity || matchesSpecs;
     const matchesBrand = !query.brand || router.brand === query.brand;
     const matchesStandard = !query.standard || router.wifi_standard === query.standard;
     return matchesSearch && matchesBrand && matchesStandard;

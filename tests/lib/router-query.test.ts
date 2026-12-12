@@ -55,6 +55,16 @@ describe('filterSummaries', () => {
     expect(filterSummaries(items, { ...DEFAULT_QUERY, search: 'asus' })).toHaveLength(2);
   });
 
+  it('支持端口、功能标签与无线速率搜索', () => {
+    const portItems = [
+      item({ id: 'x', ports: '1×10G，2×2.5G', features: ['Mesh'] }),
+      item({ id: 'y', ports: '4×1G', features: [], wireless_speed: 'AX3000' }),
+    ];
+    expect(filterSummaries(portItems, { ...DEFAULT_QUERY, search: '2.5G' })[0].id).toBe('x');
+    expect(filterSummaries(portItems, { ...DEFAULT_QUERY, search: 'mesh' })[0].id).toBe('x');
+    expect(filterSummaries(portItems, { ...DEFAULT_QUERY, search: 'ax3000' })[0].id).toBe('y');
+  });
+
   it('按品牌与 WiFi 标准组合筛选', () => {
     expect(filterSummaries(items, { ...DEFAULT_QUERY, brand: 'Xiaomi' })).toHaveLength(1);
     expect(filterSummaries(items, { ...DEFAULT_QUERY, standard: 'WiFi 7' })).toHaveLength(2);

@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.53] - 2026-12-12
+
+### 首页查询入口重构与 SEO/GEO 补强 (feat / seo / ux)
+
+- 首页 Hero 新增搜索框与 `WiFi 7 / WiFi 6 / 2.5G / 10G / Mesh` 快捷筛选，表单直接进入 `/routers?q=`，首屏即可开始检索。
+- 「热门机型」改为可解释的「2026 新收录」，精选 Xiaomi BE7200 Pro、Huawei 凌霄子母路由 Q7 电线版、TP-Link TL-7DR6460、ASUS ROG Strix GS-BE7200，覆盖 4 个品牌且均有官网实拍图；移动端只展示前 2 款，避免首屏过长。
+- 统计条改为 230 款路由器、54 个品牌、63 款 WiFi 7、136 张官网图，并显示数据更新时间；移除缺乏信息量的「30 项参数」「24/7」。
+- 新增「按场景选」（WiFi 7 旗舰、2.5G 入门、Mesh 组网、WiFi 6 性价比）、两款机型对比预览与数据说明 FAQ；FAQ 同时输出 FAQPage，结构化数据新增 ItemList。
+- H1 不再使用 `opacity` 入场动画，并显式包含 RouterSpec 实体名；首页与品牌区留白压缩，品牌区由 54 张全量卡片改为 Top 15，移动端 8 张，修复同名品牌重复展示。
+- `/routers` 支持 `?wifi=` 与 `?q=` 初始化筛选；搜索范围扩展至 WiFi 标准、无线速率、端口与 Mesh 等功能标签，单字搜索仍只匹配名称/型号/品牌，避免误命中。
+- 补充三语词条 431 条 × 3；同步 README、README_EN、CITATION、llms.txt、概览、模块、用户指南、任务双文档与 `docs/releases/v0.13.53.md`。
+- 本地验证：typecheck、lint、28 套件 / 102 用例、298 个静态页面构建、format:check、lint:docs、check:i18n 全通过；首页、`?q=2.5G`、`?q=Mesh`、`?wifi=WiFi+7` 与预选对比链接实测正常。
+
 ## [v0.13.52] - 2026-12-12
 
 ### 机型数据审计与 2025–2026 机型补录 (feat / data / test)

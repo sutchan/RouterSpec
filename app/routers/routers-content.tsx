@@ -22,13 +22,21 @@ const TOTAL_BRANDS = new Set(routerSummaries.map((router) => router.brand)).size
 const WIFI7_TOTAL = routerSummaries.filter((router) => router.wifi_standard === 'WiFi 7').length;
 const WIFI6_TOTAL = routerSummaries.filter((router) => router.wifi_standard === 'WiFi 6').length;
 
-export function RoutersContent({ initialBrand = null }: { initialBrand?: string | null }) {
+export function RoutersContent({
+  initialBrand = null,
+  initialStandard = null,
+  initialSearch = '',
+}: {
+  initialBrand?: string | null;
+  initialStandard?: string | null;
+  initialSearch?: string;
+}) {
   const { t, interpolate, locale } = useTranslation();
   const { defaultSort, pageSize, reduceMotion } = useSettings();
-  const [searchInput, setSearchInput] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedBrand, setSelectedBrand] = useState<string | null>(initialBrand);
-  const [selectedStandard, setSelectedStandard] = useState<string | null>(null);
+  const [selectedStandard, setSelectedStandard] = useState<string | null>(initialStandard);
   const [selectedRouter, setSelectedRouter] = useState<RouterSummary | null>(null);
   const [sortBy, setSortBy] = useState<SortOption>(defaultSort);
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
@@ -36,12 +44,15 @@ export function RoutersContent({ initialBrand = null }: { initialBrand?: string 
 
   const effectivePageSize = pageSize || ROUTER_LIST_PAGE_SIZE;
 
-  // 同路由客户端导航时同步 URL 上的品牌参数
+  // 同路由客户端导航时同步 URL 上的品牌、标准与搜索参数
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 响应服务端传入的筛选参数
     setSelectedBrand(initialBrand);
+    setSelectedStandard(initialStandard);
+    setSearchInput(initialSearch);
+    setSearchQuery(initialSearch);
     setCurrentPage(1);
-  }, [initialBrand]);
+  }, [initialBrand, initialStandard, initialSearch]);
 
   // 设置面板变更即时生效
   useEffect(() => {

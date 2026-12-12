@@ -12,7 +12,7 @@ import { RouterCard } from '@/components/router-card';
 export function FeaturedSection({ routers }: { routers: RouterSummary[] }) {
   const { t } = useTranslation();
   return (
-    <section id="featured-routers-section" className="bg-white py-16 dark:bg-zinc-950 sm:py-20">
+    <section id="featured-routers-section" className="bg-white py-12 dark:bg-zinc-950 sm:py-16">
       <div className="page-container">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -36,8 +36,10 @@ export function FeaturedSection({ routers }: { routers: RouterSummary[] }) {
           id="featured-grid"
           className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {routers.map((router) => (
-            <RouterCard key={router.id} router={router} />
+          {routers.map((router, index) => (
+            <div key={router.id} className={index >= 2 ? 'hidden sm:block' : ''}>
+              <RouterCard router={router} />
+            </div>
           ))}
         </div>
       </div>

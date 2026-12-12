@@ -10,25 +10,30 @@
     "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
     "ram": "2GB DDR4",
     "flash": "1GB",
-    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
-    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
-    "features": ["Mesh", "Security", "LED Display", "10G Port"],
+    "wireless_speed": "BE24000 (1376+5760+5760+11520 Mbps)",
+    "ports": "1x 10G SFP+/RJ45 Combo WAN/LAN, 1x 10G WAN/LAN, 4x 2.5G LAN, 1x 1G LAN, 1x USB 3.0, 1x USB 2.0",
+    "features": ["WiFi 7", "Quad-Band", "10G Port", "LED Display", "USB 3.0", "EasyMesh"],
     "chipset": "Qualcomm",
     "antennas": "12x High Gain",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "300 x 200 x 100 mm",
-    "weight": "2.0 kg",
+    "dimensions": "96 × 302 × 262.5 mm",
+    "weight": "官方未公布",
     "brand_zh": "普联",
     "name": "TP-Link Archer BE900",
     "image": "/images/routers/tp-link.svg",
-    "product_url": "https://www.tp-link.com/",
+    "product_url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-be900/",
     "status": "active",
-    "description": "TP-Link Archer BE900 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE22000 (1376+5760+14400 Mbps)，搭载 Qualcomm IPQ9570 (4-core 2.2GHz)，配备 2GB DDR4 内存。主要特性：EasyMesh、HomeShield、LED Display。",
+    "description": "TP-Link Archer BE900 是普联 2023 年推出的四频 WiFi 7 旗舰路由器，BE24000（1376+5760+5760+11520Mbps），四核 2.2GHz、2GB DDR4，配备 2 个 10G 口（含 1 个 SFP+/RJ45 Combo）、4 个 2.5G LAN、1 个千兆 LAN 与 USB 3.0/2.0，12 根高增益天线，带触控屏与 LED 显示。",
     "ram_mb": 2048,
-    "wireless_speed_mbps": 22000,
+    "wireless_speed_mbps": 24000,
     "port_specs": [
       {
-        "count": 2,
+        "count": 1,
+        "speed": "10G",
+        "type": "SFP+/RJ45 Combo"
+      },
+      {
+        "count": 1,
         "speed": "10G",
         "type": "WAN/LAN"
       },
@@ -38,14 +43,23 @@
         "type": "LAN"
       },
       {
-        "count": 2,
+        "count": 1,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
         "speed": "USB 3.0",
+        "type": "USB"
+      },
+      {
+        "count": 1,
+        "speed": "USB 2.0",
         "type": "USB"
       }
     ],
     "antennas_count": 12,
-    "dimensions_mm": [300, 200, 100],
-    "weight_g": 2000
+    "dimensions_mm": [96, 302, 262.5]
   },
   {
     "id": "tp-link-archer-be800",
@@ -151,40 +165,45 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
-    "ram": "512MB DDR4",
+    "cpu": "2.2GHz",
+    "ram": "512MB",
     "flash": "256MB",
-    "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
-    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "wireless_speed": "BE9300 (574+2880+5760 Mbps)",
+    "ports": "1x 2.5G WAN, 4x 2.5G LAN, 1x USB 3.0",
+    "features": ["WiFi 7", "Tri-Band", "2.5G Port", "USB 3.0", "EasyMesh", "HomeShield"],
     "chipset": "Qualcomm",
-    "antennas": "6x High Gain",
+    "antennas": "6x Internal",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "240 x 160 x 50 mm",
-    "weight": "500 g",
+    "dimensions": "76 × 231 × 203 mm",
+    "weight": "1.11 kg",
     "brand_zh": "普联",
     "name": "TP-Link Archer BE550",
     "image": "/images/routers/tp-link.svg",
-    "product_url": "https://www.tp-link.com/",
+    "product_url": "https://www.tp-link.com/en/home-networking/wifi-router/archer-be550/",
     "status": "active",
-    "description": "TP-Link Archer BE550 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE6500 (574+2402+3600 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。",
+    "description": "TP-Link Archer BE550 是普联 2024 年推出的三频 WiFi 7 路由器，BE9300（574+2880+5760Mbps），2.2GHz 处理器、512MB 内存，提供 1 个 2.5G WAN、4 个 2.5G LAN 与 USB 3.0，6 根内置天线，支持 MLO、320MHz、4K-QAM、EasyMesh 与 HomeShield。",
     "ram_mb": 512,
-    "wireless_speed_mbps": 6500,
+    "wireless_speed_mbps": 9300,
     "port_specs": [
       {
         "count": 1,
         "speed": "2.5G",
-        "type": "WAN/LAN"
+        "type": "WAN"
       },
       {
         "count": 4,
-        "speed": "1G",
+        "speed": "2.5G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
     "antennas_count": 6,
-    "dimensions_mm": [240, 160, 50],
-    "weight_g": 500
+    "dimensions_mm": [76, 231, 203],
+    "weight_g": 1110
   },
   {
     "id": "tp-link-archer-be3600",
@@ -194,40 +213,48 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
-    "ram": "256MB DDR4",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "128MB",
-    "wireless_speed": "BE3600 (574+2402+684 Mbps)",
-    "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
-    "features": ["Mesh", "Security", "OFDMA"],
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
+    "features": ["Mesh", "HomeShield", "MLO", "USB 3.0"],
     "chipset": "Qualcomm",
-    "antennas": "4x High Gain",
+    "antennas": "4x External",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "230 x 150 x 45 mm",
-    "weight": "400 g",
+    "dimensions": "155 × 52.5 × 170 mm",
+    "weight": "官方未公布",
     "brand_zh": "普联",
     "name": "TP-Link Archer BE3600",
     "image": "/images/routers/tp-link.svg",
-    "product_url": "https://www.tp-link.com/",
+    "product_url": "https://www.omadanetworks.com/us/products/details/Archer-BE3600.html",
     "status": "active",
-    "description": "TP-Link Archer BE3600 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE3600 (574+2402+684 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 256MB DDR4 内存。主要特性：EasyMesh、HomeShield、OFDMA。",
-    "ram_mb": 256,
+    "description": "TP-Link Archer BE3600 是普联 2024 年推出的双频 WiFi 7 路由器，BE3600（688+2882Mbps），提供 1 个 2.5G WAN、1 个 2.5G LAN、3 个千兆 LAN 与 USB 3.0，4 根外置天线，支持 MLO、4K-QAM、Multi-RU、EasyMesh 与 HomeShield。",
     "wireless_speed_mbps": 3600,
     "port_specs": [
       {
         "count": 1,
         "speed": "2.5G",
-        "type": "WAN/LAN"
+        "type": "WAN"
+      },
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "LAN"
       },
       {
         "count": 3,
         "speed": "1G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
     "antennas_count": 4,
-    "dimensions_mm": [230, 150, 45],
-    "weight_g": 400
+    "dimensions_mm": [155, 52.5, 170]
   },
   {
     "id": "tp-link-archer-ax7800",
@@ -3507,35 +3534,38 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
-    "ram": "512MB DDR4",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "256MB",
-    "wireless_speed": "BE11000 (574+2402+4323 Mbps)",
-    "ports": "3x 2.5G WAN/LAN",
-    "features": ["Deco Mesh", "AI-Driven Mesh", "Security"],
+    "wireless_speed": "BE11000 (688+4324+5765 Mbps)",
+    "ports": "4x 2.5G WAN/LAN, 1x USB 3.0 (per unit)",
+    "features": ["Deco Mesh", "AI-Driven Mesh", "MLO", "USB 3.0"],
     "chipset": "Qualcomm",
     "antennas": "4x Internal High Gain",
     "protocols": ["IPv6", "WPA3", "Deco Mesh"],
-    "dimensions": "120 x 120 x 210 mm",
-    "weight": "800 g",
+    "dimensions": "107.5 × 107.5 × 176 mm",
+    "weight": "官方未公布",
     "brand_zh": "普联",
     "name": "TP-Link Deco BE65",
     "image": "/images/routers/tp-link.svg",
-    "product_url": "https://www.tp-link.com/",
+    "product_url": "https://www.tp-link.com/us/home-networking/deco/deco-be65/",
     "status": "active",
-    "description": "TP-Link Deco BE65 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE11000 (574+2402+4323 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：Deco Mesh、AI-Driven Mesh、HomeShield。",
-    "ram_mb": 512,
+    "description": "TP-Link Deco BE65 是普联 2024 年推出的 BE11000 三频 WiFi 7 Mesh 系统，6GHz 5765Mbps、5GHz 4324Mbps、2.4GHz 688Mbps，每只提供 4 个 2.5G WAN/LAN 自适应口与 USB 3.0，4 根内置天线，支持 MLO、320MHz、AI-Driven Mesh 与 HomeShield。",
     "wireless_speed_mbps": 11000,
     "port_specs": [
       {
-        "count": 3,
+        "count": 4,
         "speed": "2.5G",
         "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
     "antennas_count": 4,
-    "dimensions_mm": [120, 120, 210],
-    "weight_g": 800
+    "dimensions_mm": [107.5, 107.5, 176]
   },
   {
     "id": "redmi-router-ax6000",
@@ -5273,40 +5303,48 @@
     "release_date": "2023",
     "release_year": 2023,
     "wifi_standard": "WiFi 7",
-    "cpu": "Qualcomm (4-core 2.2GHz)",
-    "ram": "2GB",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "512MB",
-    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
-    "ports": "2x 10G WAN/LAN, 2x 2.5G LAN",
-    "features": ["Mesh", "Security", "10G Port"],
+    "wireless_speed": "BE22000 (1376+8640+11520 Mbps)",
+    "ports": "1x 10G SFP+/RJ45 Combo WAN/LAN, 1x 10G WAN/LAN, 2x 2.5G WAN/LAN, 1x USB 3.0",
+    "features": ["Deco Mesh", "WiFi 7", "Tri-Band", "10G Port", "USB 3.0"],
     "chipset": "Qualcomm",
-    "antennas": "12x Internal",
+    "antennas": "8x Internal High Gain",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "125 × 125 × 255 mm",
-    "weight": "1.2 kg",
+    "dimensions": "128 × 128 × 236 mm",
+    "weight": "官方未公布",
     "brand_zh": "普联",
     "name": "TP-Link Deco BE85",
     "image": "/images/routers/tp-link.svg",
-    "product_url": "https://www.tp-link.com/",
+    "product_url": "https://www.tp-link.com/us/deco-mesh-wifi/product-family/deco-be85/",
     "status": "active",
-    "description": "TP-Link Deco BE85 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE22000 (1376+5760+14400 Mbps)，搭载 Qualcomm (4-core 2.2GHz)，配备 2GB 内存。主要特性：EasyMesh、HomeShield、10G Ports。",
-    "ram_mb": 2048,
+    "description": "TP-Link Deco BE85 是普联 2023 年推出的 BE22000 三频 WiFi 7 Mesh 系统，6GHz 11520Mbps、5GHz 8640Mbps、2.4GHz 1376Mbps，每只提供 1 个 10G SFP+/RJ45 Combo、1 个 10G、2 个 2.5G WAN/LAN 与 USB 3.0，8 根内置高增益天线，支持 MLO、320MHz、AI-Driven Mesh 与 HomeShield。",
     "wireless_speed_mbps": 22000,
     "port_specs": [
       {
-        "count": 2,
+        "count": 1,
+        "speed": "10G",
+        "type": "SFP+/RJ45 Combo"
+      },
+      {
+        "count": 1,
         "speed": "10G",
         "type": "WAN/LAN"
       },
       {
         "count": 2,
         "speed": "2.5G",
-        "type": "LAN"
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
-    "antennas_count": 12,
-    "dimensions_mm": [125, 125, 255],
-    "weight_g": 1200
+    "antennas_count": 8,
+    "dimensions_mm": [128, 128, 236]
   },
   {
     "id": "tp-link-deco-be75",
@@ -5316,35 +5354,43 @@
     "release_date": "2023",
     "release_year": 2023,
     "wifi_standard": "WiFi 7",
-    "cpu": "Qualcomm (4-core 1.5GHz)",
-    "ram": "1GB",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "256MB",
-    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
-    "ports": "2x 2.5G WAN/LAN",
-    "features": ["Mesh", "Security"],
+    "wireless_speed": "BE17000 (688+4320+11520 Mbps)",
+    "ports": "1x 10G RJ45/SFP+ Combo WAN/LAN, 1x 2.5G WAN/LAN, 1x 1G WAN/LAN",
+    "features": ["Deco Mesh", "WiFi 7", "Tri-Band", "10G Port", "MLO"],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "110 × 110 × 210 mm",
-    "weight": "0.9 kg",
+    "dimensions": "118 × 118 × 198 mm",
+    "weight": "官方未公布",
     "brand_zh": "普联",
     "name": "TP-Link Deco BE75",
     "image": "/images/routers/tp-link.svg",
-    "product_url": "https://www.tp-link.com/",
+    "product_url": "https://tp-link.com/en/home-networking/deco/deco-be75/",
     "status": "active",
-    "description": "TP-Link Deco BE75 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1376+5760+11520 Mbps)，搭载 Qualcomm (4-core 1.5GHz)，配备 1GB 内存。主要特性：EasyMesh、HomeShield。",
-    "ram_mb": 1024,
-    "wireless_speed_mbps": 19000,
+    "description": "TP-Link Deco BE75 是普联 2023 年推出的 BE17000 三频 WiFi 7 Mesh 系统，6GHz 11520Mbps、5GHz 4320Mbps、2.4GHz 688Mbps，每只提供 1 个 10G RJ45/SFP+ Combo、1 个 2.5G 与 1 个千兆 WAN/LAN 口（部分版本为 3 个 2.5G），8 根内置天线，支持 MLO、320MHz 与 AI-Driven Mesh。",
+    "wireless_speed_mbps": 17000,
     "port_specs": [
       {
-        "count": 2,
+        "count": 1,
+        "speed": "10G",
+        "type": "RJ45/SFP+ Combo"
+      },
+      {
+        "count": 1,
         "speed": "2.5G",
+        "type": "WAN/LAN"
+      },
+      {
+        "count": 1,
+        "speed": "1G",
         "type": "WAN/LAN"
       }
     ],
     "antennas_count": 8,
-    "dimensions_mm": [110, 110, 210],
-    "weight_g": 900
+    "dimensions_mm": [118, 118, 198]
   },
   {
     "id": "tp-link-archer-be200",

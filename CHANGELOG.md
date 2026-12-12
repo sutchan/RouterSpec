@@ -6,8 +6,9 @@
 
 ### 全站文案与机型参数复核 (fix / data / docs)
 
-- 逐条对照厂商官网/官方规格书复核 230 款机型，修正 30 余条确认错误：Acer Ovia T520、Cudy WR5000、Keenetic Titan SE、Xiaomi BE3600 2.5G、Mercusys Halo H25BE、ZTE 问天 BE7200 Pro+、TP-Link TL-7DR6460、Archer GE800、Archer BE230、Tenda AX12、Xiaomi 4A、Mercusys AC12、Zyxel AX7501-B0、Ubiquiti U7 Pro Max 等。
+- 逐条对照厂商官网/官方规格书复核 230 款机型，修正 30 余条确认错误：Acer Ovia T520、Cudy WR5000、Keenetic Titan SE、Xiaomi BE3600 2.5G、Mercusys Halo H25BE、ZTE 问天 BE7200 Pro+、TP-Link TL-7DR6460、Archer GE800、Archer BE230、Archer BE550、Archer BE900、Archer BE3600、Deco BE65/BE75/BE85、Tenda AX12、Xiaomi 4A、Mercusys AC12、Zyxel AX7501-B0、Ubiquiti U7 Pro Max 等。
 - 重点修复「描述写的是另一台机器」与端口/内存/天线/尺寸互相矛盾：BE3600 2.5G 不再写成 BE7000T、H25BE 不再写成 BE25/BE5000、问天 Pro+ 不再写成 Pro/512MB；U7 Pro Max 明确为无线 AP，不再把 2.5G 口写成 10G。
+- 续查 TP-Link WiFi 7 系列：Archer BE550 由 BE6500/4×1G 改为 BE9300/5×2.5G；Archer BE900 由 BE22000 三频改为 BE24000 四频；Archer BE3600 与 Deco BE65/BE75/BE85 的频段速率、端口、天线数量同步官方规格。
 - 删除重复的 `netgear-nighthawk-rs700s` 旧记录，保留正确的 `netgear-rs700s`，新增 `netgear-rs600`（BE18000、双 10G、8 天线），总数仍为 230 款；图片映射同步迁移，避免 RS600 误用 RS700S 图片。
 - 统一 MikroTik 品牌显示，移除无官方依据的中文名「微客」，并同步 6 条描述。
 - 补全 4 条被漏写的 USB/端口规格（RB5009、hAP ac3、N60 Pro、Archer C7），修复空端口速率与 2 条 `1x 2.5G...` 占位文本。

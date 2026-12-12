@@ -37,26 +37,32 @@
 
 首轮之外，逐条对照厂商官网/官方规格书复核，确认并修正以下不一致；未公布的内存、重量等不再猜测，统一写「官方未公布」。
 
-| 机型                                   | 修正内容                                                                                       |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Acer Connect Ovia T520                 | 1×2.5G WAN + 3×2.5G LAN，512MB DDR4；原写 1G 端口、DDR3L                                       |
-| Cudy WR5000                            | 4 根固定天线（5GHz 3T3R + 2.4GHz 2T2R）；原写 5 根                                             |
-| Keenetic Titan SE                      | 10 根内置天线、USB 3.2 + USB 2.0；补 DSL 与 M.2 2280                                           |
-| Xiaomi Router BE3600 2.5G              | 四核 1.1GHz、256MB、1×2.5G + 3×1G、4 天线、209.98×40.95×219.83mm；原描述误写成 BE7000T         |
-| Mercusys Halo H25BE                    | BE3600、3×1G、128×81.3×83.7mm、2025-06；原描述误写成 Halo BE25/BE5000                          |
-| ZTE 问天 BE7200 Pro+                   | 1GB、1376+5765（标称 7141）、8 天线、2×2.5G + 3×1G + USB；原描述误写成 Pro/512MB               |
-| TP-Link TL-7DR6460                     | 574+5765（标称 6338Mbps）；原写 576+5764                                                       |
-| TP-Link Archer GE800                   | 8 天线、292×207×224mm，补 10G Combo 与 USB；原描述误写成 Archer BE19000                        |
-| TP-Link Archer BE230                   | 1×2.5G WAN + 1×2.5G LAN + 3×1G + USB，4 天线；原 `port_specs` 写成 1×10G + 4×2.5G              |
-| Tenda AX12                             | AX3000、128MB、双核 1.2GHz、4×1G；原写成 AX1500/256MB                                          |
-| Xiaomi Mi Router 4A                    | 1×100M WAN + 2×100M LAN、MT7628DA 580MHz；原端口误写 2.5G/千兆                                 |
-| Mercusys AC12                          | 1×100M WAN + 3×100M LAN，features 改访客网络/WPA3/IPv6；原写 2.5G 且误用 MiWiFi                |
-| Zyxel AX7501-B0                        | 双频 AX6000（1148+4804）、8 天线、10G SFP+ + 10G LAN + 4×1G + FXS + USB；原写三频              |
-| Ubiquiti U7 Pro Max                    | 2.5G PoE 口，明确为企业级无线 AP；原 features 误写 10G Port、描述称路由器                      |
-| Netgear RS700S                         | 删除与 `netgear-nighthawk-rs700s` 重复的旧记录，保留 `netgear-rs700s`，图片映射迁移            |
-| Netgear RS600                          | 新增 BE18000、四核 2.0GHz、2GB + 512MB、双 10G + 3×1G + USB、8 天线、257.5×101.6×150mm、1.24kg |
-| MikroTik 全系                          | 移除无官方依据的「微客」，品牌显示与 6 条描述统一为 MikroTik                                   |
-| RB5009 / hAP ac3 / N60 Pro / Archer C7 | 补全漏写的 USB 与端口规格；修复 `1x 2.5G...` 等占位文本                                        |
+| 机型                                   | 修正内容                                                                                                  |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Acer Connect Ovia T520                 | 1×2.5G WAN + 3×2.5G LAN，512MB DDR4；原写 1G 端口、DDR3L                                                  |
+| Cudy WR5000                            | 4 根固定天线（5GHz 3T3R + 2.4GHz 2T2R）；原写 5 根                                                        |
+| Keenetic Titan SE                      | 10 根内置天线、USB 3.2 + USB 2.0；补 DSL 与 M.2 2280                                                      |
+| Xiaomi Router BE3600 2.5G              | 四核 1.1GHz、256MB、1×2.5G + 3×1G、4 天线、209.98×40.95×219.83mm；原描述误写成 BE7000T                    |
+| Mercusys Halo H25BE                    | BE3600、3×1G、128×81.3×83.7mm、2025-06；原描述误写成 Halo BE25/BE5000                                     |
+| ZTE 问天 BE7200 Pro+                   | 1GB、1376+5765（标称 7141）、8 天线、2×2.5G + 3×1G + USB；原描述误写成 Pro/512MB                          |
+| TP-Link TL-7DR6460                     | 574+5765（标称 6338Mbps）；原写 576+5764                                                                  |
+| TP-Link Archer GE800                   | 8 天线、292×207×224mm，补 10G Combo 与 USB；原描述误写成 Archer BE19000                                   |
+| TP-Link Archer BE230                   | 1×2.5G WAN + 1×2.5G LAN + 3×1G + USB，4 天线；原 `port_specs` 写成 1×10G + 4×2.5G                         |
+| TP-Link Archer BE3600                  | BE3600（688+2882）、1×2.5G WAN + 1×2.5G LAN + 3×1G + USB、4 天线；原写 574+2402+684 且只写 1×2.5G         |
+| TP-Link Archer BE550                   | BE9300（574+2880+5760）、1×2.5G WAN + 4×2.5G LAN + USB、6 天线、76×231×203mm、1.11kg；原写 BE6500/4×1G    |
+| TP-Link Archer BE900                   | BE24000 四频（1376+5760+5760+11520）、双 10G + 4×2.5G + 1×1G + USB 3.0/2.0、12 天线、96×302×262.5mm       |
+| TP-Link Deco BE65                      | BE11000（688+4324+5765）、4×2.5G + USB、4 天线、107.5×107.5×176mm；原写 574+2402+4323/3×2.5G              |
+| TP-Link Deco BE75                      | BE17000（688+4320+11520）、1×10G Combo + 1×2.5G + 1×1G、8 天线、118×118×198mm；原写 BE19000               |
+| TP-Link Deco BE85                      | BE22000（1376+8640+11520）、1×10G Combo + 1×10G + 2×2.5G + USB、8 天线、128×128×236mm；原写 14400/12 天线 |
+| Tenda AX12                             | AX3000、128MB、双核 1.2GHz、4×1G；原写成 AX1500/256MB                                                     |
+| Xiaomi Mi Router 4A                    | 1×100M WAN + 2×100M LAN、MT7628DA 580MHz；原端口误写 2.5G/千兆                                            |
+| Mercusys AC12                          | 1×100M WAN + 3×100M LAN，features 改访客网络/WPA3/IPv6；原写 2.5G 且误用 MiWiFi                           |
+| Zyxel AX7501-B0                        | 双频 AX6000（1148+4804）、8 天线、10G SFP+ + 10G LAN + 4×1G + FXS + USB；原写三频                         |
+| Ubiquiti U7 Pro Max                    | 2.5G PoE 口，明确为企业级无线 AP；原 features 误写 10G Port、描述称路由器                                 |
+| Netgear RS700S                         | 删除与 `netgear-nighthawk-rs700s` 重复的旧记录，保留 `netgear-rs700s`，图片映射迁移                       |
+| Netgear RS600                          | 新增 BE18000、四核 2.0GHz、2GB + 512MB、双 10G + 3×1G + USB、8 天线、257.5×101.6×150mm、1.24kg            |
+| MikroTik 全系                          | 移除无官方依据的「微客」，品牌显示与 6 条描述统一为 MikroTik                                              |
+| RB5009 / hAP ac3 / N60 Pro / Archer C7 | 补全漏写的 USB 与端口规格；修复 `1x 2.5G...` 等占位文本                                                   |
 
 ## 4. 新增机型（8 款）
 

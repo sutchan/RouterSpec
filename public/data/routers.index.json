@@ -8,16 +8,18 @@
     "price_range": "¥4500-¥5500",
     "release_date": "2023",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
+    "wireless_speed": "BE24000 (1376+5760+5760+11520 Mbps)",
     "cpu": "Qualcomm IPQ9570 (4-core 2.2GHz)",
     "ram": "2GB DDR4",
     "flash": "1GB",
-    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 2x USB 3.0",
+    "ports": "1x 10G SFP+/RJ45 Combo WAN/LAN, 1x 10G WAN/LAN, 4x 2.5G LAN, 1x 1G LAN, 1x USB 3.0, 1x USB 2.0",
     "features": [
-      "Mesh",
-      "Security",
+      "WiFi 7",
+      "Quad-Band",
+      "10G Port",
       "LED Display",
-      "10G Port"
+      "USB 3.0",
+      "EasyMesh"
     ],
     "status": "active"
   },
@@ -73,15 +75,18 @@
     "price_range": "¥1200-¥1800",
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE6500 (574+2402+3600 Mbps)",
-    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
-    "ram": "512MB DDR4",
+    "wireless_speed": "BE9300 (574+2880+5760 Mbps)",
+    "cpu": "2.2GHz",
+    "ram": "512MB",
     "flash": "256MB",
-    "ports": "1x 2.5G WAN/LAN, 4x 1G LAN",
+    "ports": "1x 2.5G WAN, 4x 2.5G LAN, 1x USB 3.0",
     "features": [
-      "Mesh",
-      "Security",
-      "OFDMA"
+      "WiFi 7",
+      "Tri-Band",
+      "2.5G Port",
+      "USB 3.0",
+      "EasyMesh",
+      "HomeShield"
     ],
     "status": "active"
   },
@@ -94,15 +99,16 @@
     "price_range": "¥500-¥800",
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE3600 (574+2402+684 Mbps)",
-    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
-    "ram": "256MB DDR4",
+    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "128MB",
-    "ports": "1x 2.5G WAN/LAN, 3x 1G LAN",
+    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
     "features": [
       "Mesh",
-      "Security",
-      "OFDMA"
+      "HomeShield",
+      "MLO",
+      "USB 3.0"
     ],
     "status": "active"
   },
@@ -1762,15 +1768,16 @@
     "price_range": "¥800-¥1200",
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE11000 (574+2402+4323 Mbps)",
-    "cpu": "Qualcomm IPQ5018 (2-core 1.0GHz)",
-    "ram": "512MB DDR4",
+    "wireless_speed": "BE11000 (688+4324+5765 Mbps)",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "256MB",
-    "ports": "3x 2.5G WAN/LAN",
+    "ports": "4x 2.5G WAN/LAN, 1x USB 3.0 (per unit)",
     "features": [
       "Deco Mesh",
       "AI-Driven Mesh",
-      "Security"
+      "MLO",
+      "USB 3.0"
     ],
     "status": "active"
   },
@@ -2596,15 +2603,17 @@
     "price_range": "¥3500-¥4500",
     "release_date": "2023",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE22000 (1376+5760+14400 Mbps)",
-    "cpu": "Qualcomm (4-core 2.2GHz)",
-    "ram": "2GB",
+    "wireless_speed": "BE22000 (1376+8640+11520 Mbps)",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "512MB",
-    "ports": "2x 10G WAN/LAN, 2x 2.5G LAN",
+    "ports": "1x 10G SFP+/RJ45 Combo WAN/LAN, 1x 10G WAN/LAN, 2x 2.5G WAN/LAN, 1x USB 3.0",
     "features": [
-      "Mesh",
-      "Security",
-      "10G Port"
+      "Deco Mesh",
+      "WiFi 7",
+      "Tri-Band",
+      "10G Port",
+      "USB 3.0"
     ],
     "status": "active"
   },
@@ -2617,14 +2626,17 @@
     "price_range": "¥2000-¥2800",
     "release_date": "2023",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
-    "cpu": "Qualcomm (4-core 1.5GHz)",
-    "ram": "1GB",
+    "wireless_speed": "BE17000 (688+4320+11520 Mbps)",
+    "cpu": "官方未公布",
+    "ram": "官方未公布",
     "flash": "256MB",
-    "ports": "2x 2.5G WAN/LAN",
+    "ports": "1x 10G RJ45/SFP+ Combo WAN/LAN, 1x 2.5G WAN/LAN, 1x 1G WAN/LAN",
     "features": [
-      "Mesh",
-      "Security"
+      "Deco Mesh",
+      "WiFi 7",
+      "Tri-Band",
+      "10G Port",
+      "MLO"
     ],
     "status": "active"
   },

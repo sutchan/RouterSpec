@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-b.ts
-// Version: v0.13.38
+// Version: v0.13.54
 
 import type { NestedTranslations } from '../types';
 
@@ -96,7 +96,7 @@ export const enPartB: NestedTranslations = {
       },
       '2': {
         title: 'Inspect the specs',
-        desc: 'Open the detail page for the official image, price range and 16 core specs.',
+        desc: 'Open the detail page for the model photo (brand logo fallback), price range and 16 core specs.',
       },
       '3': {
         title: 'Compare and share',
@@ -107,7 +107,7 @@ export const enPartB: NestedTranslations = {
       title: 'Search, filter and sort',
       desc: 'Narrow the list quickly and find the model you need.',
       '1': 'Type a router name, model or brand in the top search box. Chinese and English both work, and matching is case-insensitive.',
-      '2': 'Combine the brand and WiFi standard filters. Filters are not written to the URL and reset after a refresh.',
+      '2': 'Combine the brand and WiFi standard filters. In-page filters are not written back to the URL. When you arrive from a homepage shortcut or a parameterized link, q, brand and wifi are used as initial conditions and survive a refresh.',
       '3': 'Sort by release date, price or model, in ascending or descending order. Release date descending is the default.',
       '4': 'Each page shows 12 models by default; change it to 24 or 48 in settings. Paging keeps the current search and filters.',
       '5': 'Click the eye icon on a card for a quick preview of key specs without leaving the list.',
@@ -116,7 +116,7 @@ export const enPartB: NestedTranslations = {
     detail: {
       title: 'Detail page and spec table',
       desc: 'The key facts for judging whether a router is worth buying.',
-      '1': 'The top section shows the official model image, reference price range, release year, WiFi standard and wireless rate.',
+      '1': 'The top section shows the model photo (brand logo fallback when unavailable), reference price range, release year, WiFi standard and wireless rate.',
       '2': 'The 16 core spec rows cover the processor, memory, flash, wireless chipset, ports and antennas.',
       '3': 'Switch between the table view and the spec-card view; the card view works better on mobile.',
       '4': 'Add the model to a comparison or copy its link directly from the detail page.',
@@ -204,7 +204,7 @@ export const enPartB: NestedTranslations = {
       title: 'App Settings',
       showModelImage: 'Product Model Image',
       showModelImageDesc:
-        'When on, detail and card pages use the brand image as the model hero image; when off, a neutral placeholder is used.',
+        'When on, the model photo is shown first; models without a real photo fall back to the brand logo at about 30% size. When off, a neutral placeholder is always shown.',
       close: 'Close',
     },
     usage: {
@@ -223,7 +223,7 @@ export const enPartB: NestedTranslations = {
     title: 'App Settings',
     showModelImage: 'Product Model Image',
     showModelImageDesc:
-      'When on, detail and card pages use the brand image as the model hero image; when off, a neutral placeholder is used.',
+      'When on, the model photo is shown first; models without a real photo fall back to the brand logo at about 30% size. When off, a neutral placeholder is always shown.',
     defaultSort: 'Default Sort',
     defaultSortDesc: 'Sort order applied when entering the router list.',
     pageSize: 'Page Size',

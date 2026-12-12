@@ -52,14 +52,15 @@
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
-    "cpu": "官方未公布",
+    "cpu": "2.0GHz quad-core",
     "ram": "官方未公布",
     "flash": "官方未公布",
     "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
     "features": [
       "Mesh",
       "HomeShield",
-      "MLO"
+      "MLO",
+      "USB 3.0"
     ],
     "status": "active"
   },
@@ -286,7 +287,7 @@
     "cpu": "Qualcomm QCA9880 (720MHz)",
     "ram": "128MB",
     "flash": "8MB",
-    "ports": "1x 1G WAN, 4x 1G LAN",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 2.0",
     "features": [
       "Dual-Band",
       "Beamforming",
@@ -553,24 +554,25 @@
     "status": "discontinued"
   },
   {
-    "id": "netgear-nighthawk-rs700s",
+    "id": "netgear-rs600",
     "brand": "Netgear",
     "brand_zh": "网件",
-    "model": "Nighthawk RS700S",
-    "name": "Netgear Nighthawk RS700S",
-    "price_range": "¥4500-¥5500",
-    "release_date": "2023",
+    "model": "Nighthawk RS600",
+    "name": "Netgear Nighthawk RS600",
+    "price_range": "¥3299-¥3999",
+    "release_date": "2024-09",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE19000 (1150+5760+11520 Mbps)",
-    "cpu": "Broadcom BCM6756 (4-core 2.0GHz)",
-    "ram": "1GB DDR4",
-    "flash": "512MB",
-    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.2",
+    "wireless_speed": "BE18000 (0.7+5.8+11.5 Gbps)",
+    "cpu": "Quad-core 2.0GHz",
+    "ram": "2GB",
+    "flash": "512MB NAND",
+    "ports": "1x 10G WAN, 1x 10G LAN, 3x 1G LAN, 1x USB 3.0",
     "features": [
-      "Netgear Armor",
-      "Orbi Mesh",
-      "Smart Parental Controls",
-      "Multi-Gig Ports"
+      "WiFi 7",
+      "Tri-Band",
+      "10G Port",
+      "NETGEAR Armor",
+      "VPN"
     ],
     "status": "active"
   },
@@ -1562,7 +1564,7 @@
   {
     "id": "mikrotik-rb5009",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "RB5009UG+S+IN",
     "name": "MikroTik RB5009UG+S+IN",
     "price_range": "¥1500-¥1800",
@@ -1572,7 +1574,7 @@
     "cpu": "Marvell Armada 88F7040 (4-core 1.4GHz)",
     "ram": "1GB DDR4",
     "flash": "1GB NAND",
-    "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+",
+    "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+, 1x USB 3.0",
     "features": [
       "RouterOS",
       "Container Support",
@@ -1583,7 +1585,7 @@
   {
     "id": "mikrotik-hap-ac3",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "hAP ac3",
     "name": "MikroTik hAP ac3",
     "price_range": "¥400-¥500",
@@ -1593,7 +1595,7 @@
     "cpu": "Qualcomm QCA9556 (1-core 775MHz)",
     "ram": "128MB",
     "flash": "16MB",
-    "ports": "1x 1G WAN, 4x 1G LAN",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 2.0",
     "features": [
       "RouterOS",
       "PoE Out",
@@ -1653,10 +1655,10 @@
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
-    "cpu": "Dual-core 1.0GHz",
-    "ram": "512MB",
+    "cpu": "Qualcomm 4-core 1.1GHz",
+    "ram": "256MB",
     "flash": "官方未公布",
-    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "ports": "1x 2.5G WAN/LAN, 3x 1G WAN/LAN",
     "features": [
       "Mesh",
       "MLO",
@@ -1737,16 +1739,17 @@
     "price_range": "¥3500-¥4500",
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE19000 (1376+5764+11528 Mbps)",
+    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
     "cpu": "Quad-core 2.2GHz",
     "ram": "官方未公布",
     "flash": "官方未公布",
-    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
+    "ports": "1x 10G SFP+/RJ45 Combo WAN/LAN, 1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
     "features": [
       "Mesh",
       "Game Accelerator",
       "RGB",
-      "MLO"
+      "MLO",
+      "USB 3.0"
     ],
     "status": "active"
   },
@@ -2145,10 +2148,10 @@
     "release_date": "2019",
     "wifi_standard": "WiFi 5",
     "wireless_speed": "AC1200 (867+300 Mbps)",
-    "cpu": "MediaTek MT7628DA (2-core 880MHz)",
+    "cpu": "MediaTek MT7628DA (1-core 580MHz)",
     "ram": "64MB",
     "flash": "16MB",
-    "ports": "1x 2.5G... 4x GbE",
+    "ports": "1x 100M WAN, 2x 100M LAN",
     "features": [
       "MiWiFi"
     ],
@@ -2394,12 +2397,14 @@
     "release_date": "2019",
     "wifi_standard": "WiFi 5",
     "wireless_speed": "AC1200 (867+300 Mbps)",
-    "cpu": "MediaTek MT7628NN (2-core 580MHz)",
+    "cpu": "MediaTek MT7628NN (580MHz)",
     "ram": "64MB",
     "flash": "8MB",
-    "ports": "1x 2.5G... 3x Fast",
+    "ports": "1x 100M WAN, 3x 100M LAN",
     "features": [
-      "MiWiFi"
+      "Guest Network",
+      "WPA3",
+      "IPv6"
     ],
     "status": "discontinued"
   },
@@ -2546,7 +2551,7 @@
   {
     "id": "mikrotik-hap-ax3",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "hAP ax3",
     "name": "MikroTik hAP ax3",
     "price_range": "¥600-¥800",
@@ -2565,7 +2570,7 @@
   {
     "id": "mikrotik-cap-ac",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "cAP ac",
     "name": "MikroTik cAP ac",
     "price_range": "¥500-¥650",
@@ -2835,7 +2840,7 @@
     "price_range": "¥550-¥700",
     "release_date": "2024",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE7200 (1376+5764 Mbps)",
+    "wireless_speed": "BE7200 (1376+5765 Mbps，标称 7141Mbps)",
     "cpu": "ZTE ZX279133 (8-core NPU)",
     "ram": "1GB DDR4",
     "flash": "官方未公布",
@@ -2873,10 +2878,10 @@
     "brand_zh": "水星网络",
     "model": "Halo H25BE",
     "name": "Mercusys Halo H25BE",
-    "price_range": "¥400-¥600",
-    "release_date": "2024",
+    "price_range": "¥699-¥999",
+    "release_date": "2025-06",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "wireless_speed": "BE3600 (688+2880 Mbps)",
     "cpu": "官方未公布",
     "ram": "官方未公布",
     "flash": "官方未公布",
@@ -2945,9 +2950,9 @@
     "ports": "1x 2.5G LAN",
     "features": [
       "UniFi",
-      "PoE",
+      "PoE+",
       "Tri-band",
-      "10G Port"
+      "2.5G Port"
     ],
     "status": "active"
   },
@@ -2960,11 +2965,11 @@
     "price_range": "¥200-¥300",
     "release_date": "2021",
     "wifi_standard": "WiFi 6",
-    "wireless_speed": "AX1500 (300+1200 Mbps)",
-    "cpu": "Broadcom (dual-core 1.2GHz)",
-    "ram": "256MB",
-    "flash": "128MB",
-    "ports": "1x WAN, 3x LAN",
+    "wireless_speed": "AX3000 (574+2402 Mbps)",
+    "cpu": "Dual-core 1.2GHz",
+    "ram": "128MB",
+    "flash": "官方未公布",
+    "ports": "1x 1G WAN, 3x 1G LAN",
     "features": [
       "OFDMA",
       "Beamforming",
@@ -2995,7 +3000,7 @@
   {
     "id": "mikrotik-audience",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "Audience",
     "name": "MikroTik Audience",
     "price_range": "¥900-¥1200",
@@ -3005,7 +3010,7 @@
     "cpu": "IPQ4019 (quad-core 716MHz)",
     "ram": "256MB",
     "flash": "16MB",
-    "ports": "1x WAN, 2x LAN",
+    "ports": "1x 1G WAN, 2x 1G LAN, 1x USB 2.0",
     "features": [
       "RouterOS",
       "Mesh",
@@ -3016,7 +3021,7 @@
   {
     "id": "mikrotik-cap-ax",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "cAP ax",
     "name": "MikroTik cAP ax",
     "price_range": "¥600-¥800",
@@ -3026,7 +3031,7 @@
     "cpu": "IPQ-6010 (quad-core 1.2GHz)",
     "ram": "256MB",
     "flash": "128MB",
-    "ports": "1x 2.5G PoE-in, 1x LAN",
+    "ports": "1x 2.5G PoE-in, 1x 1G LAN",
     "features": [
       "RouterOS",
       "PoE",
@@ -3206,7 +3211,7 @@
     "price_range": "¥389",
     "release_date": "2026-10",
     "wifi_standard": "WiFi 7",
-    "wireless_speed": "BE6400 (576+5764 Mbps)",
+    "wireless_speed": "BE6400 (574+5765 Mbps，标称 6338Mbps)",
     "cpu": "Realtek RTL8198G (2-core 1.2GHz)",
     "ram": "512MB",
     "flash": "128MB",
@@ -3261,7 +3266,7 @@
     "features": [
       "Mesh",
       "2.5G Port",
-      "USB 3.0",
+      "USB 3.2",
       "NVMe",
       "VPN",
       "Security"
@@ -3279,9 +3284,9 @@
     "wifi_standard": "WiFi 7",
     "wireless_speed": "BE9300 (688+2882+5764 Mbps)",
     "cpu": "1.5GHz quad-core ARM",
-    "ram": "512MB DDR3L",
+    "ram": "512MB DDR4",
     "flash": "128MB NAND",
-    "ports": "1x 1G WAN, 3x 1G LAN",
+    "ports": "1x 2.5G WAN, 3x 2.5G LAN",
     "features": [
       "Mesh",
       "2.5G Port",
@@ -3939,7 +3944,7 @@
     "cpu": "4-core 2.0GHz",
     "ram": "512MB",
     "flash": "128MB",
-    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x Gigabit LAN",
+    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
     "features": [
       "WiFi 6",
       "2.5G Port",
@@ -4615,17 +4620,18 @@
     "price_range": "运营商定制",
     "release_date": "2021",
     "wifi_standard": "WiFi 6",
-    "wireless_speed": "AX6000 (574+4804+1148 Mbps)",
+    "wireless_speed": "AX6000 (1148+4804 Mbps)",
     "cpu": "官方未公布",
     "ram": "官方未公布",
     "flash": "官方未公布",
-    "ports": "1x 10G LAN, 4x Gigabit LAN, 2x FXS, 1x USB 3.0",
+    "ports": "1x 10G SFP+ WAN, 1x 10G LAN, 4x 1G LAN, 2x FXS, 1x USB 3.0",
     "features": [
       "WiFi 6",
+      "Dual-Band",
       "10G Port",
+      "SFP+",
       "FTTH",
-      "VoIP",
-      "Tri-Band"
+      "VoIP"
     ],
     "status": "active"
   },

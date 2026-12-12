@@ -33,6 +33,31 @@
 - 5 条 `N/A` 改为「官方未公布」或「无」，前端不再展示无意义的占位符。
 - 新增 6 条数据完整性测试，覆盖 ID 唯一性、年份一致、标准枚举、数值与文本一致、链接与图片格式。
 
+## 3.1 第二轮外部核验修正（v0.13.54，2026-12-12）
+
+首轮之外，逐条对照厂商官网/官方规格书复核，确认并修正以下不一致；未公布的内存、重量等不再猜测，统一写「官方未公布」。
+
+| 机型                                   | 修正内容                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Acer Connect Ovia T520                 | 1×2.5G WAN + 3×2.5G LAN，512MB DDR4；原写 1G 端口、DDR3L                                       |
+| Cudy WR5000                            | 4 根固定天线（5GHz 3T3R + 2.4GHz 2T2R）；原写 5 根                                             |
+| Keenetic Titan SE                      | 10 根内置天线、USB 3.2 + USB 2.0；补 DSL 与 M.2 2280                                           |
+| Xiaomi Router BE3600 2.5G              | 四核 1.1GHz、256MB、1×2.5G + 3×1G、4 天线、209.98×40.95×219.83mm；原描述误写成 BE7000T         |
+| Mercusys Halo H25BE                    | BE3600、3×1G、128×81.3×83.7mm、2025-06；原描述误写成 Halo BE25/BE5000                          |
+| ZTE 问天 BE7200 Pro+                   | 1GB、1376+5765（标称 7141）、8 天线、2×2.5G + 3×1G + USB；原描述误写成 Pro/512MB               |
+| TP-Link TL-7DR6460                     | 574+5765（标称 6338Mbps）；原写 576+5764                                                       |
+| TP-Link Archer GE800                   | 8 天线、292×207×224mm，补 10G Combo 与 USB；原描述误写成 Archer BE19000                        |
+| TP-Link Archer BE230                   | 1×2.5G WAN + 1×2.5G LAN + 3×1G + USB，4 天线；原 `port_specs` 写成 1×10G + 4×2.5G              |
+| Tenda AX12                             | AX3000、128MB、双核 1.2GHz、4×1G；原写成 AX1500/256MB                                          |
+| Xiaomi Mi Router 4A                    | 1×100M WAN + 2×100M LAN、MT7628DA 580MHz；原端口误写 2.5G/千兆                                 |
+| Mercusys AC12                          | 1×100M WAN + 3×100M LAN，features 改访客网络/WPA3/IPv6；原写 2.5G 且误用 MiWiFi                |
+| Zyxel AX7501-B0                        | 双频 AX6000（1148+4804）、8 天线、10G SFP+ + 10G LAN + 4×1G + FXS + USB；原写三频              |
+| Ubiquiti U7 Pro Max                    | 2.5G PoE 口，明确为企业级无线 AP；原 features 误写 10G Port、描述称路由器                      |
+| Netgear RS700S                         | 删除与 `netgear-nighthawk-rs700s` 重复的旧记录，保留 `netgear-rs700s`，图片映射迁移            |
+| Netgear RS600                          | 新增 BE18000、四核 2.0GHz、2GB + 512MB、双 10G + 3×1G + USB、8 天线、257.5×101.6×150mm、1.24kg |
+| MikroTik 全系                          | 移除无官方依据的「微客」，品牌显示与 6 条描述统一为 MikroTik                                   |
+| RB5009 / hAP ac3 / N60 Pro / Archer C7 | 补全漏写的 USB 与端口规格；修复 `1x 2.5G...` 等占位文本                                        |
+
 ## 4. 新增机型（8 款）
 
 | 年份 | 品牌    | 机型               | 关键规格                                                | 官方产品页                                                                                                               |
@@ -47,6 +72,8 @@
 | 2024 | Netgear | Nighthawk RS700S   | 三频 BE19000、1×10G WAN + 1×10G LAN + 4×1G、2GB + 512MB | [NETGEAR 官网](https://www.netgear.com/home/wifi/routers/rs700s/)                                                        |
 
 8 个产品页均于 2026-12-12 实际请求验证，返回 HTTP 200。新增机型暂无核实白底实拍图，继续回退品牌 Logo。
+
+补充：v0.13.54 复验时发现 `netgear-nighthawk-rs700s` 是与 RS700S 同名的重复旧记录，已删除并用 `netgear-rs600` 替换该条目；总数仍为 230，`netgear-rs700s` 保留正确记录与机型图。
 
 ## 5. 审计后指标
 

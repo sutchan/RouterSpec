@@ -36,6 +36,11 @@
         "count": 4,
         "speed": "2.5G",
         "type": "LAN"
+      },
+      {
+        "count": 2,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
     "antennas_count": 12,
@@ -93,40 +98,49 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "官方未公布",
+    "cpu": "2.0GHz quad-core",
     "ram": "官方未公布",
     "flash": "官方未公布",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
     "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
-    "features": ["Mesh", "HomeShield", "MLO"],
+    "features": ["Mesh", "HomeShield", "MLO", "USB 3.0"],
     "chipset": "Qualcomm",
-    "antennas": "10x High Gain",
+    "antennas": "4x External High-Gain",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "280 x 180 x 80 mm",
-    "weight": "1.7 kg",
+    "dimensions": "272.7 × 147 × 41.7 mm",
+    "weight": "540 g",
     "brand_zh": "普联",
     "name": "TP-Link Archer BE230",
     "image": "/images/routers/tp-link.svg",
     "product_url": "https://www.tp-link.com/",
     "status": "active",
-    "description": "TP-Link Archer BE230 是 普联 推出的 WiFi 7 双频路由器，发布于 2024。无线速率 BE3600 (688+2882 Mbps)，配备 1x 2.5G WAN、1x 2.5G LAN、3x 1G LAN 与 USB 3.0，支持 MLO 与 EasyMesh。",
-    "ram_mb": 1024,
+    "description": "TP-Link Archer BE230 是普联 2024 年推出的双频 WiFi 7 路由器，BE3600（688+2882Mbps），2.0GHz 四核处理器，配备 1 个 2.5G WAN、1 个 2.5G LAN、3 个千兆 LAN 与 USB 3.0，4 根外置天线，支持 MLO、Multi-RU、EasyMesh 与 HomeShield。",
     "wireless_speed_mbps": 3600,
     "port_specs": [
       {
         "count": 1,
-        "speed": "10G",
-        "type": "WAN/LAN"
+        "speed": "2.5G",
+        "type": "WAN"
       },
       {
-        "count": 4,
+        "count": 1,
         "speed": "2.5G",
         "type": "LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
-    "antennas_count": 10,
-    "dimensions_mm": [280, 180, 80],
-    "weight_g": 1700,
+    "antennas_count": 4,
+    "dimensions_mm": [272.7, 147, 41.7],
+    "weight_g": 540,
     "source_note": "TP-Link 官网 Archer BE230：BE3600 双频，2.5G WAN + 2.5G LAN + 3×1G LAN。"
   },
   {
@@ -567,7 +581,7 @@
     "ram": "128MB",
     "flash": "8MB",
     "wireless_speed": "AC1750 (450+1300 Mbps)",
-    "ports": "1x 1G WAN, 4x 1G LAN",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 2.0",
     "features": ["Dual-Band", "Beamforming", "USB 2.0"],
     "chipset": "Qualcomm",
     "antennas": "3x External",
@@ -592,6 +606,11 @@
         "count": 4,
         "speed": "1G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 2.0",
+        "type": "USB"
       }
     ],
     "antennas_count": 3,
@@ -1083,47 +1102,57 @@
     "weight_g": 395
   },
   {
-    "id": "netgear-nighthawk-rs700s",
+    "id": "netgear-rs600",
     "brand": "Netgear",
-    "model": "Nighthawk RS700S",
-    "price_range": "¥4500-¥5500",
-    "release_date": "2023",
-    "release_year": 2023,
-    "wifi_standard": "WiFi 7",
-    "cpu": "Broadcom BCM6756 (4-core 2.0GHz)",
-    "ram": "1GB DDR4",
-    "flash": "512MB",
-    "wireless_speed": "BE19000 (1150+5760+11520 Mbps)",
-    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.2",
-    "features": ["Netgear Armor", "Orbi Mesh", "Smart Parental Controls", "Multi-Gig Ports"],
-    "chipset": "Broadcom",
-    "antennas": "8x High Gain",
-    "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "300 x 200 x 80 mm",
-    "weight": "1.5 kg",
     "brand_zh": "网件",
-    "name": "Netgear Nighthawk RS700S",
-    "image": "/images/routers/netgear.svg",
-    "product_url": "https://www.netgear.com/",
-    "status": "active",
-    "description": "Netgear Nighthawk RS700S 是 网件 推出的 WiFi 7 标准高端路由器，发布于 2023。无线速率 BE19000 (1150+5760+11520 Mbps)，搭载 Broadcom BCM6756 (4-core 2.0GHz)，配备 1GB DDR4 内存。主要特性：Netgear Armor、Orbi Mesh、Smart Parental Controls。",
-    "ram_mb": 1024,
-    "wireless_speed_mbps": 19000,
+    "model": "Nighthawk RS600",
+    "name": "Netgear Nighthawk RS600",
+    "price_range": "¥3299-¥3999",
+    "release_date": "2024-09",
+    "release_year": 2024,
+    "wifi_standard": "WiFi 7",
+    "cpu": "Quad-core 2.0GHz",
+    "ram": "2GB",
+    "ram_mb": 2048,
+    "flash": "512MB NAND",
+    "wireless_speed": "BE18000 (0.7+5.8+11.5 Gbps)",
+    "wireless_speed_mbps": 18000,
+    "ports": "1x 10G WAN, 1x 10G LAN, 3x 1G LAN, 1x USB 3.0",
     "port_specs": [
       {
-        "count": 2,
+        "count": 1,
         "speed": "10G",
-        "type": "WAN/LAN"
+        "type": "WAN"
       },
       {
-        "count": 4,
-        "speed": "2.5G",
+        "count": 1,
+        "speed": "10G",
         "type": "LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
+    "features": ["WiFi 7", "Tri-Band", "10G Port", "NETGEAR Armor", "VPN"],
+    "chipset": "Broadcom",
+    "antennas": "8 根内置高性能天线",
     "antennas_count": 8,
-    "dimensions_mm": [300, 200, 80],
-    "weight_g": 1500
+    "protocols": ["IPv6", "WPA3"],
+    "dimensions": "257.5 × 101.6 × 150 mm",
+    "dimensions_mm": [257.5, 101.6, 150],
+    "weight": "1.24 kg",
+    "weight_g": 1240,
+    "image": "/images/routers/netgear.svg",
+    "product_url": "https://www.netgear.com/home/wifi/routers/rs600/",
+    "status": "active",
+    "description": "Netgear Nighthawk RS600 是网件 2024 年 9 月推出的三频 WiFi 7 路由器，BE18000（0.7+5.8+11.5Gbps），四核 2.0GHz 处理器、2GB 内存与 512MB NAND，提供 1 个 10G WAN、1 个 10G LAN、3 个千兆 LAN 与 USB 3.0，8 根内置天线，支持 NETGEAR Armor 与 VPN。"
   },
   {
     "id": "netgear-nighthawk-rs700",
@@ -3090,25 +3119,40 @@
     "ram": "1GB DDR4",
     "flash": "1GB NAND",
     "wireless_speed": "无",
-    "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+",
+    "ports": "1x 2.5G, 7x 1G, 1x 10G SFP+, 1x USB 3.0",
     "features": ["RouterOS", "Container Support", "USB 3.0"],
     "chipset": "Marvell",
     "antennas": "无",
     "protocols": ["IPv6", "MPLS", "BGP", "OSPF"],
     "dimensions": "220 x 125 x 22 mm",
     "weight": "0.9 kg",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "name": "MikroTik RB5009UG+S+IN",
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "active",
-    "description": "MikroTik RB5009UG+S+IN 是微客 2021 年推出的有线路由器，无内置 WiFi。搭载 Marvell Armada 88F7040 四核 1.4GHz 与 1GB DDR4，提供 1 个 2.5G、7 个千兆与 1 个 10G SFP+，支持 RouterOS 与容器。",
+    "description": "MikroTik RB5009UG+S+IN 是 MikroTik 于 2021 年推出的有线路由器，无内置 WiFi。搭载 Marvell Armada 88F7040 四核 1.4GHz 与 1GB DDR4，提供 1 个 2.5G、7 个千兆、1 个 10G SFP+ 与 USB 3.0，支持 RouterOS 与容器。",
     "ram_mb": 1024,
     "port_specs": [
       {
         "count": 1,
+        "speed": "2.5G",
+        "type": "LAN"
+      },
+      {
+        "count": 7,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
         "speed": "10G",
-        "type": "SFP"
+        "type": "SFP+"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
     "dimensions_mm": [220, 125, 22],
@@ -3128,19 +3172,19 @@
     "ram": "128MB",
     "flash": "16MB",
     "wireless_speed": "AC1300 (400+867 Mbps)",
-    "ports": "1x 1G WAN, 4x 1G LAN",
+    "ports": "1x 1G WAN, 4x 1G LAN, 1x USB 2.0",
     "features": ["RouterOS", "PoE Out", "USB 2.0"],
     "chipset": "Qualcomm",
     "antennas": "2x External",
     "protocols": ["IPv6", "VPN", "QoS"],
     "dimensions": "113 x 89 x 28 mm",
     "weight": "250 g",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "name": "MikroTik hAP ac3",
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "discontinued",
-    "description": "MikroTik hAP ac3 是 微客 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1300 (400+867 Mbps)，搭载 Qualcomm QCA9556 (1-core 775MHz)，配备 128MB 内存。主要特性：RouterOS、PoE Out、USB 2.0。",
+    "description": "MikroTik hAP ac3 是 MikroTik 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1300 (400+867 Mbps)，搭载 Qualcomm QCA9556 (1-core 775MHz)，配备 128MB 内存。主要特性：RouterOS、PoE Out、USB 2.0。",
     "ram_mb": 128,
     "wireless_speed_mbps": 1300,
     "port_specs": [
@@ -3153,6 +3197,11 @@
         "count": 4,
         "speed": "1G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 2.0",
+        "type": "USB"
       }
     ],
     "antennas_count": 2,
@@ -3248,40 +3297,39 @@
     "release_date": "2024",
     "release_year": 2024,
     "wifi_standard": "WiFi 7",
-    "cpu": "Dual-core 1.0GHz",
-    "ram": "512MB",
+    "cpu": "Qualcomm 4-core 1.1GHz",
+    "ram": "256MB",
     "flash": "官方未公布",
     "wireless_speed": "BE3600 (688+2882 Mbps)",
-    "ports": "1x 2.5G WAN, 3x 1G LAN",
+    "ports": "1x 2.5G WAN/LAN, 3x 1G WAN/LAN",
     "features": ["Mesh", "MLO", "OFDMA"],
     "chipset": "Qualcomm",
-    "antennas": "7x High Gain",
+    "antennas": "4x Internal High-Gain",
     "protocols": ["IPv6", "WPA3", "MiMo"],
-    "dimensions": "280 x 200 x 60 mm",
-    "weight": "1.2 kg",
+    "dimensions": "209.98 × 40.95 × 219.83 mm",
+    "weight": "官方未公布",
     "brand_zh": "小米",
     "name": "Xiaomi Router BE3600 2.5G Edition",
     "image": "/images/routers/xiaomi.svg",
     "product_url": "https://www.mi.com/",
     "status": "active",
-    "description": "Xiaomi Router BE7000T 是 小米 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7000 (574+2402+4032 Mbps)，搭载 Qualcomm IPQ5018 (2-core 1.0GHz)，配备 512MB DDR4 内存。主要特性：MiMo Mesh、NAS Support、Gaming Acceleration。",
-    "ram_mb": 512,
+    "description": "Xiaomi Router BE3600 2.5G Edition 是小米面向 2.5G 宽带的双频 WiFi 7 路由器，BE3600（688+2882Mbps），高通四核 1.1GHz、256MB 内存，1 个 2.5G WAN/LAN 与 3 个千兆 WAN/LAN 口，4 根内置高增益天线，支持 MLO、OFDMA 与小米 Mesh。",
+    "ram_mb": 256,
     "wireless_speed_mbps": 3600,
     "port_specs": [
       {
         "count": 1,
         "speed": "2.5G",
-        "type": "WAN"
+        "type": "WAN/LAN"
       },
       {
-        "count": 4,
-        "speed": "2.5G",
-        "type": "LAN"
+        "count": 3,
+        "speed": "1G",
+        "type": "WAN/LAN"
       }
     ],
-    "antennas_count": 7,
-    "dimensions_mm": [280, 200, 60],
-    "weight_g": 1200,
+    "antennas_count": 4,
+    "dimensions_mm": [209.98, 40.95, 219.83],
     "source_note": "小米商城 BE3600 2.5G 版：BE3600，2.5G 自适应 WAN，3×1G LAN。"
   },
   {
@@ -3410,25 +3458,29 @@
     "cpu": "Quad-core 2.2GHz",
     "ram": "官方未公布",
     "flash": "官方未公布",
-    "wireless_speed": "BE19000 (1376+5764+11528 Mbps)",
-    "ports": "2x 10G WAN/LAN, 4x 2.5G LAN",
-    "features": ["Mesh", "Game Accelerator", "RGB", "MLO"],
+    "wireless_speed": "BE19000 (1376+5760+11520 Mbps)",
+    "ports": "1x 10G SFP+/RJ45 Combo WAN/LAN, 1x 10G WAN/LAN, 4x 2.5G LAN, 1x USB 3.0",
+    "features": ["Mesh", "Game Accelerator", "RGB", "MLO", "USB 3.0"],
     "chipset": "Qualcomm",
-    "antennas": "12x High Gain",
+    "antennas": "8x Internal High-Gain",
     "protocols": ["IPv6", "WPA3", "EasyMesh", "MLO"],
-    "dimensions": "300 x 200 x 90 mm",
-    "weight": "2.2 kg",
+    "dimensions": "292 × 207 × 224 mm",
+    "weight": "官方未公布",
     "brand_zh": "普联",
     "name": "TP-Link Archer GE800",
     "image": "/images/routers/tp-link.svg",
     "product_url": "https://www.tp-link.com/",
     "status": "active",
-    "description": "TP-Link Archer BE19000 是 普联 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE19000 (1376+5760+11520 Mbps)，搭载 Qualcomm IPQ9570 (4-core 2.2GHz)，配备 2GB DDR4 内存。主要特性：EasyMesh、HomeShield Pro、LED Display。",
-    "ram_mb": 2048,
+    "description": "TP-Link Archer GE800 是普联 2024 年推出的三频 WiFi 7 电竞路由器，BE19000（1376+5760+11520Mbps），四核 2.2GHz，配备 2 个 10G 口（含 1 个 SFP+/RJ45 Combo）、4 个 2.5G LAN 与 USB 3.0，8 根内置天线，支持 EasyMesh、Game Accelerator 与多色灯效。",
     "wireless_speed_mbps": 19000,
     "port_specs": [
       {
-        "count": 2,
+        "count": 1,
+        "speed": "10G",
+        "type": "SFP+/RJ45 Combo"
+      },
+      {
+        "count": 1,
         "speed": "10G",
         "type": "WAN/LAN"
       },
@@ -3436,11 +3488,15 @@
         "count": 4,
         "speed": "2.5G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
-    "antennas_count": 12,
-    "dimensions_mm": [300, 200, 90],
-    "weight_g": 2200,
+    "antennas_count": 8,
+    "dimensions_mm": [292, 207, 224],
     "source_note": "TP-Link 官网 Archer GE800：BE19000 三频电竞路由，2×10G + 4×2.5G。"
   },
   {
@@ -3756,7 +3812,7 @@
       },
       {
         "count": 1,
-        "speed": "",
+        "speed": "USB 3.0",
         "type": "USB"
       }
     ]
@@ -3847,7 +3903,7 @@
       },
       {
         "count": 1,
-        "speed": "",
+        "speed": "USB 3.0",
         "type": "USB"
       }
     ]
@@ -3975,7 +4031,7 @@
       },
       {
         "count": 2,
-        "speed": "",
+        "speed": "USB 3.0 / 2.0",
         "type": "USB"
       }
     ]
@@ -4098,7 +4154,7 @@
       },
       {
         "count": 2,
-        "speed": "",
+        "speed": "USB 3.0",
         "type": "USB"
       }
     ]
@@ -4230,13 +4286,13 @@
       },
       {
         "count": 1,
-        "speed": "",
+        "speed": "USB 3.0",
         "type": "USB"
       },
       {
         "count": 1,
         "speed": "eSATA",
-        "type": "LAN"
+        "type": "eSATA"
       }
     ]
   },
@@ -4250,30 +4306,34 @@
     "release_date": "2019",
     "release_year": 2019,
     "wifi_standard": "WiFi 5",
-    "cpu": "MediaTek MT7628DA (2-core 880MHz)",
+    "cpu": "MediaTek MT7628DA (1-core 580MHz)",
     "ram": "64MB",
     "flash": "16MB",
     "wireless_speed": "AC1200 (867+300 Mbps)",
-    "ports": "1x 2.5G... 4x GbE",
+    "ports": "1x 100M WAN, 2x 100M LAN",
     "features": ["MiWiFi"],
     "chipset": "MediaTek",
     "antennas": "4x External",
     "protocols": ["IPv6", "WPA2"],
-    "dimensions": "180 x 120 x 30 mm",
-    "weight": "0.3 kg",
+    "dimensions": "188 × 100.5 × 175 mm",
+    "weight": "官方未公布",
     "image": "/images/routers/xiaomi.svg",
     "product_url": "https://www.mi.com/",
     "status": "discontinued",
-    "description": "Xiaomi Mi Router 4A 是 小米 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7628DA (2-core 880MHz)，配备 64MB 内存。主要特性：MiWiFi。",
+    "description": "Xiaomi Mi Router 4A 是小米 2019 年推出的 AC1200 双频百兆路由器，5GHz 867Mbps、2.4GHz 300Mbps，MT7628DA 580MHz 处理器、64MB 内存与 16MB 闪存，提供 1 个百兆 WAN 与 2 个百兆 LAN 口，4 根外置全向天线，支持米家 App 管理。",
     "ram_mb": 64,
     "wireless_speed_mbps": 1200,
     "antennas_count": 4,
-    "dimensions_mm": [180, 120, 30],
-    "weight_g": 300,
+    "dimensions_mm": [188, 100.5, 175],
     "port_specs": [
       {
         "count": 1,
-        "speed": "2.5G",
+        "speed": "100M",
+        "type": "WAN"
+      },
+      {
+        "count": 2,
+        "speed": "100M",
         "type": "LAN"
       }
     ]
@@ -4804,30 +4864,35 @@
     "release_date": "2019",
     "release_year": 2019,
     "wifi_standard": "WiFi 5",
-    "cpu": "MediaTek MT7628NN (2-core 580MHz)",
+    "cpu": "MediaTek MT7628NN (580MHz)",
     "ram": "64MB",
     "flash": "8MB",
     "wireless_speed": "AC1200 (867+300 Mbps)",
-    "ports": "1x 2.5G... 3x Fast",
-    "features": ["MiWiFi"],
+    "ports": "1x 100M WAN, 3x 100M LAN",
+    "features": ["Guest Network", "WPA3", "IPv6"],
     "chipset": "MediaTek",
     "antennas": "4x External",
     "protocols": ["IPv6", "WPA2"],
-    "dimensions": "180 x 120 x 30 mm",
-    "weight": "0.25 kg",
+    "dimensions": "222 × 140 × 32 mm",
+    "weight": "270 g",
     "image": "/images/routers/mercusys.svg",
     "product_url": "https://www.mercusys.com/",
     "status": "discontinued",
-    "description": "Mercusys AC12 是 水星网络 推出的 WiFi 5 标准路由器，发布于 2019。无线速率 AC1200 (867+300 Mbps)，搭载 MediaTek MT7628NN (2-core 580MHz)，配备 64MB 内存。主要特性：MiWiFi。",
+    "description": "Mercusys AC12 是水星网络 AC1200 双频路由器，5GHz 867Mbps、2.4GHz 300Mbps，MT7628NN 580MHz 处理器、64MB 内存，提供 1 个百兆 WAN 与 3 个百兆 LAN 口，4 根 5dBi 外置天线，支持访客网络、IPv6 与 WPA3。",
     "ram_mb": 64,
     "wireless_speed_mbps": 1200,
     "antennas_count": 4,
-    "dimensions_mm": [180, 120, 30],
-    "weight_g": 250,
+    "dimensions_mm": [222, 140, 32],
+    "weight_g": 270,
     "port_specs": [
       {
         "count": 1,
-        "speed": "2.5G",
+        "speed": "100M",
+        "type": "WAN"
+      },
+      {
+        "count": 3,
+        "speed": "100M",
         "type": "LAN"
       }
     ]
@@ -5112,7 +5177,7 @@
   {
     "id": "mikrotik-hap-ax3",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "hAP ax3",
     "name": "MikroTik hAP ax3",
     "price_range": "¥600-¥800",
@@ -5133,7 +5198,7 @@
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "active",
-    "description": "MikroTik hAP ax3 是 微客 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX1800 (1201+574 Mbps)，搭载 Qualcomm IPQ6010 (4-core 1.8GHz)，配备 1GB 内存。主要特性：RouterOS。",
+    "description": "MikroTik hAP ax3 是 MikroTik 推出的 WiFi 6 标准路由器，发布于 2022。无线速率 AX1800 (1201+574 Mbps)，搭载 Qualcomm IPQ6010 (4-core 1.8GHz)，配备 1GB 内存。主要特性：RouterOS。",
     "ram_mb": 1024,
     "wireless_speed_mbps": 1800,
     "antennas_count": 4,
@@ -5152,7 +5217,7 @@
       },
       {
         "count": 1,
-        "speed": "",
+        "speed": "USB 3.0",
         "type": "USB"
       }
     ]
@@ -5160,7 +5225,7 @@
   {
     "id": "mikrotik-cap-ac",
     "brand": "MikroTik",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "model": "cAP ac",
     "name": "MikroTik cAP ac",
     "price_range": "¥500-¥650",
@@ -5181,7 +5246,7 @@
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "discontinued",
-    "description": "MikroTik cAP ac 是 微客 推出的 WiFi 5 标准路由器，发布于 2017。无线速率 AC1200 (867+300 Mbps)，搭载 Qualcomm IPQ4018 (4-core 716MHz)，配备 128MB 内存。主要特性：RouterOS、PoE。",
+    "description": "MikroTik cAP ac 是 MikroTik 推出的 WiFi 5 标准路由器，发布于 2017。无线速率 AC1200 (867+300 Mbps)，搭载 Qualcomm IPQ4018 (4-core 716MHz)，配备 128MB 内存。主要特性：RouterOS、PoE。",
     "ram_mb": 128,
     "wireless_speed_mbps": 1200,
     "antennas_count": 2,
@@ -5708,37 +5773,42 @@
     "cpu": "ZTE ZX279133 (8-core NPU)",
     "ram": "1GB DDR4",
     "flash": "官方未公布",
-    "wireless_speed": "BE7200 (1376+5764 Mbps)",
+    "wireless_speed": "BE7200 (1376+5765 Mbps，标称 7141Mbps)",
     "ports": "2x 2.5G WAN/LAN, 3x 1G LAN, 1x USB 3.0",
     "features": ["Mesh", "Gaming", "MLO", "NAS"],
     "chipset": "ZTE",
-    "antennas": "6x External",
+    "antennas": "8x External",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "240 × 160 × 60 mm",
-    "weight": "0.6 kg",
+    "dimensions": "278 × 236 × 45 mm",
+    "weight": "1.13 kg",
     "brand_zh": "中兴",
     "name": "ZTE 问天 BE7200 Pro+",
     "image": "/images/routers/zte.svg",
     "product_url": "https://www.zte.com.cn/",
     "status": "active",
-    "description": "ZTE 问天 BE7200 Pro 是 中兴 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE7200 (1376+5760 Mbps)，搭载 ZX279133 (2-core 1.2GHz)，配备 512MB 内存。主要特性：EasyMesh、Game Turbo。",
+    "description": "ZTE 问天 BE7200 Pro+ 是中兴 2024 年推出的双频 WiFi 7 电竞路由器，2.4GHz 1376Mbps + 5GHz 5765Mbps（标称 7141Mbps），8 根外置天线，配备 1GB 内存、2 个 2.5G 网口、3 个千兆网口与 USB 3.0，支持双 WAN、双 LAN 聚合、EasyMesh 与网易 UU 加速。",
     "ram_mb": 1024,
     "wireless_speed_mbps": 7200,
     "port_specs": [
       {
-        "count": 1,
+        "count": 2,
         "speed": "2.5G",
-        "type": "WAN"
+        "type": "WAN/LAN"
       },
       {
         "count": 3,
         "speed": "1G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
       }
     ],
-    "antennas_count": 6,
-    "dimensions_mm": [240, 160, 60],
-    "weight_g": 600,
+    "antennas_count": 8,
+    "dimensions_mm": [278, 236, 45],
+    "weight_g": 1130,
     "source_note": "中兴官网问天 BE7200 Pro+：双 2.5G + 3×1G，1GB 内存，USB 3.0。"
   },
   {
@@ -5788,39 +5858,36 @@
     "id": "mercusys-halo-h25be",
     "brand": "Mercusys",
     "model": "Halo H25BE",
-    "price_range": "¥400-¥600",
-    "release_date": "2024",
-    "release_year": 2024,
+    "price_range": "¥699-¥999",
+    "release_date": "2025-06",
+    "release_year": 2025,
     "wifi_standard": "WiFi 7",
     "cpu": "官方未公布",
     "ram": "官方未公布",
     "flash": "官方未公布",
-    "wireless_speed": "BE3600 (688+2882 Mbps)",
+    "wireless_speed": "BE3600 (688+2880 Mbps)",
     "ports": "3x 1G WAN/LAN (per unit)",
     "features": ["Mesh", "MLO", "WPA3"],
     "chipset": "MediaTek",
-    "antennas": "4x Internal",
+    "antennas": "内置天线",
     "protocols": ["IPv6", "WPA3", "EasyMesh"],
-    "dimensions": "110 × 110 × 110 mm",
-    "weight": "0.4 kg",
+    "dimensions": "128 × 81.3 × 83.7 mm",
+    "weight": "官方未公布",
     "brand_zh": "水星网络",
     "name": "Mercusys Halo H25BE",
     "image": "/images/routers/mercusys.svg",
     "product_url": "https://www.mercusys.com/",
     "status": "active",
-    "description": "Mercusys Halo BE25 是 水星网络 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE5000 (688+4323 Mbps)，搭载 MediaTek (2-core 1.0GHz)，配备 256MB 内存。主要特性：EasyMesh、Whole-Home。",
-    "ram_mb": 256,
+    "description": "Mercusys Halo H25BE 是水星网络推出的 BE3600 双频 WiFi 7 Mesh 系统，5GHz 2880Mbps、2.4GHz 688Mbps，每只提供 3 个千兆 WAN/LAN 自适应口，支持 MLO、Multi-RU 与 WPA3，3 只套装覆盖约 650㎡。",
     "wireless_speed_mbps": 3600,
     "port_specs": [
       {
-        "count": 2,
-        "speed": "2.5G",
+        "count": 3,
+        "speed": "1G",
         "type": "WAN/LAN"
       }
     ],
-    "antennas_count": 4,
-    "dimensions_mm": [110, 110, 110],
-    "weight_g": 400,
+    "dimensions_mm": [128, 81.3, 83.7],
     "source_note": "Mercusys 官网 Halo H25BE：BE3600 双频 Mesh，每台 3×1G WAN/LAN。"
   },
   {
@@ -5917,7 +5984,7 @@
     "flash": "256MB",
     "wireless_speed": "BE11000 (688+5760+4323 Mbps)",
     "ports": "1x 2.5G LAN",
-    "features": ["UniFi", "PoE", "Tri-band", "10G Port"],
+    "features": ["UniFi", "PoE+", "Tri-band", "2.5G Port"],
     "chipset": "Qualcomm",
     "antennas": "8x Internal",
     "protocols": ["IPv6", "WPA3"],
@@ -5928,7 +5995,7 @@
     "image": "/images/routers/ubiquiti.svg",
     "product_url": "https://ui.com/",
     "status": "active",
-    "description": "Ubiquiti U7 Pro Max 是 优倍快 推出的 WiFi 7 标准高端路由器，发布于 2024。无线速率 BE11000 (688+5760+4323 Mbps)，搭载 Qualcomm (4-core 1.5GHz)，配备 1GB 内存。主要特性：UniFi、PoE+、Tri-band。",
+    "description": "Ubiquiti U7 Pro Max 是优倍快 2024 年推出的企业级三频 WiFi 7 无线 AP（需 UniFi 网关/控制器），BE11000（688+5760+4323Mbps），Qualcomm 四核 1.5GHz、1GB 内存，1 个 2.5G PoE 供电口，8 根内置天线，支持 UniFi 集中管理与 PoE+。",
     "ram_mb": 1024,
     "wireless_speed_mbps": 11000,
     "port_specs": [
@@ -5950,37 +6017,36 @@
     "release_date": "2021",
     "release_year": 2021,
     "wifi_standard": "WiFi 6",
-    "cpu": "Broadcom (dual-core 1.2GHz)",
-    "ram": "256MB",
-    "flash": "128MB",
-    "wireless_speed": "AX1500 (300+1200 Mbps)",
-    "ports": "1x WAN, 3x LAN",
+    "cpu": "Dual-core 1.2GHz",
+    "ram": "128MB",
+    "flash": "官方未公布",
+    "wireless_speed": "AX3000 (574+2402 Mbps)",
+    "ports": "1x 1G WAN, 3x 1G LAN",
     "features": ["OFDMA", "Beamforming", "Mu-MIMO"],
     "chipset": "Broadcom",
     "antennas": "4x External",
     "protocols": ["IPv6", "WPA3"],
-    "dimensions": "220 x 140 x 40 mm",
-    "weight": "0.35 kg",
+    "dimensions": "222 × 216.5 × 49.8 mm",
+    "weight": "官方未公布",
     "brand_zh": "腾达",
     "name": "Tenda AX12",
     "image": "/images/routers/tenda.svg",
     "product_url": "https://www.tenda.com.cn/",
     "status": "active",
-    "description": "Tenda AX12 是 腾达 推出的 WiFi 6 标准路由器，发布于 2021。无线速率 AX1500 (300+1200 Mbps)，搭载 Broadcom (dual-core 1.2GHz)，主要特性：OFDMA、Beamforming、Mu-MIMO。",
-    "ram_mb": 256,
-    "wireless_speed_mbps": 1500,
+    "description": "Tenda AX12 是腾达 AX3000 双频千兆 WiFi 6 路由器，5GHz 2402Mbps、2.4GHz 574Mbps，双核 1.2GHz 处理器与 128MB 内存，提供 1 个千兆 WAN 与 3 个千兆 LAN 口，4 根外置天线，支持 160MHz、OFDMA、MU-MIMO、Beamforming 与 WPA3。",
+    "ram_mb": 128,
+    "wireless_speed_mbps": 3000,
     "antennas_count": 4,
-    "dimensions_mm": [220, 140, 40],
-    "weight_g": 350,
+    "dimensions_mm": [222, 216.5, 49.8],
     "port_specs": [
       {
         "count": 1,
-        "speed": "",
+        "speed": "1G",
         "type": "WAN"
       },
       {
         "count": 3,
-        "speed": "",
+        "speed": "1G",
         "type": "LAN"
       }
     ]
@@ -6018,12 +6084,12 @@
     "port_specs": [
       {
         "count": 1,
-        "speed": "",
+        "speed": "1G",
         "type": "WAN"
       },
       {
         "count": 3,
-        "speed": "",
+        "speed": "1G",
         "type": "LAN"
       }
     ]
@@ -6040,19 +6106,19 @@
     "ram": "256MB",
     "flash": "16MB",
     "wireless_speed": "AX1800 (dual-band)",
-    "ports": "1x WAN, 2x LAN",
+    "ports": "1x 1G WAN, 2x 1G LAN, 1x USB 2.0",
     "features": ["RouterOS", "Mesh", "USB 2.0"],
     "chipset": "Qualcomm",
     "antennas": "4x Internal",
     "protocols": ["IPv6", "WPA3", "CAPsMAN"],
     "dimensions": "200 x 100 x 60 mm",
     "weight": "0.6 kg",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "name": "MikroTik Audience",
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "active",
-    "description": "MikroTik Audience 是 微客 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (dual-band)，搭载 IPQ4019 (quad-core 716MHz)，主要特性：RouterOS、Mesh、USB 2.0。",
+    "description": "MikroTik Audience 是 MikroTik 推出的 WiFi 6 标准路由器，发布于 2020。无线速率 AX1800 (dual-band)，搭载 IPQ4019 (quad-core 716MHz)，主要特性：RouterOS、Mesh、USB 2.0。",
     "ram_mb": 256,
     "wireless_speed_mbps": 1800,
     "antennas_count": 4,
@@ -6061,13 +6127,18 @@
     "port_specs": [
       {
         "count": 1,
-        "speed": "",
+        "speed": "1G",
         "type": "WAN"
       },
       {
         "count": 2,
-        "speed": "",
+        "speed": "1G",
         "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 2.0",
+        "type": "USB"
       }
     ]
   },
@@ -6083,19 +6154,19 @@
     "ram": "256MB",
     "flash": "128MB",
     "wireless_speed": "AX1800 (dual-band)",
-    "ports": "1x 2.5G PoE-in, 1x LAN",
+    "ports": "1x 2.5G PoE-in, 1x 1G LAN",
     "features": ["RouterOS", "PoE", "CAPsMAN"],
     "chipset": "Qualcomm",
     "antennas": "2x Internal",
     "protocols": ["IPv6", "WPA3", "CAPsMAN"],
     "dimensions": "190 x 190 x 40 mm",
     "weight": "0.4 kg",
-    "brand_zh": "微客",
+    "brand_zh": "MikroTik",
     "name": "MikroTik cAP ax",
     "image": "/images/routers/mikrotik.svg",
     "product_url": "https://mikrotik.com/",
     "status": "active",
-    "description": "MikroTik cAP ax 是 微客 推出的 WiFi 6 标准路由器，发布于 2023。无线速率 AX1800 (dual-band)，搭载 IPQ-6010 (quad-core 1.2GHz)，主要特性：RouterOS、PoE、CAPsMAN。",
+    "description": "MikroTik cAP ax 是 MikroTik 推出的 WiFi 6 标准路由器，发布于 2023。无线速率 AX1800 (dual-band)，搭载 IPQ-6010 (quad-core 1.2GHz)，主要特性：RouterOS、PoE、CAPsMAN。",
     "ram_mb": 256,
     "wireless_speed_mbps": 1800,
     "antennas_count": 2,
@@ -6105,11 +6176,11 @@
       {
         "count": 1,
         "speed": "2.5G",
-        "type": "LAN"
+        "type": "PoE-in"
       },
       {
         "count": 1,
-        "speed": "",
+        "speed": "1G",
         "type": "LAN"
       }
     ]
@@ -6155,8 +6226,7 @@
     "protocols": ["IPv6", "WPA3", "MiMesh"],
     "dimensions": "242 x 70 x 273 mm",
     "dimensions_mm": [242, 70, 273],
-    "weight": "1.8 kg",
-    "weight_g": 1800,
+    "weight": "官方未公布",
     "image": "/images/routers/xiaomi.svg",
     "product_url": "https://www.mi.com/xiaomi-routers/be-10000-pro",
     "status": "active",
@@ -6436,7 +6506,7 @@
     "ram": "512MB",
     "ram_mb": 512,
     "flash": "128MB",
-    "wireless_speed": "BE6400 (576+5764 Mbps)",
+    "wireless_speed": "BE6400 (574+5765 Mbps，标称 6338Mbps)",
     "wireless_speed_mbps": 6400,
     "ports": "4x 2.5G WAN/LAN, 2x 1G LAN",
     "port_specs": [
@@ -6462,7 +6532,7 @@
     "image": "/images/routers/tp-link.svg",
     "product_url": "https://www.tp-link.com.cn/product_4681.html",
     "status": "active",
-    "description": "TP-Link 大道 BE6400（TL-7DR6460）是 2026 年 10 月上市的双频 WiFi 7 路由器，5GHz 5764Mbps、4T5R 像素天线与 5 颗外置 FEM，配备 4 个 2.5G + 2 个千兆网口。支持 4K QAM、MRU、Preamble Puncture、易展 Mesh、IPTV、VPN 与家长管控，389 元定位主流性价比。"
+    "description": "TP-Link 大道 BE6400（TL-7DR6460）是 2026 年 10 月上市的双频 WiFi 7 路由器，5GHz 5765Mbps、2.4GHz 574Mbps（标称 6338Mbps），4T5R 天线与 5 颗外置 FEM，配备 4 个 2.5G + 2 个千兆网口。支持 4K QAM、MRU、Preamble Puncture、易展 Mesh、IPTV、VPN 与家长管控。"
   },
   {
     "id": "cudy-wr5000",
@@ -6495,8 +6565,8 @@
     ],
     "features": ["Mesh", "2.5G Port", "OpenWrt", "VPN", "Security"],
     "chipset": "MediaTek",
-    "antennas": "5x External (5GHz 3T3R)",
-    "antennas_count": 5,
+    "antennas": "4x External (5GHz 3T3R + 2.4GHz 2T2R)",
+    "antennas_count": 4,
     "protocols": ["IPv6", "WPA3", "Cudy Mesh", "OpenWrt"],
     "dimensions": "183.3 x 109 x 34 mm",
     "dimensions_mm": [183.3, 109, 34],
@@ -6537,19 +6607,34 @@
       },
       {
         "count": 1,
-        "speed": "3.2",
+        "speed": "USB 3.2",
         "type": "USB"
+      },
+      {
+        "count": 1,
+        "speed": "USB 2.0",
+        "type": "USB"
+      },
+      {
+        "count": 1,
+        "speed": "VDSL/ADSL",
+        "type": "DSL"
+      },
+      {
+        "count": 1,
+        "speed": "NVMe",
+        "type": "M.2"
       }
     ],
-    "features": ["Mesh", "2.5G Port", "USB 3.0", "NVMe", "VPN", "Security"],
+    "features": ["Mesh", "2.5G Port", "USB 3.2", "NVMe", "VPN", "Security"],
     "chipset": "MediaTek",
-    "antennas": "9x Internal",
-    "antennas_count": 9,
+    "antennas": "10 根内置（2.4GHz 4 + 5GHz 5 + DFS 1）",
+    "antennas_count": 10,
     "protocols": ["IPv6", "WPA3", "Keenetic Mesh"],
-    "dimensions": "250 x 95 x 250 mm",
-    "dimensions_mm": [250, 95, 250],
-    "weight": "1.05 kg",
-    "weight_g": 1050,
+    "dimensions": "95 × 250 × 250 mm",
+    "dimensions_mm": [95, 250, 250],
+    "weight": "1.054 kg",
+    "weight_g": 1054,
     "image": "/images/placeholder-router.svg",
     "product_url": "https://keenetic.com/en/keenetic-titan-se",
     "status": "active",
@@ -6566,21 +6651,21 @@
     "release_year": 2026,
     "wifi_standard": "WiFi 7",
     "cpu": "1.5GHz quad-core ARM",
-    "ram": "512MB DDR3L",
+    "ram": "512MB DDR4",
     "ram_mb": 512,
     "flash": "128MB NAND",
     "wireless_speed": "BE9300 (688+2882+5764 Mbps)",
     "wireless_speed_mbps": 9300,
-    "ports": "1x 1G WAN, 3x 1G LAN",
+    "ports": "1x 2.5G WAN, 3x 2.5G LAN",
     "port_specs": [
       {
         "count": 1,
-        "speed": "1G",
+        "speed": "2.5G",
         "type": "WAN"
       },
       {
         "count": 3,
-        "speed": "1G",
+        "speed": "2.5G",
         "type": "LAN"
       }
     ],
@@ -6596,7 +6681,7 @@
     "image": "/images/placeholder-router.svg",
     "product_url": "https://www.acer.com/ph-en/networking/wi-fi/acer-connect-ovia-t520-wifi-7-tri-band-mesh-router",
     "status": "active",
-    "description": "Acer Connect Ovia T520 是宏碁 2026 年 CES 发布、7 月在 EMEA 上市的三频 WiFi 7 Mesh 路由器，BE9300 速率（688+2882+5764 Mbps），1.5GHz 四核、512MB DDR3L、128MB NAND，4 个千兆网口与 6 根内置天线。单只覆盖约 110㎡，适合大户型 Mesh。"
+    "description": "Acer Connect Ovia T520 是宏碁 2026 年 CES 发布、7 月在 EMEA 上市的三频 WiFi 7 Mesh 路由器，BE9300 速率（688+2882+5764 Mbps），1.5GHz 四核、512MB DDR4、128MB NAND，4 个 2.5G 网口与 6 根内置天线。单只覆盖约 110㎡，适合大户型 Mesh。"
   },
   {
     "id": "asus-rt-be86u",
@@ -7479,7 +7564,7 @@
     "ram": "512MB",
     "flash": "128MB",
     "wireless_speed": "AX6000 (574+4804+1148 Mbps)",
-    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x Gigabit LAN",
+    "ports": "1x 2.5G WAN, 1x 2.5G LAN, 3x 1G LAN, 1x USB 3.0",
     "features": ["WiFi 6", "2.5G Port", "Mesh", "USB 3.0", "OpenWrt"],
     "chipset": "MediaTek Filogic",
     "antennas": "8x External",
@@ -7491,11 +7576,33 @@
     "name": "netcore N60 Pro",
     "release_year": 2023,
     "image": "/images/brands/netcore.webp",
-    "description": "netcore N60 Pro 是 磊科 推出的 WiFi 6 路由器，发布于 2023。无线速率 AX6000 (574+4804+1148 Mbps)，搭载 4-core 2.0GHz，配备 512MB 内存，提供 1x 2.5G WAN, 1x 2.5G LAN, 3x Gigabit LAN。主要特性：WiFi 6、2.5G Port、Mesh、USB 3.0。",
+    "description": "netcore N60 Pro 是磊科 2023 年推出的 WiFi 6 路由器，AX6000 三频（574+4804+1148Mbps），4 核 2.0GHz、512MB 内存，提供 1 个 2.5G WAN、1 个 2.5G LAN、3 个千兆 LAN 与 USB 3.0，支持 Mesh 与 OpenWrt。",
     "ram_mb": 512,
     "wireless_speed_mbps": 6000,
     "dimensions_mm": [222, 222, 168],
-    "antennas_count": 8
+    "antennas_count": 8,
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "WAN"
+      },
+      {
+        "count": 1,
+        "speed": "2.5G",
+        "type": "LAN"
+      },
+      {
+        "count": 3,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
+      }
+    ]
   },
   {
     "id": "360-t7",
@@ -8344,22 +8451,51 @@
     "cpu": "官方未公布",
     "ram": "官方未公布",
     "flash": "官方未公布",
-    "wireless_speed": "AX6000 (574+4804+1148 Mbps)",
-    "ports": "1x 10G LAN, 4x Gigabit LAN, 2x FXS, 1x USB 3.0",
-    "features": ["WiFi 6", "10G Port", "FTTH", "VoIP", "Tri-Band"],
+    "wireless_speed": "AX6000 (1148+4804 Mbps)",
+    "ports": "1x 10G SFP+ WAN, 1x 10G LAN, 4x 1G LAN, 2x FXS, 1x USB 3.0",
+    "features": ["WiFi 6", "Dual-Band", "10G Port", "SFP+", "FTTH", "VoIP"],
     "chipset": "官方未公布",
-    "antennas": "4x Internal",
+    "antennas": "8x Internal (4 per band)",
     "protocols": ["IPv6", "WPA3", "SIP", "TR-069"],
-    "dimensions": "官方未公布",
-    "weight": "官方未公布",
+    "dimensions": "250 × 187 × 32 mm",
+    "weight": "473 g",
     "product_url": "https://www.zyxel.com/",
     "status": "active",
     "name": "Zyxel AX7501-B0",
     "release_year": 2021,
     "image": "/images/brands/zyxel.webp",
-    "description": "Zyxel AX7501-B0 是 合勤 推出的 WiFi 6 路由器，发布于 2021。无线速率 AX6000 (574+4804+1148 Mbps)，搭载 官方未公布，内存容量官方未公布，提供 1x 10G LAN, 4x Gigabit LAN, 2x FXS, 1x USB 3.0。主要特性：WiFi 6、10G Port、FTTH、VoIP。",
+    "description": "Zyxel AX7501-B0 是合勤 AX6000 双频 WiFi 6 光纤 IAD，2.4GHz 1148Mbps + 5GHz 4804Mbps，4×4+4×4 内置天线，提供 1 个 10G SFP+ 光纤 WAN、1 个 10G LAN、4 个千兆 LAN、2 个 FXS 语音口与 USB 3.0，支持 XGS-PON/10G 有源光纤与 VoIP。",
     "wireless_speed_mbps": 6000,
-    "antennas_count": 4
+    "antennas_count": 8,
+    "port_specs": [
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "SFP+ WAN"
+      },
+      {
+        "count": 1,
+        "speed": "10G",
+        "type": "LAN"
+      },
+      {
+        "count": 4,
+        "speed": "1G",
+        "type": "LAN"
+      },
+      {
+        "count": 2,
+        "speed": "FXS",
+        "type": "VoIP"
+      },
+      {
+        "count": 1,
+        "speed": "USB 3.0",
+        "type": "USB"
+      }
+    ],
+    "dimensions_mm": [250, 187, 32],
+    "weight_g": 473
   },
   {
     "id": "google-nest-wifi-pro",

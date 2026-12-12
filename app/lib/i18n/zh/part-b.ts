@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-b.ts
-// Version: v0.13.38
+// Version: v0.13.54
 
 import type { NestedTranslations } from '../types';
 
@@ -96,7 +96,7 @@ export const zhPartB: NestedTranslations = {
       },
       '2': {
         title: '查看详细规格',
-        desc: '进入详情页，查看官网机型图、价格区间与 16 行核心参数。',
+        desc: '进入详情页，查看机型实拍图（未收录时显示品牌 Logo）、价格区间与 16 行核心参数。',
       },
       '3': {
         title: '加入对比并分享',
@@ -107,7 +107,7 @@ export const zhPartB: NestedTranslations = {
       title: '查询、筛选与排序',
       desc: '快速缩小范围，找到目标机型。',
       '1': '在顶部搜索框输入路由器名称、型号或品牌，中英文均可，大小写不敏感。',
-      '2': '用品牌与 WiFi 标准筛选器组合过滤；筛选条件不写入 URL，刷新后恢复默认。',
+      '2': '用品牌与 WiFi 标准筛选器组合过滤；页内筛选不写回 URL。从首页快捷入口或带参数的链接进入时，q、brand、wifi 会作为初始条件，刷新后仍保留。',
       '3': '排序支持发布日期、价格、型号，并可切换升序或降序，默认发布日期降序。',
       '4': '每页默认 12 款，可在设置中改为 24 或 48；翻页会保留当前搜索与筛选条件。',
       '5': '点击卡片上的眼睛图标打开快速预览，不离开列表即可查看关键参数。',
@@ -116,7 +116,7 @@ export const zhPartB: NestedTranslations = {
     detail: {
       title: '详情页与规格表',
       desc: '判断一款路由器是否值得买，重点都在这页。',
-      '1': '详情页顶部展示官网机型图、参考价格区间、发布年份、WiFi 标准与无线速率。',
+      '1': '详情页顶部展示机型实拍图（未收录时回退为品牌 Logo）、参考价格区间、发布年份、WiFi 标准与无线速率。',
       '2': '核心规格共 16 行，覆盖处理器、内存、闪存、无线芯片、端口与天线等。',
       '3': '可在“参数表格 / 规格卡片”两种视图间切换，移动端建议使用卡片视图。',
       '4': '详情页可直接加入对比或复制当前机型链接，方便发给他人核对。',
@@ -203,7 +203,8 @@ export const zhPartB: NestedTranslations = {
     settings: {
       title: '应用设置',
       showModelImage: '商品型号主图',
-      showModelImageDesc: '开启后，详情页与卡片以品牌图作为型号主图；关闭则使用中性占位图。',
+      showModelImageDesc:
+        '开启后，优先显示机型实拍图；未收录实拍图的机型回退为品牌 Logo（约 30% 尺寸）。关闭后统一显示中性占位图。',
       close: '关闭',
     },
     usage: {
@@ -221,7 +222,8 @@ export const zhPartB: NestedTranslations = {
   settings: {
     title: '应用设置',
     showModelImage: '商品型号主图',
-    showModelImageDesc: '开启后，详情页与卡片以品牌图作为型号主图；关闭则使用中性占位图。',
+    showModelImageDesc:
+      '开启后，优先显示机型实拍图；未收录实拍图的机型回退为品牌 Logo（约 30% 尺寸）。关闭后统一显示中性占位图。',
     defaultSort: '默认排序',
     defaultSortDesc: '进入列表页时采用的排序方式。',
     pageSize: '每页数量',

@@ -1,5 +1,5 @@
 // Filename: tests/lib/router-data.test.ts
-// Version: v0.13.52
+// Version: v0.13.54
 
 import routersData from '../../data/routers.json';
 
@@ -28,6 +28,22 @@ describe('机型数据完整性', () => {
     expect(new Set(routers.map((router) => router.id)).size).toBe(routers.length);
     for (const router of routers) {
       expect(router.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    }
+  });
+
+  it('品牌与型号组合不重复', () => {
+    const keys = routers.map((router) => `${router.brand}|${router.model}`.toLowerCase());
+    expect(new Set(keys).size).toBe(routers.length);
+  });
+
+  it('端口文本与端口规格不包含占位符或空速率', () => {
+    for (const router of routers) {
+      expect(router.ports).not.toContain('...');
+      for (const port of router.port_specs ?? []) {
+        expect(port.count).toBeGreaterThan(0);
+        expect(port.speed.length).toBeGreaterThan(0);
+        expect(port.type.length).toBeGreaterThan(0);
+      }
     }
   });
 

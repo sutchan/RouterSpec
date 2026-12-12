@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-b.ts
-// Version: v0.13.38
+// Version: v0.13.54
 
 import type { NestedTranslations } from '../types';
 
@@ -96,7 +96,7 @@ export const zhHantPartB: NestedTranslations = {
       },
       '2': {
         title: '檢視詳細規格',
-        desc: '進入詳情頁，檢視官網機型圖、價格區間與 16 行核心參數。',
+        desc: '進入詳情頁，檢視機型實拍圖（未收錄時顯示品牌 Logo）、價格區間與 16 行核心參數。',
       },
       '3': {
         title: '加入比較並分享',
@@ -107,7 +107,7 @@ export const zhHantPartB: NestedTranslations = {
       title: '查詢、篩選與排序',
       desc: '快速縮小範圍，找到目標機型。',
       '1': '在頂部搜尋框輸入路由器名稱、型號或品牌，中英文均可，大小寫不敏感。',
-      '2': '用品牌與 WiFi 標準篩選器組合過濾；篩選條件不寫入 URL，重新整理後恢復預設。',
+      '2': '用品牌與 WiFi 標準篩選器組合過濾；頁內篩選不寫回 URL。從首頁快捷入口或帶參數的連結進入時，q、brand、wifi 會作為初始條件，重新整理後仍保留。',
       '3': '排序支援發佈日期、價格、型號，並可切換升冪或降冪，預設為發佈日期降冪。',
       '4': '每頁預設 12 款，可在設定中改為 24 或 48；翻頁會保留目前搜尋與篩選條件。',
       '5': '點擊卡片上的眼睛圖示開啟快速預覽，不離開清單即可檢視關鍵參數。',
@@ -116,7 +116,7 @@ export const zhHantPartB: NestedTranslations = {
     detail: {
       title: '詳情頁與規格表',
       desc: '判斷一款路由器是否值得買，重點都在這頁。',
-      '1': '詳情頁頂部展示官網機型圖、參考價格區間、發佈年份、WiFi 標準與無線速率。',
+      '1': '詳情頁頂部展示機型實拍圖（未收錄時回退為品牌 Logo）、參考價格區間、發佈年份、WiFi 標準與無線速率。',
       '2': '核心規格共 16 行，涵蓋處理器、記憶體、快閃記憶體、無線晶片、連接埠與天線等。',
       '3': '可在「參數表格 / 規格卡片」兩種檢視間切換，行動端建議使用卡片檢視。',
       '4': '詳情頁可直接加入比較或複製目前機型連結，方便傳給他人核對。',
@@ -203,7 +203,8 @@ export const zhHantPartB: NestedTranslations = {
     settings: {
       title: '應用設定',
       showModelImage: '商品型號主圖',
-      showModelImageDesc: '開啟後，詳細頁與卡片以品牌圖作為型號主圖；關閉則使用中性占位圖。',
+      showModelImageDesc:
+        '開啟後，優先顯示機型實拍圖；未收錄實拍圖的機型回退為品牌 Logo（約 30% 尺寸）。關閉後統一顯示中性占位圖。',
       close: '關閉',
     },
     usage: {
@@ -221,7 +222,8 @@ export const zhHantPartB: NestedTranslations = {
   settings: {
     title: '應用設定',
     showModelImage: '商品型號主圖',
-    showModelImageDesc: '開啟後，詳細頁與卡片以品牌圖作為型號主圖；關閉則使用中性占位圖。',
+    showModelImageDesc:
+      '開啟後，優先顯示機型實拍圖；未收錄實拍圖的機型回退為品牌 Logo（約 30% 尺寸）。關閉後統一顯示中性占位圖。',
     defaultSort: '預設排序',
     defaultSortDesc: '進入清單頁時採用的排序方式。',
     pageSize: '每頁數量',

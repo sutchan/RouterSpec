@@ -1,5 +1,5 @@
 // Filename: app/lib/router-image-map.ts
-// Version: v0.13.44
+// Version: v0.13.54
 
 // 机型白底图映射。登记来源包括品牌官网、官方新闻稿、品牌官方商店及授权零售平台商品图；
 // 只收录可确认型号与外观一致的真实产品图，不使用近似型号或 AI 生成图。未登记型号由
@@ -87,7 +87,7 @@ export const routerImageMap: Record<string, RouterImageAsset> = {
   'netgear-nighthawk-xr500': asset('netgear-nighthawk-xr500', 'https://www.netgear.com'),
   'netgear-r7000p': asset('netgear-r7000p', 'https://www.netgear.com'),
   'netgear-r6700': asset('netgear-r6700', 'https://www.netgear.com'),
-  'netgear-nighthawk-rs700s': asset('netgear-nighthawk-rs700s', 'https://www.netgear.com'),
+  'netgear-rs700s': asset('netgear-nighthawk-rs700s', 'https://www.netgear.com'),
   'tenda-ac10': asset('tenda-ac10', 'https://www.tenda.com.cn'),
   'tenda-ac21': asset('tenda-ac21', 'https://www.tenda.com.cn'),
   'tenda-ac23': asset('tenda-ac23', 'https://www.tenda.com.cn'),

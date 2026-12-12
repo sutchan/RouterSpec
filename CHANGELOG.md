@@ -2,6 +2,22 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.52] - 2026-12-12
+
+### 机型数据审计与 2025–2026 机型补录 (feat / data / test)
+
+- 新增 8 款代表机型：Xiaomi Router BE19000 Pro、Huawei Router X2 Pro、TP-Link Archer BE670、TP-Link TL-7DR7290、ASUS ProArt PRT-BE5000、TP-Link Archer BE9700、ASUS RT-BE9700、Netgear Nighthawk RS700S；数据 222→230 款。
+- 8 个新增产品页实测 HTTP 200；新增机型无核实白底图时继续回退品牌 Logo，不伪造产品图。
+- 修正 3 条无线速率数值：Archer BE230 23000→3600、Xiaomi BE3600 2.5G 7000→3600、Halo H25BE 5000→3600。
+- 修正 ZTE 问天 BE7200 Pro+ 的 `ram_mb` 512→1024，与 1GB 文本一致。
+- 修正 3 款无 WiFi 的有线路由/网关：Ubiquiti UDM Pro、MikroTik RB5009、Ruijie RG-EG210G 不再被标为 WiFi 5。
+- 补齐 ASUS RT-AXE7800 缺失的 `wireless_speed_mbps`（7800）。
+- 核心字段不再使用 `N/A` 占位符，统一区分「官方未公布」「无」与真实值。
+- 新增 6 条数据完整性测试，覆盖 ID 唯一性、年份一致、WiFi 标准枚举、速率/内存数值一致性、链接与图片格式。
+- 新增《RouterSpec 机型数据审计（2026-12）》，记录审计方法、修正项、新机、指标变化与剩余缺口。
+- 同步 README、llms.txt、首页与使用页元信息、概览、模块、用户指南、图片文档、Wiki 与 GitHub SEO 文档为 230 款 / 63 款 WiFi 7。
+- 本地验证：typecheck、lint、28 套件 / 101 用例、298 个静态页面构建、format:check、lint:docs、check:i18n 全通过；`npm audit` 0 漏洞。
+
 ## [v0.13.51] - 2026-12-11
 
 ### 35 个零机型品牌补代表机型 (feat / data / brands)

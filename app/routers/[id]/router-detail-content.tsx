@@ -1,5 +1,5 @@
 // Filename: app/routers/[id]/router-detail-content.tsx
-// Version: v0.13.55
+// Version: v0.13.56
 
 'use client';
 
@@ -23,7 +23,7 @@ export function RouterDetailContent({ router }: RouterDetailContentProps) {
     <>
       <div id="router-detail-page" className="page-container space-y-6 sm:space-y-8">
         <PageBreadcrumb
-          id="breadcrumb-nav"
+          id="router-detail-breadcrumb"
           items={[
             { label: t('nav.home'), href: '/' },
             { label: t('nav.allRouters'), href: '/routers' },

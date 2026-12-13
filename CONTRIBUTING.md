@@ -12,8 +12,8 @@
 
 ## 环境准备
 
-- Node.js **22.23.5**（与 `.nvmdrc`、`package.json` 的 `engines` 和 CI 一致）
-- npm 随 Node 22.23.5 配套版本
+- Node.js **24.x**（`package.json` 的 `engines` 与 CI 同为 `24.x`，`.nvmdrc` 固定 `24.24.0`）
+- npm（随 Node 24.x 配套）
 - Git，以及可用的 GitHub 账号
 - 可选：Vercel 账号与 Blob 存储，用于官网机型图
 

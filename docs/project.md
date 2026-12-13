@@ -8,7 +8,7 @@
 | 项       | 值                                                                               |
 | -------- | -------------------------------------------------------------------------------- |
 | 项目名称 | RouterSpec                                                                       |
-| 版本     | v0.13.32                                                                         |
+| 版本     | v0.13.56                                                                         |
 | 描述     | 路由器硬件参数查询与对比网站，支持多品牌横向对比                                 |
 | 技术栈   | Next.js 16（App Router）+ React 19 + TypeScript strict + Tailwind CSS 4 + Vitest |
 | 国际化   | 三语：简体中文 `zh`（默认）→ 繁体中文 `zh-Hant` → 英文 `en`，缺失词条回退简中    |
@@ -28,18 +28,19 @@
 │   ├── globals.css               # 全局样式（Tailwind 4 + Apple 风格）
 │   ├── styles/utilities.css      # 拆分出的工具类样式
 │   ├── compare/                  # 对比页
-│   ├── routers/                  # 列表页 routers/page.tsx、详情页 routers/[id]/（SSG）
+│   ├── routers/                  # 列表页 routers/page.tsx + use-router-list-state.ts、详情页 routers/[id]/（SSG）
 │   ├── usage/  disclaimer/       # 使用说明 / 免责声明
 │   ├── components/               # 业务组件（header/footer/router-card/router-card-specs/spec-table/skip-link/…）
 │   │   ├── home/                 # 首页 section 组件
 │   │   ├── settings/             # 设置面板控件
+│   │   ├── json-ld/              # 站点 / 产品结构化数据分模块
 │   │   └── ui/                   # shadcn/ui 原子组件（badge/button/card/dialog/dropdown-menu/input）
 │   ├── context/                  # 5 个 Context（见 §4）
-│   ├── hooks/                    # use-click-outside / use-share / use-stored-state
+│   ├── hooks/                    # use-click-outside / use-router-engagement / use-share / use-stored-state
 │   └── lib/                      # 工具与数据层
 │       ├── data.ts               # 服务端全量数据（禁止被 'use client' 导入）
 │       ├── summaries.ts          # 客户端精简索引（routers.index.json）
-│       ├── i18n/                 # 语言包 zh/ zh-Hant/ en/（各 index+part-a+part-b）+ config/types
+│       ├── i18n/                 # 语言包 zh/ zh-Hant/ en/（各 index + part-a~d + brand-detail）+ config/types
 │       ├── types/                # router.ts（全量）与 router-summary.ts（索引）
 │       ├── storage.ts            # LocalStorage 抽象（createStorage + validator）
 │       ├── constants.ts / site.ts / version.ts / brand-config.ts
@@ -96,18 +97,18 @@
 
 ## 5. 开发约定（规范条目）
 
-| #   | 规范                  | 适用范围                                            | 约束说明                                                                                                             | 优先级     |
-| --- | --------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1   | 版本号单一来源        | 全项目                                              | `package.json` 为唯一权威源；升级用 `node scripts/update-version.js <ver>`，页脚回退值直接读取该文件，不维护常量副本 | P0         |
-| 2   | 冻结历史快照          | `CHANGELOG.md`、`docs/code-review-*.md`、`reports/` | 永不改写其中的旧版本号与历史记录                                                                                     | P0         |
-| 3   | 容器语义化 id         | `app/**/*.tsx` 布局容器                             | kebab-case 语义 id；多处实例化组件用 `useId()` 唯一后缀；ui 原子组件/Provider/纯交互元素不打 id                      | P0（硬性） |
-| 4   | i18n 全覆盖           | 所有用户可见文案                                    | 一律 `t()`/`interpolate()`，禁止硬编码 UI 文案；新增键三语对称（`check:i18n` 门禁）                                  | P0         |
-| 5   | 服务端/客户端数据边界 | `app/lib/data.ts`                                   | 见 §3.1                                                                                                              | P0         |
-| 6   | LocalStorage 类型安全 | 全部本地持久化                                      | `createStorage` + validator；键统一 `LOCAL_STORAGE_KEYS` 前缀 `routerspec_`                                          | P1         |
-| 7   | 文件行数上限          | `app/**/*.{ts,tsx,css}`                             | ≤200 行（i18n 语言包等数据型文件豁免）；拆分按职责                                                                   | P1         |
-| 8   | 注释语言与头注释      | `app/`、`scripts/`                                  | 中文注释；文件头 `// Filename: <path>` + `// Version: v<semver>`（CSS 用块注释）                                     | P2         |
-| 9   | 样式规范              | 组件样式                                            | Tailwind 工具类 + Apple 风格；权威细节见 `prototype/design-system.md`                                                | P2         |
-| 10  | 提交信息              | git                                                 | Conventional Commits（`feat/fix/refactor/chore/docs(scope): …`），中文描述                                           | P2         |
+| #   | 规范                  | 适用范围                                            | 约束说明                                                                                                                                                                         | 优先级     |
+| --- | --------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1   | 版本号单一来源        | 全项目                                              | `package.json` 为唯一权威源；升级用 `node scripts/update-version.js <ver>`，页脚回退值直接读取该文件，不维护常量副本；Node 基线为 `24.x`（Vercel 项目设置、CI 与 Docker 同版本） | P0         |
+| 2   | 冻结历史快照          | `CHANGELOG.md`、`docs/code-review-*.md`、`reports/` | 永不改写其中的旧版本号与历史记录                                                                                                                                                 | P0         |
+| 3   | 容器语义化 id         | `app/**/*.tsx` 布局容器                             | kebab-case 语义 id；多处实例化组件用 `useId()` 唯一后缀；ui 原子组件/Provider/纯交互元素不打 id                                                                                  | P0（硬性） |
+| 4   | i18n 全覆盖           | 所有用户可见文案                                    | 一律 `t()`/`interpolate()`，禁止硬编码 UI 文案；新增键三语对称（`check:i18n` 门禁）                                                                                              | P0         |
+| 5   | 服务端/客户端数据边界 | `app/lib/data.ts`                                   | 见 §3.1                                                                                                                                                                          | P0         |
+| 6   | LocalStorage 类型安全 | 全部本地持久化                                      | `createStorage` + validator；键统一 `LOCAL_STORAGE_KEYS` 前缀 `routerspec_`                                                                                                      | P1         |
+| 7   | 文件行数上限          | `app/**/*.{ts,tsx,css}`                             | ≤200 行（i18n 语言包等数据型文件豁免）；拆分按职责                                                                                                                               | P1         |
+| 8   | 注释语言与头注释      | `app/`、`scripts/`                                  | 中文注释；文件头 `// Filename: <path>` + `// Version: v<semver>`（CSS 用块注释）                                                                                                 | P2         |
+| 9   | 样式规范              | 组件样式                                            | Tailwind 工具类 + Apple 风格；权威细节见 `prototype/design-system.md`                                                                                                            | P2         |
+| 10  | 提交信息              | git                                                 | Conventional Commits（`feat/fix/refactor/chore/docs(scope): …`），中文描述                                                                                                       | P2         |
 
 > 冲突裁决：用户指令 > 本文件 > `prototype/` 设计规范 > 历史记忆。设计规范与 specs 不一致时，以设计规范为准并回写同步 specs。
 
@@ -166,13 +167,13 @@ CI（`.github/workflows/ci.yml`）依次执行：`npm audit --audit-level=high` 
 
 | 文档             | 路径                                 | 版本     |
 | ---------------- | ------------------------------------ | -------- |
-| 设计系统规范     | `prototype/design-system.md`         | v0.13.32 |
-| 组件库规范       | `prototype/component-library.md`     | v0.13.32 |
-| 交互标准         | `prototype/interaction-standards.md` | v0.13.32 |
-| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.32 |
-| 详情页原型       | `prototype/router-detail.html`       | v0.13.32 |
-| 对比页原型       | `prototype/compare.html`             | v0.13.32 |
-| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.32 |
+| 设计系统规范     | `prototype/design-system.md`         | v0.13.56 |
+| 组件库规范       | `prototype/component-library.md`     | v0.13.56 |
+| 交互标准         | `prototype/interaction-standards.md` | v0.13.56 |
+| 高保真原型（主） | `prototype/prototypes.html`          | v0.13.56 |
+| 详情页原型       | `prototype/router-detail.html`       | v0.13.56 |
+| 对比页原型       | `prototype/compare.html`             | v0.13.56 |
+| 组件库规范预览   | `prototype/wireframes.html`          | v0.13.56 |
 
 > **重要**: 当设计规范与 specs 出现不一致时，以设计规范（design-system.md）为准，并及时回写 specs 保持同步。
 

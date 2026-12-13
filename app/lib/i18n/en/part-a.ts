@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/en/part-a.ts
-// Version: v0.13.37
+// Version: v0.13.56
 
 import type { NestedTranslations } from '../types';
 
@@ -133,6 +133,8 @@ export const enPartA: NestedTranslations = {
     nextPage: 'Next page',
     of: 'of',
     totalPages: 'pages',
+    intro:
+      'RouterSpec covers {routers} routers from {brands} brands, including {wifi7} WiFi 7 and {wifi6} WiFi 6 models. Filter by brand, wireless standard or model, then check CPU, RAM, flash, wireless speed and 2.5G/10G ports.',
     resultCount: '{count} routers, filter by brand or WiFi standard',
     showing: 'Showing {start} - {end} of {total} results',
   },

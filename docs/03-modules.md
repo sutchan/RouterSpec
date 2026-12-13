@@ -40,18 +40,18 @@ flowchart LR
   CTX --> DETAIL
 ```
 
-| 模块       | 入口            | 关键文件                                                                                                               | 状态来源                                |
-| ---------- | --------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 首页       | `/`             | `app/page.tsx`、`components/home/*`                                                                                    | 服务端数据 + 设置                       |
-| 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx`      | 客户端精简索引 + 本地查询状态           |
-| 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                      | 服务端全量数据（RSC）                   |
-| 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                                    | 品牌档案 + 服务端机型计数               |
-| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`lib/compare-link.ts`、`quick-view-modal.tsx`                            | `ComparisonContext` + URL `?ids=`       |
-| 用户评价   | 详情页内        | `components/reviews.tsx`、`components/reviews/*`、`hooks/use-router-engagement.ts`、`lib/engagement/*`                 | Vercel Blob + 匿名浏览器标识            |
-| 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                           | `routerspec_settings`                   |
-| 信息与合规 | `/about` 等     | `components/info-page.tsx`、`info-page-content.tsx`、`footer-links.tsx`、`lib/info-page-config.ts`、`info-page-seo.ts` | 三语词条 + 静态 SEO                     |
-| 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                     | `routerspec_locale`、`routerspec_theme` |
-| 共享基础   | 全局            | `lib/router-query.ts`、`lib/parse-price.ts`、`lib/storage.ts`、`lib/site.ts`、`hooks/*`                                | —                                       |
+| 模块       | 入口            | 关键文件                                                                                                                                      | 状态来源                                |
+| ---------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 首页       | `/`             | `app/page.tsx`、`components/home/*`                                                                                                           | 服务端数据 + 设置                       |
+| 检索与列表 | `/routers`      | `routers/page.tsx`、`routers-content.tsx`、`use-router-list-state.ts`、`components/search-filters.tsx`、`sort-controls.tsx`、`pagination.tsx` | 客户端精简索引 + 本地查询状态           |
+| 详情与规格 | `/routers/[id]` | `routers/[id]/page.tsx`、`router-detail-content.tsx`、`components/spec-table.tsx`                                                             | 服务端全量数据（RSC）                   |
+| 品牌库     | `/brands`       | `brands/page.tsx`、`brands-content.tsx`、`brand-card.tsx`、`lib/brand-profiles*.ts`                                                           | 品牌档案 + 服务端机型计数               |
+| 参数对比   | `/compare`      | `compare/*`、`components/comparison-bar.tsx`、`lib/compare-link.ts`、`quick-view-modal.tsx`                                                   | `ComparisonContext` + URL `?ids=`       |
+| 用户评价   | 详情页内        | `components/reviews.tsx`、`components/reviews/*`、`hooks/use-router-engagement.ts`、`lib/engagement/*`                                        | Vercel Blob + 匿名浏览器标识            |
+| 设置与偏好 | Header 齿轮     | `components/settings-dialog.tsx`、`settings/controls.tsx`、`SettingsContext`                                                                  | `routerspec_settings`                   |
+| 信息与合规 | `/about` 等     | `components/info-page.tsx`、`info-page-content.tsx`、`footer-links.tsx`、`lib/info-page-config.ts`、`info-page-seo.ts`                        | 三语词条 + 静态 SEO                     |
+| 三语与主题 | Header / 设置   | `TranslationContext`、`ThemeContext`、`lib/i18n/*`                                                                                            | `routerspec_locale`、`routerspec_theme` |
+| 共享基础   | 全局            | `lib/router-query.ts`、`lib/parse-price.ts`、`lib/storage.ts`、`lib/site.ts`、`hooks/*`                                                       | —                                       |
 
 ## 2. 首页展示模块
 
@@ -246,7 +246,7 @@ flowchart TD
 | `components/ui/*`                | Badge/Button/Card/Dialog/DropdownMenu/Input                            | Radix + CVA + Tailwind 原子组件                           |
 | `styles/utilities.css`           | `--content-max-width` + `.page-container` 统一最大宽度/居中/边距       | 全站页面容器单一来源，替代各处 `container` 与重复 padding |
 | `components/page-breadcrumb.tsx` | 共享面包屑（首页 / 列表 / 详情 / 品牌库 / 对比 / 使用说明 / 免责声明） | 统一结构与间距，最后一项自动标记 `aria-current="page"`    |
-| `components/json-ld.tsx`         | WebSite/Organization/Product 结构化数据                                | `<` 转义为 `\u003c`                                       |
+| `components/json-ld/`            | WebSite/Organization/Product 结构化数据                                | `<` 转义为 `\u003c`                                       |
 
 ## 10. 品牌库模块
 

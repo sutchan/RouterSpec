@@ -1,5 +1,5 @@
 // Filename: app/lib/engagement/api-utils.ts
-// Version: v0.13.48
+// Version: v0.13.56
 
 import { NextResponse } from 'next/server';
 import { EngagementError } from './service';
@@ -40,6 +40,38 @@ export function errorToResponse(error: unknown): NextResponse<ApiErrorBody> {
   return apiError(500, 'internal_error', 'Unexpected server error');
 }
 
+async function readBodyWithLimit(request: Request): Promise<string> {
+  const body = request.body;
+  if (!body) return '';
+
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      if (received > JSON_BODY_LIMIT_BYTES) {
+        void reader.cancel().catch(() => undefined);
+        throw new EngagementError('payload_too_large', 'Request body is too large', 413);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(received);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 export async function readJsonBody(request: Request): Promise<unknown> {
   const contentType = request.headers.get('content-type') ?? '';
   if (!contentType.toLowerCase().includes('application/json')) {
@@ -53,12 +85,10 @@ export async function readJsonBody(request: Request): Promise<unknown> {
 
   let text: string;
   try {
-    text = await request.text();
-  } catch {
+    text = await readBodyWithLimit(request);
+  } catch (error) {
+    if (error instanceof EngagementError) throw error;
     throw new EngagementError('invalid_request', 'Unable to read request body', 400);
-  }
-  if (text.length > JSON_BODY_LIMIT_BYTES) {
-    throw new EngagementError('payload_too_large', 'Request body is too large', 413);
   }
 
   try {
@@ -69,9 +99,19 @@ export async function readJsonBody(request: Request): Promise<unknown> {
 }
 
 export function getClientIp(request: Request): string {
+  const realIp = request.headers.get('x-real-ip')?.trim();
+  if (realIp) return realIp;
+
   const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0]?.trim() || 'unknown';
-  return request.headers.get('x-real-ip')?.trim() || 'unknown';
+  if (forwarded) {
+    // 取链尾地址：它由最靠近本站的代理写入，比客户端可伪造的首段更可信
+    const hops = forwarded
+      .split(',')
+      .map((value) => value.trim())
+      .filter(Boolean);
+    return hops[hops.length - 1] ?? 'unknown';
+  }
+  return 'unknown';
 }
 
 export function enforceRateLimit(

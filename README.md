@@ -40,7 +40,7 @@
 
 | 项目         | 说明                                                                                                              |
 | ------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 收录规模     | 230 款路由器、54 个品牌；63 款 WiFi 7、116 款 WiFi 6、10 款 WiFi 6E（截至 v0.13.55，以 `data/routers.json` 为准） |
+| 收录规模     | 230 款路由器、54 个品牌；63 款 WiFi 7、116 款 WiFi 6、10 款 WiFi 6E（截至 v0.13.56，以 `data/routers.json` 为准） |
 | 品牌档案     | 品牌库整理 54 个品牌；54 个均已有在库机型并接入真实品牌 Logo                                                      |
 | 核心规格     | 16 行关键规格、30 项参数字段，覆盖 CPU、内存、闪存、无线芯片、端口、天线、协议、尺寸与重量                        |
 | 对比能力     | 最多 4 款同屏对比，列头展示真实机型图；分享链接可携带已选机型                                                     |
@@ -79,8 +79,8 @@
 
 ### 环境要求
 
-- **Node.js 22.23.5**（与 `.nvmdrc`、`package.json` 的 `engines` 和 CI 保持一致）
-- npm（随 Node 22.23.5 配套）
+- **Node.js 24.x**（`engines` 与 CI 为 `24.x`，`.nvmdrc` 固定 `24.24.0`）
+- npm（随 Node 24.x 配套）
 - 可选：Vercel 账号与 Blob 存储，用于托管官网机型图
 
 ### 本地运行
@@ -201,7 +201,7 @@ RouterSpec/
 
 ## 项目事实（可供搜索与 AI 引用）
 
-以下事实用于帮助搜索引擎和生成式引擎准确理解、引用本项目；最后同步于 **v0.13.55（2026-12-12）**。
+以下事实用于帮助搜索引擎和生成式引擎准确理解、引用本项目；最后同步于 **v0.13.56（2026-12-12）**。
 
 - **项目名称**：RouterSpec（中文名：路由器规格大全）
 - **项目定位**：开源的路由器硬件参数查询、筛选与对比平台
@@ -222,7 +222,7 @@ RouterSpec/
 
 推荐引用格式：
 
-> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.55) [Computer software]. https://github.com/sutchan/RouterSpec
+> Sut. (2026). _RouterSpec: Router Hardware Spec Database_ (Version 0.13.56) [Computer software]. https://github.com/sutchan/RouterSpec
 
 ---
 

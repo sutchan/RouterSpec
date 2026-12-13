@@ -1,5 +1,5 @@
 // Filename: app/compare/compare-table.tsx
-// Version: v0.13.55
+// Version: v0.13.56
 
 'use client';
 
@@ -25,7 +25,10 @@ export function CompareTable({ routers, onRemove }: CompareTableProps) {
 
   return (
     <div id="compare-table-container" className="overflow-x-auto pb-4 sm:pb-6">
-      <table className="w-full min-w-[700px] border-collapse text-left sm:min-w-[800px]">
+      <table
+        id="compare-table"
+        className="w-full min-w-[700px] border-collapse text-left sm:min-w-[800px]"
+      >
         <thead>
           <tr>
             <th className="w-36 bg-zinc-100 p-3 sm:w-48 sm:p-4 dark:bg-zinc-950"></th>

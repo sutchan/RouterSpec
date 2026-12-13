@@ -1,10 +1,10 @@
 # 多阶段构建：仅在最终镜像保留 standalone 运行所需文件
-FROM node:22.23.5-alpine AS deps
+FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci && npm cache clean --force
 
-FROM node:22.23.5-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -12,7 +12,7 @@ ARG NEXT_PUBLIC_SITE_URL=https://router.appti.cn
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 RUN npm run build
 
-FROM node:22.23.5-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \

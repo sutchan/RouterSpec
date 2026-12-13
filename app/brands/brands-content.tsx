@@ -1,5 +1,5 @@
 // Filename: app/brands/brands-content.tsx
-// Version: v0.13.40
+// Version: v0.13.56
 
 'use client';
 
@@ -59,12 +59,28 @@ export function BrandsContent({ profiles, routerCount }: BrandsContentProps) {
         aria-label={t('brandDirectory.title')}
       >
         {[
-          { label: t('brandDirectory.statBrands'), value: profiles.length, Icon: Building2 },
-          { label: t('brandDirectory.statInData'), value: inData.length, Icon: Radar },
-          { label: t('brandDirectory.statRouters'), value: routerCount, Icon: Database },
-        ].map(({ label, value, Icon }) => (
+          {
+            key: 'brands',
+            label: t('brandDirectory.statBrands'),
+            value: profiles.length,
+            Icon: Building2,
+          },
+          {
+            key: 'in-data',
+            label: t('brandDirectory.statInData'),
+            value: inData.length,
+            Icon: Radar,
+          },
+          {
+            key: 'routers',
+            label: t('brandDirectory.statRouters'),
+            value: routerCount,
+            Icon: Database,
+          },
+        ].map(({ key, label, value, Icon }) => (
           <div
-            key={label}
+            key={key}
+            id={`brands-stat-${key}`}
             className="rounded-xl border border-zinc-200/80 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
           >
             <Icon className="h-4 w-4 text-brand-500" aria-hidden="true" />

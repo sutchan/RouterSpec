@@ -1,5 +1,5 @@
 // Filename: app/usage/usage-content.tsx
-// Version: v0.13.36
+// Version: v0.13.56
 
 'use client';
 
@@ -95,7 +95,7 @@ export function UsageContent() {
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">{t('usage.stepsDesc')}</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div id="usage-steps-grid" className="grid gap-4 sm:grid-cols-3">
           {STEPS.map((step, index) => (
             <QuickStep key={step} index={index + 1} stepKey={step} />
           ))}
@@ -123,7 +123,9 @@ export function UsageContent() {
           {t('usage.faq.title')}
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t('usage.faq.desc')}</p>
-        <FaqList count={6} />
+        <div id="usage-faq-list">
+          <FaqList count={6} />
+        </div>
       </section>
 
       <section

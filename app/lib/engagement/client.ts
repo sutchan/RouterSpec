@@ -1,5 +1,5 @@
 // Filename: app/lib/engagement/client.ts
-// Version: v0.13.48
+// Version: v0.13.56
 
 import type {
   ApiErrorBody,
@@ -65,8 +65,11 @@ export function fetchEngagement(
   viewerId: string,
   signal?: AbortSignal,
 ): Promise<EngagementSnapshot> {
-  const query = viewerId ? `?viewerId=${encodeURIComponent(viewerId)}` : '';
-  return request<EngagementSnapshot>(`${basePath(routerId)}/engagement${query}`, { signal });
+  return request<EngagementSnapshot>(`${basePath(routerId)}/engagement`, {
+    signal,
+    // 访客标识走请求头，避免出现在访问日志、Referer 与分享链接中
+    headers: { 'X-Viewer-Id': viewerId },
+  });
 }
 
 export function toggleLike(

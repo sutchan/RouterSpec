@@ -1,5 +1,5 @@
 // Filename: components/header.tsx
-// Version: v0.13.42
+// Version: v0.13.56
 
 'use client';
 
@@ -90,7 +90,7 @@ export function Header() {
           <DesktopNavLinks />
 
           {/* Header Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div id="header-actions" className="flex items-center gap-2 sm:gap-3">
             {/* Compare Button */}
             <Button asChild size="sm" id="compare-btn" className="shadow-sm shadow-brand-500/20">
               <Link href="/compare">

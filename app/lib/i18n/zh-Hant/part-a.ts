@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh-Hant/part-a.ts
-// Version: v0.13.37
+// Version: v0.13.56
 
 import type { NestedTranslations } from '../types';
 
@@ -132,6 +132,8 @@ export const zhHantPartA: NestedTranslations = {
     prevPage: '上一頁',
     nextPage: '下一頁',
     totalPages: '頁',
+    intro:
+      'RouterSpec 收錄 {routers} 款路由器、{brands} 個品牌，其中 WiFi 7 {wifi7} 款、WiFi 6 {wifi6} 款。可依品牌、無線標準與型號檢索，逐台核對 CPU、記憶體、快閃記憶體、無線速率與 2.5G/10G 連接埠。',
     resultCount: '共 {count} 款路由器，按品牌或 WiFi 標準篩選',
     showing: '顯示 {start} - {end} 共 {total} 個結果',
   },

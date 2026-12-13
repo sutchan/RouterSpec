@@ -1,5 +1,5 @@
 // Filename: app/hooks/use-router-engagement.ts
-// Version: v0.13.48
+// Version: v0.13.56
 
 'use client';
 
@@ -58,7 +58,10 @@ export function useRouterEngagement(routerId: string) {
       if (!viewerId) return;
       try {
         const snapshot = await fetchEngagement(routerId, viewerId, signal);
-        if (!signal?.aborted && mountedRef.current) setData(snapshot);
+        if (!signal?.aborted && mountedRef.current) {
+          setData(snapshot);
+          setLoadError(null);
+        }
       } catch (error) {
         if (signal?.aborted) return;
         if (mountedRef.current) setLoadError(errorCode(error));
@@ -72,18 +75,16 @@ export function useRouterEngagement(routerId: string) {
   useEffect(() => {
     if (!viewerId) return;
     const controller = new AbortController();
-    fetchEngagement(routerId, viewerId, controller.signal)
-      .then((snapshot) => {
-        if (!controller.signal.aborted && mountedRef.current) setData(snapshot);
-      })
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted && mountedRef.current) setLoadError(errorCode(error));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted && mountedRef.current) setLoading(false);
-      });
+    // 切换机型时先清空上一台的互动数据，避免短暂显示错误的点赞与评价
+    /* eslint-disable react-hooks/set-state-in-effect -- 切换机型时重置互动状态属合法同步 */
+    setData(null);
+    setLoadError(null);
+    setActionError(null);
+    setLoading(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    void runFetch(controller.signal);
     return () => controller.abort();
-  }, [routerId, viewerId]);
+  }, [routerId, viewerId, runFetch]);
 
   const retry = useCallback(() => {
     if (!viewerId) return;

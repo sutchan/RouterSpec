@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouterSpec 高保真原型 · Prototypes v0.13.32</title>
+<title>RouterSpec 高保真原型 · Prototypes v0.13.56</title>
 <style>
   :root{
     --brand:#2563eb; --brand-600:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe; --brand-900:rgba(37,99,235,.18);
@@ -190,7 +190,7 @@
       <a href="#" data-nav="disclaimer">免责声明</a>
     </nav>
     <div class="spacer"></div>
-    <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">🌓</button>
+    <button class="icon-btn" id="theme-toggle" aria-label="切换主题" title="切换主题">🌓</button>
     <div class="lang" role="group" aria-label="语言切换">
       <button class="on" data-lang="zh" onclick="setLang('zh',this)">中文</button>
       <button data-lang="en" onclick="setLang('en',this)">EN</button>
@@ -220,41 +220,41 @@
 
     <div class="sec-title"><h2>热门机型</h2><span class="en">Popular</span></div>
     <p class="sec-sub">基于无线速率与硬件配置精选，点击卡片查看完整规格。</p>
-    <div class="grid" id="homeGrid"></div>
+    <div class="grid" id="home-grid"></div>
   </section>
 
   <!-- ============ LIST ============ -->
   <section class="page hidden" id="page-list">
     <div class="sec-title" style="margin-top:30px"><h2>路由器列表</h2><span class="en">All Routers</span></div>
-    <p class="sec-sub" id="listCount">共 0 款机型</p>
+    <p class="sec-sub" id="list-count">共 0 款机型</p>
     <div class="toolbar">
       <div class="search">
         <span class="ic">🔍</span>
-        <input id="searchInput" placeholder="搜索型号或品牌…" oninput="renderList()" aria-label="搜索路由器" />
+        <input id="router-search-input" placeholder="搜索型号或品牌…" oninput="renderList()" aria-label="搜索路由器" />
       </div>
-      <select class="flt" id="brandFilter" onchange="renderList()" aria-label="按品牌筛选"></select>
-      <select class="flt" id="stdFilter" onchange="renderList()" aria-label="按 WiFi 标准筛选"></select>
-      <select class="flt" id="sortFilter" onchange="renderList()" aria-label="排序">
+      <select class="flt" id="filter-brand" onchange="renderList()" aria-label="按品牌筛选"></select>
+      <select class="flt" id="filter-standard" onchange="renderList()" aria-label="按 WiFi 标准筛选"></select>
+      <select class="flt" id="filter-sort" onchange="renderList()" aria-label="排序">
         <option value="default">默认排序</option>
         <option value="year">发布年份（新→旧）</option>
         <option value="price-asc">价格（低→高）</option>
         <option value="price-desc">价格（高→低）</option>
       </select>
     </div>
-    <div class="grid" id="listGrid"></div>
-    <div id="listLoading" class="state-box hidden" aria-live="polite">
+    <div class="grid" id="list-grid"></div>
+    <div id="list-loading" class="state-box hidden" aria-live="polite">
       <div class="skeleton-grid">
         <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
       </div>
       <p class="state-tip">正在加载机型数据…</p>
     </div>
-    <div id="listEmpty" class="state-box hidden">
+    <div id="list-empty" class="state-box hidden">
       <div class="state-ico">🔍</div>
       <p class="state-title">未找到匹配的机型</p>
       <p class="state-tip">试着更换关键词或清除筛选条件。</p>
       <button class="btn btn-secondary" onclick="clearFilters()">清除筛选</button>
     </div>
-    <div id="listError" class="state-box hidden">
+    <div id="list-error" class="state-box hidden">
       <div class="state-ico">⚠️</div>
       <p class="state-title">数据加载失败</p>
       <p class="state-tip">无法读取路由器数据，请检查网络后重试。</p>
@@ -264,15 +264,15 @@
 
   <!-- ============ DETAIL ============ -->
   <section class="page hidden" id="page-detail">
-    <nav style="font-size:13px;color:var(--muted);margin:28px 0 4px"><a href="#" data-nav="list">路由器</a> <span style="margin:0 6px">/</span> <span id="dCrumb">详情</span></nav>
-    <div class="detail" id="detailBody"></div>
+    <nav style="font-size:13px;color:var(--muted);margin:28px 0 4px"><a href="#" data-nav="list">路由器</a> <span style="margin:0 6px">/</span> <span id="detail-breadcrumb">详情</span></nav>
+    <div class="detail" id="detail-body"></div>
   </section>
 
   <!-- ============ COMPARE ============ -->
   <section class="page hidden" id="page-compare">
     <div class="sec-title" style="margin-top:30px"><h2>参数对比</h2><span class="en">Compare</span></div>
     <p class="sec-sub">最多同时对比 4 款机型，差异项以红色高亮。</p>
-    <div id="compareBody"></div>
+    <div id="compare-body"></div>
   </section>
 
   <!-- ============ GUIDE ============ -->
@@ -344,7 +344,7 @@
       <div class="code">⚠</div>
       <h1>页面出错了</h1>
       <p>应用遇到了一个意外错误，已为你保留当前位置。</p>
-      <div class="errbox" id="errMsg">TypeError: Cannot read properties of undefined (reading 'model')
+      <div class="errbox" id="error-message">TypeError: Cannot read properties of undefined (reading 'model')
   at RouterDetail (app/routers/routers-content.tsx:42)</div>
       <div style="display:flex;gap:12px;justify-content:center">
         <button class="btn btn-primary" onclick="retry()">重试</button>
@@ -356,27 +356,27 @@
 </main>
 
 <!-- ===== Comparison bar ===== -->
-<div class="cbar" id="cbar">
+<div class="cbar" id="compare-toolbar">
   <div class="in">
-    <span class="cnt">已选 <b id="cCount">0</b>/4</span>
-    <div class="chips" id="cChips"></div>
+    <span class="cnt">已选 <b id="compare-count">0</b>/4</span>
+    <div class="chips" id="compare-chips"></div>
     <button class="btn btn-ghost btn-sm" style="color:var(--err)" onclick="clearCompare()">清空</button>
     <button class="btn btn-primary btn-sm" data-nav="compare">开始对比 →</button>
   </div>
 </div>
 
 <!-- ===== Quick view modal ===== -->
-<div class="overlay" id="qv" onclick="if(event.target===this)closeQV()">
+<div class="overlay" id="quick-view" onclick="if(event.target===this)closeQV()">
   <div class="modal" role="dialog" aria-modal="true" aria-label="快速预览">
-    <div class="mimg"><span class="ph" id="qvPh">IMG</span></div>
+    <div class="mimg"><span class="ph" id="quick-view-placeholder">IMG</span></div>
     <div class="mbody">
-      <span class="rbrand" id="qvBrand">品牌</span>
-      <h3 style="margin:8px 0 4px;font-size:21px" id="qvModel">型号</h3>
-      <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px" id="qvPrice">价格</p>
-      <div class="quick" id="qvQuick"></div>
-      <div class="feat" id="qvFeat"></div>
+      <span class="rbrand" id="quick-view-brand">品牌</span>
+      <h3 style="margin:8px 0 4px;font-size:21px" id="quick-view-model">型号</h3>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px" id="quick-view-price">价格</p>
+      <div class="quick" id="quick-view-specs"></div>
+      <div class="feat" id="quick-view-features"></div>
       <div style="display:flex;gap:10px;margin-top:18px">
-        <button class="btn btn-primary btn-sm" style="flex:1" id="qvDetail">查看详情</button>
+        <button class="btn btn-primary btn-sm" style="flex:1" id="quick-view-detail">查看详情</button>
         <button class="btn btn-secondary btn-sm" style="flex:1" onclick="addFromQV()">加入对比</button>
       </div>
     </div>
@@ -406,7 +406,7 @@
       </div>
     </div>
   </div>
-  <div style="max-width:1200px;margin:24px auto 0;padding:0 22px;font-size:12.5px;color:var(--muted)">© 2026 RouterSpec · 高保真原型 v0.13.32 · 仅供设计评审使用</div>
+  <div style="max-width:1200px;margin:24px auto 0;padding:0 22px;font-size:12.5px;color:var(--muted)">© 2026 RouterSpec · 高保真原型 v0.13.56 · 仅供设计评审使用</div>
 </footer>
 
 <script>
@@ -472,32 +472,32 @@ function cardHTML(r){
 /* ============ 首页 ============ */
 function renderHome(){
   if(state!=='ready')return;
-  $('#homeGrid').innerHTML=DATA.slice(0,8).map(cardHTML).join('');
+  $('#home-grid').innerHTML=DATA.slice(0,8).map(cardHTML).join('');
 }
 
 /* ============ 列表 ============ */
 function buildFilters(){
   const brands=[...new Set(DATA.map(r=>r.brand))];
   const stds=[...new Set(DATA.map(r=>r.wifi_standard))];
-  $('#brandFilter').innerHTML='<option value="">全部品牌</option>'+brands.map(b=>`<option>${b}</option>`).join('');
-  $('#stdFilter').innerHTML='<option value="">全部标准</option>'+stds.map(s=>`<option>${s}</option>`).join('');
+  $('#filter-brand').innerHTML='<option value="">全部品牌</option>'+brands.map(b=>`<option>${b}</option>`).join('');
+  $('#filter-standard').innerHTML='<option value="">全部标准</option>'+stds.map(s=>`<option>${s}</option>`).join('');
 }
 function clearFilters(){
-  $('#searchInput').value='';$('#brandFilter').value='';$('#stdFilter').value='';$('#sortFilter').value='default';
+  $('#router-search-input').value='';$('#filter-brand').value='';$('#filter-standard').value='';$('#filter-sort').value='default';
   renderList();
 }
 function renderList(){
-  const loading=$('#listLoading'),empty=$('#listEmpty'),err=$('#listError'),grid=$('#listGrid');
-  if(state==='loading'){loading.classList.remove('hidden');empty.classList.add('hidden');err.classList.add('hidden');grid.innerHTML='';$('#listCount').textContent='';return;}
-  if(state==='error'){loading.classList.add('hidden');empty.classList.add('hidden');err.classList.remove('hidden');grid.innerHTML='';$('#listCount').textContent='';return;}
+  const loading=$('#list-loading'),empty=$('#list-empty'),err=$('#list-error'),grid=$('#list-grid');
+  if(state==='loading'){loading.classList.remove('hidden');empty.classList.add('hidden');err.classList.add('hidden');grid.innerHTML='';$('#list-count').textContent='';return;}
+  if(state==='error'){loading.classList.add('hidden');empty.classList.add('hidden');err.classList.remove('hidden');grid.innerHTML='';$('#list-count').textContent='';return;}
   loading.classList.add('hidden');err.classList.add('hidden');
-  const q=$('#searchInput').value.trim().toLowerCase();
-  const b=$('#brandFilter').value, s=$('#stdFilter').value, sort=$('#sortFilter').value;
+  const q=$('#router-search-input').value.trim().toLowerCase();
+  const b=$('#filter-brand').value, s=$('#filter-standard').value, sort=$('#filter-sort').value;
   let arr=DATA.filter(r=>{const hay=(r.name||`${r.brand} ${r.model}`).toLowerCase();return (!q||hay.includes(q)||(r.brand_zh||r.brand).toLowerCase().includes(q))&&(!b||r.brand===b)&&(!s||r.wifi_standard===s);});
   if(sort==='year')arr=[...arr].sort((a,b)=>b.release_year-a.release_year);
   if(sort==='price-asc')arr=[...arr].sort((a,b)=>parseInt(a.price_range.slice(1))-parseInt(b.price_range.slice(1)));
   if(sort==='price-desc')arr=[...arr].sort((a,b)=>parseInt(b.price_range.slice(1))-parseInt(a.price_range.slice(1)));
-  $('#listCount').textContent=`共 ${arr.length} 款机型`;
+  $('#list-count').textContent=`共 ${arr.length} 款机型`;
   if(arr.length){empty.classList.add('hidden');grid.innerHTML=arr.map(cardHTML).join('');}
   else{empty.classList.remove('hidden');grid.innerHTML='';}
 }
@@ -506,8 +506,8 @@ function renderList(){
 function renderDetail(id){
   const r=DATA.find(x=>x.id===id); if(!r){show404();return;}
   const title=r.name||`${r.brand} ${r.model}`;
-  $('#dCrumb').textContent=title;
-  $('#detailBody').innerHTML=`
+  $('#detail-breadcrumb').textContent=title;
+  $('#detail-body').innerHTML=`
     <div class="dimg"><span class="ph">${r.brand_zh||r.brand}</span><span class="wifi" style="position:absolute;bottom:14px;left:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px">${r.wifi_standard}</span></div>
     <div>
       <div class="dtitle"><span class="rbrand">${r.brand_zh||r.brand}</span><h1>${title}</h1></div>
@@ -531,7 +531,7 @@ function renderDetail(id){
 
 /* ============ 对比 ============ */
 function renderCompare(){
-  const body=$('#compareBody');
+  const body=$('#compare-body');
   if(compare.length===0){
     body.innerHTML=`<div class="compare-empty"><p style="font-size:16px;margin:0 0 6px">还没有选择机型</p><p style="margin:0">从列表或详情页点击 ＋ 加入对比，最多 4 台。</p></div>`;
     return;
@@ -550,9 +550,9 @@ function renderCompare(){
 
 /* ============ 对比栏 ============ */
 function updateCBar(){
-  const bar=$('#cbar');
-  $('#cCount').textContent=compare.length;
-  $('#cChips').innerHTML=compare.map(id=>{const r=DATA.find(x=>x.id===id);return `<span class="chip">${(r.name||r.model)}<button aria-label="移除" onclick="toggleCompare('${id}')">✕</button></span>`;}).join('');
+  const bar=$('#compare-toolbar');
+  $('#compare-count').textContent=compare.length;
+  $('#compare-chips').innerHTML=compare.map(id=>{const r=DATA.find(x=>x.id===id);return `<span class="chip">${(r.name||r.model)}<button aria-label="移除" onclick="toggleCompare('${id}')">✕</button></span>`;}).join('');
   bar.classList.toggle('show',compare.length>0);
 }
 
@@ -579,13 +579,13 @@ function syncCards(){
 let qvId=null;
 function openQV(id){
   const r=DATA.find(x=>x.id===id);if(!r)return;qvId=id;
-  $('#qvPh').textContent=r.brand_zh||r.brand;$('#qvBrand').textContent=r.brand_zh||r.brand;$('#qvModel').textContent=r.name||r.model;$('#qvPrice').textContent=r.price_range;
-  $('#qvQuick').innerHTML=`<div class="qc"><div class="l">速率</div><div class="v">${r.wireless_speed}${r.wireless_speed_mbps?' ('+r.wireless_speed_mbps+' Mbps)':''}</div></div><div class="qc"><div class="l">CPU</div><div class="v">${r.cpu.split('(')[0]}</div></div><div class="qc"><div class="l">内存</div><div class="v">${r.ram||(r.ram_mb?r.ram_mb+' MB':'—')}</div></div><div class="qc"><div class="l">端口</div><div class="v">${portText(r)}</div></div>`;
-  $('#qvFeat').innerHTML=r.features.map(f=>`<span>${f}</span>`).join('');
-  $('#qvDetail').setAttribute('data-detail',id);
-  $('#qv').classList.add('show');
+  $('#quick-view-placeholder').textContent=r.brand_zh||r.brand;$('#quick-view-brand').textContent=r.brand_zh||r.brand;$('#quick-view-model').textContent=r.name||r.model;$('#quick-view-price').textContent=r.price_range;
+  $('#quick-view-specs').innerHTML=`<div class="qc"><div class="l">速率</div><div class="v">${r.wireless_speed}${r.wireless_speed_mbps?' ('+r.wireless_speed_mbps+' Mbps)':''}</div></div><div class="qc"><div class="l">CPU</div><div class="v">${r.cpu.split('(')[0]}</div></div><div class="qc"><div class="l">内存</div><div class="v">${r.ram||(r.ram_mb?r.ram_mb+' MB':'—')}</div></div><div class="qc"><div class="l">端口</div><div class="v">${portText(r)}</div></div>`;
+  $('#quick-view-features').innerHTML=r.features.map(f=>`<span>${f}</span>`).join('');
+  $('#quick-view-detail').setAttribute('data-detail',id);
+  $('#quick-view').classList.add('show');
 }
-function closeQV(){$('#qv').classList.remove('show');}
+function closeQV(){$('#quick-view').classList.remove('show');}
 function addFromQV(){if(qvId){toggleCompare(qvId);closeQV();}}
 
 /* ============ Toast ============ */
@@ -647,7 +647,7 @@ function setLang(l,btn){
   document.documentElement.lang=l==='zh'?'zh-CN':'en';
   if(state==='ready'){syncCards();renderHome();renderList();renderCompare();}
 }
-$('#themeBtn').addEventListener('click',()=>{
+$('#theme-toggle').addEventListener('click',()=>{
   const r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');
 });
 

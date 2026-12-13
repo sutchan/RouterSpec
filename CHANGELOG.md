@@ -2,6 +2,18 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [v0.13.56] - 2026-12-13
+
+### 构建基线、安全加固与代码结构治理 (fix / perf / refactor / test / docs)
+
+- 修复 Vercel 构建的 Node 版本告警：`package.json` 的 `engines.node` 由精确补丁版 `22.23.5` 收敛为 `24.x`，与 Vercel 项目设置的 `24.x` 对齐；`.nvmdrc`、CI `node-version`、Docker 基础镜像与文档同步升级到 Node 24 LTS。
+- 加固互动 API：请求体改为流式限长 4096 字节，分块请求无 `Content-Length` 也会在超限时返回 413；客户端访客 ID 改走 `X-Viewer-Id` 请求头；限流桶增加硬上限与过期淘汰，避免内存无界增长。
+- 拆分 9 个超过 200 行的源文件：品牌详情页 6 个模块、JSON-LD 目录 4 个文件、互动状态 5 个文件、路由列表 hook、SEO 审计脚本与测试夹具；拆分后全部源码文件低于 200 行。
+- 品牌详情页与列表简介改为全量 i18n，新增 `brandDetail` 命名空间与 `list.intro` 词条，三语各 465 条且键集合一致；修复中文环境下品牌页仍硬编码中文的问题。
+- 补齐语义化 ID：首页 Hero、Header、404、路由详情面包屑、对比表、品牌页统计、使用说明与品牌详情关键容器统一为 kebab-case；原型同步改名并去除旧 ID 残留。
+- 新增互动 API 工具测试 6 例（限长、分块、IP 取值等），互动状态测试拆分为点赞/评价两套；全量 31 个测试文件 / 123 用例通过。
+- 本地验证：`format:check`、`lint`、`lint:css`、`check:i18n`、`lint:docs`、`typecheck`、`build:data`（230 条）、`test:coverage`、`build`（298 页）全部通过；首页、列表筛选、详情、对比空态、品牌页、使用说明与 404 已完成浏览器回归。
+
 ## [v0.13.55] - 2026-12-12
 
 ### 中文产品命名与定位 (feat / i18n / SEO)

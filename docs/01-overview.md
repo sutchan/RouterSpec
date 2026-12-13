@@ -45,7 +45,7 @@ RouterSpec 以一个**静态数据驱动的内容站**解决该问题：将多�
 | 测试     | Vitest + jsdom + `@vitest/coverage-v8`                      | `5.1.0` / `31.0.0` / `5.1.0`                | lib / Hook / Context / 组件单测，V8 覆盖率，85% 门禁                         |
 | 代码质量 | ESLint 9 + `eslint-config-next`、Stylelint 18、Prettier 3.9 | `9.39.1` / `16.4.5` / `18.0.0` / `3.9.10`   | 统一规范，提交前由 husky + lint-staged 执行                                  |
 | 自动化   | husky + lint-staged                                         | `9.1.7` / `17.6.0`                          | 提交前门禁，CI 复验                                                          |
-| 运行时   | Node.js                                                     | `22.23.5`                                   | `.nvmdrc`、`package.json engines` 与 CI 统一为同一 LTS 版本                  |
+| 运行时   | Node.js                                                     | `24.24.0`                                   | `.nvmdrc`、`package.json engines` 与 CI 统一为同一 LTS 版本                  |
 
 **未引入的组件与原因**：无数据库（数据为静态 JSON）、无后端框架（无写入需求）、无状态管理库（5 个 Context 足够）、无独立组件测试库（组件与 Hook 测试使用 React 19 内置 `act` + jsdom）。
 
@@ -114,7 +114,7 @@ flowchart TB
 - `app/brands/page.tsx` 为品牌库生成独立 title/description/keywords、canonical、Open Graph 与 `CollectionPage` + `ItemList` JSON-LD，品牌数量由 `BRAND_PROFILES` 动态计算（当前 54 个）；`app/lib/brand-logos.ts` 将全部 54 个品牌映射到 `public/images/brands/` 下的透明 WebP Logo，新增品牌仍保留字母缩写兜底。
 - `app/sitemap.ts` 生成静态页与详情页 URL，`lastModified` 取数据中最新机型年份；`app/robots.ts` 允许全站、禁止 `/api/`（当前无此路径）与 `/_next/`。
 - `app/about|sources|privacy|terms/page.tsx` 复用 `InfoPage` 输出独立 title/description/canonical/Open Graph 与 `WebPage`/`AboutPage` + `BreadcrumbList` JSON-LD；正文由三语词条驱动，页脚按浏览、资源、关于三组导航链接到全部信息页。
-- `app/components/json-ld.tsx` 输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
+- `app/components/json-ld/` 按站点、产品与通用工具拆分输出 WebSite / Organization / Product 结构化数据，所有 `<` 转义为 `\u003c` 防止提前闭合 script 标签。
 - `next.config.ts` 统一注入安全响应头：`nosniff`、`DENY` 帧、`Referrer-Policy`、`Permissions-Policy`、HSTS 与 CSP（生产强制，开发 Report-Only，详见 [04 API](./04-api.md) §5.1）。
 
 ## 5. 仓库结构

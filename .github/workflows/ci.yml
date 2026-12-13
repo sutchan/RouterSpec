@@ -16,7 +16,7 @@ jobs:
       - name: 准备 Node 运行时
         uses: actions/setup-node@v4
         with:
-          node-version: '22.23.5'
+          node-version: '24.x'
           cache: npm
 
       - name: 按锁文件安装依赖

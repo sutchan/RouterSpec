@@ -1,5 +1,5 @@
 // Filename: app/lib/router-query.ts
-// Version: v0.13.55
+// Version: v0.13.56
 
 import type { RouterSummary } from '@/lib/types/router-summary';
 import type { SortOption, SortOrder } from '@/lib/types/router';
@@ -22,8 +22,10 @@ export const DEFAULT_QUERY: RouterQuery = {
   order: 'desc',
 };
 
+export type RouterFilterQuery = Pick<RouterQuery, 'search' | 'brand' | 'standard'>;
+
 // 搜索命中型号与中英文品牌；两字以上再匹配标准、速率、端口与功能标签，避免单字误命中
-export function filterSummaries(items: RouterSummary[], query: RouterQuery): RouterSummary[] {
+export function filterSummaries(items: RouterSummary[], query: RouterFilterQuery): RouterSummary[] {
   const keyword = query.search.trim().toLowerCase();
   return items.filter((router) => {
     const matchesIdentity = [

@@ -46,7 +46,7 @@ README 已统一为「16 行核心规格」；行定义集中在 `app/components
 
 - **现象**：引擎不满足或锁文件不一致。
 - **原因**：未使用项目固定的 Node 版本。
-- **处理**：使用 Node **22.23.5**（`.nvmdrc`、`package.json engines` 与 CI 已统一）；按 `package-lock.json` 安装，勿混用 `npm install` 与 `yarn`。
+- **处理**：使用 Node **24.24.0**（`.nvmdrc`、`package.json engines` 与 CI 已统一）；按 `package-lock.json` 安装，勿混用 `npm install` 与 `yarn`。
 
 ### 2.2 列表页与详情页数据不一致
 

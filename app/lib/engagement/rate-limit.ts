@@ -1,5 +1,5 @@
 // Filename: app/lib/engagement/rate-limit.ts
-// Version: v0.13.48
+// Version: v0.13.56
 
 interface RateLimitEntry {
   timestamps: number[];
@@ -40,6 +40,14 @@ export function checkRateLimit(
   if (buckets.size > MAX_BUCKETS) {
     for (const [bucketKey, entry] of buckets) {
       if (now - entry.lastSeen > windowMs * 2) buckets.delete(bucketKey);
+    }
+    // 全部桶都活跃时仍需硬性封顶，优先淘汰最久未访问的键，避免内存无上限增长
+    if (buckets.size > MAX_BUCKETS) {
+      const overflow = Math.max(1, Math.floor(buckets.size * 0.1));
+      const oldest = Array.from(buckets.entries())
+        .sort((left, right) => left[1].lastSeen - right[1].lastSeen)
+        .slice(0, overflow);
+      for (const [bucketKey] of oldest) buckets.delete(bucketKey);
     }
   }
 

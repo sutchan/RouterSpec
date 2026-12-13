@@ -17,13 +17,13 @@
 
 ## 1. 环境依赖清单
 
-| 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                                                       |
-| -------------- | ------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Node.js        | `22.23.5`    | `package.json` → `engines.node` | `.nvmdrc`、CI `node-version` 与 `Dockerfile` 同版本，本机实测亦为 `22.23.5`（以 `package.json`、`.nvmdrc` 与 CI 配置为准） |
-| npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                                                 |
-| Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                                                         |
-| 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                                                          |
-| Docker（可选） | 任意现代版本 | —                               | 仓库已提供多阶段 `Dockerfile`（见 [07](./07-improvements.md) `OPT-08`）                                                    |
+| 依赖           | 版本 / 要求  | 出处                            | 备注                                                                                                                           |
+| -------------- | ------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Node.js        | `24.x`       | `package.json` → `engines.node` | Vercel 项目设置、CI `node-version` 与 `Dockerfile`（`node:24-alpine`）统一为 24.x；本机 `.nvmdrc` 固定 `24.24.0`（实测同版本） |
+| npm            | 随 Node 附带 | —                               | 使用 `npm ci` 按锁文件安装，保证与 CI 一致                                                                                     |
+| Git            | 任意现代版本 | —                               | 用于检出与版本回退                                                                                                             |
+| 磁盘           | 建议 ≥2 GB   | —                               | `node_modules` + `.next` 构建产物                                                                                              |
+| Docker（可选） | 任意现代版本 | —                               | 仓库已提供多阶段 `Dockerfile`（见 [07](./07-improvements.md) `OPT-08`）                                                        |
 
 **不需要**独立数据库、Redis 或自建对象存储。机型图与社区互动数据使用 Vercel Blob；互动 API 需要 `BLOB_READ_WRITE_TOKEN`。
 
@@ -132,7 +132,7 @@ PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
 
 ### 4.2 容器部署（当前可用）
 
-仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `22.23.5`，构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
+仓库已提供多阶段 `Dockerfile`，Node 基线固定为 `24.x`（`node:24-alpine`），构建阶段复制 `public/` 与 `.next/static`，通过 `--build-arg NEXT_PUBLIC_SITE_URL=...` 注入域名：
 
 ```bash
 docker build --build-arg NEXT_PUBLIC_SITE_URL=https://router.example.com -t routerspec:0.13.32 .
@@ -145,7 +145,7 @@ docker run --rm -p 3000:3000 -e NODE_ENV=production routerspec:0.13.32
 
 `.github/workflows/ci.yml` 在 `push`/`pull_request` 到 `main`/`develop` 时依次执行：
 
-1. `npm ci`（Node `22.23.5`，缓存 npm）
+1. `npm ci`（Node `24.x`，缓存 npm）
 2. `npm audit --audit-level=high`
 3. `npm run build:data` + `git diff --exit-code -- public/data/routers.index.json`
 4. `npm run check:i18n`

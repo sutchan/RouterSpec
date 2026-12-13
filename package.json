@@ -1,6 +1,6 @@
 {
   "name": "routerspec",
-  "version": "0.13.55",
+  "version": "0.13.56",
   "private": true,
   "description": "Router hardware specification database and side-by-side comparison site.",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "nextjs"
   ],
   "engines": {
-    "node": "22.23.5"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "next dev",

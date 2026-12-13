@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouterSpec · 详情页原型 v0.13.32</title>
+<title>RouterSpec · 详情页原型 v0.13.56</title>
 <style>
   :root{
     --brand:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe;
@@ -56,35 +56,35 @@
 </style>
 </head>
 <body>
-<header>
+<header id="site-header">
   <div class="wrap hbar">
     <a href="#" class="logo">Router<span>Spec</span></a>
-    <nav><a href="#">首页</a><a href="#" style="color:var(--ink);font-weight:600">路由器</a><a href="#">对比</a><a href="#">使用说明</a></nav>
+    <nav id="main-navigation"><a href="#">首页</a><a href="#" style="color:var(--ink);font-weight:600">路由器</a><a href="#">对比</a><a href="#">使用说明</a></nav>
     <button class="btn btn-primary btn-sm" style="padding:8px 15px">＋ 加入对比</button>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="crumb"><a href="#">路由器</a> <span style="margin:0 6px">/</span> TP-Link Archer BE900</div>
-  <div class="detail">
+<div class="wrap" id="router-detail-page">
+  <div class="crumb" id="detail-breadcrumb"><a href="#">路由器</a> <span style="margin:0 6px">/</span> TP-Link Archer BE900</div>
+  <div class="detail" id="detail-body">
     <!-- 视觉区 -->
-    <div class="dimg">
+    <div class="dimg" id="detail-media">
       <span class="ph">TP-Link</span>
       <span class="wifi">WiFi 7 BE</span>
-      <div class="share" title="分享">🔗</div>
+      <div class="share" id="detail-share" title="分享">🔗</div>
     </div>
     <!-- 信息区 -->
-    <div>
-      <div class="tags"><span class="rbrand">TP-Link</span><span style="font-size:12.5px;color:var(--muted)">发布于 2023</span></div>
-      <h1>Archer BE900</h1>
-      <div class="price">¥4500 - ¥5500 · 旗舰级三频 WiFi 7</div>
-      <div class="quick">
+    <div id="detail-info">
+      <div class="tags" id="detail-tags"><span class="rbrand">TP-Link</span><span style="font-size:12.5px;color:var(--muted)">发布于 2023</span></div>
+      <h1 id="detail-title">Archer BE900</h1>
+      <div class="price" id="detail-price">¥4500 - ¥5500 · 旗舰级三频 WiFi 7</div>
+      <div class="quick" id="detail-quick-specs">
         <div class="qc"><div class="l">无线速率</div><div class="v">BE22000</div></div>
         <div class="qc"><div class="l">CPU</div><div class="v">IPQ9570</div></div>
         <div class="qc"><div class="l">内存</div><div class="v">2GB DDR4</div></div>
         <div class="qc"><div class="l">端口</div><div class="v">2×10G + 4×2.5G</div></div>
       </div>
-      <div class="speclist">
+      <div class="speclist" id="detail-spec-list">
         <div class="r hl"><div class="k">WiFi 标准</div><div class="v">WiFi 7 BE (BE22000)</div></div>
         <div class="r"><div class="k">芯片方案</div><div class="v">Qualcomm IPQ9570 (4核 2.2GHz)</div></div>
         <div class="r"><div class="k">闪存</div><div class="v">1GB</div></div>
@@ -93,17 +93,17 @@
         <div class="r"><div class="k">尺寸</div><div class="v">300 × 200 × 100 mm</div></div>
         <div class="r"><div class="k">重量</div><div class="v">2.0 kg</div></div>
       </div>
-      <div class="feat"><span>EasyMesh</span><span>HomeShield</span><span>LED Display</span><span>10G Ports</span></div>
-      <div class="actions">
+      <div class="feat" id="detail-features"><span>EasyMesh</span><span>HomeShield</span><span>LED Display</span><span>10G Ports</span></div>
+      <div class="actions" id="detail-actions">
         <button class="btn btn-primary">＋ 加入对比</button>
         <button class="btn btn-secondary">🔗 复制链接</button>
         <button class="btn btn-secondary">👁 快速预览</button>
       </div>
-      <div class="note">规格参数整理自厂商公开资料，价格区间仅供参考，请以电商平台实际售价为准。</div>
+      <div class="note" id="detail-note">规格参数整理自厂商公开资料，价格区间仅供参考，请以电商平台实际售价为准。</div>
     </div>
   </div>
 </div>
 
-<footer>RouterSpec · 详情页高保真原型 v0.13.32</footer>
+<footer id="site-footer">RouterSpec · 详情页高保真原型 v0.13.56</footer>
 </body>
 </html>

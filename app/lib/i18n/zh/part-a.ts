@@ -1,5 +1,5 @@
 // Filename: app/lib/i18n/zh/part-a.ts
-// Version: v0.13.37
+// Version: v0.13.56
 
 import type { NestedTranslations } from '../types';
 
@@ -132,6 +132,8 @@ export const zhPartA: NestedTranslations = {
     prevPage: '上一页',
     nextPage: '下一页',
     totalPages: '页',
+    intro:
+      'RouterSpec 收录 {routers} 款路由器、{brands} 个品牌，其中 WiFi 7 {wifi7} 款、WiFi 6 {wifi6} 款。可按品牌、无线标准与型号检索，逐台核对 CPU、内存、闪存、无线速率与 2.5G/10G 端口。',
     resultCount: '共 {count} 款路由器，按品牌或 WiFi 标准筛选',
     showing: '显示 {start} - {end} 共 {total} 个结果',
   },

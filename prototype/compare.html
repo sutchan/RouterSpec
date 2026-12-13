@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouterSpec · 对比页原型 v0.13.32</title>
+<title>RouterSpec · 对比页原型 v0.13.56</title>
 <style>
   :root{
     --brand:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe;
@@ -51,24 +51,24 @@
 </style>
 </head>
 <body>
-<header>
+<header id="site-header">
   <div class="wrap hbar">
     <a href="#" class="logo">Router<span>Spec</span></a>
-    <nav><a href="#">首页</a><a href="#">路由器</a><a href="#" class="cur">对比</a><a href="#">使用说明</a></nav>
+    <nav id="main-navigation"><a href="#">首页</a><a href="#">路由器</a><a href="#" class="cur">对比</a><a href="#">使用说明</a></nav>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="sec-title">
-    <h1>参数对比</h1>
-    <div class="sec-sub">已选 2 / 4 台 · 差异项以红色高亮，相同项以绿色标识</div>
+<div class="wrap" id="compare-page">
+  <div class="sec-title" id="compare-header">
+    <h1 id="compare-title">参数对比</h1>
+    <div class="sec-sub" id="compare-subtitle">已选 2 / 4 台 · 差异项以红色高亮，相同项以绿色标识</div>
   </div>
-  <div class="legend">
+  <div class="legend" id="compare-legend">
     <span><i class="dot s"></i>相同规格</span>
     <span><i class="dot d"></i>存在差异</span>
   </div>
 
-  <table class="ctable">
+  <table class="ctable" id="compare-table">
     <thead>
       <tr>
         <th class="specname">规格</th>
@@ -89,13 +89,13 @@
     </tbody>
   </table>
 
-  <div class="sec-sub" style="margin:22px 0 10px">继续添加对比机型</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
+  <div class="sec-sub" id="compare-add-title" style="margin:22px 0 10px">继续添加对比机型</div>
+  <div id="compare-add-actions" style="display:flex;gap:10px;flex-wrap:wrap">
     <button class="btn btn-secondary">＋ 添加机型</button>
     <a href="#" class="btn btn-primary">查看完整规格 →</a>
   </div>
 </div>
 
-<footer>RouterSpec · 对比页高保真原型 v0.13.32</footer>
+<footer id="site-footer">RouterSpec · 对比页高保真原型 v0.13.56</footer>
 </body>
 </html>

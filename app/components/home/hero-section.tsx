@@ -1,5 +1,5 @@
 // Filename: components/home/hero-section.tsx
-// Version: v0.13.29
+// Version: v0.13.56
 
 'use client';
 
@@ -58,6 +58,7 @@ export function HeroSection({
           </p>
 
           <form
+            id="home-search-form"
             action="/routers"
             method="get"
             role="search"
@@ -90,7 +91,10 @@ export function HeroSection({
             </div>
           </form>
 
-          <div className="animate-slide-up stagger-5 mt-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
+          <div
+            id="hero-quick-links"
+            className="animate-slide-up stagger-5 mt-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0"
+          >
             <span className="hidden text-xs font-medium text-zinc-500 dark:text-zinc-400 sm:inline">
               {t('hero.quickLabel')}
             </span>
@@ -105,8 +109,12 @@ export function HeroSection({
             ))}
           </div>
 
-          <div className="animate-slide-up stagger-6 mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 sm:flex-row sm:gap-4">
+          <div
+            id="hero-cta-group"
+            className="animate-slide-up stagger-6 mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 sm:flex-row sm:gap-4"
+          >
             <Link
+              id="hero-browse-routers"
               href="/routers"
               className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-8 py-3.5 text-base font-semibold text-white transition-all hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-500/25 active:scale-[0.98] sm:w-auto"
             >
@@ -114,6 +122,7 @@ export function HeroSection({
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
+              id="hero-start-compare"
               href={buildCompareHref(['xiaomi-be7200-pro', 'tp-link-tl-7dr6460'])}
               className="w-full rounded-full border border-zinc-200 bg-white px-8 py-3.5 text-base font-semibold text-zinc-700 transition-all hover:bg-zinc-50 active:scale-[0.98] dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800 sm:w-auto"
             >

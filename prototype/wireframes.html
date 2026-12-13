@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouterSpec 组件库规范 · Wireframes v0.13.32</title>
+<title>RouterSpec 组件库规范 · Wireframes v0.13.56</title>
 <style>
   :root{
     --brand:#2563eb; --brand-600:#2563eb; --brand-50:#eff6ff; --brand-100:#dbeafe;
@@ -121,9 +121,9 @@
   <div class="wrap">
     <span class="eyebrow">◆ Component Library · 组件库规范</span>
     <h1>Wireframes — 统一组件规范</h1>
-    <p>基于设计系统 v0.13.32 的组件库。覆盖基础组件、复合组件与业务组件，每个组件均提供可交互预览、可复制的语义化结构，以及明确的使用规则与无障碍要求。</p>
+    <p>基于设计系统 v0.13.56 的组件库。覆盖基础组件、复合组件与业务组件，每个组件均提供可交互预览、可复制的语义化结构，以及明确的使用规则与无障碍要求。</p>
     <div class="meta-row">
-      <span class="chip">version v0.13.32</span>
+      <span class="chip">version v0.13.56</span>
       <span class="chip">shadcn/ui 风格</span>
       <span class="chip">WCAG 2.1 AA</span>
       <span class="chip">支持暗色模式</span>
@@ -265,14 +265,14 @@
       <div class="card">
         <h3>Dialog 对话框</h3><span class="tag">overlay + focus trap + Esc 关闭</span>
         <div class="preview">
-          <button class="btn btn-primary btn-sm" onclick="document.getElementById('dlg').style.display='flex'">打开快速预览</button>
-          <div id="dlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('spec-dialog').style.display='flex'">打开快速预览</button>
+          <div id="spec-dialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
             <div style="background:var(--bg);border-radius:16px;max-width:420px;width:90%;padding:22px;box-shadow:var(--shadow)">
               <h3 style="margin:0 0 6px">快速预览</h3>
               <p style="color:var(--muted);font-size:13.5px;margin:0 0 16px">展示路由器核心规格摘要，点击空白处或 Esc 关闭。</p>
               <div style="display:flex;gap:10px;justify-content:flex-end">
-                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('dlg').style.display='none'">关闭</button>
-                <button class="btn btn-primary btn-sm" onclick="document.getElementById('dlg').style.display='none'">查看详情</button>
+                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('spec-dialog').style.display='none'">关闭</button>
+                <button class="btn btn-primary btn-sm" onclick="document.getElementById('spec-dialog').style.display='none'">查看详情</button>
               </div>
             </div>
           </div>
@@ -362,8 +362,8 @@
       <div class="card">
         <h3>QuickViewModal 快速预览</h3><span class="tag">image + 速览规格 + features + 动作</span>
         <div class="preview">
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('qv').style.display='flex'">打开预览</button>
-          <div id="qv" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('quick-view').style.display='flex'">打开预览</button>
+          <div id="quick-view" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
             <div style="background:var(--bg);border-radius:16px;max-width:480px;width:92%;overflow:hidden;display:flex;box-shadow:var(--shadow)">
               <div class="sample-img" style="width:42%;flex-shrink:0">IMG</div>
               <div style="padding:18px;flex:1">
@@ -374,7 +374,7 @@
                   <div style="background:var(--bg-3);border-radius:8px;padding:8px"><span style="color:var(--muted);display:block">速率</span><b>BE22000</b></div>
                   <div style="background:var(--bg-3);border-radius:8px;padding:8px"><span style="color:var(--muted);display:block">CPU</span><b>IPQ9570</b></div>
                 </div>
-                <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary btn-sm flex" style="flex:1" onclick="document.getElementById('qv').style.display='none'">查看详情</button><button class="btn btn-secondary btn-sm" onclick="document.getElementById('qv').style.display='none'">对比</button></div>
+                <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-primary btn-sm flex" style="flex:1" onclick="document.getElementById('quick-view').style.display='none'">查看详情</button><button class="btn btn-secondary btn-sm" onclick="document.getElementById('quick-view').style.display='none'">对比</button></div>
               </div>
             </div>
           </div>
@@ -477,7 +477,7 @@
 
 <footer>
   <div class="wrap">
-    RouterSpec 组件库规范 · Wireframes v0.13.32 — 与设计系统（design-system.md）及交互规范（interaction-standards.md）保持一致。
+    RouterSpec 组件库规范 · Wireframes v0.13.56 — 与设计系统（design-system.md）及交互规范（interaction-standards.md）保持一致。
   </div>
 </footer>
 

@@ -1,5 +1,5 @@
 // Filename: app/api/routers/[id]/engagement/route.ts
-// Version: v0.13.48
+// Version: v0.13.56
 
 import { apiJson, enforceRateLimit, errorToResponse } from '@/lib/engagement/api-utils';
 import { getEngagementSnapshot } from '@/lib/engagement/service';
@@ -15,7 +15,9 @@ export async function GET(request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
     enforceRateLimit(request, 'engagement-read', id, 120, 60_000);
-    const viewerId = new URL(request.url).searchParams.get('viewerId');
+    const viewerId =
+      request.headers.get('x-viewer-id')?.trim() ||
+      new URL(request.url).searchParams.get('viewerId');
     return apiJson(await getEngagementSnapshot(id, viewerId));
   } catch (error) {
     return errorToResponse(error);

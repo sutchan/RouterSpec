@@ -31,9 +31,10 @@ RouterSpec（路由器规格大全）是一个开源的路由器硬件参数查�
 - [数据口径](https://github.com/sutchan/RouterSpec/wiki/Data-Conventions)：数据文件、字段、ID 与官网图约定
 - [SEO 与 GEO](https://github.com/sutchan/RouterSpec/wiki/SEO-and-GEO)：仓库元数据、README、Release、社交预览与验收
 - [发布说明](https://github.com/sutchan/RouterSpec/wiki/Release-Notes)：版本、Release Notes 模板与发布检查
-- [贡献方式](https://github.com/sutchan/RouterSpec/blob/main/CONTRIBUTING.md)
-- [行为准则](https://github.com/sutchan/RouterSpec/blob/main/CODE_OF_CONDUCT.md)
-- [安全策略](https://github.com/sutchan/RouterSpec/blob/main/SECURITY.md)
+- [贡献方式](https://github.com/sutchan/RouterSpec/blob/main/.github/CONTRIBUTING.md)
+- [行为准则](https://github.com/sutchan/RouterSpec/blob/main/.github/CODE_OF_CONDUCT.md)
+- [安全策略](https://github.com/sutchan/RouterSpec/blob/main/.github/SECURITY.md)
+- [获取帮助](https://github.com/sutchan/RouterSpec/blob/main/.github/SUPPORT.md)
 
 ## 数据来源与免责声明
 

@@ -7,5 +7,5 @@ contact_links:
     url: https://router.appti.cn/usage
     about: 查询、筛选、对比、分享与数据口径的完整说明。
   - name: 贡献指南
-    url: https://github.com/sutchan/RouterSpec/blob/main/CONTRIBUTING.md
+    url: https://github.com/sutchan/RouterSpec/blob/main/.github/CONTRIBUTING.md
     about: 环境准备、提交信息、测试门禁与数据贡献流程。

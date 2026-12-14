@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-000000.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-3b82f6.svg)](./CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-3b82f6.svg)](./.github/CONTRIBUTING.md)
 
 </div>
 
@@ -183,7 +183,7 @@ RouterSpec/
 
 ### 如何新增或修正一个机型？
 
-先查 [现有数据](./data/routers.json) 和 [贡献指南](./CONTRIBUTING.md)，再提交 Issue 或 PR。新增数据必须通过 `build:data`、三语词条、文档链接、类型、测试和构建门禁。
+先查 [现有数据](./data/routers.json) 和 [贡献指南](./.github/CONTRIBUTING.md)，再提交 Issue 或 PR。新增数据必须通过 `build:data`、三语词条、文档链接、类型、测试和构建门禁。
 
 ---
 
@@ -191,9 +191,10 @@ RouterSpec/
 
 欢迎提交 Issue 和 Pull Request。开始前请阅读：
 
-- [贡献指南](./CONTRIBUTING.md)：环境、分支、提交信息、门禁与 PR 清单
-- [行为准则](./CODE_OF_CONDUCT.md)：社区交流与举报方式
-- [安全策略](./SECURITY.md)：漏洞与敏感问题的私密报告流程
+- [贡献指南](./.github/CONTRIBUTING.md)：环境、分支、提交信息、门禁与 PR 清单
+- [行为准则](./.github/CODE_OF_CONDUCT.md)：社区交流与举报方式
+- [安全策略](./.github/SECURITY.md)：漏洞与敏感问题的私密报告流程
+- [获取帮助](./.github/SUPPORT.md)：使用说明、数据纠错与响应预期
 - [文档中心](./docs/README.md)：项目规范、模块说明、API 与 FAQ
 - [Wiki 源文件](./docs/wiki/Home.md)：数据口径、SEO/GEO 与发布说明
 

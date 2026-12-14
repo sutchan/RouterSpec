@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [Unreleased]
+
+### 仓库元数据与协作配置集中化 (chore / docs)
+
+- 将 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md` 移入 `.github/`，与 Issue/PR 模板、Release 配置集中管理；同步更新 README 双语、Wiki、Issue 模板入口与文档链接检查脚本中的相对路径。
+- 新增 `.github/CODEOWNERS`（默认 `@sutchan` 审查）、`.github/SUPPORT.md`（帮助入口与响应预期）、`.github/dependabot.yml`（npm 每周分组 minor/patch、Actions 每月检查）。
+- `scripts/check-doc-links.mjs` 将 `.github/CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`SUPPORT.md` 纳入校验范围。
+- `FUNDING.yml` 暂未添加：当前没有确认的 GitHub Sponsors 或资助链接，避免填入无效地址。
+
 ## [v0.13.56] - 2026-12-13
 
 ### 构建基线、安全加固与代码结构治理 (fix / perf / refactor / test / docs)

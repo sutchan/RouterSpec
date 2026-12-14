@@ -16,7 +16,7 @@ on one page — with **16 core spec rows** and **side-by-side comparison for up 
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-000000.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-3b82f6.svg)](./CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-3b82f6.svg)](./.github/CONTRIBUTING.md)
 
 </div>
 
@@ -181,7 +181,7 @@ The code is MIT licensed and can be self-hosted, modified and used commercially.
 
 ### How do I add or correct a router?
 
-Check the [existing dataset](./data/routers.json) and [CONTRIBUTING.md](./CONTRIBUTING.md), then open an Issue or PR. New data must pass the data build, i18n, doc-link, type, test and build gates.
+Check the [existing dataset](./data/routers.json) and [CONTRIBUTING.md](./.github/CONTRIBUTING.md), then open an Issue or PR. New data must pass the data build, i18n, doc-link, type, test and build gates.
 
 ---
 
@@ -189,9 +189,10 @@ Check the [existing dataset](./data/routers.json) and [CONTRIBUTING.md](./CONTRI
 
 Issues and pull requests are welcome. Please read:
 
-- [Contributing guide](./CONTRIBUTING.md) — environment, branches, commit format, quality gates and PR checklist
-- [Code of Conduct](./CODE_OF_CONDUCT.md) — community expectations and reporting
-- [Security policy](./SECURITY.md) — private vulnerability reporting
+- [Contributing guide](./.github/CONTRIBUTING.md) — environment, branches, commit format, quality gates and PR checklist
+- [Code of Conduct](./.github/CODE_OF_CONDUCT.md) — community expectations and reporting
+- [Security policy](./.github/SECURITY.md) — private vulnerability reporting
+- [Support](./.github/SUPPORT.md) — usage help, data corrections and response expectations
 - [Documentation hub](./docs/README.md) — project conventions, modules, API and FAQ
 - [Wiki source](./docs/wiki/Home.md) — data conventions, SEO/GEO and release notes
 

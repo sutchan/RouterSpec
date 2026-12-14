@@ -9,7 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scanDirs = ['docs'];
-const rootFiles = ['README.md', 'README_EN.md', 'CONTRIBUTING.md'];
+const rootFiles = [
+  'README.md',
+  'README_EN.md',
+  '.github/CONTRIBUTING.md',
+  '.github/CODE_OF_CONDUCT.md',
+  '.github/SECURITY.md',
+  '.github/SUPPORT.md',
+];
 
 function collectMarkdownFiles(dir) {
   if (!existsSync(dir)) return [];

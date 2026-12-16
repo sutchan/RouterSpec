@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 全维度审查与门禁加固 (fix / ci / test / docs)
+
+- 删除失效的重复配置 `vitest.config.mts`：实际生效的一直是 `vitest.config.ts`，双份配置存在静默漂移风险。
+- 覆盖率统计口径修正：`app/lib/engagement/state.ts` 只是再导出桶（恒 0%），改统计真正含逻辑的 `likes-state.ts`、`reviews-state.ts`、`summary.ts`；语句覆盖率 91.50%→92.63%，阈值仍为 85%。
+- 互动 API 改为先校验机型存在再限流，避免伪造 `routerId` 持续生成限流桶；未知机型直接 404。
+- `next.config.ts` 抽 `BLOB_IMAGE_HOST` 单一来源（支持 `NEXT_PUBLIC_BLOB_HOST` 覆盖），CSP `img-src` 与 `images.remotePatterns` 不再各自硬编码。
+- CI 补 `permissions: contents: read`、`concurrency`（PR 自动取消旧运行）、`timeout-minutes`；`actions/checkout`、`actions/setup-node` 升级到 v5。
+- 新增 `docs/code-review-2026-12-16.md` 审查快照，登记 5 项已修复、8 项待决策建议与确认无问题项。
+
 ### 仓库元数据与协作配置集中化 (chore / docs)
 
 - 将 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md` 移入 `.github/`，与 Issue/PR 模板、Release 配置集中管理；同步更新 README 双语、Wiki、Issue 模板入口与文档链接检查脚本中的相对路径。

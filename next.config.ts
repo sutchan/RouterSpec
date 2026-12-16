@@ -1,5 +1,5 @@
 // Filename: next.config.ts
-// Version: v0.13.29
+// Version: v0.13.56
 
 import type { NextConfig } from 'next';
 import { readFileSync } from 'node:fs';
@@ -20,8 +20,13 @@ const localBuildId = `${String(now.getFullYear()).slice(-2)}${pad(now.getMonth()
 // 站点域名单一来源；部署环境用 NEXT_PUBLIC_SITE_URL 覆盖
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://router.appti.cn';
 
+// 机型图 Blob 主机单一来源：CSP 的 img-src 与 images.remotePatterns 必须保持一致，
+// 换 Blob 仓库时只改这一处，避免只放行一处导致图片被 CSP 拦截或 next/image 拒绝渲染
+const BLOB_IMAGE_HOST =
+  process.env.NEXT_PUBLIC_BLOB_HOST ?? '5go8qhoqypowgmzx.public.blob.vercel-storage.com';
+
 // 生产环境强制执行 CSP；开发环境用 Report-Only，避免 Next dev 的 eval 与热更新被阻断
-const cspHeader = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://5go8qhoqypowgmzx.public.blob.vercel-storage.com; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'`;
+const cspHeader = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://${BLOB_IMAGE_HOST}; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'`;
 const cspHeaderKey =
   process.env.NODE_ENV === 'production'
     ? 'Content-Security-Policy'
@@ -41,7 +46,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '5go8qhoqypowgmzx.public.blob.vercel-storage.com',
+        hostname: BLOB_IMAGE_HOST,
         pathname: '/routers/**',
       },
     ],

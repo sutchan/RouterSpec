@@ -1,5 +1,5 @@
 // Filename: vitest.config.ts
-// Version: v0.13.25
+// Version: v0.13.56
 
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +36,9 @@ export default defineConfig({
         'app/lib/translations.ts',
         'app/lib/engagement/identity.ts',
         'app/lib/engagement/rate-limit.ts',
-        'app/lib/engagement/state.ts',
+        'app/lib/engagement/likes-state.ts',
+        'app/lib/engagement/reviews-state.ts',
+        'app/lib/engagement/summary.ts',
         'app/lib/engagement/validation.ts',
         'app/hooks/use-stored-state.ts',
         'app/context/toast-context.tsx',

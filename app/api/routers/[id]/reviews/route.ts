@@ -1,5 +1,5 @@
 // Filename: app/api/routers/[id]/reviews/route.ts
-// Version: v0.13.48
+// Version: v0.13.56
 
 import {
   apiJson,
@@ -8,6 +8,7 @@ import {
   readJsonBody,
 } from '@/lib/engagement/api-utils';
 import {
+  assertRouter,
   createRouterReview,
   deleteOwnRouterReview,
   EngagementError,
@@ -30,6 +31,7 @@ function asObject(value: unknown): Record<string, unknown> {
 export async function POST(request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
+    assertRouter(id);
     enforceRateLimit(request, 'engagement-review-write', id, 6, 10 * 60_000);
     const body = asObject(await readJsonBody(request));
     return apiJson(
@@ -48,6 +50,7 @@ export async function POST(request: Request, { params }: RouteContext) {
 export async function DELETE(request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
+    assertRouter(id);
     enforceRateLimit(request, 'engagement-review-delete', id, 10, 10 * 60_000);
     const body = asObject(await readJsonBody(request));
     return apiJson(await deleteOwnRouterReview(id, body.viewerId));

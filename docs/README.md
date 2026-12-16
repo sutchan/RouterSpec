@@ -28,6 +28,7 @@
 | —    | [`wiki/`](./wiki/)                                            | GitHub Wiki 源文件：Home、数据口径、SEO/GEO、发布说明                | 全体            |
 | —    | [`tasks.md`](./tasks.md) / [`tasks-done.md`](./tasks-done.md) | 未完成任务 / 归档历史                                                | 全体            |
 | —    | [`code-review-2026-11-13.md`](./code-review-2026-11-13.md)    | 冻结的代码审查快照                                                   | 评审者          |
+| —    | [`code-review-2026-12-16.md`](./code-review-2026-12-16.md)    | 四维全量审查快照：已修复项、待决策建议与确认无问题项                 | 评审者          |
 
 ## 2. 文档结构约定
 

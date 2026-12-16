@@ -33,7 +33,8 @@ export class EngagementError extends Error {
   }
 }
 
-function assertRouter(routerId: string): void {
+/** 供 API 路由在限流前先剔除不存在的机型，避免伪造 id 刷出大量无意义限流桶 */
+export function assertRouter(routerId: string): void {
   if (!getRouterById(routerId)) {
     throw new EngagementError('not_found', 'Router not found', 404);
   }

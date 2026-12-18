@@ -19,6 +19,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { SkipLink } from '@/components/skip-link';
 import { routers, brands } from '@/lib/data';
 import { absoluteUrl } from '@/lib/site';
+import GoogleAnalytics from '@/components/google-analytics';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="alternate" type="text/plain" href="/llms.txt" title="RouterSpec AI summary" />
       </head>
       <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:text-brand-200 flex flex-col pb-16 md:pb-0">
+        <GoogleAnalytics />
         <WebsiteJsonLd
           routerCount={ROUTER_COUNT}
           brandCount={BRAND_COUNT}

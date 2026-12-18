@@ -26,7 +26,7 @@ const BLOB_IMAGE_HOST =
   process.env.NEXT_PUBLIC_BLOB_HOST ?? '5go8qhoqypowgmzx.public.blob.vercel-storage.com';
 
 // 生产环境强制执行 CSP；开发环境用 Report-Only，避免 Next dev 的 eval 与热更新被阻断
-const cspHeader = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://${BLOB_IMAGE_HOST}; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'`;
+const cspHeader = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https://*.google-analytics.com https://${BLOB_IMAGE_HOST}; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`;
 const cspHeaderKey =
   process.env.NODE_ENV === 'production'
     ? 'Content-Security-Policy'
